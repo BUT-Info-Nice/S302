@@ -170,7 +170,7 @@ def construire_ancres(lignes: list[str], pdf: "Document") -> dict[str, int]:
                 ancres.setdefault(f"annexe {annexe.group(1).upper()}", lien)
             continue
 
-        tableau_trouve = re.match(r"^\*Tableau\s+(\d+)\s+[—-]", ligne.rstrip())
+        tableau_trouve = re.match(r"^\*Tableau\s+(\d+[a-z]?)\s+[—-]", ligne.rstrip(), re.IGNORECASE)
         if tableau_trouve:
             ancres.setdefault(f"tableau {tableau_trouve.group(1)}", pdf.add_link())
             continue
@@ -250,7 +250,7 @@ def lien_tableau(texte: str, ancres: dict[str, int]) -> int | None:
     Returns:
         Identifiant FPDF de destination, ou ``None`` sans numéro de tableau.
     """
-    trouve = re.search(r"\btableau\s+(\d+)\b", enlever_marquage_inline(texte), flags=re.IGNORECASE)
+    trouve = re.search(r"\btableau\s+(\d+[a-z]?)\b", enlever_marquage_inline(texte), flags=re.IGNORECASE)
     return ancres.get(f"tableau {trouve.group(1)}") if trouve else None
 
 
@@ -560,7 +560,7 @@ MOTIFS = [
 ]
 REFERENCES_INTERNES = re.compile(
     r"\bchapitres?\s+\d+(?:\.\d+)*(?:\s*(?:,|et|à|–|-)\s*\d+(?:\.\d+)*)*"
-    r"|\b(?:figure|tableau)\s+\d+\b|§\s*\d+(?:\.\d+)+|\bannexe\s+[a-z]\b",
+    r"|\b(?:figure|tableau)\s+\d+[a-z]?\b|§\s*\d+(?:\.\d+)+|\bannexe\s+[a-z]\b",
     flags=re.IGNORECASE,
 )
 
@@ -724,7 +724,7 @@ def entrees_reperes_automatiques(
     Returns:
         Légendes, niveau visuel et destinations internes dans l'ordre du rapport.
     """
-    entree = re.compile(rf"^\*{genre}\s+(\d+)\s+[—-]\s+(.+?)\*\s*$", re.IGNORECASE)
+    entree = re.compile(rf"^\*{genre}\s+(\d+[a-z]?)\s+[—-]\s+(.+?)\*\s*$", re.IGNORECASE)
     resultats: list[tuple[str, int, int]] = []
     for ligne in lignes:
         trouve = entree.match(ligne.strip())
@@ -1748,7 +1748,7 @@ def convertir(
             paragraphe.append(candidat.strip())
             suivant += 1
         texte_paragraphe = " ".join(paragraphe)
-        tableau_trouve = re.match(r"^\*Tableau\s+(\d+)\s+[—-]", texte_paragraphe)
+        tableau_trouve = re.match(r"^\*Tableau\s+(\d+[a-z]?)\s+[—-]", texte_paragraphe, re.IGNORECASE)
         destination = ancres.get(f"tableau {tableau_trouve.group(1)}") if tableau_trouve else None
         redacteur.paragraphe(texte_paragraphe, destination=destination)
         index = suivant

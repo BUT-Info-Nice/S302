@@ -32,7 +32,7 @@ Enfin, nous exprimons notre gratitude aux membres du jury qui consacrent leur te
 
 Ce rapport présente l’étude complète, la conception, la sécurisation, l’implémentation et la validation expérimentale de **MiniShop**, une plateforme Web de commerce électronique dotée d’un back-office d’administration, réalisée dans le cadre de la SAÉ 302 du BUT Informatique à l’IUT de Nice Côte d’Azur. Répondant intégralement aux spécifications du cahier des charges officiel, le projet mobilise conjointement les onze compétences fondamentales attendues : modélisation Merise et UML 2.5, SQL avancé sous MySQL/MariaDB, développement PHP 8.2+ orienté objet sans framework, accès aux données par PDO, interactions progressives en JavaScript natif, gestion durcie des sessions, sécurité applicative selon l’OWASP et l’ANSSI, procédures stockées, déclencheurs SQL et validation expérimentale multi-niveaux.
 
-Notre problématique d’ingénierie consiste à garantir l’intégrité stricte des stocks, l’immutabilité tarifaire des commandes passées et la résistance aux vulnérabilités Web courantes sans recourir à un framework industriel tiers, tout en offrant une portabilité vers un moteur de persistance secondaire JSON via le contrat `StoreInterface`. La base relationnelle implémente **9 tables normalisées en 3FN** (incluant deux dénormalisations comptables volontaires et verrouillées par déclencheurs), **3 vues SQL**, **1 fonction** (`fn_param`), **18 procédures stockées** (minimum imposé : `5`) et **16 déclencheurs** (minimum imposé : `5`).
+La problématique d’ingénierie consiste à garantir l’intégrité stricte des stocks, l’immutabilité tarifaire des commandes passées et la résistance aux vulnérabilités Web courantes sans recourir à un framework industriel tiers, tout en offrant une portabilité vers un moteur de persistance secondaire JSON via le contrat `StoreInterface`. La base relationnelle implémente **9 tables normalisées en 3FN** (incluant deux dénormalisations comptables volontaires et verrouillées par déclencheurs), **3 vues SQL**, **1 fonction** (`fn_param`), **18 procédures stockées** (minimum imposé : `5`) et **16 déclencheurs** (minimum imposé : `5`).
 
 Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP `8.4.27`, MariaDB `11.8.6`) valident **60/60 étapes** de recette, **29/29 scénarios d’intégration SQL**, **105/105 vérifications HTTP SQL de bout en bout**, **8/8 scénarios de concurrence** sans survente (`20` acheteurs simultanés pour `12` unités en stock), **57/57 tests unitaires PHPUnit**, **4/4 scénarios E2E Playwright exécutés sous Chromium en 52,1 s via Docker Compose**, **11/11 contrôles statiques de sécurité** et une latence HTTP au 95e centile de **6,0 ms** sous volumétrie cible (`236` produits et `1 004` commandes), très en deçà du seuil de `500 ms`. L’analyse critique précise enfin de façon transparente les limites du périmètre maquette : simulation du paiement bancaire, journalisation locale des messages de contact sans serveur SMTP, absence de MFA sur le rôle `SUPER` et `200` scénarios manuels navigateur restant au statut `NON JOUÉ`.
 
@@ -151,7 +151,7 @@ L’environnement cible comprend trois espaces complémentaires : un **navigateu
 
 Les besoins fonctionnels sont formulés du point de vue des utilisateurs : le système doit permettre au visiteur de découvrir l’offre, au client de préparer puis suivre ses achats et au personnel autorisé de maintenir le catalogue et de piloter les commandes. Les fonctionnalités sont précisées par des parcours, des préconditions et des critères de réception afin d’éviter une spécification limitée à une simple liste d’écrans.
 
-Le cahier des charges définit **trois acteurs principaux** (`Visiteur`, `Client`, `Administrateur`), que notre conception raffine en dissociant l’acteur `Administrateur` en deux niveaux de privilèges (`GESTIONNAIRE` et `SUPER`) conformément au principe de moindre privilège (OWASP ASVS V4.1.3) :
+Le cahier des charges définit **trois acteurs principaux** (`Visiteur`, `Client`, `Administrateur`), que la conception raffine en dissociant l’acteur `Administrateur` en deux niveaux de privilèges (`GESTIONNAIRE` et `SUPER`) conformément au principe de moindre privilège (OWASP ASVS V4.1.3) :
 - **Le Visiteur** : consulte librement le catalogue, les catégories, la recherche multicritères, les fiches produits, les mentions légales et la page de contact, et constitue un panier temporaire en session.
 - **Le Client authentifié** : gère son compte et son mot de passe, consulte son historique de commandes, transforme son panier en commande validée et peut demander l’annulation avant expédition.
 - **L’Administrateur `GESTIONNAIRE`** : gère au quotidien les produits, les catégories, les mouvements de stock (avec motif obligatoire) et le cycle d’expédition des commandes.
@@ -240,7 +240,7 @@ Le choix d’un langage côté serveur pour un site e-commerce transactionnel co
 | **Isolation des fautes & sessions** | Natif : une fuite ou exception fatale dans une requête n’affecte jamais les autres requêtes | Processus partagé : une fuite mémoire ou un état global mal nettoyé pollue le worker | Critique : une exception synchrone non interceptée fait tomber tout le processus Node | Bonne (isolation par thread), mais pile complexe | Bonne, mais gestion manuelle de l’état |
 | **Accès SGBD relationnel** | Natif et standardisé via **PDO** (`ATTR_EMULATE_PREPARES => false`, zéro ORM) | DB-API 2.0 / SQLAlchemy / ORM Django | Pilotes `mysql2` / Prisma / Drizzle (asynchrones) | JDBC + JPA/Hibernate (lourd avec triggers) | `database/sql` natif |
 | **Déploiement hébergement académique (LineServ / Apache)** | **Direct (`100 %` compatible)** : simple dépôt FTP/Git derrière `mod_rewrite` et `.htaccess` | Nécessite un serveur ASGI/WSGI + reverse proxy dédié | Nécessite un daemon Node managé (`pm2` / systemd) + proxy | Nécessite un serveur d’applications ou conteneur dédié | Nécessite l’exécution d’un binaire système et reverse proxy |
-| **Débit / Latence pour CRUD e-commerce I/O-bound** | Très élevé : sur notre VM Debian 13, **p95 = 6,0 ms** en HTTP sans framework | Bon sur FastAPI async, plus lent sur Django ORM lourd | Très bon sur I/O non bloquant, sensible aux calculs CPU | Excellent en régime établi (*warm JVM*) | Excellent (référence sur très haute concurrence) |
+| **Débit / Latence pour CRUD e-commerce I/O-bound** | Très élevé : sur la VM de recette Debian 13, **p95 = 6,0 ms** en HTTP sans framework | Bon sur FastAPI async, plus lent sur Django ORM lourd | Très bon sur I/O non bloquant, sensible aux calculs CPU | Excellent en régime établi (*warm JVM*) | Excellent (référence sur très haute concurrence) |
 
 *Tableau 6 — Benchmark multicritères comparant PHP 8.2+ sans framework aux principaux langages backend.*
 
@@ -271,18 +271,18 @@ Le choix du moteur de base de données constitue le cœur de la fiabilité d’u
 
 #### 1.4.4 Pourquoi choisir MariaDB (compatibilité MySQL 8.0) pour MiniShop ?
 
-Bien que le cahier des charges mentionne historiquement « MySQL », l’équipe a conçu et validé MiniShop pour fonctionner de manière identique sur **MySQL 8.0.16+** et **MariaDB 10.6+** (et déployé concrètement sur **MariaDB 11.8.6** dans notre VM de recette Debian 13, tout en conservant **MySQL 8.0** dans la chaîne d’intégration continue GitHub Actions). Quatre arguments décisifs expliquent l’utilisation de **MariaDB** :
+Bien que le cahier des charges mentionne historiquement « MySQL », l’équipe a conçu et validé MiniShop pour fonctionner de manière identique sur **MySQL 8.0.16+** et **MariaDB 10.6+** (et déployé concrètement sur **MariaDB 11.8.6** dans la VM de recette de recette Debian 13, tout en conservant **MySQL 8.0** dans la chaîne d’intégration continue GitHub Actions). Quatre arguments décisifs expliquent l’utilisation de **MariaDB** :
 
 | Axe d’analyse | **MariaDB (`10.6+` / `11.8.6` en VM Debian 13)** | **MySQL (`8.0.16+` en CI GitHub Actions)** | Impact concret pour MiniShop |
 |---|---|---|---|
 | **1. Distribution Linux & hébergement** | SGBD relationnel par défaut dans les dépôts officiels **Debian 12/13**, Ubuntu et sur les hébergements pédagogiques LAMP (`apt install mariadb-server`). | Nécessite souvent l’ajout des dépôts tiers Oracle APT sur Debian récente. | Déploiement reproductible en une commande sur les VM de l’IUT et serveurs académiques. |
 | **2. Gouvernance Open Source** | Licence **GPLv2** intégralement communautaire (MariaDB Foundation) sans fonctionnalités critiques réservées à une édition payante. | Édité par Oracle ; certaines fonctions avancées (Audit, Thread Pool natif) sont réservées à l’édition *Enterprise* payante. | Pérennité académique et industrielle sans verrouillage éditeur (*vendor lock-in*). |
-| **3. Contraintes `CHECK` & moteur InnoDB** | `CHECK` appliqués nativement dès la version **10.2.1** ; moteur Aria/InnoDB optimisé pour les verrous de ligne `FOR UPDATE`. | `CHECK` ignorés avant 8.0.15, appliqués à partir de **8.0.16**. | Nos règles `ck_produit_prix`, `ck_produit_stock` et `ck_ligne_quantite` sont réellement bloquantes sur les deux moteurs. |
+| **3. Contraintes `CHECK` & moteur InnoDB** | `CHECK` appliqués nativement dès la version **10.2.1** ; moteur Aria/InnoDB optimisé pour les verrous de ligne `FOR UPDATE`. | `CHECK` ignorés avant 8.0.15, appliqués à partir de **8.0.16**. | Les règles `ck_produit_prix`, `ck_produit_stock` et `ck_ligne_quantite` sont réellement bloquantes sur les deux moteurs. |
 | **4. Vigilances résolues par MiniShop** | Mémorisation stricte de la collation de connexion dans les routines ; syntaxe `SIGNAL SQLSTATE '45000'` identique. | Même comportement sur la collation par défaut (`utf8mb4_0900_ai_ci` vs `utf8mb4_unicode_ci`). | MiniShop force explicitement `SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci` en tête de `sql/01..04` pour éliminer l’erreur `1267 Illegal mix of collations`. |
 
 *Tableau 8 — Comparatif technique ciblé expliquant le choix de MariaDB et sa double compatibilité MySQL 8.0.*
 
-En résumé, **MariaDB** nous permet de bénéficier à la fois de la **compatibilité protocolaire et SQL totale avec MySQL** (même pilote `pdo_mysql`, même syntaxe de procédures et de triggers, validation continue sur les deux moteurs) et d’une **intégration native, libre et performante sous Debian 13**, confirmée par nos `60/60` étapes de recette, `29/29` scénarios SQL et `8/8` tests de concurrence sans survente.
+En résumé, **MariaDB** apporte la **compatibilité protocolaire et SQL avec MySQL** (même pilote `pdo_mysql`, même syntaxe de procédures et de déclencheurs, validation continue sur les deux moteurs) ainsi qu’une intégration native, libre et performante sous Debian 13 ; les `60/60` étapes de recette, `29/29` scénarios SQL et `8/8` tests de concurrence sans survente en constituent les preuves consignées.
 
 #### 1.4.5 Benchmark des 7 familles de bases de données appliqué à MiniShop (*Polyglot Persistence*)
 
@@ -290,7 +290,7 @@ Une architecture professionnelle ne choisit pas « une base unique pour tout fai
 
 1. **Relationnelle / SQL (MariaDB, MySQL, PostgreSQL, Oracle, SQL Server) :** stocke des données tabulaires **ligne par ligne** (client, nom, e-mail, adresse regroupés) avec **relations normalisées par clés étrangères** sans duplication, **index B-Tree** (accès direct aux commandes d’un client) et **transactions ACID** (`ROLLBACK` complet en cas d’erreur). Incontournable pour les flux financiers (`RB-01` à `RB-20`), au prix d’un *sharding* horizontal difficile.
 2. **Colonnes / Columnar (Cassandra, HBase, ClickHouse, BigQuery, Redshift) :** pivote le stockage à `90°` **colonne par colonne**. Pour agréger (`AVG`, `SUM`) sur `1 To`, le moteur ne lit que la colonne demandée, applique une compression par répétition (*RLE*, ex. `pays = 'FR'`) et distribue le calcul sur `N` serveurs — mais reste inadaptée aux transactions unitaires ligne par ligne.
-3. **Document (MongoDB, CouchDB, DocumentDB et notre pilote local JsonStore) :** stocke des objets JSON/BSON imbriqués (`client` + `commandes[]`). Souple en prototypage, lecture en un bloc et *scaling* horizontal simple sans jointures. **Risque critique :** sans clés étrangères natives, un bug applicatif corrompt silencieusement les liens (ex. deux clients pointant la même commande), d’où l’exclusion de `JsonStore` en production (§ `4.1.2`) et de MongoDB pour les commandes/stocks.
+3. **Document (MongoDB, CouchDB, DocumentDB et le pilote local JsonStore) :** stocke des objets JSON/BSON imbriqués (`client` + `commandes[]`). Souple en prototypage, lecture en un bloc et *scaling* horizontal simple sans jointures. **Risque critique :** sans clés étrangères natives, un bug applicatif corrompt silencieusement les liens (ex. deux clients pointant la même commande), d’où l’exclusion de `JsonStore` en production (§ `4.1.2`) et de MongoDB pour les commandes/stocks.
 4. **Clé-Valeur en RAM (Redis, Memcached) :** associe clé et valeur directement en **mémoire vive** (latence sub-milliseconde, capacité coûteuse et limitée). Sert de **cache devant MariaDB**, de **store de sessions (MINISHOPSESS)** et de **file d’attente asynchrone (Queue)** (PDF, SMTP, webhooks) plutôt que de source de vérité durable.
 5. **Séries temporelles / TSDB (Prometheus, InfluxDB, Graphite) :** séries horodatées *append-only* jamais modifiées, stockées par métrique avec **compression par delta** (`+0,05` ou `1 bit` si stable → gain `×4` à `×16`), *sharding* naturel et *downsampling* (`15 min` sur `24 h`, `1 h` au-delà). Inadaptée au relationnel ACID.
 6. **Graphe (Neo4j, Amazon Neptune, ArangoDB) :** nœuds et relations par **pointeurs directs**, évitant les boucles SQL récursives multi-degrés (« amis d’amis d’amis » ou paniers co-achetés) au profit d’une traversée quasi linéaire (recommandation collaborative et détection de fraude).
@@ -308,9 +308,9 @@ Une architecture professionnelle ne choisit pas « une base unique pour tout fai
 
 *Tableau 9 — Benchmark technique comparatif des 7 familles de bases de données (mécanisme interne, atouts et limites).*
 
-**Synthèse appliquée à notre projet MiniShop (Tableau 10) :** en V1 (`ENF-03`), **MariaDB** suffit seul pour l’intégralité des flux transactionnels (`sql/01..04`) et `JsonStore` reste un mode de démonstration hors ligne (§ `4.1.2`). En production industrielle et dans la trajectoire *Marketplace* (Chapitres `4.4`, `5.1` et `6`), MiniShop adopte une **persistance polyglotte maîtrisée** où MariaDB demeure l’unique source de vérité financière, complétée uniquement là où une autre famille apporte un gain décisif :
+**Synthèse appliquée à MiniShop (Tableau 10) :** en V1 (`ENF-03`), **MariaDB** suffit seul pour l’intégralité des flux transactionnels (`sql/01..04`) et `JsonStore` reste un mode de démonstration hors ligne (§ `4.1.2`). En production industrielle et dans la trajectoire *Marketplace* (Chapitres `4.4`, `5.1` et `6`), MiniShop adopte une **persistance polyglotte maîtrisée** où MariaDB demeure l’unique source de vérité financière, complétée uniquement là où une autre famille apporte un gain décisif :
 
-| Besoin réel dans MiniShop | Famille retenue (et outil) | Pourquoi ce choix sur notre code (`V1` → `V2`/`V3`) |
+| Besoin réel dans MiniShop | Famille retenue (et outil) | Pourquoi ce choix sur le code de MiniShop (`V1` → `V2`/`V3`) |
 |---|---|---|
 | **Commandes, stocks, clients, 3FN** | **Relationnelle (MariaDB 11.8 InnoDB)** | Garantit `RB-01`–`RB-20`, `FOR UPDATE` (`0` survente) et triggers `sql/03` |
 | **Sessions, cache catalogue & files async** | **Clé-Valeur (Redis V2, § 4.1.4–4.1.5)** | Supprime `flock()` sur disque, cache `v_catalogue`, file PDF/SMTP |
@@ -322,11 +322,11 @@ Une architecture professionnelle ne choisit pas « une base unique pour tout fai
 
 *Tableau 10 — Affectation raisonnée des 7 familles de bases de données aux besoins réels de MiniShop (V1 à V3).*
 
-#### 1.4.6 Benchmark complet du stockage pour nos besoins : Bloc, Fichier ou Objet
+#### 1.4.6 Benchmark complet du stockage pour les besoins de MiniShop : Bloc, Fichier ou Objet
 
 Au-delà du moteur SGBD, toute architecture de production doit choisir la **famille de stockage** adaptée à chaque type de donnée. Trois grandes familles existent — **bloc**, **fichier** et **objet** — qui ne se distinguent ni par le prix du gigaoctet ni par la marque, mais par **qui y accède** et **par quelle interface** (`Tableau 11`) :
 
-1. **Stockage Bloc (volume virtuel KVM, NVMe local, iSCSI, PersistentVolume Kubernetes) :** présente à **une seule machine** un disque brut découpé en blocs de taille fixe, sur lequel l’OS installe son système de fichiers (`ext4`, `xfs`). Il offre la **latence la plus faible** et permet des modifications fines bloc par bloc — ce qui en fait le support obligatoire de **MariaDB (/var/lib/mysql)** et des disques système. **Contrainte absolue :** un volume bloc ne se monte en écriture que sur **une machine à la fois** ; monter le même disque bloc sur deux serveurs en écriture sans système de fichiers distribué dédié **corrompt les données**, et sa sauvegarde par instantané (*snapshot*) doit être cohérente avec la base (d’où nos `mysqldump --single-transaction` + binlogs).
+1. **Stockage Bloc (volume virtuel KVM, NVMe local, iSCSI, PersistentVolume Kubernetes) :** présente à **une seule machine** un disque brut découpé en blocs de taille fixe, sur lequel l’OS installe son système de fichiers (`ext4`, `xfs`). Il offre la **latence la plus faible** et permet des modifications fines bloc par bloc — ce qui en fait le support obligatoire de **MariaDB (/var/lib/mysql)** et des disques système. **Contrainte absolue :** un volume bloc ne se monte en écriture que sur **une machine à la fois** ; monter le même disque bloc sur deux serveurs en écriture sans système de fichiers distribué dédié **corrompt les données**, et sa sauvegarde par instantané (*snapshot*) doit être cohérente avec la base (d’où l’usage de `mysqldump --single-transaction` et des journaux binaires).
 2. **Stockage Fichier (disque local ext4 ou partage réseau NFS / SMB) :** partage une arborescence classique de répertoires et fichiers entre **plusieurs machines** avec droits POSIX et verrous. Utile pour les applications anciennes supposant un dossier partagé, mais **un serveur NFS unique devient un SPOF** et la contention de verrous (`flock()`) dégrade les performances quand plusieurs frontaux écrivent au même endroit (`data/minishop/*.json`, sessions `files`, `var/log/`).
 3. **Stockage Objet (API HTTP compatible S3 : MinIO, Garage, Ceph, Amazon S3) :** range des **objets entiers** (données + métadonnées) dans des compartiments (*buckets*) accessibles par `PUT`/`GET` HTTP. Pas d’arborescence réelle ni de mise à jour partielle : on dépose ou remplace l’objet en entier. Il offre une **capacité quasi illimitée** et une forte **durabilité** par réplication interne, ainsi que deux protections natives contre l’erreur humaine et les rançongiciels : le **versionnement** et le **verrouillage d’objet (Object Lock / WORM)** interdisant toute suppression pendant une durée fixée. **Inadapté aux bases de données**, il est idéal pour les **images, factures PDF et sauvegardes**, rendant les frontaux PHP **totalement sans état** et permettant au CDN (§ `5.1.3`) de cacher ces médias. **Vigilance critique :** la réplication interne protège du matériel, jamais d’une suppression logique (sans verrouillage), et un **bucket laissé public** par erreur constitue l’une des fuites de données les plus fréquentes.
 
@@ -383,7 +383,22 @@ La planification a été structurée par une *Work Breakdown Structure* (`docs/0
 
 \newpage
 
-## Chapitre 2 — Modélisation UML 2.5 et spécifications de sécurité
+## Chapitre 2 — Rapport technique : modélisation UML 2.5, sécurité et conception
+
+### 2.0 Périmètre du rapport technique et articulation des documents
+
+Les chapitres 2 à 6 constituent le **rapport technique** : ils décrivent la conception, le fonctionnement du programme, les résultats vérifiables et les évolutions envisageables. Leur rédaction adopte un registre impersonnel au présent : elle explique les responsabilités des composants et l’état observable du système, sans raconter les étapes de développement.
+
+| Partie | Rôle dans le dossier | Nature de l’information présentée |
+|---|---|---|
+| **Chapitres 2 et 3 — Conception** | Définir les comportements attendus, les modèles UML/Merise, les règles de sécurité et les mécanismes transactionnels. | Choix et propriétés structurelles justifiés par les exigences. |
+| **Chapitre 4 — Programme** | Décrire les technologies, l’architecture MVC, l’arborescence, les responsabilités des modules, les algorithmes critiques et la stratégie de test. | Fonctionnement effectif du code et extraits courts analysés. |
+| **Chapitre 5 — Résultats techniques** | Situer les mesures, les limites du prototype, les prérequis d’exploitation et les écarts documentés. | Résultats reproductibles, points non développés et risques résiduels. |
+| **Chapitre 6 — Perspectives** | Projeter les évolutions hors du périmètre livré. | Pistes conditionnelles ; elles ne constituent pas un résultat de la version V1. |
+| **Chapitre 7 — Manuel d’utilisation** | Guider une installation et les parcours utilisateur. | Procédures destinées à l’utilisateur, distinctes de la conception. |
+| **Chapitre 8 — Rapport d’activité** | Examiner l’organisation, la planification et le recul du binôme. | Bilan réflexif explicitement séparé du bilan technique. |
+
+Chaque figure, diagramme et extrait renvoie à un artefact versionné. Les diagrammes décrivent une décision de conception ; les extraits de code restent courts et sont suivis d’une lecture technique. Les listings complets sont regroupés dans les annexes et dans le dépôt afin de préserver la lisibilité du corps du rapport.
 
 ### 2.1 Diagramme de cas d’utilisation et les 14 cas d’utilisation minimum
 
@@ -554,6 +569,10 @@ public static function verifier(): void
 }
 ```
 
+*Extrait de code 1 — Rejet d’une requête mutative dont le jeton CSRF est absent ou différent du jeton de session, dans `app/Security/Csrf.php`.*
+
+Cet extrait intervient avant toute écriture protégée. `hash_equals()` évite qu’une comparaison de chaînes ne divulgue un indice de temps sur le jeton attendu ; le statut `403` et le message flash ramènent ensuite le contrôle vers l’interface sans exposer d’information interne. La protection reste complémentaire à l’autorisation : un jeton valide ne confère aucun droit et les gardes de route ainsi que les contrôles d’appartenance restent nécessaires.
+
 ### 2.6 Architecture 3 couches MVC adaptée au système
 
 MiniShop implémente une architecture **3 couches logiques MVC** articulée autour d’un point d’entrée unique (`public/index.php`) et d’un routeur à liste blanche (`app/Router.php`). Aucune inclusion dynamique de fichier n’est pilotée par l’URL (immunité LFI/RFI), et chaque route déclare explicitement son contrôleur, sa méthode et sa garde (`public`, `client`, `admin` ou `super`).
@@ -689,6 +708,10 @@ CREATE TABLE produit (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 ```
 
+*Extrait de code 2 — Définition DDL de `produit` : identité technique, références métier uniques, intégrité référentielle et bornes de prix/stock.*
+
+La clé primaire `id_produit` assure une référence stable pour les jointures ; les contraintes `UNIQUE` préservent les identifiants visibles (`reference`, `slug`) ; la clé étrangère interdit une catégorie inexistante ou supprimée alors qu’elle contient des produits. Enfin, les `CHECK` constituent un premier niveau de rejet, complété par les procédures et déclencheurs lorsque l’opération porte sur plusieurs tables ou dépend de l’état concurrent du stock.
+
 \newpage
 
 ### 3.5 Procédures stockées (18 livrées) et réponse complète à la question pédagogique du sujet
@@ -708,7 +731,7 @@ Le sujet impose au minimum `5` procédures stockées ; **18 procédures** et **1
 
 *Tableau 20 — Réponse complète aux 5 volets de la question pédagogique sur les procédures stockées.*
 
-**Nuance critique d’ingénierie (frontière et coûts assumés) :** nous réservons les procédures stockées aux **opérations d’écriture multi-tables et décisions critiques**, tout en conservant les lectures simples en requêtes préparées PDO. Nous assumons également le coût de cette approche : couplage plus fort au dialecte MySQL/MariaDB, débogage moins outillé qu’en PHP et nécessité de maintenir la parité avec le pilote secondaire `JsonStore`.
+**Nuance critique d’ingénierie (frontière et coûts assumés) :** les procédures stockées sont limitées aux **opérations d’écriture multi-tables et décisions critiques** ; les lectures simples restent des requêtes préparées PDO. Cette approche implique un couplage plus fort au dialecte MySQL/MariaDB, un débogage moins outillé qu’en PHP et le maintien de la parité avec le pilote secondaire `JsonStore`.
 
 | Exemple du sujet officiel | Objet livré dans MiniShop | Explication de correspondance |
 |---|---|---|
@@ -753,6 +776,10 @@ BEGIN
    WHERE id_produit = NEW.id_produit;
 END;
 ```
+
+*Extrait de code 3 — Chaîne de déclencheurs protégeant l’insertion d’une ligne de commande et la décrémentation du stock.*
+
+Le déclencheur `BEFORE INSERT` lit le prix et le stock dans la même base que l’écriture, rejette un produit absent ou une quantité indisponible et interrompt la transaction par `SIGNAL`. Le déclencheur `AFTER INSERT` ne s’exécute donc qu’après cette validation. La borne `GREATEST(..., 0)` constitue une dernière protection défensive ; la condition décisive reste le contrôle préalable, associé au verrouillage transactionnel de la procédure appelante, afin d’éviter qu’une concurrence ne transforme silencieusement une rupture en stock nul.
 
 ![Automate des états et transitions d’une commande](docs/diagrams/etats_commande.png)
 
@@ -812,7 +839,25 @@ La base de données relationnelle constitue presque toujours la brique la plus d
 
 \newpage
 
-## Chapitre 4 — Réalisation applicative, design system, stratégie de tests et performances
+## Chapitre 4 — Programme : technologies, architecture, algorithmes, tests et performances
+
+### 4.0 Choix technologiques et outils de réalisation
+
+Le Tableau 24a synthétise les technologies actives dans MiniShop. Les comparatifs détaillés et les contraintes contractuelles figurent au § `1.4` ; la présente section relie chaque choix à une responsabilité concrète dans le programme. Le serveur de production ne charge ni framework MVC, ni ORM, ni dépendance JavaScript tierce.
+
+| Technologie ou outil | Rôle dans MiniShop | Statut et justification technique |
+|---|---|---|
+| **PHP 8.2+ en typage strict** | Contrôleurs, dépôts, vues rendues côté serveur, sécurité et scripts CLI. | Contrainte `CT-01` ; le typage et les espaces de noms isolent les responsabilités sans masquer HTTP, sessions ou PDO derrière un framework. |
+| **HTML5, CSS3 et JavaScript natif** | Interface responsive, formulaires, amélioration progressive du panier et préférences d’affichage. | Contrainte `CT-04` ; le parcours reste disponible sans JavaScript et aucune ressource CDN ne devient un point de panne. |
+| **PDO avec MySQL 8 / MariaDB** | Requêtes préparées, appels aux procédures, transactions et gestion des erreurs. | Contrainte `CT-02` et `CT-03` ; une même API réduit le risque d’injection et conserve les garanties InnoDB. |
+| **SQL/PSM, vues et déclencheurs InnoDB** | Règles transactionnelles critiques : stock, prix historisé, commande et audit. | Choix de défense en profondeur : la règle demeure active même si une écriture contourne un contrôleur PHP. |
+| **Apache 2.4 et `.htaccess`** | Point d’entrée Web, réécriture vers `public/index.php`, en-têtes défensifs et exposition limitée au répertoire `public/`. | Compatible avec l’hébergement cible ; les fichiers applicatifs, SQL et secrets restent hors de la racine Web. |
+| **`StoreInterface`, `SqlStore` et `JsonStore`** | Frontière entre les dépôts métier et le pilote de persistance. | Choix d’architecture : SQL reste le mode transactionnel par défaut ; JSON facilite uniquement une démonstration isolée sans SGBD. |
+| **Docker/Podman Compose et Playwright** | Environnement de recette reproductible et parcours Chromium automatisés. | Outils de validation, hors exécution du site ; ils isolent PHP/Apache, MariaDB et le navigateur dans le profil `tests`. |
+
+*Tableau 24a — Synthèse des technologies actives dans MiniShop et de leur pertinence technique.*
+
+Les outils moins courants à ce niveau de formation sont employés de manière circonscrite : **Docker/Podman Compose** définit des services locaux reproductibles sans installer MariaDB sur l’hôte ; **Playwright** pilote Chromium pour vérifier des parcours utilisateur complets ; **GitHub Actions** rejoue les contrôles à chaque intégration ; et **Pygments/FPDF2/WeasyPrint** ne servent qu’à construire le présent livrable documentaire. Aucun de ces outils n’est une dépendance requise pour exécuter l’application Web sur le serveur cible.
 
 ### 4.1 Architecture logicielle MVC complète et double persistance (`ARCHITECTURE.md`)
 
@@ -832,6 +877,26 @@ MiniShop est une application PHP rendue côté serveur (*Server-Side Rendering*)
 | **8. Outillage hors Web** | `scripts/`, `tests/`, `sql/`, `docs/` | Initialisation, vérifications statiques, campagnes de tests, schéma SQL et documentation (jamais exposés comme routes HTTP). |
 
 *Tableau 24 — Cartographie complète des 8 couches applicatives et de l’outillage (`ARCHITECTURE.md`).*
+
+L’arborescence suivante montre le découpage opérationnel du dépôt. Elle rend visible la séparation entre le code servi au navigateur (`public/`), le code métier non exposé (`app/`), la logique de données (`sql/`) et les moyens de preuve (`tests/`, `scripts/`, `docs/`).
+
+```text
+MiniShop/
+├── public/                 # point d’entrée, ressources statiques et règles Apache
+├── app/
+│   ├── Controller/         # orchestration HTTP et gardes de parcours
+│   ├── Repository/         # opérations métier et accès au contrat de stockage
+│   ├── Model/              # panier, données, vues et règles partagées
+│   ├── Security/           # session, CSRF, échappement et autorisations
+│   ├── View/               # gabarits et vues front-office / back-office
+│   └── Config/             # résolution de la configuration et connexion
+├── sql/                    # schéma, procédures, déclencheurs et données de démonstration
+├── tests/                  # tests PHP, SQL, HTTP, concurrence et navigateur
+├── scripts/                # initialisation, mesures et contrôles hors Web
+└── docs/                   # spécifications, diagrammes, audits et exploitation
+```
+
+*Arborescence 1 — Découpage fonctionnel du dépôt MiniShop ; aucun fichier de `app/`, `sql/`, `tests/` ou `scripts/` n’est servi directement par le serveur Web.*
 
 **Cycle de vie exact d’une requête HTTP en 8 étapes :**
 1. **Réception :** Apache (`.htaccess`) ou `scripts/dev-router.php` sert directement les fichiers statiques existants et transmet les autres URL à `public/index.php`.
@@ -871,7 +936,7 @@ Au-delà du découpage en couches logiques, une architecture Web se lit en disti
    Dans la version V1 livrée, **100 % des flux sont synchrones** — y compris les requêtes `fetch()` vers `ApiController` (`/api/panier/etat`, `ajouter`, `retirer`) qui bloquent jusqu’au calcul serveur de `PanierSession` et à la lecture de stock dans MariaDB. En conséquence, toute indisponibilité ou contention sur MariaDB (`SELECT ... FOR UPDATE`) se propage immédiatement au worker PHP puis au navigateur. Le plan de données (navigation et commandes clients) reste toutefois **indépendant du plan de contrôle administratif** : une panne d’un script CLI (`db_init.php`) ou le blocage de l’espace `/admin/*` n’interrompt pas la consultation ni l’achat en front-office, mais gèle toute mise à jour de stock ou de tarif.
 
 3. **État (*stateful* / *stateless*), dépendances critiques, SPOF et piège réplication/sauvegarde :**
-   Appliquer la grille de criticité directement à notre implémentation met en évidence la concentration de l’état et les **points uniques de défaillance (SPOF)** actuels sur un déploiement mono-serveur, ainsi que la façon dont les évolutions des chapitres 4 à 6 y répondent :
+   Appliquer la grille de criticité directement à l’implémentation de MiniShop met en évidence la concentration de l’état et les **points uniques de défaillance (SPOF)** actuels sur un déploiement mono-serveur, ainsi que la façon dont les évolutions des chapitres 4 à 6 y répondent :
 
 | Brique MiniShop | Qui l’appelle ? | État (*Stateful* / *Stateless*) | Que sauvegarder ? | Impact si elle tombe (SPOF ?) & Remédiation |
 |---|---|---|---|---|
@@ -974,7 +1039,7 @@ Lire une architecture en production consiste à ne plus regarder chaque brique i
    En complément, le cloisonnement entre espace public et `/admin/*` (`RB-13`, puis séparation en 4 conteneurs au Tableau 63) et le découplage asynchrone Palier 2 (§ `6.5`) appliquent les trois leviers classiques de réduction du *blast radius* : **cloisonner** (une panne `cli-maintenance` ou `admin-web` ne touche pas `front-web`), **dégrader plutôt que tomber** (sans cache Redis en V2, les requêtes retombent sur MariaDB ; sans JS, le parcours HTML reste opérationnel), et **découpler** (la panne du worker SMTP retarde un courriel sans jamais bloquer une commande).
 
 2. **Domaines de panne (*failure domains*) complets, solutions d’ingénierie et frontières réseau vs confiance :**
-   Un **domaine de panne** regroupe tout ensemble de composants pouvant tomber simultanément parce qu’ils partagent une même dépendance physique, logicielle, réseau, géographique ou logique. Sur un mono-serveur *LineServ* ou un VPS unique (`ENF-03`), toutes les briques de MiniShop partagent le même domaine de panne. Pour concevoir une architecture de niveau professionnel, l’analyse doit couvrir **les neuf domaines de panne emboîtés ou transverses possibles**, du processus jusqu’au risque humain et logique, avec des remédiations concrètes appliquées à notre pile (`Tableau 32`) :
+   Un **domaine de panne** regroupe tout ensemble de composants pouvant tomber simultanément parce qu’ils partagent une même dépendance physique, logicielle, réseau, géographique ou logique. Sur un mono-serveur *LineServ* ou un VPS unique (`ENF-03`), toutes les briques de MiniShop partagent le même domaine de panne. Pour concevoir une architecture de niveau professionnel, l’analyse doit couvrir **les neuf domaines de panne emboîtés ou transverses possibles**, du processus jusqu’au risque humain et logique, avec des remédiations concrètes appliquées à la pile applicative (`Tableau 32`) :
 
    - **Domaines matériels & locaux (processus, disque, hôte, baie) :** limiter la consommation CPU/RAM par conteneur (`cgroups`) et borner les durées d’exécution (`PDO::ATTR_TIMEOUT`, `request_terminate_timeout`, `AbortController`) ; sortir tout état du disque local Web (`sessions` → Redis Sentinel, médias → stockage objet S3/MinIO multi-AZ, journaux → collecte centralisée hors nœud avec rotation et alertes disque/inodes à `80 %`) ; imposer une **anti-affinité stricte** entre répliques pour que deux frontaux PHP ou deux nœuds MariaDB ne résident jamais sur le même hyperviseur ni dans la même baie électrique (`Switch TOR` / `PDU`).
    - **Domaines de zone, de région et anti-*split-brain* SGBD :** répartir les frontaux PHP *stateless* et le répartiteur de charge (paire VRRP `Keepalived` ou *Load Balancer* managé multi-AZ) sur au moins deux **zones de disponibilité** (`Zone A` / `Zone B`). Pour MariaDB, la promotion automatique en cas de perte de `Zone A` exige un mécanisme à **quorum strict** (orchestrateur éprouvé type **MariaDB MaxScale** / **Orchestrator** ou grappe **Galera à 3 nœuds** sur 3 zones ou 2 zones + arbitre `garbd`, couplé à du **fencing / STONITH**) afin d’empêcher tout **double primaire (*split-brain*)** acceptant des commandes contradictoires lors d’une partition réseau. Une grappe multi-régions (réplique asynchrone distante) reste réservée au Plan de Reprise d’Activité (`PRA`) sur sinistre majeur pour ne pas pénaliser la latence `FOR UPDATE`.
@@ -994,7 +1059,7 @@ Lire une architecture en production consiste à ne plus regarder chaque brique i
 
 *Tableau 32 — Catalogue exhaustif des neuf domaines de panne possibles et solutions professionnelles appliquées à MiniShop.*
 
-   - **Frontière réseau ≠ Frontière de confiance dans notre code (`Tableau 33`) :** supprimer un SPOF ou répartir sur plusieurs zones ne dispense jamais du contrôle applicatif et SQL.
+   - **Frontière réseau ≠ Frontière de confiance dans le code de MiniShop (`Tableau 33`) :** supprimer un SPOF ou répartir sur plusieurs zones ne dispense jamais du contrôle applicatif et SQL.
 
 | Axe d’analyse | Frontière physique / Réseau | Frontière de confiance réelle dans le code MiniShop (Zéro confiance implicite) |
 |---|---|---|
@@ -1011,7 +1076,7 @@ Dans l’architecture Web de MiniShop, trois rôles HTTP coexistent ou apparaiss
 1. **Rôles réels dans le code actuel (`V1`) vs architecture de production (`V2`) :**
    - **Serveur web (V1 dev et Apache) :** en développement (`run.sh`), le serveur intégré PHP (`php -S 127.0.0.1:8000 -t public scripts/dev-router.php`) sert directement les ressources statiques existantes (`return false`) et délègue le routage à `public/index.php` tout en répliquant les blocages de fichiers cachés (`.env`, `.sql`, `.log`). En hébergement cible V1 (`STACK.md`, `public/.htaccess`), **Apache 2.4 (`80`/`443`) + `mod_rewrite`** tient ce rôle : il sert lui-même `public/css/`, `public/img/`, `public/fonts/minishop-euro.woff2`, injecte les en-têtes défensifs (`nosniff`, `DENY`, `Referrer-Policy`) et exécute l’application PHP via `mod_proxy_fcgi` (`PHP-FPM`) ou module Apache.
    - ***Reverse proxy* (bordure TLS, *LineServ* ou NGINX/HAProxy en V2) :** placé entre Internet et les frontaux PHP-FPM/Apache, il reçoit les requêtes **entrantes** des navigateurs, assure la **terminaison TLS** (`443`), le routage par chemin (`/` → pool `front-web`, `/admin/*` → `admin-web` restreint IP/VPN), la répartition de charge (`§ 4.4.3`), la limitation de débit (`429`) et le masquage des serveurs internes.
-   - **Piège critique vérifié dans notre code (`app/Security/Auth.php:58` & `docs/14-guide-lineserv.md:119`) :** aujourd’hui, `Auth::demarrer()` règle le drapeau `secure` du cookie `MINISHOPSESS` uniquement d’après `$_SERVER['HTTPS']`. Si un *reverse proxy* frontal (NGINX, HAProxy ou frontal *LineServ*) termine le chiffrement TLS et relaie en HTTP clair vers Apache/PHP, `$_SERVER['HTTPS']` reste vide et le cookie perd `Secure` tant que l’on n’adapte pas le proxy et Apache (`X-Forwarded-Proto: https` vérifié exclusivement depuis l’IP du proxy de confiance via `mod_remoteip`, ou variable FastCGI `HTTPS=on`).
+   - **Piège critique vérifié dans le code de MiniShop (`app/Security/Auth.php:58` & `docs/14-guide-lineserv.md:119`) :** aujourd’hui, `Auth::demarrer()` règle le drapeau `secure` du cookie `MINISHOPSESS` uniquement d’après `$_SERVER['HTTPS']`. Si un *reverse proxy* frontal (NGINX, HAProxy ou frontal *LineServ*) termine le chiffrement TLS et relaie en HTTP clair vers Apache/PHP, `$_SERVER['HTTPS']` reste vide et le cookie perd `Secure` tant que l’on n’adapte pas le proxy et Apache (`X-Forwarded-Proto: https` vérifié exclusivement depuis l’IP du proxy de confiance via `mod_remoteip`, ou variable FastCGI `HTTPS=on`).
    - ***Forward proxy* (trafic sortant en V2+) :** en V1 (`ENF-20`), MiniShop n’effectue **aucun appel HTTP sortant** à l’exécution (zéro CDN, zéro appel API externe, paiement simulé). Dès l’intégration d’un PSP (Stripe/Paybox), d’un relais SMTP ou d’API transporteurs au Palier 1–2 (`§ 6.1`), placer un **forward proxy** (type Squid / proxy d’egress) devant les conteneurs `front-web` et `cli-maintenance` permet de filtrer les sorties **par nom de domaine autorisé** (`api.stripe.com`, etc.), de journaliser les flux sortants et d’empêcher un conteneur compromis d’exfiltrer des données ou d’effectuer des appels SSRF arbitraires.
 
 | Critère d’analyse | Serveur web (`Apache` / `dev-router.php`) | *Reverse proxy* (`NGINX` / `HAProxy` / frontal TLS) | *Forward proxy* (`Squid` / egress V2+) |
@@ -1037,17 +1102,17 @@ Dans l’architecture Web de MiniShop, trois rôles HTTP coexistent ou apparaiss
 
 #### 4.1.8 Stratégie de cache pour MiniShop : ce qu’il accélère, ce qu’il rend faux, ce qu’il casse et comment l’implémenter
 
-Un cache garde en mémoire rapide (RAM applicative, Redis/Valkey ou CDN en bordure) une **copie partielle et jetable** d’une donnée dont la source de vérité reste ailleurs (MariaDB ou disque). Comme le rappelle l’analyse architecturale de référence (*« Cache : ce qu’il accélère, ce qu’il rend faux, ce qu’il casse »*), un cache achète de la latence et du soulagement SQL au prix d’une **complexité d’invalidation**, d’un risque de **données périmées** et d’un risque d’**avalanche** à froid. L’audit direct de notre code source permet d’établir précisément **où** un cache aide MiniShop, **où il est dangereux ou inutile**, et **comment l’implémenter proprement**.
+Un cache garde en mémoire rapide (RAM applicative, Redis/Valkey ou CDN en bordure) une **copie partielle et jetable** d’une donnée dont la source de vérité reste ailleurs (MariaDB ou disque). Comme le rappelle l’analyse architecturale de référence (*« Cache : ce qu’il accélère, ce qu’il rend faux, ce qu’il casse »*), un cache achète de la latence et du soulagement SQL au prix d’une **complexité d’invalidation**, d’un risque de **données périmées** et d’un risque d’**avalanche** à froid. L’audit direct de le code source de MiniShop permet d’établir précisément **où** un cache aide MiniShop, **où il est dangereux ou inutile**, et **comment l’implémenter proprement**.
 
-1. **Diagnostic de notre code : où le cache accélère réellement MiniShop (et où il masque un défaut) :**
-   Sur la VM Debian 13 (`tests/perf/dernieres_mesures.txt`), nos mesures locales montrent déjà `/produit/{slug}` à **1,4 ms p95** et `/catalogue` à **6,5 ms p95** pour `236` produits : le cache n’est donc pas nécessaire en V1 mono-serveur pour tenir `ENF-01` (`< 500 ms`). En revanche, dès le passage en production multi-frontaux (§ `6.7`, Échelle 2–3) ou au-delà de `10 000` produits, quatre goulots d’étranglement réels apparaissent dans les contrôleurs et dépôts PHP :
+1. **Diagnostic de le code de MiniShop : où le cache accélère réellement MiniShop (et où il masque un défaut) :**
+   Sur la VM Debian 13 (`tests/perf/dernieres_mesures.txt`), les mesures locales montrent déjà `/produit/{slug}` à **1,4 ms p95** et `/catalogue` à **6,5 ms p95** pour `236` produits : le cache n’est donc pas nécessaire en V1 mono-serveur pour tenir `ENF-01` (`< 500 ms`). En revanche, dès le passage en production multi-frontaux (§ `6.7`, Échelle 2–3) ou au-delà de `10 000` produits, quatre goulots d’étranglement réels apparaissent dans les contrôleurs et dépôts PHP :
    - **Catégories et compteurs** (`CategorieRepository::listerAvecCompteur()`) : appelé sur **chaque** affichage de `/`, `/categories`, `/catalogue` et `/recherche`, il exécute `SELECT * FROM categorie` puis balaie **tous** les produits `visible = 1` en PHP pour compter les effectifs par catégorie. Un cache Redis/Valkey partagé divise par `20` cette charge répétitive à `95 %` de taux de succès.
    - **Paramètres commerciaux** (`ParametreRepository::fnParam()` et `tous()`) : sollicités via `PanierSession::charge()->recapitulatif()` (et donc indirectement sur `layout.php`, `/panier`, `/commande/valider`, `/a-propos`) alors que `frais_port`, `franchise_port`, `tva_defaut` et `conservation_compte` ne changent que rarement via `ParametreAdminController::enregistrer()`.
    - **Statiques HTTP** (`public/css/app.css`, `public/js/*.js`, `public/fonts/minishop-euro.woff2`, `public/img/produits/*.jpg`) : actuellement servis par Apache (`public/.htaccess`) sans en-tête `Cache-Control` ni empreinte de version (`?v=...`) dans `app/View/layout.php`, ce qui force une revalidation HTTP à chaque page.
    - **Tableau de bord analytique** (`DashboardController::index()`) : `CommandeRepository::revenueReport()` (`sp_revenue_report`) agrège tout l’historique `commande` + `ligne_commande`. Un cache court (`30–60 s`) soulage les écritures concurrentes, **mais ne doit jamais servir à masquer un index manquant** : `EXPLAIN` (`Tableau 55`) montre déjà un `type=ALL` sur `commande(statut)`, qu’il faut corriger d’abord par `CREATE INDEX idx_commande_statut ON commande(statut)` (§ `3.7`).
    - **Ce qu’il NE FAUT PAS cacher :** `/api/panier*` (qui émet déjà légitimement `Cache-Control: no-store` dans `ApiController::json()`), `/panier`, `/commande/valider`, `/mes-commandes*`, `/admin/*`, et surtout le **contrôle de stock et de prix** lors de `CommandeController::valider()` (`sp_create_order_from_basket` / `FOR UPDATE`). Par ailleurs, `app/View/layout.php` démarrant `Auth::demarrer()` et injectant `Mon compte (Prénom)` + le badge panier dans chaque page HTML, un CDN/reverse proxy ne doit **jamais** cacher le HTML complet tant que ces fragments personnalisés n’ont pas été sortis du gabarit public.
 
-| Service / fichier dans notre code | Fréquence & coût actuel | Utilité du cache & type | Ce qu’il accélère vs ce qu’il rend faux / casse |
+| Service / fichier dans le code de MiniShop | Fréquence & coût actuel | Utilité du cache & type | Ce qu’il accélère vs ce qu’il rend faux / casse |
 |---|---|---|---|
 | **Assets `public/{css,js,fonts,img}`** (`layout.php`, `.htaccess`) | À chaque visite sans `Cache-Control` ni hash | **Très haute** — Cache navigateur + CDN (`max-age=31536000, immutable` + `?v=sha1`) | Évite de re-télécharger `app.css` et les `12` packshots `.jpg`. **Risque :** CSS/JS figé après déploiement si l’URL n’est pas versionnée par hash. |
 | **`CategorieRepository::listerAvecCompteur()`** (`/`, `/categories`, `/catalogue`) | 100 % des visites publiques (scan `produit WHERE visible=1`) | **Très haute** — *Cache-aside* Redis (`cat:compteurs`, TTL `300 s + jitter`) | Supprime le balayage catalogue répété. **Faux :** un nouveau produit ou masquage reste décompté jusqu’à invalidation. |
@@ -1067,7 +1132,7 @@ Un cache garde en mémoire rapide (RAM applicative, Redis/Valkey ou CDN en bordu
      - **Avalanche (Cache Stampede) :** si une clé très chaude (`home:nouveautes` ou `cat:compteurs`) expire à `T`, des centaines de requêtes concurrentes constatent le *miss* simultanément et lancent toutes le même `sp_search_products` sur MariaDB. Parades : **gigue aléatoire sur le TTL** (`300 + random_int(0, 60)` s), **verrou d’un seul recalcul** (*mutex* `SET NX EX 5`) et **préchauffage** avant ouverture du trafic.
      - **Cache jetable vs source de vérité :** un cache catalogue est **jetable** (zéro sauvegarde, `maxmemory-policy allkeys-lru`) ; dès qu’on place les sessions `MINISHOPSESS` ou des compteurs anti-brute-force (`/connexion`) dans Redis, cette instance porte un **état unique** qui doit être séparé du cache pur (`noeviction` + réplication/AOF, § `4.1.4`).
 
-3. **Plan d’implémentation concret sur notre architecture (StoreInterface et couche HTTP) :**
+3. **Plan d’implémentation concret sur l’architecture de MiniShop (StoreInterface et couche HTTP) :**
    Sans modifier les contrôleurs ni rompre l’abstraction `StoreInterface`, l’implémentation du cache dans MiniShop s’articule en quatre briques progressives (`Tableau 37`) selon ce patron PHP natif (*cache-aside* + gigue + repli sûr) :
 
 ```php
@@ -1095,6 +1160,10 @@ public function cacheAside(string $cle, int $ttlBase, callable $source): mixed
 }
 ```
 
+*Extrait de code 4 — Patron `cache-aside` proposé pour une évolution Redis ; cet extrait décrit une cible et ne fait pas partie de la version V1 livrée.*
+
+Le patron sépare explicitement la lecture non critique de sa source MariaDB : une indisponibilité Redis déclenche un repli, alors qu’une donnée de commande, de stock ou de prix facturé reste exclue de ce mécanisme. La gigue appliquée au TTL réduit l’expiration simultanée des clés chaudes ; elle ne dispense ni d’une invalidation à chaque écriture, ni d’un dimensionnement de MariaDB capable d’absorber un cache froid.
+
 | Couche d’implémentation | Modifications exactes sur le dépôt MiniShop | Invalidation & Protection anti-panne | Signaux à surveiller en exploitation |
 |---|---|---|---|
 | **1. Cache HTTP statique** (immédiat V1, `0` brique en plus) | Ajouter `?v=<?= Revision::assetHash(...) ?>` dans `app/View/layout.php` ; ajouter une directive `FilesMatch` sur les extensions `.css`, `.js`, `.woff2`, `.jpg`, `.svg` avec `Cache-Control: public, max-age=31536000, immutable` dans `public/.htaccess` ; conserver `no-store` sur HTML/API. | Le hash dans l’URL force le rafraîchissement instantané à chaque déploiement sans purger manuellement le navigateur. | Taux de réponses `200` vs `304`/cache navigateur ; absence de fuite sur `/api/panier`. |
@@ -1106,19 +1175,19 @@ public function cacheAside(string $cle, int $ttlBase, callable $source): mixed
 
 #### 4.1.9 Recherche avancée et bases spécialisées : moteur de recherche, séries temporelles et vectoriel
 
-L’inspection directe de notre code montre que la recherche actuelle de MiniShop repose sur une base relationnelle classique qui devient limitante dès que le catalogue ou le trafic grossit. En appliquant la grille architecturale de référence (*« Recherche, séries temporelles, vectoriel : les bases spécialisées »*), la question décisive devant chaque nouvelle brique consiste à distinguer **source de vérité** et **copie dérivée**, afin d’en déduire le besoin de sauvegarde, la rétention, le comportement en panne et le moment exact où une simple **extension** de MariaDB suffit avant d’ajouter un service dédié.
+L’inspection directe de le code de MiniShop montre que la recherche actuelle de MiniShop repose sur une base relationnelle classique qui devient limitante dès que le catalogue ou le trafic grossit. En appliquant la grille architecturale de référence (*« Recherche, séries temporelles, vectoriel : les bases spécialisées »*), la question décisive devant chaque nouvelle brique consiste à distinguer **source de vérité** et **copie dérivée**, afin d’en déduire le besoin de sauvegarde, la rétention, le comportement en panne et le moment exact où une simple **extension** de MariaDB suffit avant d’ajouter un service dédié.
 
-1. **Audit précis des limites de la recherche actuelle dans notre code (sp_search_products et ProduitRepository) :**
+1. **Audit précis des limites de la recherche actuelle dans le code de MiniShop (sp_search_products et ProduitRepository) :**
    - **Index FULLTEXT déclaré mais inutilisé :** `sql/01_minishop_schema.sql` (ligne 142) déclare déjà `ALTER TABLE produit ADD FULLTEXT KEY ft_produit_recherche (nom, description)`, **mais** la procédure stockée `sp_search_products` (`sql/02_minishop_procedures.sql`, lignes 220–222) ne l’exploite pas et exécute trois motifs génériques `p.nom LIKE CONCAT("%", ?, "%") OR p.description LIKE CONCAT("%", ?, "%") OR p.reference LIKE CONCAT("%", ?, "%")`. Avec le joker `%` en tête, MariaDB ne peut utiliser aucun index B-Tree sur le texte : `EXPLAIN` (`Tableau 55`) confirme un balayage complet des lignes visibles (`idx_produit_visible`, `rows=236` sur `minishop_perf`).
    - **Quatre appels SQL pour une seule recherche publique :** dans `ProduitRepository::searchProductsSql()`, l’option `ruptures_fin = true` activée par `CatalogueController::rendreRecherche()` relance `sp_search_products` **jusqu’à 4 fois par requête HTTP** (total, disponibles, page disponibles, lot ruptures).
    - **Absence de tolérance aux fautes, de pertinence et de facettes dynamiques :** `sp_search_products` classe uniquement par `nom`, `prix_ttc`, `date_creation` ou `stock` (`ProduitRepository::TRIS`), sans score de pertinence (un mot-clé dans `nom` vaut autant qu’un mot enfoui dans `description`), sans tolérance aux fautes de frappe (`clavire` ou `casque blutooth` renvoient `0` résultat), sans synonymes ni facettes dynamiques calculées sur le jeu filtré (`CategorieRepository::listerAvecCompteur()` scanne aujourd’hui tous les produits `visible = 1` en PHP).
-   - **Absence de recherche sémantique et d’observabilité temporelle :** une requête par intention (*« accessoire silencieux pour télétravail »*) échoue si les mots exacts manquent ; symétriquement, nos métriques de latence (`tests/perf/mesurer.sh`, `dernieres_mesures.txt`) et journaux (`var/log/contact.jsonl`, `error_log`) sont des instantanés ou fichiers plats, inaptes aux alertes sur fenêtre glissante.
+   - **Absence de recherche sémantique et d’observabilité temporelle :** une requête par intention (*« accessoire silencieux pour télétravail »*) échoue si les mots exacts manquent ; symétriquement, les métriques de latence (`tests/perf/mesurer.sh`, `dernieres_mesures.txt`) et journaux (`var/log/contact.jsonl`, `error_log`) sont des instantanés ou fichiers plats, inaptes aux alertes sur fenêtre glissante.
 
 2. **Comment les trois familles spécialisées répondent aux besoins de MiniShop (Tableau 38) :**
 
 | Dimension architecturale | Moteur de recherche (`Meilisearch` / `OpenSearch`) | Base de séries temporelles (`Prometheus` / `Loki` journaux) | Base vectorielle (`pgvector` / `Qdrant` / hybride `Meilisearch`) |
 |---|---|---|---|
-| **Question servie dans MiniShop** | Quels produits contiennent ces mots (avec fautes, synonymes, facettes et pertinence) sur `/recherche` et `/catalogue` ? | Que valent nos percentiles `ENF-01` (`p95`), erreurs `5xx`, attentes `FOR UPDATE` et ruptures de stock sur 15 min / 7 j ? | Quels produits ont un **sens proche** de l’intention client (« clavier silencieux bureau ») et quelles fiches d’aide (`/aide`, `/cgv`) répondent ? |
+| **Question servie dans MiniShop** | Quels produits contiennent ces mots (avec fautes, synonymes, facettes et pertinence) sur `/recherche` et `/catalogue` ? | Que valent les percentiles `ENF-01` (`p95`), erreurs `5xx`, attentes `FOR UPDATE` et ruptures de stock sur 15 min / 7 j ? | Quels produits ont un **sens proche** de l’intention client (« clavier silencieux bureau ») et quelles fiches d’aide (`/aide`, `/cgv`) répondent ? |
 | **Statut : source ou copie dérivée ?** | **Copie dérivée** construite depuis MariaDB (`produit` + `categorie`). | **Source de vérité** d’observabilité (rétention bornée, par ex. `15 j` fin + `90 j` agrégé). | **Copie dérivée** calculée depuis `produit` et pages éditoriales via un modèle d’*embeddings*. |
 | **À sauvegarder** | Paramètres d’indexation et synonymes dans Git ; données reconstruites depuis MariaDB si réindexation rapide. | Sauvegardes modestes selon la valeur d’audit ; privilégier la rétention courte et les règles d’alerte en Git. | Configuration + **vecteurs persistés** sur disque si leur recalcul massif coûte cher en CPU/API. |
 | **Impact si la brique tombe** | `/recherche` bascule automatiquement en mode dégradé sur `sp_search_products` ; les commandes continuent. | La supervision devient aveugle (aucune alerte `p95` ou saturation), mais la boutique reste en ligne. | La recherche sémantique / recommandation (§ `6.4`) est indisponible ; la recherche par mots-clés reste active. |
@@ -1126,8 +1195,8 @@ L’inspection directe de notre code montre que la recherche actuelle de MiniSho
 
 *Tableau 38 — Limites de la recherche SQL actuelle et rôle, statut, sauvegarde et modes de panne des 3 bases spécialisées dans MiniShop.*
 
-3. **Plan d’implémentation progressif et concret dans notre code (sans sur-ingénierie) :**
-   Conformément à la règle architecturale *« une extension de la base existante suffit souvent pour un petit volume »*, l’amélioration de la recherche et de l’observabilité dans MiniShop suit trois paliers incrémentaux derrière nos interfaces existantes (`ProduitRepository`, `StoreInterface`) :
+3. **Plan d’implémentation progressif et concret dans le code de MiniShop (sans sur-ingénierie) :**
+   Conformément à la règle architecturale *« une extension de la base existante suffit souvent pour un petit volume »*, l’amélioration de la recherche et de l’observabilité dans MiniShop suit trois paliers incrémentaux derrière les interfaces existantes (`ProduitRepository`, `StoreInterface`) :
 
 | Palier & Module cible | Modules / Extensions & Implémentation concrète sur le code | Synchronisation, Garde-fous & Coût |
 |---|---|---|
@@ -1143,7 +1212,7 @@ En pratique, le squelette d’intégration côté PHP préserve l’architecture
 
 Une **file de messages** stocke une demande de travail asynchrone (*commande* au sens de la messagerie : « envoyer l’e-mail de la commande 1005 ») jusqu’à ce qu’un *worker* consommateur l’ait traitée et acquittée, le **broker** (`RabbitMQ`, `Redis Streams` ou `Amazon SQS`) étant le serveur qui héberge ces files. En confrontant la leçon de référence (*« Files de messages et brokers : déléguer un travail sans le perdre »*) au code réel de MiniShop, l’intérêt architectural se tranche nettement entre **V1 académique** et **production V2**.
 
-1. **Verdict honnête sur notre code V1 vs ouverture commerciale V2 :**
+1. **Verdict honnête sur le code de MiniShop V1 vs ouverture commerciale V2 :**
    - **Pourquoi un broker est inutile en V1 (ENF-03, ENF-20) :** aujourd’hui, `CommandeController::valider()` crée et confirme la commande en **44 ms** dans MariaDB (`sp_create_order_from_basket`) sans appeler ni prestataire de paiement réel (`paiement_simule`), ni serveur SMTP, ni générateur PDF ; symétriquement, `HomeController::envoyerContact()` écrit localement dans `var/log/contact.jsonl` (*« aucun service de courrier »*). Ajouter un *broker* en V1 ajouterait un middleware à état à superviser pour **zéro travail lent à déléguer**.
    - **Pourquoi il devient indispensable dès la production V2 (5 flux critiques) :** dès qu’un paiement PSP (`Stripe`/`Paybox`), un envoi d’e-mail de confirmation (`SMTP`), une facture PDF (`Factur-X`), une réindexation de recherche (§ `4.1.9`) ou un réassort fournisseur (§ `6.5`) s’ajoutent, les laisser dans le chemin synchrone de `CommandeController::valider()` additionne plusieurs secondes de latence et couple la disponibilité d’achat à celle de tiers externes.
 
@@ -1163,8 +1232,8 @@ Une **file de messages** stocke une demande de travail asynchrone (*commande* au
 
 *Tableau 40 — Analyse des files de messages et brokers appliquée à MiniShop : éligibilité, garanties, DLQ et grille d’exploitation.*
 
-3. **Implémentation sans faille sur notre architecture : patron Outbox transactionnelle + Workers CLI (Tableau 41) :**
-   Dans `CommandeController::valider()`, écrire en MariaDB puis publier dans RabbitMQ/Redis ouvre une faille classique : si PHP crash entre les deux appels, la commande existe sans e-mail ni facture. La parade industrielle compatible avec notre code PDO/InnoDB est la **boîte d’envoi transactionnelle (Outbox)** : dans la **même transaction ACID** que `sp_create_order_from_basket` (ou `sp_save_product` / `sp_adjust_stock`), le dépôt insère une ligne dans une table `outbox_event` (`id_event`, `agregat`, `type_event`, `version`, `payload_json`, `statut`). Un processus relai léger publie ensuite vers le *broker*, et nos *workers* PHP CLI consomment les tâches sans toucher au chemin critique HTTP :
+3. **Implémentation sans faille sur l’architecture de MiniShop : patron Outbox transactionnelle + Workers CLI (Tableau 41) :**
+   Dans `CommandeController::valider()`, écrire en MariaDB puis publier dans RabbitMQ/Redis ouvre une faille classique : si PHP crash entre les deux appels, la commande existe sans e-mail ni facture. La parade industrielle compatible avec l’architecture PDO/InnoDB de MiniShop est la **boîte d’envoi transactionnelle (Outbox)** : dans la **même transaction ACID** que `sp_create_order_from_basket` (ou `sp_save_product` / `sp_adjust_stock`), le dépôt insère une ligne dans une table `outbox_event` (`id_event`, `agregat`, `type_event`, `version`, `payload_json`, `statut`). Un processus relai léger publie ensuite vers le *broker*, et les *workers* PHP CLI consomment les tâches sans toucher au chemin critique HTTP :
 
 | Composant du dépôt à étendre (V2) | Rôle exact dans la chaîne asynchrone | Garantie & Sécurité |
 |---|---|---|
@@ -1176,12 +1245,12 @@ Une **file de messages** stocke une demande de travail asynchrone (*commande* au
 
 #### 4.1.11 Publication-abonnement et flux d’événements dans l’architecture MVC (base de données, PHP et client)
 
-Alors qu’une file de messages (§ `4.1.10`) adresse une **commande** à un destinataire précis puis l’efface après acquittement, l’architecture **publication-abonnement** (*pub/sub*) et le **journal d’événements rejouable** (`Kafka`, `Redpanda`, `Pulsar`, `NATS JetStream`) diffusent un **fait passé** (`CommandeValidee`, `StockAjuste`) à **plusieurs abonnés indépendants** tout en permettant à un service de **rejouer l’historique** en reculant son curseur (*offset*). L’analyse de notre code MVC révèle comment ces mécanismes s’articulent proprement sur les trois étages de MiniShop : **Modèle/DB**, **Contrôleur/Service PHP** et **Vue/Navigateur client**.
+Alors qu’une file de messages (§ `4.1.10`) adresse une **commande** à un destinataire précis puis l’efface après acquittement, l’architecture **publication-abonnement** (*pub/sub*) et le **journal d’événements rejouable** (`Kafka`, `Redpanda`, `Pulsar`, `NATS JetStream`) diffusent un **fait passé** (`CommandeValidee`, `StockAjuste`) à **plusieurs abonnés indépendants** tout en permettant à un service de **rejouer l’historique** en reculant son curseur (*offset*). L’analyse de le code de MiniShop MVC révèle comment ces mécanismes s’articulent proprement sur les trois étages de MiniShop : **Modèle/DB**, **Contrôleur/Service PHP** et **Vue/Navigateur client**.
 
 1. **Pourquoi le modèle MVC de MiniShop mène au Pub/Sub et au journal rejouable :**
-   - **Problème du couplage dans nos contrôleurs et dépôts :** aujourd’hui, lorsque `CommandeController::valider()` appelle `CommandeRepository::createOrderFromBasket()`, tout effet secondaire ajouté ultérieurement (e-mail SMTP, facture PDF, mise à jour Meilisearch, statistiques CA, moteur de fidélité) obligerait à modifier le contrôleur ou le dépôt — rétablissant le couplage par la liste des destinataires.
+   - **Problème du couplage dans les contrôleurs et dépôts :** aujourd’hui, lorsque `CommandeController::valider()` appelle `CommandeRepository::createOrderFromBasket()`, tout effet secondaire ajouté ultérieurement (e-mail SMTP, facture PDF, mise à jour Meilisearch, statistiques CA, moteur de fidélité) obligerait à modifier le contrôleur ou le dépôt — rétablissant le couplage par la liste des destinataires.
    - **Commande vs Événement :** « envoyer le mail de confirmation 1005 » est une **commande** (impérative, destinataire connu) ; « `CommandeValidee` #1005 » est un **événement** (constat au passé). Le producteur (`CommandeRepository`) ignore combien d’abonnés écoutent : ce sont les **abonnés** qui s’abonnent au sujet (*topic* Kafka / *exchange fanout*).
-   - **Ce qui existe déjà en base dans notre code (germes append-only) :** `sql/03_minishop_triggers.sql` et `app/Model/Data/Journal.php` écrivent déjà trois journaux où l’on ne fait qu’ajouter : `historique_statut_commande`, `journal_stock` et `var/journal/db.jsonl` (`{at, op, table, pk, actor, old, new}`). Toutefois, `Journal.php` ne possède ni curseur de lecture ni abonnés branchés, et il minimise volontairement `client`/`administrateur` pour la conformité RGPD — il ne permet donc pas encore de rejouer un flux métier multi-services.
+   - **Ce qui existe déjà en base dans le code de MiniShop (germes append-only) :** `sql/03_minishop_triggers.sql` et `app/Model/Data/Journal.php` écrivent déjà trois journaux où l’on ne fait qu’ajouter : `historique_statut_commande`, `journal_stock` et `var/journal/db.jsonl` (`{at, op, table, pk, actor, old, new}`). Toutefois, `Journal.php` ne possède ni curseur de lecture ni abonnés branchés, et il minimise volontairement `client`/`administrateur` pour la conformité RGPD — il ne permet donc pas encore de rejouer un flux métier multi-services.
 
 2. **File éphémère vs Pub/Sub vs Journal rejouable : arbitrages et contrats (Tableau 42) :**
    Dans un pub/sub sans persistance (cœur NATS), un abonné arrêté une heure **perd** les événements ; avec une file durable par abonné (RabbitMQ *fanout* + files), il les retrouve puis ils sont effacés ; dans un **journal rejouable** (`Kafka` / `Redpanda`), chaque **groupe de consommateurs** avance avec son propre **offset** dans la limite de la **rétention** (ex. `7 jours`), et l’ordre strict est garanti **à l’intérieur d’une partition** définie par une clé métier (`id_commande` pour garantir que `CommandeValidee` passe toujours avant `CommandeAnnulee`).
@@ -1197,7 +1266,7 @@ Alors qu’une file de messages (§ `4.1.10`) adresse une **commande** à un des
 
 *Tableau 42 — Comparatif file de messages vs journal d’événements rejouable appliqué aux flux et règles RGPD de MiniShop.*
 
-3. **Gestion complète des flux dans notre architecture MVC : Base de données, Bus PHP et Client JS (Tableau 43) :**
+3. **Gestion complète des flux dans l’architecture de MiniShop MVC : Base de données, Bus PHP et Client JS (Tableau 43) :**
    L’implémentation respecte le découpage en trois couches de MiniShop sans rompre ni l’isolation `StoreInterface`, ni le repli sans JavaScript (`ENF-07`), ni la `Content-Security-Policy` stricte de `public/index.php` (`connect-src 'self'`) :
 
 | Étage MVC & Code actuel | Mécanisme d’implémentation recommandé | Rejeu, Ordre, RGPD & Mode dégradé |
@@ -1210,9 +1279,9 @@ Alors qu’une file de messages (§ `4.1.10`) adresse une **commande** à un des
 
 #### 4.1.12 Tâches de fond, ordonnanceurs et *workflows* (Saga) pour le passage à l’échelle
 
-Lorsqu’une application passe du prototype mono-serveur à une infrastructure distribuée (`Échelle 2` à `Échelle 5`, § `6.7`), les traitements exécutés **hors de la requête HTTP du client** se divisent en trois familles selon leur **déclencheur** (et non selon leur durée ni leur langage) : le **pool de workers** (déclenché par un message), l’**ordonnanceur** (déclenché à heure fixe) et le **moteur de workflow** (suite d’étapes dépendantes avec reprise et compensation). L’audit de notre dépôt révèle que MiniShop possède déjà des briques de la deuxième famille — souvent fragiles dès qu’on réplique les serveurs — et impose des choix précis pour la troisième lors de l’ouverture commerciale.
+Lorsqu’une application passe du prototype mono-serveur à une infrastructure distribuée (`Échelle 2` à `Échelle 5`, § `6.7`), les traitements exécutés **hors de la requête HTTP du client** se divisent en trois familles selon leur **déclencheur** (et non selon leur durée ni leur langage) : le **pool de workers** (déclenché par un message), l’**ordonnanceur** (déclenché à heure fixe) et le **moteur de workflow** (suite d’étapes dépendantes avec reprise et compensation). L’audit du dépôt révèle que MiniShop possède déjà des briques de la deuxième famille — souvent fragiles dès qu’on réplique les serveurs — et impose des choix précis pour la troisième lors de l’ouverture commerciale.
 
-1. **Audit de notre code existant : les 3 tâches planifiées (scripts/db_init.php --nettoyage) face au scaling :**
+1. **Audit de le code de MiniShop existant : les 3 tâches planifiées (scripts/db_init.php --nettoyage) face au scaling :**
    Aujourd’hui, MiniShop implémente déjà trois traitements différés très soignés dans `app/Service/` :
    - **RetentionComptes::traiter()** : purge RGPD des comptes inactifs sans commande, avec verrous `RowLockingStore::findForUpdate()`, vérification UTC stricte et mode simulation par défaut.
    - **NettoyageJournaux::traiter()** : rotation atomique de `var/log/contact.jsonl` et `var/journal/db.jsonl` (`flock()`, `fsync()`, `rename()`, contrôle `posix_geteuid()`).
@@ -1232,7 +1301,7 @@ Lorsqu’une application passe du prototype mono-serveur à une infrastructure d
 
 *Tableau 44 — Classification des travaux différés de MiniShop par déclencheur, état porté, pannes propres et parades.*
 
-3. **Trajectoire d’implémentation concrète pour le scaling sur notre base de code (Tableau 45) :**
+3. **Trajectoire d’implémentation concrète pour le scaling sur la base de code (Tableau 45) :**
 
 | Horizon de scaling (§ `6.7`) | Évolution exacte à apporter au code et à l’infra MiniShop | Bénéfice mesurable & Garde-fou |
 |---|---|---|
@@ -1246,14 +1315,14 @@ Lorsqu’une application passe du prototype mono-serveur à une infrastructure d
 
 Passer MiniShop d’un environnement local ou d’un sous-répertoire académique (`docs/14-guide-lineserv.md`) à un **nom de domaine de production complet** (`minishop.fr`, `admin.minishop.fr`, `sso.minishop.fr`, `api.minishop.fr`) impose de résoudre simultanément l’architecture réseau/DNS du domaine et l’architecture d’identité décrite dans la leçon de référence (*« Identité et autorisation : annuaire, fournisseur d’identité et IAM »*). Avant de servir une requête, le système répond à trois questions distinctes : **qui est l’appelant** (authentification), **que peut-il faire** (autorisation) et **comment le système peut-il le croire** (signature et confiance cryptographique).
 
-1. **Gestion complète du nom de domaine et des sous-domaines en production selon notre code :**
-   Aujourd’hui, `public/.htaccess` (`RewriteBase /`), `Router.php` et `Auth::rediriger()` supposent que l’application vit à la racine `/` d’un hôte dédié (`DocumentRoot /srv/minishop/public`), comme le rappelle `docs/14-guide-lineserv.md` (§ 1) qui interdit de publier dans un sous-dossier `/~login/s302/` sans réécrire tous les chemins. En production réelle sur un domaine propre, trois réglages précis verrouillent notre code existant :
+1. **Gestion complète du nom de domaine et des sous-domaines en production selon le code de MiniShop :**
+   Aujourd’hui, `public/.htaccess` (`RewriteBase /`), `Router.php` et `Auth::rediriger()` supposent que l’application vit à la racine `/` d’un hôte dédié (`DocumentRoot /srv/minishop/public`), comme le rappelle `docs/14-guide-lineserv.md` (§ 1) qui interdit de publier dans un sous-dossier `/~login/s302/` sans réécrire tous les chemins. En production réelle sur un domaine propre, trois réglages précis verrouillent le code de MiniShop existant :
    - **Découpage par sous-domaines et DNS sécurisé :** `minishop.fr` / `www.minishop.fr` (boutique `front-web`, CNAME vers la bordure CDN/WAF § `5.1.3`), `admin.minishop.fr` (back-office `admin-web` restreint par IP/VPN + MFA), `sso.minishop.fr` (fournisseur d’identité OIDC/SSO), plus enregistrements **CAA** (limitant l’émission de certificats TLS à Let’s Encrypt/ACME autorisé) et **SPF / DKIM / DMARC** sur le domaine racine pour authentifier les futurs e-mails transactionnels (§ `4.1.10`).
    - **Cookies de session cloisonnés par sous-domaine** (`Auth.php`) : dans `Auth::demarrer()`, `session_set_cookie_params()` ne définit pas `domain`, ce qui crée un cookie **host-only** (attaché au seul sous-domaine émetteur). En production HTTPS derrière un *reverse proxy* (§ `4.1.7`), il faut renommer le cookie en `__Host-MINISHOPSESS` (`Secure; HttpOnly; SameSite=Lax; Path=/`, sans `Domain=.minishop.fr` large) — ou plus simplement le préfixe **host-only** strict — et corriger `$_SERVER['HTTPS']` via `X-Forwarded-Proto: https` vérifié par `mod_remoteip` : ainsi, même si un sous-domaine annexe était compromis, il ne peut ni lire ni injecter un cookie vers `admin.minishop.fr`.
    - **CSP et redirections de connexion** (`public/index.php`) : la CSP actuelle (`form-action 'self'; connect-src 'self'`) bloque toute soumission vers un domaine tiers. Lors de l’activation du SSO OIDC sur `sso.minishop.fr`, `form-action` est élargi uniquement à `https://sso.minishop.fr` (et validé par `redirect_uri` exact côté IdP pour bloquer toute redirection ouverte).
 
 2. **Séparation Annuaire, Fournisseur d’identité (IdP), IAM et Identité des workloads** (`Tableau 46`) :
-   Dans notre prototype V1, MariaDB et `Auth.php` cumulent les trois rôles : les tables `client` et `administrateur` servent d’**annuaire** (comptes + hachages bcrypt `RB-12`), `Auth.php` tient lieu d’**IdP** (vérification `password_verify` + session locale), et `Router.php` (`'public' | 'client' | 'admin' | 'super'`) + `administrateur.role` (`SUPER` / `GESTIONNAIRE`) + `CommandeController` (anti-IDOR) assurent l’**IAM**. En production V2/*Marketplace*, séparer ces responsabilités supprime la copie des mots de passe employés en base et sécurise les appels entre machines :
+   Dans le prototype V1, MariaDB et `Auth.php` cumulent les trois rôles : les tables `client` et `administrateur` servent d’**annuaire** (comptes + hachages bcrypt `RB-12`), `Auth.php` tient lieu d’**IdP** (vérification `password_verify` + session locale), et `Router.php` (`'public' | 'client' | 'admin' | 'super'`) + `administrateur.role` (`SUPER` / `GESTIONNAIRE`) + `CommandeController` (anti-IDOR) assurent l’**IAM**. En production V2/*Marketplace*, séparer ces responsabilités supprime la copie des mots de passe employés en base et sécurise les appels entre machines :
 
 | Famille & Rôle exact | État dans MiniShop V1 (code actuel) | Architecture cible de production (`minishop.fr` V2+) | Ce qu’elle garde & Question servie |
 |---|---|---|---|
@@ -1364,7 +1433,7 @@ L’ergonomie d’une boutique en ligne ne vise pas uniquement l’esthétique :
 
 #### 4.3.1 La pyramide des tests à 9 étages et sa justification méthodologique
 
-Comme l’explique `docs/11-strategie-tests.md`, nous avons volontairement écarté une stratégie reposant sur 400 tests unitaires à `PDO` simulé (qui prouveraient uniquement que PHP passe une chaîne SQL à un bouchon). L’essentiel de la logique critique résidant dans le SGBD (`9` tables, `18` procédures, `16` triggers), la validation est structurée en **pyramide à 9 étages** testant chaque règle là où elle s’exécute réellement :
+Comme l’explique `docs/11-strategie-tests.md`, la stratégie de validation écarte 400 tests unitaires fondés sur un `PDO` simulé, car ils ne prouveraient que le passage d’une chaîne SQL à un bouchon. L’essentiel de la logique critique résidant dans le SGBD (`9` tables, `18` procédures, `16` triggers), la validation est structurée en **pyramide à 9 étages** testant chaque règle là où elle s’exécute réellement :
 
 | Étage | Nature de la vérification | Suites & Outils créés | Volume vérifié (VM `17/11/2026`) | Limite explicitement assumée |
 |---:|---|---|---|---|
@@ -1457,7 +1526,7 @@ La campagne de performance dédiée (`bash scripts/run_perf_vm.sh`, commit `cb0f
 
 #### 4.4.2 Mise en perspective des mesures VM face aux piles concurrentes
 
-À la lumière des mesures observées sur notre VM Debian 13 (PHP `8.4.27` + MariaDB `11.8.6`), il convient de situer précisément le comportement de MiniShop par rapport aux autres architectures évoquées au Chapitre 1 (`Tableaux 6 à 8`) :
+À la lumière des mesures observées sur la VM de recette Debian 13 (PHP `8.4.27` + MariaDB `11.8.6`), il convient de situer précisément le comportement de MiniShop par rapport aux autres architectures évoquées au Chapitre 1 (`Tableaux 6 à 8`) :
 
 | Scénario de charge évalué | **Mesure réelle MiniShop (PHP 8.4 + MariaDB 11.8.6)** | **Comportement attendu d’un framework + ORM lourd** | **Comportement attendu avec SQLite ou NoSQL** |
 |---|---|---|---|
@@ -1473,7 +1542,7 @@ Conformément à `ENF-03`, MiniShop est aujourd’hui dimensionné comme une app
 
 1. **Modélisation de la limite physique immédiate en mono-serveur :**
    - *Plafond de workers PHP (`pm.max_children` / `MaxRequestWorkers`) :* chaque processus PHP 8.2+ sans framework consomme typiquement **`25` à `40 Mo`** de RAM résidente (selon la documentation PHP-FPM, `pm.max_children = RAM_allouée_PHP / mémoire_moyenne_processus`). Sur un mono-serveur de `4 Go` dont `1,5 Go` reste dédié à PHP (le reste étant partagé entre l’OS, Apache et `innodb_buffer_pool_size` MariaDB), le plafond physique se situe autour de **`40` à `60` requêtes PHP simultanées actives** (et plus restrictif encore sur mutualisé académique).
-   - *Débit maximal vs utilisateurs actifs (loi de Little : `L = λ × W`) :* avec nos latences mesurées (`6 ms` p95 sur lecture catalogue, `44 ms` sur commande transactionnelle), `50` workers PHP saturés représentent théoriquement plusieurs milliers de requêtes/s en lecture pure — **mais trois goulots d’étranglement physiques réduisent fortement cette capacité réelle sous charge mixte** :
+   - *Débit maximal vs utilisateurs actifs (loi de Little : `L = λ × W`) :* avec les latences mesurées (`6 ms` p95 sur lecture catalogue, `44 ms` sur commande transactionnelle), `50` workers PHP saturés représentent théoriquement plusieurs milliers de requêtes/s en lecture pure — **mais trois goulots d’étranglement physiques réduisent fortement cette capacité réelle sous charge mixte** :
      1. **Verrouillage exclusif des sessions fichiers PHP (`session.save_handler = files`) :** selon le manuel officiel PHP (*Session Handling*), `session_start()` pose un verrou exclusif (`flock`) sur le fichier de session jusqu’à la fin du script, **sérialisant** toutes les requêtes AJAX ou onglets parallèles d’un même utilisateur.
      2. **Connexions et contention InnoDB (`max_connections = 151` par défaut) :** sur MariaDB, les connexions PDO non persistées restent limitées par `max_connections` (et `innodb_buffer_pool_size` limité sur petit serveur) ; surtout, lors d’une vente flash sur un même article populaire, le verrou ligne `SELECT ... FOR UPDATE` sur `produit(id_produit)` **sérialise les transactions concurrentes d’achat sur ce SKU** (`1 / 0,044 s ≈ 22` validations/s sur ce seul article), ce qui garantit `0` survente (`8/8`) mais crée une file d’attente au-delà de quelques dizaines d’acheteurs simultanés sur la même référence.
      3. **Absence de cache HTTP/applicatif et balayage `commande(statut)` :** le `type=ALL` relevé par `EXPLAIN` (Tableau 55) commence à peser sur le CPU SQL au-delà de `50 000` commandes (`ENF-02`).
@@ -1498,10 +1567,10 @@ Conformément à `ENF-03`, MiniShop est aujourd’hui dimensionné comme une app
      - Le **répartiteur L4** (couche transport TCP/UDP) lit uniquement adresse IP et port, sans déchiffrer TLS ni inspecter l’URL, avec un coût CPU minimal par paquet. Il convient pour répartir des connexions TCP vers des **réplicas de lecture MariaDB (`3306`)** ou pour encaisser de très forts débits bruts, mais ne peut ni router `/admin/*` séparément de `/`, ni inspecter les en-têtes HTTP.
      - Le **répartiteur L7** (NGINX, HAProxy, ALB) termine TLS, lit la requête HTTP complète et applique l’algorithme (*round-robin*, *least connections*, ou empreinte de session avant externalisation Redis) pour distribuer entre copies identiques de `front-web`, tout en dirigeant `/admin/*` vers `admin-web` et en injectant `X-Forwarded-Proto: https` (indispensable pour que `Auth::demarrer()` dans `app/Security/Auth.php:58` maintienne le drapeau `Secure` de `MINISHOPSESS`).
    - **Contrôles de santé (*health checks*) et piège détecté dans `public/index.php` :** un répartiteur L7 est aveugle sans sonde fiable. Un simple test TCP (`port 80/443`) continue d’envoyer des requêtes vers un `PHP-FPM` bloqué sur `flock()`, tandis qu’une sonde sur `/` (`HomeController::index()`) interroge MariaDB : **si la base ralentit, toutes les copies PHP saines échouent ensemble et sont retirées simultanément** (coupure totale). La remédiation d’ingénierie consiste à ajouter à `public/index.php` une route dédiée **`GET /healthz`** (*liveness* léger répondant `200 OK` sans accès SGBD) distincte de `/readyz`, et à calibrer le **délai d’éviction** (`intervalle × échecs`, ex. `2 s × 2 = 4 s` max) afin de borner le nombre de requêtes perdues lors d’une panne d’un nœud.
-   - **Passerelle d’API (*API Gateway*) vs notre `ApiController` actuel :** dans `public/index.php` et `app/Controller/ApiController.php`, les routes `/api/panier`, `/api/panier/ajouter`, `/api/panier/quantite` et `/api/panier/retirer` forment une **API interne de session** protégée par cookie `MINISHOPSESS` + jeton `Csrf::verifier()` (`ENF-07`) destinée au seul navigateur, et non à des programmes tiers. En V1, **aucune passerelle d’API (Kong, Tyk, APISIX) n’est nécessaire** — elle ajouterait sans bénéfice un état critique à sauvegarder (consommateurs, clés, quotas) et un rayon d’impact maximal en cas d’erreur de règle. Elle devient pertinente uniquement en **V2/V3** lors de l’ouverture d’API partenaires/mobiles `/v1/orders`, `/v1/catalog` ou vendeurs *Marketplace* (§ `6.2`) pour centraliser clés API/OAuth 2.0, quotas par client, versionnement `/v1`→`/v2`, transformation et facturation d’usage.
+   - **Passerelle d’API (*API Gateway*) vs `ApiController` :** dans `public/index.php` et `app/Controller/ApiController.php`, les routes `/api/panier`, `/api/panier/ajouter`, `/api/panier/quantite` et `/api/panier/retirer` forment une **API interne de session** protégée par cookie `MINISHOPSESS` + jeton `Csrf::verifier()` (`ENF-07`) destinée au seul navigateur, et non à des programmes tiers. En V1, **aucune passerelle d’API (Kong, Tyk, APISIX) n’est nécessaire** — elle ajouterait sans bénéfice un état critique à sauvegarder (consommateurs, clés, quotas) et un rayon d’impact maximal en cas d’erreur de règle. Elle devient pertinente uniquement en **V2/V3** lors de l’ouverture d’API partenaires/mobiles `/v1/orders`, `/v1/catalog` ou vendeurs *Marketplace* (§ `6.2`) pour centraliser clés API/OAuth 2.0, quotas par client, versionnement `/v1`→`/v2`, transformation et facturation d’usage.
    - **Kubernetes *Ingress* vs Contrôleur d’Ingress (et *Gateway API*) :** si les `4` conteneurs du § `5.1.2` (`front-web`, `admin-web`, `mariadb`, `cli-maintenance`) migrent sur Kubernetes, l’objet **`Ingress`** (ou `HTTPRoute` via *Gateway API*) n’est qu’un **manifeste déclaratif YAML** (`minishop.fr/` → Service `front-web`, `/admin` → Service `admin-web`). Sans **contrôleur d’Ingress** déployé en `>= 2` réplicas dans le cluster (NGINX, Traefik, HAProxy, Envoy) et exposé lui-même par un répartiteur L4/L7 cloud, l’objet `Ingress` reste **lettre morte**.
 
-| Brique / Niveau | Ce qu’elle décide sur MiniShop | Rôle précis sur nos routes / flux réels | Besoin en V1 (`ENF-03`) vs V2/K8s |
+| Brique / Niveau | Ce qu’elle décide sur MiniShop | Rôle précis sur les routes / flux réels | Besoin en V1 (`ENF-03`) vs V2/K8s |
 |---|---|---|---|
 | **Répartiteur L4** (TCP/UDP) | IP + port uniquement (`443` ou `3306`) | Équilibrage TCP vers réplicas MariaDB `3306` ou façade L4 devant contrôleurs L7 | Inutile en V1 ; utile en V2 devant réplicas SQL ou cluster K8s |
 | **Répartiteur L7** (HTTP/HTTPS) | Chemin, domaine, en-tête, état `/healthz` | Distribue `/` et `/api/panier*` sur `front-web`, isole `/admin/*` sur `admin-web`, pose `X-Forwarded-Proto` | **Indispensable dès ≥ `2` frontaux PHP-FPM** (en paire VRRP/Keepalived anti-SPOF) |
@@ -1534,7 +1603,7 @@ Les mesures précédentes (`p95 = 6,0 ms`, écriture `44 ms`, capacité `40`–`
    - **En parallèle (`V2` multi-frontaux, § `4.4.3`) :** deux frontaux PHP-FPM *stateless* indépendants à `99 %` chacun ne tombent simultanément que `0,01 × 0,01 = 0,0001` du temps, soit `1 − 0,0001 = 99,99 %` (`~53 min/an`). Toutefois, (i) ils doivent être répartis dans **deux zones/hôtes distincts** (domaines de panne indépendants) et (ii) le répartiteur **NGINX/HAProxy** placé en série devant eux plafonne la disponibilité globale (d’où une paire redondée VRRP/Keepalived pour tenir les quatre neuf, seuil où `53 min/an` interdit toute reprise exclusivement manuelle et impose une bascule automatique).
 
 2. **Disponibilité ≠ Durabilité et objectifs RPO / RTO appliqués au dépôt :**
-   - **Disponibilité vs Durabilité sur notre code :** lorsque MariaDB est arrêtée pour maintenance, sa disponibilité tombe à `0 %` mais la **durabilité** InnoDB est intacte. À l’inverse, sous le pilote secondaire `JsonStore` (`data/minishop/*.json`) ou sur un disque unique non sauvegardé, le service peut répondre à `100 %` jusqu’à la panne disque où des écritures multi-fichiers sont perdues (§ `4.1.2`). Enfin, même un stockage objet annoncé à onze neuf (`99,999999999 %`) réplique avec la même fidélité un `DELETE` ou `DROP` accidentel : seule une **sauvegarde hors ligne** protège contre l’erreur logique ou humaine.
+   - **Disponibilité vs Durabilité sur le code de MiniShop :** lorsque MariaDB est arrêtée pour maintenance, sa disponibilité tombe à `0 %` mais la **durabilité** InnoDB est intacte. À l’inverse, sous le pilote secondaire `JsonStore` (`data/minishop/*.json`) ou sur un disque unique non sauvegardé, le service peut répondre à `100 %` jusqu’à la panne disque où des écritures multi-fichiers sont perdues (§ `4.1.2`). Enfin, même un stockage objet annoncé à onze neuf (`99,999999999 %`) réplique avec la même fidélité un `DELETE` ou `DROP` accidentel : seule une **sauvegarde hors ligne** protège contre l’erreur logique ou humaine.
    - **RPO et RTO réels vs cibles :** en V1 (`ENF-15`), `README.md` et le § `5.1.1` documentent un `mysqldump --single-transaction --routines --triggers` visant un retour arrière `<= 15 min`, mais **aucune restauration automatique ni test de reprise *LineServ* n’a encore été exécuté** (*un RTO jamais restauré sur base vierge reste un RTO non prouvé*).
 
 | Indicateur / Scénario MiniShop | État V1 actuel (académique, `ENF-03`/`ENF-15`) | Architecture cible Production (`99,9 %` à `99,99 %`) |
@@ -1547,7 +1616,7 @@ Les mesures précédentes (`p95 = 6,0 ms`, écriture `44 ms`, capacité `40`–`
 *Tableau 61 — Disponibilité en série/parallèle, durabilité et objectifs RPO/RTO mesurés et cibles de MiniShop.*
 
 3. **Latence en percentiles vs débit, montée verticale/horizontale et coût d’un neuf supplémentaire :**
-   - **Pourquoi nous mesurons le `p95` (`ENF-01`) plutôt que la moyenne seule :** sur `minishop_perf`, nos routes HTTP affichent un `p95` global de **`6,0 ms`** (`1,4` à `6,5 ms` par route, Tableau 56) et nos requêtes SQL `20,2` à `20,6 ms` en lecture contre **`44,0 ms`** pour une commande transactionnelle complète (`Tableau 55`). En chaîne synchrone en série, ces latences s’additionnent à chaque appel ; mesurer `p95`/`p99` révèle immédiatement les files d’attente (ex. sérialisation `FOR UPDATE` sur un article chaud à `~22,7` validations/s) qu’une moyenne masquerait.
+   - **Pourquoi le `p95` (`ENF-01`) est retenu plutôt que la moyenne seule :** sur `minishop_perf`, les routes HTTP affichent un `p95` global de **`6,0 ms`** (`1,4` à `6,5 ms` par route, Tableau 56) et les requêtes SQL `20,2` à `20,6 ms` en lecture contre **`44,0 ms`** pour une commande transactionnelle complète (`Tableau 55`). En chaîne synchrone en série, ces latences s’additionnent à chaque appel ; mesurer `p95`/`p99` révèle immédiatement les files d’attente (ex. sérialisation `FOR UPDATE` sur un article chaud à `~22,7` validations/s) qu’une moyenne masquerait.
    - **Montée verticale vs horizontale et coût du passage `99,9 % → 99,99 %` :**
 
 | Dimension architecturale | Application PHP (`public/index.php`, `Router`) | Base MariaDB (`SqlStore`, `sql/01..03`) | Coût d’un neuf supplémentaire (`99,9 %` → `99,99 %`) |
@@ -1559,7 +1628,7 @@ Les mesures précédentes (`p95 = 6,0 ms`, écriture `44 ms`, capacité `40`–`
 
 ### 4.5 Analyse critique des biais, limites du prototype et risques résiduels
 
-Dans une démarche scientifique rigoureuse, nous consignons explicitement les limites des résultats obtenus :
+Dans une démarche scientifique rigoureuse, les limites des résultats obtenus sont consignées explicitement :
 1. **Recette manuelle navigateur en attente :** les `200` scénarios humains consignés dans `docs/13-suivi-recette-uc.csv` (`164` scénarios UC + `36` transitions `RB-11`) demeurent au statut `NON JOUÉ`, et aucun test sur l’hébergement mutualisé *LineServ* n’est revendiqué sans campagne dédiée.
 2. **Biais de mesure locale :** les benchmarks `ENF-01` (`6,0 ms p95`) sont mesurés sur boucle locale (`127.0.0.1`) d’une VM dédiée, excluant la latence réseau WAN et la négociation TLS ; de même, `P-03` HTTP n’a pas fait l’objet d’une boucle séparée.
 3. **Limites de couverture et contrats statiques (`docs/11` § 8) :** `scripts/coverage.php` trace uniquement le chargement de fichiers (sans Xdebug/PCOV) et `css_contract.php`/`responsive_contract.php` restent statiques hors lecteur d’écran physique.
@@ -1567,7 +1636,7 @@ Dans une démarche scientifique rigoureuse, nous consignons explicitement les li
 
 \newpage
 
-## Chapitre 5 — Exploitation (*Build → Run*), conformité légale, RGPD, gouvernance GitLab et barème
+## Chapitre 5 — Résultats techniques, exploitation (*Build → Run*) et conformité
 
 ### 5.1 Prérequis d’hébergement, déploiement, MCO, moindre privilège et cybersécurité de production
 
@@ -1615,7 +1684,7 @@ En V1 (`ENF-20`, `public/index.php`), MiniShop s’exécute sans aucune ressourc
 1. **Ordre strict de traversée et règles d’intégration avec le code MiniShop (`Tableau 64`) :**
    Le trafic entrant traverse impérativement les couches dans l’ordre **`Utilisateur → Anti-DDoS (L3/L4) → CDN (cache) → WAF (L7) → Point d’entrée (NGINX/HAProxy) → MiniShop`**, de sorte que chaque couche ne reçoive qu’un trafic déjà nettoyé par la précédente :
    - **Couche 1 — Anti-DDoS volumétrique (L3/L4) :** absorbe au niveau réseau/transport les inondations SYN/UDP et les amplifications DNS/NTP avant qu’elles ne saturent le lien du serveur. **Limite critique :** l’anti-DDoS réseau inclus chez les hébergeurs ne voit pas les attaques **applicatives L7** — des requêtes HTTPS valides en volume modéré mais coûteuses pour MariaDB (ex. rafales sur `GET /recherche?q=...`, `POST /connexion`, ou `POST /api/panier/ajouter` déclenchant des verrous InnoDB sur les `40`–`60` workers PHP). En infrastructure élastique, une attaque L7 non filtrée peut même provoquer un surcoût d’*autoscaling* sans faire tomber le site.
-   - **Couche 2 — CDN (*Content Delivery Network*, même origine ou hôte dédié compatible CSP) :** met en cache au plus près du visiteur les ressources statiques de `public/` (`/img/produits/*.jpg`, `/css/app.css`, `/css/print.css`, `/js/*.js`, `/fonts/minishop-euro.woff2`), allégeant l’origine tout en respectant la CSP (`img-src 'self'`, `font-src 'self'`) s’il agit en proxy sur `minishop.fr`. **Règle de sûreté impérative sur notre code :** **ne jamais mettre en cache au CDN les pages HTML contenant un jeton `_csrf` (`Csrf::champ()`), un cookie `MINISHOPSESS` ou des données privées** (`/panier`, `/compte`, `/mes-commandes`, `/admin/*`, `/api/panier*`) — faute de quoi un visiteur recevrait le jeton CSRF ou la page d’un autre client ; seuls les statiques versionnés (et éventuellement des fiches catalogue publiques sans session ni formulaire POST) sont cachables.
+   - **Couche 2 — CDN (*Content Delivery Network*, même origine ou hôte dédié compatible CSP) :** met en cache au plus près du visiteur les ressources statiques de `public/` (`/img/produits/*.jpg`, `/css/app.css`, `/css/print.css`, `/js/*.js`, `/fonts/minishop-euro.woff2`), allégeant l’origine tout en respectant la CSP (`img-src 'self'`, `font-src 'self'`) s’il agit en proxy sur `minishop.fr`. **Règle de sûreté impérative sur le code de MiniShop :** **ne jamais mettre en cache au CDN les pages HTML contenant un jeton `_csrf` (`Csrf::champ()`), un cookie `MINISHOPSESS` ou des données privées** (`/panier`, `/compte`, `/mes-commandes`, `/admin/*`, `/api/panier*`) — faute de quoi un visiteur recevrait le jeton CSRF ou la page d’un autre client ; seuls les statiques versionnés (et éventuellement des fiches catalogue publiques sans session ni formulaire POST) sont cachables.
    - **Couche 3 — WAF (*Web Application Firewall*, ex. BunkerWeb, ModSecurity OWASP CRS ou WAF managé + CrowdSec) :** placé **derrière le cache CDN** (afin que les hits statiques du CDN ne consomment ni inspection L7 ni CPU), il inspecte le corps et les en-têtes HTTP (injections SQL, XSS, scans automatisés de `.env`, `.git`, `wp-login`, limitation de débit `429` sur `/connexion` et `/admin/connexion`). **Règles d’exploitation :** (i) un WAF est un **filtre**, jamais un substitut aux requêtes préparées `SqlStore`, à `e()`, à `Csrf::verifier()` ou aux contrôles `RB-18` ; (ii) déployer d’abord les règles OWASP en **mode observation/comptage** afin d’ajuster les exceptions sur les champs texte libre français (`/contact`, `/recherche`, descriptions `/admin/produit/*`) avant tout passage en blocage (`403`).
 
 | Couche (dans l’ordre) | Menace traitée | Application directe au code MiniShop (`public/index.php`) | Ce qu’elle ne protège **PAS** |
@@ -1684,7 +1753,7 @@ Le § `5.1.2` préconise d’isoler l’exploitation de MiniShop en `4` services
 
 Au-delà du choix d’isolation unitaire (`Tableau 67`), la production distingue strictement un **service consommé** d’une **plateforme d’exécution** :
 
-- **Service consommé vs Plateforme d’exécution dans notre code :** `Database.php` (MariaDB) et Redis sont des **services consommés** par `SqlStore` et `Auth.php` — si MariaDB tombe, PHP renvoie immédiatement une erreur HTTP 500. À l’inverse, **Kubernetes** (ou `Nomad`, tournant sur des VM Type 1 `KVM`/`Proxmox` avec le runtime `containerd`/`Podman`) est la **plateforme d’exécution** *dans laquelle* tournent `front-web`, `admin-web` et `cli-maintenance`. Le trafic client de `public/index.php` traverse uniquement les **nœuds** du **plan de données** et **jamais** le **plan de contrôle** (`API`, `etcd`, ordonnanceur).
+- **Service consommé vs Plateforme d’exécution dans le code de MiniShop :** `Database.php` (MariaDB) et Redis sont des **services consommés** par `SqlStore` et `Auth.php` — si MariaDB tombe, PHP renvoie immédiatement une erreur HTTP 500. À l’inverse, **Kubernetes** (ou `Nomad`, tournant sur des VM Type 1 `KVM`/`Proxmox` avec le runtime `containerd`/`Podman`) est la **plateforme d’exécution** *dans laquelle* tournent `front-web`, `admin-web` et `cli-maintenance`. Le trafic client de `public/index.php` traverse uniquement les **nœuds** du **plan de données** et **jamais** le **plan de contrôle** (`API`, `etcd`, ordonnanceur).
 - **Séparation Plan de contrôle vs Plan de données et responsabilités** (`Tableau 68`) : en cas de panne du plan de contrôle, la boutique continue de servir les requêtes sur les copies existantes, mais est **figée** (aucun déploiement, aucune relance ni montée en charge KEDA § `4.1.12`). En cas de perte d’un nœud, ses copies disparaissent et le plan de contrôle les recrée sur d’autres nœuds — à condition que les copies aient été réparties sur des nœuds et hyperviseurs distincts, que la réserve de capacité existe et que le registre d’images soit joignable. Pour les traitements courts et sporadiques (redimensionnement/WebP d’une image produit ajoutée dans `AdminController`, export PDF asynchrone), le **serverless** (FaaS type `AWS Lambda` / `Knative`) évite de maintenir un serveur permanent, mais reste exclu du chemin synchrone `public/index.php` à cause du **démarrage à froid** (*cold start*), des plafonds de durée et du couplage API fournisseur.
 
 | Couche / Scénario de prod | État du trafic & Changements sur MiniShop | Ce qu’il faut sauvegarder, isoler et surveiller |
@@ -1765,15 +1834,17 @@ Dans une démarche d’ingénierie responsable, l’audit juridique établit exp
 
 *Tableau 72 — Synthèse des 7 points bloquants à lever avant toute exploitation commerciale réelle.*
 
-### 5.3 Analyse des écarts vis-à-vis du cahier des charges initial et bilan réflexif
+### 5.3 Bilan technique des écarts, limites et éléments non livrés
 
-Quatre évolutions architecturales ou de sécurité ont été apportées et tracées par rapport à la rédaction initiale du CDC :
-- **En-tête `X-Frame-Options: DENY` vs `SAMEORIGIN` :** `public/index.php` et `public/.htaccess` imposent `DENY` (et CSP `frame-ancestors 'none'`) pour une protection maximale contre le *clickjacking*.
-- **Subdivision du rôle administrateur (`SUPER` / `GESTIONNAIRE`) :** application stricte du moindre privilège (OWASP ASVS V4.1.3) isolant la gestion de l’équipe et des paramètres.
-- **Ajout de la 9e entité `STOCK_MOVEMENT_HISTORY` :** nécessaire pour tracer de façon inaltérable l’auteur, l’écart et le motif obligatoire de chaque mouvement manuel `sp_adjust_stock`.
-- **Déploiement à la racine `/` (`DocumentRoot public/`) :** évite les ambiguïtés de chemins relatifs en sous-répertoire.
+Cette section établit un constat technique sur l’état livré. Elle ne traite ni de la répartition du travail ni du respect des délais, qui relèvent exclusivement du rapport d’activité (chapitre 8).
 
-Sur le plan réflexif, les difficultés les plus formatrices ont porté sur l’ordonnancement des déclencheurs SQL (`trg_ligne_immutable` devant précéder `trg_ligne_prix_snapshot` pour rejeter toute modification au lieu de la corriger silencieusement, `T-11`), la parité d’erreurs métier entre `SqlStore` et `JsonStore`, et l’harmonisation des 14 schémas UML 2.5 avec l’implémentation finale (`docs/23-audit-uml-diagrammes.md`).
+Quatre écarts documentés distinguent l’état livré de la rédaction initiale du cahier des charges :
+- **En-tête `X-Frame-Options: DENY` vs `SAMEORIGIN` :** `public/index.php` et `public/.htaccess` imposent `DENY` (et CSP `frame-ancestors 'none'`) afin de supprimer tout encadrement de page.
+- **Subdivision du rôle administrateur (`SUPER` / `GESTIONNAIRE`) :** le moindre privilège isole la gestion de l’équipe et des paramètres du reste du back-office.
+- **Ajout de la 9e entité `STOCK_MOVEMENT_HISTORY` :** l’entité trace de façon inaltérable l’auteur, l’écart et le motif obligatoire de chaque mouvement manuel `sp_adjust_stock`.
+- **Déploiement à la racine `/` (`DocumentRoot public/`) :** ce choix évite les ambiguïtés de chemins relatifs en sous-répertoire.
+
+Trois points demandent une vigilance particulière dans toute évolution : l’ordre des déclencheurs SQL (`trg_ligne_immutable` précède `trg_ligne_prix_snapshot` afin de rejeter une modification plutôt que de la corriger silencieusement, `T-11`), la parité des erreurs métier entre `SqlStore` et `JsonStore`, et la cohérence des 14 schémas UML 2.5 avec le code (`docs/23-audit-uml-diagrammes.md`). Les limites de couverture et les fonctions volontairement simulées restent énumérées au § `4.5` et dans le Tableau 72 ; elles ne doivent pas être présentées comme des fonctionnalités livrées.
 
 \newpage
 
@@ -1856,7 +1927,7 @@ CREATE TABLE offre_vendeur (
 ) ENGINE=InnoDB;
 ```
 
-Le Tableau 76 synthétise l’impact architectural de cette extension sur nos règles existantes :
+Le Tableau 76 synthétise l’impact architectural de cette extension sur les règles existantes :
 
 | Composant MiniShop | Évolution vers le modèle *Marketplace* multi-vendeurs | Préservation des garanties existantes |
 |---|---|---|
@@ -1869,7 +1940,7 @@ Le Tableau 76 synthétise l’impact architectural de cette extension sur nos r�
 
 ### 6.3 Gestion des fournisseurs, fiches fournisseurs et commandes d’approvisionnement back-office
 
-Dans la version académique actuelle, les entrées de stock proviennent exclusivement d’ajustements manuels saisis dans `/admin/stocks` (`sp_adjust_stock` avec motif `REASSORT`), sans référentiel fournisseur ni suivi des achats amont. Pour industrialiser l’approvisionnement en back-office à l’échelle d’une centrale d’achat ou d’un distributeur, il est indispensable de modéliser proprement les **fournisseurs**, leurs **catalogues multi-sources** et les **commandes fournisseurs (Bons de Commande Fournisseur — BCF)** en respectant strictement notre normalisation 3FN et notre piste d’audit `stock_movement_history`.
+Dans la version académique actuelle, les entrées de stock proviennent exclusivement d’ajustements manuels saisis dans `/admin/stocks` (`sp_adjust_stock` avec motif `REASSORT`), sans référentiel fournisseur ni suivi des achats amont. Pour industrialiser l’approvisionnement en back-office à l’échelle d’une centrale d’achat ou d’un distributeur, il est indispensable de modéliser proprement les **fournisseurs**, leurs **catalogues multi-sources** et les **commandes fournisseurs (Bons de Commande Fournisseur — BCF)** en respectant strictement la normalisation 3FN et la piste d’audit `stock_movement_history`.
 
 #### 6.3.1 Extension du modèle 3FN aux fournisseurs et réceptions
 
@@ -1937,7 +2008,7 @@ CREATE TABLE ligne_bcf (
 
 ### 6.4 Moteur de recommandation hybride (analyse du panier, filtrage collaboratif et sémantique)
 
-Un levier décisif de croissance d’Amazon repose sur la personnalisation (« *Les clients ayant acheté cet article ont également acheté…* »). Notre modèle normalisé `ligne_commande` permet déjà de déployer une **V1 immédiatement opérationnelle** sans infrastructure d’apprentissage automatique complexe, puis d’évoluer par paliers vers un moteur hybride complet :
+Un levier décisif de croissance d’Amazon repose sur la personnalisation (« *Les clients ayant acheté cet article ont également acheté…* »). Le modèle normalisé `ligne_commande` permet déjà de déployer une **V1 immédiatement opérationnelle** sans infrastructure d’apprentissage automatique complexe, puis d’évoluer par paliers vers un moteur hybride complet :
 
 #### Phase 1 — Analyse du panier de la ménagère (*Market Basket Analysis*) directement sur SQL
 À partir des commandes validées (`statut IN ('EN_PREPARATION', 'EXPEDIEE', 'LIVREE')`), on calcule périodiquement (tâche cron nocturne) les paires de produits co-achetés en mesurant trois indicateurs statistiques classiques :
@@ -2215,9 +2286,9 @@ Pour une itération ultérieure, l’équipe devra conserver un journal de jalon
 
 ## Conclusion générale et perspectives
 
-À l’issue de cette SAÉ 302, le projet **MiniShop** apporte une réponse complète, mesurée et documentée à la problématique initiale. En concevant une application **PHP 8.2+ sans framework tiers** adossée à une base relationnelle normalisée en **3FN** et protégée par **18 procédures stockées** et **16 déclencheurs**, nous démontrons que la logique transactionnelle critique (prévention de survente sous concurrence, immutabilité des tarifs facturés, traçabilité des statuts et des mouvements de stock) peut être garantie de manière stricte côté SGBD tout en maintenant une architecture MVC lisible, portable (`StoreInterface`) et performante (`6,0 ms` au 95e centile en HTTP).
+À l’issue de cette SAÉ 302, le projet **MiniShop** apporte une réponse complète, mesurée et documentée à la problématique initiale. L’application **PHP 8.2+ sans framework tiers**, adossée à une base relationnelle normalisée en **3FN** et protégée par **18 procédures stockées** et **16 déclencheurs**, démontre que la logique transactionnelle critique (prévention de survente sous concurrence, immutabilité des tarifs facturés, traçabilité des statuts et des mouvements de stock) peut être garantie de manière stricte côté SGBD tout en maintenant une architecture MVC lisible, portable (`StoreInterface`) et performante (`6,0 ms` au 95e centile en HTTP).
 
-Conscients de la frontière qui sépare une maquette académique d’une plateforme commerciale en production réelle, nous identifions quatre perspectives d’évolution prioritaires :
+La frontière entre une maquette académique et une plateforme commerciale en production conduit à retenir quatre perspectives d’évolution prioritaires :
 1. **Paiement et notifications transactionnelles :** raccordement à un prestataire de paiement en mode *sandbox* (Stripe / Paybox) avec webhooks signés, idempotence de confirmation et envoi d’e-mails via SMTP authentifié.
 2. **Durcissement d’authentification et anti-abus :** ajout d’un second facteur TOTP sur le rôle `SUPER` (OWASP ASVS V4.3.1) et mise en place d’un limiteur de débit (*rate limiting*) sur les formulaires d’authentification et de contact.
 3. **Finalisation de la recette humaine et indexation :** exécution et consignation des `200` scénarios manuels navigateur (`docs/13-suivi-recette-uc.csv`), campagne dédiée sur l’hébergement *LineServ* et ajout d’un index secondaire sur `commande(statut)` pour soutenir la montée en charge au-delà de `50 000` commandes.
