@@ -106,6 +106,39 @@ services:
       - ./test-results:/tmp/minishop-playwright-results
     command: ["--all"]
 
+  captures:
+    # Campagne de captures destinée au manuel d'utilisation. Elle réemploie
+    # l'image Playwright : Chromium est donc déjà présent dans le conteneur.
+    # `docker compose --profile captures run --rm --build captures` démarre aussi
+    # app/db si nécessaire, attend l'état healthy de l'application, puis écrit
+    # directement les PNG, la galerie et le rapport dans ./captures sur l'hôte.
+    profiles: ["captures"]
+    build:
+      context: .
+      dockerfile: docker/playwright.Dockerfile
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      MINISHOP_URL: "http://app.minishop.test"
+      # Même protection que la recette navigateur : l'alias interne Compose ne
+      # doit jamais être transmis à un proxy configuré sur l'ordinateur hôte.
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      ALL_PROXY: ""
+      http_proxy: ""
+      https_proxy: ""
+      all_proxy: ""
+      NO_PROXY: "app,app.minishop.test,localhost,127.0.0.1,::1"
+      no_proxy: "app,app.minishop.test,localhost,127.0.0.1,::1"
+    volumes:
+      # Bind mount : les livrables restent sur le PC après `run --rm`.
+      - ./captures:/work/captures
+    entrypoint: ["node", "scripts/screenshots.mjs"]
+    # La galerie et le rapport sont produits même si l'audit détecte un
+    # débordement. Celui-ci reste consigné dans rapport.md pour sélection.
+    command: ["--no-strict"]
+
 volumes:
   # Données SQL et journaux persistent entre `up` et `down`.
   # `compose down -v` les efface : commande réservée à une remise à zéro locale.

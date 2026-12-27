@@ -11,6 +11,14 @@ RUN npm ci --ignore-scripts
 
 COPY playwright.config.mjs ./
 COPY scripts/run-playwright.mjs ./scripts/run-playwright.mjs
+# La campagne du manuel est exécutée dans cette même image Playwright. Elle
+# découvre les pages connectées et écrit ses PNG/rapports dans /work/captures,
+# monté depuis l'hôte par le service Compose `captures`.
+COPY scripts/screenshots.mjs ./scripts/screenshots.mjs
+# Le script vérifie la présence du jeu de données de démonstration avant de
+# naviguer. L'application Compose emploie SQL, mais ce contrôle conserve aussi
+# la cohérence avec l'exécution locale en mode JSON.
+COPY data/minishop/ ./data/minishop/
 COPY tests/playwright/ ./tests/playwright/
 
 ENV CI=1 \

@@ -13,6 +13,9 @@ node_modules
 build
 dist
 coverage
+# Les captures pleine page sont écrites par un bind mount à l'exécution ; elles
+# ne doivent pas alourdir le contexte de construction de l'image Playwright.
+captures
 
 # Documentation et livrables : non nécessaires à l'exécution.
 docs

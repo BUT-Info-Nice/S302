@@ -137,6 +137,50 @@ podman compose --profile tests run --rm playwright --all
 
 `--all` est l'argument explicite de la campagne complète Playwright. Les options `--url`, `--project`, `--workers`, `--headed` et `--debug` sont documentées par `npm run test:playwright -- --help`. Compose force le navigateur à joindre directement l'alias DNS interne qualifié `app.minishop.test`, sans utiliser un éventuel proxy de la machine. Les traces, vidéos, captures et rapport HTML produits en échec sont conservés localement dans `test-results/` et `playwright-report/`, deux répertoires ignorés par Git. Les tests créent uniquement des données synthétiques suffixées et utilisent la base locale de Compose ; ils ne doivent jamais être exécutés sur LineServ ou une base de démonstration partagée. Pour rejouer un environnement local vierge après une campagne, utiliser `docker compose down -v` puis `docker compose up --build`.
 
+### Captures pleine page pour le manuel utilisateur
+
+La campagne [`scripts/screenshots.mjs`](scripts/screenshots.mjs) parcourt automatiquement les écrans visiteur, client connecté et administrateur. Chaque image est prise avec Playwright/Chromium en **pleine page** (`fullPage: true`) ; le script se connecte aux comptes de démonstration, découvre le produit et les commandes de démonstration, puis contrôle le débordement horizontal à chaque largeur. Il génère également une galerie HTML et un rapport Markdown de sélection.
+
+Aucune installation de Node.js, Playwright ou Chromium n'est nécessaire sur le PC : l'image OCI dédiée les contient déjà. Depuis la racine du dépôt, une seule commande prépare l'image si besoin, démarre `db` et `app`, attend l'état sain de l'application, puis exécute la campagne :
+
+```bash
+# Docker
+docker compose --profile captures run --rm --build captures
+
+# Podman Compose
+podman compose --profile captures run --rm --build captures
+```
+
+Le bind mount `./captures:/work/captures` conserve immédiatement les livrables sur le PC hôte, même lorsque le conteneur éphémère est supprimé par `--rm` :
+
+```text
+captures/
+├── accueil/0320.png, ...               PNG pleine page, par écran et largeur
+├── compte/1440.png, ...                écrans après connexion client
+├── admin-produits/1440.png, ...        écrans du back-office
+├── index.html                          galerie navigable de toutes les images
+└── rapport.md                          inventaire, verdicts et audit responsive
+```
+
+Ouvrir `captures/index.html` directement dans un navigateur pour examiner les vignettes et leur version pleine taille ; `captures/rapport.md` indique les éventuels débordements et les éléments concernés. Les cinq largeurs par défaut sont 320, 390, 768, 1024 et 1440 px. Les PNG à 1440 px sont généralement les plus adaptés au manuel sur ordinateur ; les variantes mobiles servent à illustrer la navigation responsive. Le dossier `captures/` est ignoré par Git : il contient des fichiers volumineux mais entièrement régénérables, pas un livrable source à versionner.
+
+Pour une campagne exhaustive sur les huit largeurs, une sélection ciblée, ou les versions PDF des pages imprimables, transmettre les options du script. Les arguments placés après `captures` remplacent la commande Compose par défaut ; conserver donc `--no-strict` pour produire la galerie et le rapport tout en signalant les débordements dans le rapport, sans arrêter la campagne :
+
+```bash
+# Les huit largeurs de référence (320 à 1440 px).
+docker compose --profile captures run --rm --build captures --no-strict --all-widths
+
+# Sélection courte pour un premier jeu de figures de manuel, en 1440 px.
+docker compose --profile captures run --rm --build captures --no-strict \
+  --only accueil,catalogue,produit,connexion,compte,mes-commandes,admin-tableau-de-bord,admin-produits \
+  --widths 1440
+
+# Ajouter les PDF d'impression des CGV et mentions légales.
+podman compose --profile captures run --rm --build captures --no-strict --pdf
+```
+
+Toutes les options (`--only`, `--widths`, `--all-widths`, `--pdf`, `--no-js`, `--check`, `--timeout`) sont décrites par `node scripts/screenshots.mjs --help`. La campagne est réservée à l'environnement Compose local et à ses données de démonstration ; elle ne doit pas viser LineServ ou une instance partagée.
+
 ### Comptes de démonstration
 
 Les comptes du seed sont réservés aux environnements locaux isolés. Les adresses, mots de passe et hashes ne sont pas reproduits dans la documentation ni dans les supports. Pour une recette LineServ, utiliser uniquement un compte de test autorisé, avec les accès transmis séparément par canal privé ; ne pas réutiliser les comptes du seed sur une instance de production ou accessible au public.
