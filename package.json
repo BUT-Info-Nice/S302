@@ -1,0 +1,32 @@
+{
+  "name": "minishop-dev-tools",
+  "private": true,
+  "description": "Outils de développement sandbox (PHP-WASM) — l'application elle-même est 100 % PHP, voir README.",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/wasm-serve.mjs",
+    "test": "node scripts/wasm_run.mjs tests/php/run_tests.php",
+    "test:units": "node scripts/wasm_run.mjs tests/php/unit_tests.php",
+    "test:features": "node scripts/wasm_run.mjs tests/php/features_test.php",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:all": "node scripts/run-all-tests.mjs",
+    "lint:types": "node scripts/wasm_run.mjs scripts/strict_types_lint.php",
+    "test:phpunit": "node scripts/wasm_run.mjs tests/phpunit/run-local.php",
+    "test:design": "node scripts/wasm_run.mjs tests/php/css_contract.php",
+    "test:responsive": "node scripts/wasm_run.mjs tests/php/responsive_contract.php",
+    "test:http": "node scripts/wasm_run.mjs tests/php/contract_http.php",
+    "test:sql": "php tests/php/sql_integration.php",
+    "coverage": "php scripts/coverage.php --liste",
+    "perf": "bash scripts/capture_perf.sh",
+    "shots": "node scripts/screenshots.mjs",
+    "shots:check": "node scripts/screenshots.mjs --check",
+    "test:all:native": "php scripts/run-all-tests.php"
+  },
+  "dependencies": {
+    "@php-wasm/node": "0.1.28"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.0",
+    "playwright": "^1.56.1"
+  }
+}

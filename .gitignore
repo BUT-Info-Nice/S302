@@ -1,0 +1,64 @@
+# MiniShop — fichiers volontairement hors dépôt.
+# Règle n° 7 du §14.1 du cahier des charges : aucun secret dans GitLab, aucune sortie
+# régénérable encombrant l'historique. La ligne « tests/sql/out » est un arbitrage
+# documenté : seul le rapport consigné dans le rendu est versionné (c'est la preuve
+# demandée), les journaux bruts par test restent locaux.
+
+# --- secrets et configuration locale (le modèle app/Config/env.example.php est, lui, versionné)
+app/Config/env.php
+config/env.php
+.env
+.env.*
+!/.env.example
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+*.pem
+*.key
+
+# --- données locales, journaux applicatifs
+var/
+!var/.gitkeep
+*.log
+# Verrou interprocessus JSON : ne pas supprimer pendant que le site tourne
+.minishop.lock
+
+# --- sauvegardes laissées par les outils de correction (jamais versionnées)
+*.bak
+*.orig
+
+# --- artefacts générés (reproductibles par les scripts du dépôt)
+vendor/
+.phpunit.cache/
+build/coverage/
+node_modules/
+__pycache__/
+*.pyc
+dist/
+docs/diagrams/*.svg.tmp
+docs/diagrams/*.tmp
+docs/diagrams/*.utxt
+.plantuml/
+plantuml.jar
+!docs/diagrams/.gitkeep
+!docs/diagrams/src/
+!docs/diagrams/src/.gitkeep
+
+# --- sorties de tests : régénérées par ./scripts/run_sql_tests.sh
+tests/sql/out/*
+!tests/sql/rapport_tests_sql.md
+
+# --- correspondances locales : les brouillons de mails en Markdown
+#     ne sont pas des livrables et ne doivent jamais être envoyés au dépôt
+mail*.md
+courriel*.md
+*.mail.md
+mails/*.md
+
+# --- éditeurs / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

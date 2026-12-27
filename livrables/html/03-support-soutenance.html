@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Université Côte d'Azur — SAÉ 302 MiniShop : Support et déroulé de la soutenance — MiniShop (15 minutes)">
+<title>Support et déroulé de la soutenance — MiniShop (15 minutes) — MiniShop (SAÉ 302)</title>
+<style>
+:root {
+  --encre: #0f172a;
+  --encre-douce: #475569;
+  --marine: #0f294a;
+  --marine-clair: #f1f5f9;
+  --fond-bureau: #e2e8f0;
+  --papier: #ffffff;
+  --trait: #cbd5e1;
+  --trait-fin: #e2e8f0;
+  --code-fond: #f8fafc;
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 2rem 1rem 3.5rem;
+  background: var(--fond-bureau);
+  color: var(--encre);
+  font-family: Georgia, "DejaVu Serif", "Liberation Serif", "Times New Roman", serif;
+  font-size: 10.5pt;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+main#contenu {
+  margin: 0 auto;
+  max-width: 210mm;
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  padding: 20mm 20mm 22mm;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+header.cartouche {
+  border-bottom: 2px solid var(--marine);
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.5rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+header.cartouche .institution {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--marine);
+}
+header.cartouche .meta {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--encre-douce);
+}
+h1, h2, h3, h4 {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  line-height: 1.25;
+  margin: 1.8em 0 0.55em;
+  font-weight: 700;
+  color: var(--marine);
+  break-after: avoid;
+}
+h1 {
+  font-size: 1.75rem;
+  margin-top: 0.2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--marine);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.28rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--trait);
+}
+h3 { font-size: 1.08rem; color: #1e3a5f; }
+h4 {
+  font-size: 0.94rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--encre-douce);
+}
+p {
+  margin: 0 0 0.8rem;
+  text-align: justify;
+  hyphens: auto;
+}
+li {
+  margin: 0.25rem 0;
+  text-align: left;
+}
+a { color: var(--marine); text-decoration: underline; text-underline-offset: 0.16em; }
+a:hover { text-decoration-thickness: 2px; }
+code {
+  font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-fond);
+  border: 1px solid var(--trait-fin);
+  padding: 0.06em 0.3em;
+  border-radius: 0;
+}
+pre {
+  background: var(--code-fond);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin: 1rem 0 1.2rem;
+}
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 1.2rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  background: #f8fafc;
+  border-radius: 0;
+}
+blockquote p { margin: 0.3rem 0; text-align: left; }
+/* Style LaTeX booktabs */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15rem 0 1.35rem;
+  font-size: 0.91rem;
+  border-top: 2px solid var(--marine);
+  border-bottom: 2px solid var(--marine);
+}
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  color: var(--marine);
+  padding-bottom: 0.35rem;
+}
+th, td {
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--trait-fin);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  background: var(--marine-clair);
+  color: var(--marine);
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--marine);
+}
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: 0; }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2rem auto;
+  border: 1px solid var(--trait);
+  border-radius: 0;
+  padding: 4px;
+  background: #ffffff;
+}
+hr { border: 0; border-top: 1px solid var(--trait); margin: 2rem 0; }
+ul, ol { padding-left: 1.4rem; margin: 0.5rem 0 0.9rem; }
+.toc {
+  background: #f8fafc;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  padding: 0.9rem 1.2rem;
+  margin: 1rem 0 1.6rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.9rem;
+}
+.toc::before {
+  content: "SOMMAIRE";
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--marine);
+  margin-bottom: 0.45rem;
+}
+.toc > ul { list-style: none; padding-left: 0; margin: 0; }
+.toc ul ul { padding-left: 1.1rem; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+footer.doc {
+  margin-top: 3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--marine);
+  color: var(--encre-douce);
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.8rem;
+}
+footer.doc p { text-align: left; margin: 0; }
+@media print {
+  @page { size: A4; margin: 18mm 18mm; }
+  body { padding: 0; background: #ffffff; font-size: 10pt; }
+  main#contenu { max-width: none; border: 0; padding: 0; box-shadow: none; }
+  h1, h2, h3 { break-after: avoid; }
+  table, pre, img, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.82em; color: #475569; }
+  .toc { break-after: page; }
+}
+</style>
+</head>
+<body>
+<main id="contenu">
+<header class="cartouche">
+  <div class="institution">Université Côte d’Azur · IUT de Nice — BUT Informatique (SAÉ 302)</div>
+  <div class="meta">Projet MiniShop · Johan Polsinelli &amp; Chahd Gouiaa · Référence : <code>docs/03-support-soutenance.md</code></div>
+</header>
+<nav class="toc" aria-label="Sommaire"><div class="toc">
+<ul>
+<li><a href="#1-materiel-a-preparer">1. Matériel à préparer</a></li>
+<li><a href="#2-deroule-minute-par-minute">2. Déroulé minute par minute</a></li>
+<li><a href="#3-questions-anticipees-et-reponses-courtes-a-connaitre-par-cur">3. Questions anticipées et réponses courtes (à connaître par cœur)</a><ul>
+<li><a href="#31-les-trois-decisions-hors-sujet-a-defendre-en-30-secondes-chacune">3.1 Les trois décisions « hors sujet » à défendre en 30 secondes chacune</a></li>
+</ul>
+</li>
+<li><a href="#4-check-list-de-la-derniere-demi-heure-avant-lentree-en-salle">4. Check-list de la dernière demi-heure avant l'entrée en salle</a></li>
+</ul>
+</div>
+</nav>
+<h1 id="support-et-deroule-de-la-soutenance-minishop-15-minutes">Support et déroulé de la soutenance — MiniShop (15 minutes)<a class="headerlink" href="#support-et-deroule-de-la-soutenance-minishop-15-minutes" title="Permanent link"></a></h1>
+<p>Document n° 4 du rendu (barème iv : soutenance + questions, 10 points). Le plan ci-dessous est une <strong>trame chronométrée</strong>, non un compte rendu de répétition. Les repères A/B/C sont des rôles de planification, pas des personnes : aucune attribution nominative ni répartition de parole réelle n’est confirmée. Ils ne désignent pas non plus des permissions GitLab ou les valeurs R/A/C/I du RACI.</p>
+<h2 id="1-materiel-a-preparer">1. Matériel à préparer<a class="headerlink" href="#1-materiel-a-preparer" title="Permanent link"></a></h2>
+<ul>
+<li>support <code>docs/12-diaporama-soutenance.md</code> (et diaporama exporté <code>livrables/minishop-soutenance.pptx</code>, 11 diapositives) ; guide complet de préparation dans <a href="24-preparation-soutenance-complete.html"><code>24-preparation-soutenance-complete.md</code></a> ;</li>
+<li>configuration prête : <code>.env</code> (copié depuis <code>.env.example</code>), base créée par <code>./run.sh --db</code></li>
+<li>poste prêt : <code>./run.sh</code> lancé (équivalent : <code>php -S 127.0.0.1:8000 -t public scripts/dev-router.php</code>), base <strong>rejouée à froid</strong> (<code>./scripts/load_db.sh</code>),
+  deux navigateurs ouverts (front-office en navigation privée côté client, back-office à côté) ;</li>
+<li>terminal ouvert sur <code>mysql minishop</code> avec les 4 requêtes de preuve §12.3.5 déjà collées ;</li>
+<li>si un résultat de test est présenté, le rejouer sur une base temporaire isolée et conserver date, révision et sortie ; le fichier <code>rapport_tests_sql.md</code> porte une mention future du 27/10/2026 par rapport à la coupure du 23/10, qui n’est pas une preuve de rejeu acquis ;</li>
+<li>liens GitLab prêts (dépôt, MR, <code>git shortlog -sne</code>, README) ;</li>
+<li><strong>filet de sécurité</strong> : 3 minutes de démo enregistrées (vidéo locale) au cas où rien ne se lance.</li>
+</ul>
+<h2 id="2-deroule-minute-par-minute">2. Déroulé minute par minute<a class="headerlink" href="#2-deroule-minute-par-minute" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">min</th>
+<th>Qui</th>
+<th>Contenu</th>
+<th>Preuve affichée</th>
+<th>Réf. CDC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0-1</td>
+<td>A</td>
+<td>Accueil, socle technique (<code>SqlStore</code> / <code>JsonStore</code>, zéro dépendance) et besoin : problème initial, <strong>14 cas d'utilisation</strong>, <strong>3 acteurs</strong>, PHP 8.2+ POO, MySQL/MariaDB via PDO, traçabilité native</td>
+<td>Diapos 1–2 (<code>cas_utilisation_global.png</code>, logos PHP/MariaDB/MySQL)</td>
+<td>§1.1, §3</td>
+</tr>
+<tr>
+<td style="text-align: right;">1-2</td>
+<td>A</td>
+<td>Périmètre livré (Front-office, Espace client, Back-office, Transverse et CLI) et architecture issue de l'arborescence (<code>public/</code> seul exposé, <code>Router.php</code> <code>42</code> GET / <code>25</code> POST, triade MVC, <code>Database::store()</code>)</td>
+<td>Diapos 3–4 (grille 2×2 + schéma <code>tree</code> &amp; MVC)</td>
+<td>§2, §4, §9</td>
+</tr>
+<tr>
+<td style="text-align: right;">2-4</td>
+<td>B</td>
+<td><strong>Modélisation BD &amp; SQL</strong> : schéma relationnel <strong>9 tables 3FN</strong> (<code>PK</code>/<code>FK</code>/<code>UK</code>, cardinalités <code>1:N</code>), tables d'audit (<code>stock_movement_history</code>, <code>order_status_history</code>), <code>administrateur</code>, <code>parametre</code>, <strong>3 vues</strong>, <strong>1 fonction <code>fn_param</code></strong>, procédures stockées et déclencheurs</td>
+<td>Diapo 5 (schéma ER + couche SQL) &amp; <code>sql/01</code>–<code>03</code></td>
+<td>§12.1–§12.6</td>
+</tr>
+<tr>
+<td style="text-align: right;">4-5</td>
+<td>B</td>
+<td><strong>Logique métier et parité SQL / JSON</strong> : cycle de commande (<code>BROUILLON → EN_PREPARATION → PAYEE → EXPEDIEE → LIVREE</code> + <code>ANNULEE</code> en 2 étapes avec retour stock avant expédition), panier recalculé serveur, verrous <code>SELECT … FOR UPDATE</code>, parité <code>Schema</code>/<code>Triggers</code>/<code>Views</code></td>
+<td>Diapo 6 (schéma cycle de vie + 3 piliers)</td>
+<td>§6, §7.1, §12.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">5-6</td>
+<td>B</td>
+<td><strong>Sécurité applicative</strong> : données sensibles protégées par hachage <code>bcrypt</code> jamais en clair, sessions isolées et cookie <code>MINISHOPSESS</code>, CSRF <code>hash_equals</code>, XSS <code>e()</code> + CSP + <code>X-Frame-Options</code>, PDO préparé + <code>id_client</code>, <strong><code>11/11</code> contrôles statiques</strong> (<code>controles.sh</code>, 17/11/2026) ; aucun test manuel LineServ revendiqué</td>
+<td>Diapo 7 (grille 2×2 + bannière <code>11/11</code>) &amp; <code>tests/security/controles.sh</code></td>
+<td>§8, §15.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">6-8</td>
+<td>C</td>
+<td><strong>Tests, performances &amp; UI</strong> : campagne VM <strong>60/60</strong> (<code>docs/pv-recette.md</code>), <strong>29/29</strong> SQL/JSON, <strong>105/105</strong> HTTP SQL E2E, <strong>8/8</strong> concurrence (<code>20</code> clients / <code>12</code> unités), <strong>338/338</strong> E2E WASM, <code>48</code> états FR↔EN, benchmark <code>minishop_perf</code> (<code>236</code> produits / <code>1 004</code> commandes : SQL p95 ≤ <code>20,6 ms</code>, HTTP p95 = <code>6 ms</code>, <code>0</code> erreur), en distinguant les <code>200</code> scénarios manuels <code>NON JOUÉ</code> ; design system <code>app.css</code>, WCAG 2.1 AA, responsive <code>320–1536 px</code></td>
+<td>Diapos 8–9 (<code>docs/pv-recette.md</code>, <code>dernieres_mesures.txt</code>)</td>
+<td>§15, doc tests</td>
+</tr>
+<tr>
+<td style="text-align: right;">8-11</td>
+<td>A</td>
+<td><strong>Arbitrages, limites &amp; bilan</strong> : parité SQL/JSON et incidents VM résolus, arbitrages assumés, prérequis LineServ non testée, WBS <code>82</code> tâches / <code>348 h</code> soldé, documentation vivante (<code>113</code> PHP / <code>394</code> PHPDoc, <code>8</code> Python, <code>6</code> ADR, <code>4</code> C4, fiche service), suites hors périmètre ; contribution GitLab à vérifier sur le dépôt IUT</td>
+<td>Diapos 10–11 &amp; preuves dépôt</td>
+<td>§9, §14, §11.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">11-15</td>
+<td>C &amp; A</td>
+<td><strong>Démonstration en direct &amp; revue du code (4 min)</strong> en environnement local isolé sous SQL (<code>./run.sh --db</code> puis <code>./run.sh</code>, sans confondre avec LineServ) : front-office <code>/catalogue</code> → panier AJAX → commande → annulation 2 étapes ; back-office gestionnaire &amp; super-admin ; preuve SQL directe (<code>v_etat_stock</code>, <code>stock_movement_history</code>, <code>order_status_history</code>) et ouverture du code</td>
+<td>Navigateurs + terminal MySQL + éditeur</td>
+<td>§4.2–§4.5, §7.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contraintes de tenue du temps</strong> : cible de 15 minutes, répétitions à planifier et à consigner si elles ont lieu. Aucun nombre de participants, durée de parole individuelle, répétition ou démonstration exécutée n’est attesté par cette trame.</p>
+<h2 id="3-questions-anticipees-et-reponses-courtes-a-connaitre-par-cur">3. Questions anticipées et réponses courtes (à connaître par cœur)<a class="headerlink" href="#3-questions-anticipees-et-reponses-courtes-a-connaitre-par-cur" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Question probable</th>
+<th>Réponse (10 à 30 s)</th>
+<th>Réf.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pourquoi une procédure stockée plutôt que du PHP pour la commande ?</td>
+<td>SQL est le pilote par défaut et <code>CommandeRepository</code> appelle les procédures de commande ; elles portent atomicité et verrous côté serveur, logique commune et moins d’allers-retours. Le coût est la portabilité et le débogage. L’exécution PDO/MariaDB (<code>29/29</code> SQL et <code>105/105</code> HTTP SQL) est validée dans <code>docs/pv-recette.md</code>.</td>
+<td>§12.5.1, §7.1</td>
+</tr>
+<tr>
+<td>Pourquoi garder <code>prix_ttc</code> et <code>montant_total</code> si c'est calculable ?</td>
+<td>Deux dénormalisations <strong>tracées et verrouillées</strong> par trigger : elles portent la valeur contractuelle du moment de l'achat (facturation) et évitent une agrégation à chaque affichage ; sans le trigger, la redondance serait une anomalie</td>
+<td>§12.3.2, §12.3.4</td>
+</tr>
+<tr>
+<td>Pourquoi <code>total_ligne</code> et pas <code>prix × quantité</code> à la demande ?</td>
+<td>Pour la même raison : le prix payé ne doit plus jamais bouger ; le trigger le recalcule à l'insertion et l'immutabilité l'interdit après</td>
+<td>RB-06, RB-09, T-11</td>
+</tr>
+<tr>
+<td>Pourquoi deux tables CLIENT et ADMINISTRATEUR et pas une table UTILISATEUR avec un rôle ?</td>
+<td>Données et cycle de vie disjoints, aucune écriture possible sur la table admin depuis le front (SEC-10), contrôle d'accès plus simple à prouver ; le surcoût est nul à notre échelle</td>
+<td>V4 du §12.8</td>
+</tr>
+<tr>
+<td>Pourquoi le <code>BROUILLON</code> existe-t-il, on ne peut pas créer la commande directement en <code>EN_PREPARATION</code> ?</td>
+<td>Sinon <code>RB-04</code> (au moins une ligne) est violée à la création ; le brouillon est l'état « panier convertible », jamais exposé à l'admin (<code>COMMANDE_NON_TRAITABLE</code>)</td>
+<td>V3 du §12.8, T-16</td>
+</tr>
+<tr>
+<td>Comment est visée la prévention de survente ?</td>
+<td>Le chemin SQL par défaut utilise les procédures et verrous <code>SELECT … FOR UPDATE</code>. La campagne VM du 17/11 (<code>docs/pv-recette.md</code>) a validé <code>concurrence_http.php</code> (<strong>8/8</strong>, 20 acteurs / 12 unités) et <code>sql_integration.php</code> (<strong>29/29</strong>). Le mode JSON reste une option secondaire.</td>
+<td>§2.3, C-01, §7.1</td>
+</tr>
+<tr>
+<td>Que prévoit la conception si un contrôle d'appartenance est oublié ?</td>
+<td><code>sp_confirm_order</code> vérifie l’appartenance, et le repository utilise cette procédure sur le chemin SQL. <code>T-18</code> (dans <code>29/29</code>) et <code>http_sql_e2e.php</code> (<code>105/105</code>) ont validé ce comportement sur VM isolée (<code>docs/pv-recette.md</code>).</td>
+<td>SEC-08, T-18, §7.1</td>
+</tr>
+<tr>
+<td>Pourquoi un trigger et pas la procédure pour écrire l'historique ?</td>
+<td>Un <code>UPDATE</code> direct (import, reprise, correction) doit aussi laisser une trace. Le scénario <code>T-22</code> (validé dans <code>29/29</code> sur VM, <code>docs/pv-recette.md</code>) vérifie l’absence de doublon lors d’un changement de statut.</td>
+<td>A-02, T-22</td>
+</tr>
+<tr>
+<td>Quelle est la portée des vérifications anti-injection ?</td>
+<td><code>SEC-01</code>, les <code>11/11</code> contrôles statiques (<code>controles.sh</code>, dont <code>S-11</code>/<code>SEC-14</code>) et <code>http_sql_e2e.php</code> (<code>105/105</code>) ont été exécutés sur VM (<code>docs/pv-recette.md</code>), distinctement des scénarios offensifs manuels <code>S-01…S-10</code> et de LineServ.</td>
+<td>§8.1, §15.3</td>
+</tr>
+<tr>
+<td>Et si on tente une écriture SQL qui met le stock à −5 ?</td>
+<td>Le modèle applique un <code>CHECK</code> et un déclencheur ; <code>T-02</code> et <code>T-03</code> ont été validés en intégration SQL (<code>29/29</code>, <code>docs/pv-recette.md</code>) sur base temporaire isolée.</td>
+<td>§6.1, §6.2</td>
+</tr>
+<tr>
+<td>Pourquoi le mot de passe est-il vérifié en PHP et pas en base ?</td>
+<td>Seul <code>password_verify()</code> sait comparer bcrypt en temps constant ; la base ne renvoie donc que le hash via <code>sp_get_credentials</code>, la comparaison reste dans l'application</td>
+<td>§8.4, séquence 1</td>
+</tr>
+<tr>
+<td>Quelle difficulté de conception est consignée ?</td>
+<td>Le registre documentaire décrit un historique autour de <code>RB-06</code> et de l’ordre des triggers (<code>A-01</code>, <code>T-11</code>). Ne pas le présenter comme un rejeu de la version courante sans résultat daté.</td>
+<td><code>docs/02</code> §7</td>
+</tr>
+<tr>
+<td>Que feriez-vous en poursuite (hors périmètre) ?</td>
+<td>Panier persistant (variante V1 prête), paiement réel avec journal de transactions, politique de prix par remise (une table <code>REMISE</code> + snapshot), export comptable, et tests Playwright bout en bout</td>
+<td>§12.8, §11.2</td>
+</tr>
+<tr>
+<td>Où vérifier les contributions GitLab ?</td>
+<td>Dans l’historique réel du dépôt IUT et les liens de MR disponibles. Ce checkout ne confirme pas les contributions individuelles ; permissions GitLab, valeurs R/A/C/I et rôles de planification A/B/C restent distincts.</td>
+<td>§14</td>
+</tr>
+<tr>
+<td>Faut-il relancer la CI après un merge ?</td>
+<td>Contrôler le statut et le commit de la PR GitHub dans GitHub Actions. La CI GitHub ne prouve pas un pipeline GitLab IUT, qui n’est pas configuré dans le périmètre actuel</td>
+<td>§14.2</td>
+</tr>
+<tr>
+<td>Une MR GitLab peut-elle être validée par le statut de la CI GitHub ?</td>
+<td>Non : les chaînes GitHub Actions et GitLab sont distinctes ; le statut d’une PR GitHub ne vaut pas pipeline GitLab. Le registre dédié est un modèle à renseigner après une revue réelle ; aucune revue croisée n’est attestée ici.</td>
+<td>§14.2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-les-trois-decisions-hors-sujet-a-defendre-en-30-secondes-chacune">3.1 Les trois décisions « hors sujet » à défendre en 30 secondes chacune<a class="headerlink" href="#31-les-trois-decisions-hors-sujet-a-defendre-en-30-secondes-chacune" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>Décision</th>
+<th>Phrase à dire</th>
+<th>Si le jury insiste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Les frais de port sont dans le périmètre</strong></td>
+<td>« Le CDC décrit <code>RB-20</code> comme une règle visant l’affichage du port avant validation. »</td>
+<td>Montrer <code>T-28</code> (validé dans <code>29/29</code> SQL sur VM, <code>docs/pv-recette.md</code>) et les paramètres configurables côté admin.</td>
+</tr>
+<tr>
+<td><strong>Ventes interdites à stock nul</strong></td>
+<td>« Le modèle SQL décrit les contrôles de stock et l’isolation de l’écriture. »</td>
+<td><code>T-02</code> est validé en SQL (<code>29/29</code>) ; ne jamais lancer de test destructif sur une base de production ou partagée.</td>
+</tr>
+<tr>
+<td><strong>Deux rôles d'administrateur, pas de MFA</strong></td>
+<td>« L'énoncé dit simplement &lt;&lt; rôle administrateur &gt;&gt;. On a appliqué le moindre privilège — <strong>OWASP ASVS V4.1.3</strong> et le guide <strong>ANSSI</strong> R27/R29 — en séparant <code>SUPER</code> (comptes d'équipe) de <code>GESTIONNAIRE</code> (catalogue et commandes). La MFA, exigée par ASVS V4.3.1, est <strong>explicitement hors périmètre et écrite comme un écart</strong> au §8.10 du cahier des charges, avec ce qu'il faudrait pour la livrer. »</td>
+<td>Montrer <code>EF-ADM-10</code> (garde <code>SUPER</code>), <code>F-32</code> (un <code>GESTIONNAIRE</code> reçoit 403 sur la gestion d'équipe) et le §8.10 (tableau des écarts).</td>
+</tr>
+<tr>
+<td><strong>Volumétrie cible et mesures VM</strong></td>
+<td>« Le dimensionnement de conception retient 200 produits et 1 000 commandes par an. »</td>
+<td>Campagne <code>run_perf_vm.sh</code> (<code>minishop_perf</code>, <code>236</code> produits, <code>1 004</code> commandes) : SQL p95 ≤ <code>20,6 ms</code>, HTTP p95 = <code>6 ms</code> (<code>tests/perf/dernieres_mesures.txt</code>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-check-list-de-la-derniere-demi-heure-avant-lentree-en-salle">4. Check-list de la dernière demi-heure avant l'entrée en salle<a class="headerlink" href="#4-check-list-de-la-derniere-demi-heure-avant-lentree-en-salle" title="Permanent link"></a></h2>
+<ul>
+<li>[ ] Confirmer la durée autorisée, l’environnement local isolé et le mode de stockage effectivement configuré ; exclure LineServ et les bases partagées.</li>
+<li>[ ] Si les scripts SQL sont rejoués en direct, utiliser une base temporaire dédiée ; pour les preuves consignées, s’appuyer sur <code>docs/pv-recette.md</code> (<code>f9b614f</code>, 17/11/2026, <code>60/60</code>) et <code>tests/perf/dernieres_mesures.txt</code> (<code>cb0f814</code>, HTTP p95 = <code>6 ms</code>).</li>
+<li>[ ] Vérifier les écrans de démonstration dans l’environnement réellement disponible, sans présenter un scénario documentaire comme résultat.</li>
+<li>[ ] Préparer les références des 11 contrôles statiques (dont <code>S-11</code>/<code>SEC-14</code>) et des 10 scénarios offensifs distincts.</li>
+<li>[ ] Ne lancer aucune requête destructive ou tentative de sécurité sur une base de production ou LineServ.</li>
+<li>[ ] <code>git shortlog -sne main</code> exécuté et visible (équipe : Johan Polsinelli et Chahd Gouiaa)</li>
+<li>[ ] diaporama exporté en PDF, projeté sans connexion</li>
+<li>[ ] chrono réglé sur 15 min, une personne désignée « gardien du temps »</li>
+</ul>
+<footer class="doc">
+  <p>Université Côte d’Azur · BUT2 Informatique · SAÉ 302 — MiniShop · Source : <code>docs/03-support-soutenance.md</code> · 0 figure(s) intégrée(s).</p>
+</footer>
+</main>
+</body>
+</html>

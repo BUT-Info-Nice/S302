@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Université Côte d'Azur — SAÉ 302 MiniShop : Annexe 17.3 — Exigences non fonctionnelles (ENF)">
+<title>Annexe 17.3 — Exigences non fonctionnelles (ENF) — MiniShop (SAÉ 302)</title>
+<style>
+:root {
+  --encre: #0f172a;
+  --encre-douce: #475569;
+  --marine: #0f294a;
+  --marine-clair: #f1f5f9;
+  --fond-bureau: #e2e8f0;
+  --papier: #ffffff;
+  --trait: #cbd5e1;
+  --trait-fin: #e2e8f0;
+  --code-fond: #f8fafc;
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 2rem 1rem 3.5rem;
+  background: var(--fond-bureau);
+  color: var(--encre);
+  font-family: Georgia, "DejaVu Serif", "Liberation Serif", "Times New Roman", serif;
+  font-size: 10.5pt;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+main#contenu {
+  margin: 0 auto;
+  max-width: 210mm;
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  padding: 20mm 20mm 22mm;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+header.cartouche {
+  border-bottom: 2px solid var(--marine);
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.5rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+header.cartouche .institution {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--marine);
+}
+header.cartouche .meta {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--encre-douce);
+}
+h1, h2, h3, h4 {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  line-height: 1.25;
+  margin: 1.8em 0 0.55em;
+  font-weight: 700;
+  color: var(--marine);
+  break-after: avoid;
+}
+h1 {
+  font-size: 1.75rem;
+  margin-top: 0.2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--marine);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.28rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--trait);
+}
+h3 { font-size: 1.08rem; color: #1e3a5f; }
+h4 {
+  font-size: 0.94rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--encre-douce);
+}
+p {
+  margin: 0 0 0.8rem;
+  text-align: justify;
+  hyphens: auto;
+}
+li {
+  margin: 0.25rem 0;
+  text-align: left;
+}
+a { color: var(--marine); text-decoration: underline; text-underline-offset: 0.16em; }
+a:hover { text-decoration-thickness: 2px; }
+code {
+  font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-fond);
+  border: 1px solid var(--trait-fin);
+  padding: 0.06em 0.3em;
+  border-radius: 0;
+}
+pre {
+  background: var(--code-fond);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin: 1rem 0 1.2rem;
+}
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 1.2rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  background: #f8fafc;
+  border-radius: 0;
+}
+blockquote p { margin: 0.3rem 0; text-align: left; }
+/* Style LaTeX booktabs */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15rem 0 1.35rem;
+  font-size: 0.91rem;
+  border-top: 2px solid var(--marine);
+  border-bottom: 2px solid var(--marine);
+}
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  color: var(--marine);
+  padding-bottom: 0.35rem;
+}
+th, td {
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--trait-fin);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  background: var(--marine-clair);
+  color: var(--marine);
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--marine);
+}
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: 0; }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2rem auto;
+  border: 1px solid var(--trait);
+  border-radius: 0;
+  padding: 4px;
+  background: #ffffff;
+}
+hr { border: 0; border-top: 1px solid var(--trait); margin: 2rem 0; }
+ul, ol { padding-left: 1.4rem; margin: 0.5rem 0 0.9rem; }
+.toc {
+  background: #f8fafc;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  padding: 0.9rem 1.2rem;
+  margin: 1rem 0 1.6rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.9rem;
+}
+.toc::before {
+  content: "SOMMAIRE";
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--marine);
+  margin-bottom: 0.45rem;
+}
+.toc > ul { list-style: none; padding-left: 0; margin: 0; }
+.toc ul ul { padding-left: 1.1rem; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+footer.doc {
+  margin-top: 3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--marine);
+  color: var(--encre-douce);
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.8rem;
+}
+footer.doc p { text-align: left; margin: 0; }
+@media print {
+  @page { size: A4; margin: 18mm 18mm; }
+  body { padding: 0; background: #ffffff; font-size: 10pt; }
+  main#contenu { max-width: none; border: 0; padding: 0; box-shadow: none; }
+  h1, h2, h3 { break-after: avoid; }
+  table, pre, img, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.82em; color: #475569; }
+  .toc { break-after: page; }
+}
+</style>
+</head>
+<body>
+<main id="contenu">
+<header class="cartouche">
+  <div class="institution">Université Côte d’Azur · IUT de Nice — BUT Informatique (SAÉ 302)</div>
+  <div class="meta">Projet MiniShop · Johan Polsinelli &amp; Chahd Gouiaa · Référence : <code>docs/annexes/annexe-enf.md</code></div>
+</header>
+<h1 id="annexe-173-exigences-non-fonctionnelles-enf">Annexe 17.3 — Exigences non fonctionnelles (ENF)<a class="headerlink" href="#annexe-173-exigences-non-fonctionnelles-enf" title="Permanent link"></a></h1>
+<p>Chaque exigence est <strong>vérifiable en principe</strong> : la colonne « moyen de vérification » définit une commande, une requête ou une manipulation à exécuter. La présence d’un protocole ou d’un identifiant <code>T-*</code>/<code>F-*</code> ne prouve pas son exécution ni la conformité ; un résultat doit être rattaché à un run daté, au SHA testé, à l’environnement et aux sorties conservées.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Famille</th>
+<th>Exigence</th>
+<th>Valeur cible / règle</th>
+<th>Moyen de vérification</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENF-01</code></td>
+<td>Performance</td>
+<td>Pages de liste en &lt; 500 ms (p95) <strong>sur la volumétrie cible : 200 produits et 1 000 commandes/an</strong> (jeu prévu par <code>scripts/gen_volumes.sh</code>)</td>
+<td>p95 &lt; 500 ms, moyenne &lt; 300 ms</td>
+<td><code>bash scripts/run_perf_vm.sh</code> (<code>tests/perf/mesurer.sh</code> 200 req./URL et <code>tests/perf/mesurer_sql.sh</code>)</td>
+<td><strong>validée sur VM Debian 13 (<code>cb0f814</code>, <code>minishop_perf</code> : 236 produits, 1 004 commandes)</strong> : SQL p95 ≤ <code>20,6 ms</code>, écriture <code>44 ms</code>, HTTP <strong>p95 global = 6 ms</strong>, <code>0</code> erreur (<code>tests/perf/dernieres_mesures.txt</code>)</td>
+</tr>
+<tr>
+<td><code>ENF-02</code></td>
+<td>Volumétrie</td>
+<td><strong>cible client 2026 : 200 produits / 1 000 commandes sur 12 mois / 10 clients actifs</strong> ; le dimensionnement est gardé sûr jusqu'à 1 000 produits / 50 000 commandes (aucune partition, aucun cache) ; pas de dégradation de la recherche</td>
+<td>modèle dimensionné, index adaptés, <code>scripts/gen_volumes.sh</code> pour reproduire le jeu de mesure</td>
+<td><code>EXPLAIN</code> sur les 4 requêtes types + campagne <code>minishop_perf</code> (236 produits, 1 004 commandes)</td>
+<td>plan d'exécution commenté + volumétrie mesurée sous VM (<code>cb0f814</code>, <code>tests/perf/dernieres_mesures.txt</code>)</td>
+</tr>
+<tr>
+<td><code>ENF-03</code></td>
+<td>Disponibilité</td>
+<td>application mono-nœud ; pas de haute disponibilité exigée, mais arrêt/reprise propre</td>
+<td>redémarrage Apache sans perte de session fonctionnelle (sessions en fichiers)</td>
+<td>arrêt/relance + rechargement d'une page privée</td>
+<td>conforme par conception</td>
+</tr>
+<tr>
+<td><code>ENF-04</code></td>
+<td>Ergonomie</td>
+<td>pagination 12 par défaut, borne haute 60, page demandée toujours honorée</td>
+<td>1 ≤ <code>par_page</code> ≤ 60</td>
+<td>scénario <code>T-25</code> sur <code>CALL sp_search_products(…, 500, …)</code></td>
+<td>validé en intégration SQL VM (<code>f9b614f</code>, <code>29/29</code>) et JSON ; recette manuelle distincte</td>
+</tr>
+<tr>
+<td><code>ENF-05</code></td>
+<td>Ergonomie</td>
+<td>état des filtres conservé dans l'URL (partageable, rechargeable, retournable)</td>
+<td>query string complet</td>
+<td>scénario <code>F-03</code> prévu (copier l'URL, l'ouvrir en navigation privée)</td>
+<td>résultat attendu ; à rejouer</td>
+</tr>
+<tr>
+<td><code>ENF-06</code></td>
+<td>Ergonomie</td>
+<td>aucun formulaire ne perd la saisie en cas de refus serveur</td>
+<td>100 % des erreurs de règle re-rendent le formulaire</td>
+<td>scénarios <code>F-07</code>, <code>F-10</code>, <code>F-22</code> prévus</td>
+<td>résultat attendu ; à rejouer</td>
+</tr>
+<tr>
+<td><code>ENF-07</code></td>
+<td>Robustesse / accessibilité</td>
+<td><strong>tout</strong> le parcours d'achat fonctionne JavaScript désactivé</td>
+<td>JS = confort uniquement</td>
+<td>scénario <code>F-13</code> prévu avec JavaScript désactivé</td>
+<td>résultat attendu ; à rejouer</td>
+</tr>
+<tr>
+<td><code>ENF-08</code></td>
+<td>Accessibilité</td>
+<td>WCAG 2.1 AA sur les parcours clés : labels, focus visible, contrastes, annonces <code>aria-live</code> sur le panier</td>
+<td>0 erreur bloquante</td>
+<td>audit manuel + <code>axe</code> (optionnel), check-list §7.4</td>
+<td>protocole livré</td>
+</tr>
+<tr>
+<td><code>ENF-09</code></td>
+<td>Maintenabilité</td>
+<td>PHP 8 <code>strict_types</code>, PSR-12, PSR-4, aucune classe de plus de 250 lignes, aucune fonction de plus de 40 lignes</td>
+<td>seuils vérifiables</td>
+<td><code>php -l</code> + <code>phpcs --standard=PSR12</code> + <code>wc -l</code></td>
+<td>à exécuter par l'équipe</td>
+</tr>
+<tr>
+<td><code>ENF-10</code></td>
+<td>Portabilité</td>
+<td>cible MySQL 8.0.16+ <strong>et</strong> MariaDB 10.6+ ; exécution sous Apache avec <code>mod_rewrite</code></td>
+<td>chargement et parcours à vérifier séparément sur chaque cible</td>
+<td><code>scripts/db_init.php</code> / <code>scripts/load_db.sh</code> et <code>scripts/generer_pv.php</code></td>
+<td>MariaDB 11.8.6 validée sur VM Debian 13 (<code>f9b614f</code>, <code>60/60</code>, <code>docs/pv-recette.md</code>) ; MySQL 8 prévu en CI GitHub Actions</td>
+</tr>
+<tr>
+<td><code>ENF-11</code></td>
+<td>Sécurité des données</td>
+<td>aucun mot de passe en clair, aucun jeton de session dans une URL</td>
+<td>requête de contrôle des hashes et revue ciblée des sources</td>
+<td><code>tests/security/controles.sh</code> + scénario <code>T-05</code></td>
+<td>validé (<code>11/11</code> sécurité statique + <code>T-05</code> en SQL <code>29/29</code>, <code>f9b614f</code>)</td>
+</tr>
+<tr>
+<td><code>ENF-12</code></td>
+<td>Sécurité</td>
+<td>aucune information sur l'existence d'une ressource appartenant à autrui</td>
+<td>404 (et non 403) pour un <code>id</code> étranger</td>
+<td>contrôle statique <code>controles.sh</code> [05/11] + <code>http_sql_e2e.php</code></td>
+<td>validé automatiquement (<code>f9b614f</code>, <code>105/105</code> HTTP SQL) ; tests offensifs manuels distincts</td>
+</tr>
+<tr>
+<td><code>ENF-13</code></td>
+<td>Exploitation</td>
+<td>alertes de stock calculées côté base (formule unique)</td>
+<td><code>RUPTURE</code> / <code>TRES_BAS</code> / <code>DISPONIBLE</code></td>
+<td>vue <code>v_etat_stock</code> + scénario <code>T-26</code></td>
+<td>validé en intégration SQL VM (<code>f9b614f</code>, <code>29/29</code>)</td>
+</tr>
+<tr>
+<td><code>ENF-14</code></td>
+<td>Conformité commerciale</td>
+<td>prix affichés <strong>TTC</strong>, taux de TVA, <strong>frais de livraison</strong> et <strong>montant total (marchandises + port)</strong> indiqués <strong>avant</strong> la validation — directive 2011/83/UE art. 5 §1 e), code de la consommation art. L221-5 4° (sources : §8.9 du CDC)</td>
+<td>mention obligatoire sur le récapitulatif <strong>et</strong> valeur <code>commande.frais_port</code> soldée à la validation (<code>RB-20</code>)</td>
+<td>scénarios <code>F-16</code> / <code>T-28</code> + <code>http_sql_e2e.php</code></td>
+<td>validé automatiquement sur VM (<code>29/29</code> SQL, <code>105/105</code> HTTP SQL) ; recette humaine distincte</td>
+</tr>
+<tr>
+<td><code>ENF-15</code></td>
+<td>Exploitation</td>
+<td>sauvegarde/restauration complète incluant procédures et triggers</td>
+<td><code>mysqldump --routines --triggers</code></td>
+<td>protocole de restauration sur base vide (hors périmètre de déploiement automatique)</td>
+<td>protocole documenté ; aucune restauration LineServ exécutée</td>
+</tr>
+<tr>
+<td><code>ENF-16</code></td>
+<td>Cohérence</td>
+<td>aucune écriture multi-tables non transactionnelle ; un rejet ne laisse pas d'état intermédiaire</td>
+<td><code>beginTransaction</code>/<code>commit</code>/<code>rollBack</code> systématiques</td>
+<td>revue des repositories + <code>T-09</code> / <code>T-29</code> + <code>concurrence_http.php</code></td>
+<td>validé sur VM (<code>f9b614f</code> : <code>29/29</code> SQL, <code>8/8</code> concurrence HTTP 20/12)</td>
+</tr>
+<tr>
+<td><code>ENF-17</code></td>
+<td>Observabilité</td>
+<td>chaque rejet de règle est journalisé avec code, acteur et route, sans donnée sensible</td>
+<td>JSON lines, 6 types d'évènements</td>
+<td>scénario <code>S-08</code> prévu pour rechercher des données sensibles dans les logs</td>
+<td>résultat attendu ; à rejouer</td>
+</tr>
+<tr>
+<td><code>ENF-18</code></td>
+<td>Compatibilité</td>
+<td>dernières versions majeures de Chrome, Firefox, Safari, Edge ; pas de support IE</td>
+<td>pas de syntaxe non standard (modules ES2022, <code>fetch</code>)</td>
+<td>tests visuels + <code>npm run lint</code> optionnel</td>
+<td>protocole livré</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1731-exigences-de-qualite-logicielle-complementaires">17.3.1 Exigences de qualité logicielle complémentaires<a class="headerlink" href="#1731-exigences-de-qualite-logicielle-complementaires" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Exigence</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENF-19</code></td>
+<td>toute règle <code>RB-*</code> doit être appliquée au <strong>minimum</strong> à deux niveaux (PHP + base)</td>
+<td>tableau §6.2 et scénarios de contournement prévus ; leur présence ne prouve pas l’intégration ni l’exécution</td>
+</tr>
+<tr>
+<td><code>ENF-20</code></td>
+<td>aucune dépendance runtime hors PHP/MySQL/Apache</td>
+<td>réductibilité et auditabilité ; <code>composer</code> réservé au <code>require-dev</code></td>
+</tr>
+<tr>
+<td><code>ENF-21</code></td>
+<td>chaque fichier livré a un auteur identifiable dans GitLab (pas de commit « fourre-tout » de plus de 400 lignes)</td>
+<td>condition d'équité de la note de contribution</td>
+</tr>
+<tr>
+<td><code>ENF-22</code></td>
+<td>le <code>README.md</code> permet une installation complète en ≤ 15 min sur une machine propre</td>
+<td>critère de recette n° 6 (§11.3)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Rétention des données</strong> (issue du même examen légal que <code>ENF-14</code>) : les durées de conservation ne sont pas
+écrites dans le code mais dans la table <code>parametre</code> (<code>conservation_compte</code> = 36 mois après le dernier contact,
+valeur indicative à valider par le client) — voyant §8.9 et §8.10 du cahier des charges.</p>
+</blockquote>
+<footer class="doc">
+  <p>Université Côte d’Azur · BUT2 Informatique · SAÉ 302 — MiniShop · Source : <code>docs/annexes/annexe-enf.md</code> · 0 figure(s) intégrée(s).</p>
+</footer>
+</main>
+</body>
+</html>

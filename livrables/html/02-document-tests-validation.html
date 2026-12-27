@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Université Côte d'Azur — SAÉ 302 MiniShop : Document de tests et de validation — MiniShop">
+<title>Document de tests et de validation — MiniShop — MiniShop (SAÉ 302)</title>
+<style>
+:root {
+  --encre: #0f172a;
+  --encre-douce: #475569;
+  --marine: #0f294a;
+  --marine-clair: #f1f5f9;
+  --fond-bureau: #e2e8f0;
+  --papier: #ffffff;
+  --trait: #cbd5e1;
+  --trait-fin: #e2e8f0;
+  --code-fond: #f8fafc;
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 2rem 1rem 3.5rem;
+  background: var(--fond-bureau);
+  color: var(--encre);
+  font-family: Georgia, "DejaVu Serif", "Liberation Serif", "Times New Roman", serif;
+  font-size: 10.5pt;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+main#contenu {
+  margin: 0 auto;
+  max-width: 210mm;
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  padding: 20mm 20mm 22mm;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+header.cartouche {
+  border-bottom: 2px solid var(--marine);
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.5rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+header.cartouche .institution {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--marine);
+}
+header.cartouche .meta {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--encre-douce);
+}
+h1, h2, h3, h4 {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  line-height: 1.25;
+  margin: 1.8em 0 0.55em;
+  font-weight: 700;
+  color: var(--marine);
+  break-after: avoid;
+}
+h1 {
+  font-size: 1.75rem;
+  margin-top: 0.2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--marine);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.28rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--trait);
+}
+h3 { font-size: 1.08rem; color: #1e3a5f; }
+h4 {
+  font-size: 0.94rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--encre-douce);
+}
+p {
+  margin: 0 0 0.8rem;
+  text-align: justify;
+  hyphens: auto;
+}
+li {
+  margin: 0.25rem 0;
+  text-align: left;
+}
+a { color: var(--marine); text-decoration: underline; text-underline-offset: 0.16em; }
+a:hover { text-decoration-thickness: 2px; }
+code {
+  font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-fond);
+  border: 1px solid var(--trait-fin);
+  padding: 0.06em 0.3em;
+  border-radius: 0;
+}
+pre {
+  background: var(--code-fond);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin: 1rem 0 1.2rem;
+}
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 1.2rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  background: #f8fafc;
+  border-radius: 0;
+}
+blockquote p { margin: 0.3rem 0; text-align: left; }
+/* Style LaTeX booktabs */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15rem 0 1.35rem;
+  font-size: 0.91rem;
+  border-top: 2px solid var(--marine);
+  border-bottom: 2px solid var(--marine);
+}
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  color: var(--marine);
+  padding-bottom: 0.35rem;
+}
+th, td {
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--trait-fin);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  background: var(--marine-clair);
+  color: var(--marine);
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--marine);
+}
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: 0; }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2rem auto;
+  border: 1px solid var(--trait);
+  border-radius: 0;
+  padding: 4px;
+  background: #ffffff;
+}
+hr { border: 0; border-top: 1px solid var(--trait); margin: 2rem 0; }
+ul, ol { padding-left: 1.4rem; margin: 0.5rem 0 0.9rem; }
+.toc {
+  background: #f8fafc;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  padding: 0.9rem 1.2rem;
+  margin: 1rem 0 1.6rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.9rem;
+}
+.toc::before {
+  content: "SOMMAIRE";
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--marine);
+  margin-bottom: 0.45rem;
+}
+.toc > ul { list-style: none; padding-left: 0; margin: 0; }
+.toc ul ul { padding-left: 1.1rem; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+footer.doc {
+  margin-top: 3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--marine);
+  color: var(--encre-douce);
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.8rem;
+}
+footer.doc p { text-align: left; margin: 0; }
+@media print {
+  @page { size: A4; margin: 18mm 18mm; }
+  body { padding: 0; background: #ffffff; font-size: 10pt; }
+  main#contenu { max-width: none; border: 0; padding: 0; box-shadow: none; }
+  h1, h2, h3 { break-after: avoid; }
+  table, pre, img, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.82em; color: #475569; }
+  .toc { break-after: page; }
+}
+</style>
+</head>
+<body>
+<main id="contenu">
+<header class="cartouche">
+  <div class="institution">Université Côte d’Azur · IUT de Nice — BUT Informatique (SAÉ 302)</div>
+  <div class="meta">Projet MiniShop · Johan Polsinelli &amp; Chahd Gouiaa · Référence : <code>docs/02-document-tests-validation.md</code></div>
+</header>
+<nav class="toc" aria-label="Sommaire"><div class="toc">
+<ul>
+<li><a href="#1-dispositif">1. Dispositif</a></li>
+<li><a href="#2-scenarios-de-regles-de-gestion-base-de-donnees-resultats-dates-separement">2. Scénarios de règles de gestion (base de données) — résultats datés séparément</a></li>
+<li><a href="#3-tests-fonctionnels-recette-de-lapplication-f-00-a-f-56">3. Tests fonctionnels (recette de l'application — F-00 à F-56)</a><ul>
+<li><a href="#31-trois-cas-detailles-au-format-complet">3.1 Trois cas détaillés au format complet</a></li>
+</ul>
+</li>
+<li><a href="#4-scenarios-de-securite-offensifs-definition-non-executes-ici">4. Scénarios de sécurité offensifs (définition, non exécutés ici)</a></li>
+<li><a href="#5-protocoles-de-performance-de-concurrence-dinstallation-et-de-sauvegarde-non-executes-ici">5. Protocoles de performance, de concurrence, d'installation et de sauvegarde (non exécutés ici)</a></li>
+<li><a href="#6-tests-unitaires-phpunit-9-classes-50-tests">6. Tests unitaires PHPUnit (9 classes, 50 tests)</a><ul>
+<li><a href="#61-parcours-http-sql-de-bout-en-bout-et-concurrence">6.1 Parcours HTTP SQL de bout en bout et concurrence</a></li>
+</ul>
+</li>
+<li><a href="#7-registre-des-anomalies-issues-reelles-resolues-et-verrouillees">7. Registre des anomalies (issues réelles résolues et verrouillées)</a></li>
+<li><a href="#8-etat-de-preuve-et-proces-verbal-de-recette">8. État de preuve et procès-verbal de recette</a><ul>
+<li><a href="#addendum-campagne-complete-sur-vm-debian-13-native-17112026-f9b614f">Addendum — campagne complète sur VM Debian 13 native, 17/11/2026 (f9b614f)</a></li>
+</ul>
+</li>
+<li><a href="#9-matrice-de-tracabilite-fonctionnalites-scenarios-et-annexes">9. Matrice de traçabilité fonctionnalités, scénarios et annexes</a></li>
+<li><a href="#10-conclusion">10. Conclusion</a></li>
+</ul>
+</div>
+</nav>
+<h1 id="document-de-tests-et-de-validation-minishop">Document de tests et de validation — MiniShop<a class="headerlink" href="#document-de-tests-et-de-validation-minishop" title="Permanent link"></a></h1>
+<p>Deuxième document du rendu (barème iii : l'application <strong>et</strong> les deux documents ; pénalité « manque le document de test et de validation » : <strong>-3 points</strong>).
+Complément du §15 du cahier des charges et compagnon des <strong>fiches de recette par cas d’utilisation</strong> (<a href="13-fiches-recette-uc.html"><code>13-fiches-recette-uc.md</code></a> et <a href="13-suivi-recette-uc.csv"><code>13-suivi-recette-uc.csv</code></a>) : scénarios, attentes, protocoles, historique documentaire et traçabilité. Les identifiants et scripts décrivent une couverture prévue ; ils ne valent pas, seuls, preuves d’exécution.</p>
+<p><strong>Coupure documentaire : 23/10/2026.</strong> Ce fichier ne certifie pas que toutes les fonctions ou suites ont été exécutées sur le commit courant. <code>docs/04-conception-bd-et-sql.md</code> rapporte une validation SQL historique datée du 23/09/2026 (MariaDB 11.8.6). Le fichier <code>tests/sql/rapport_tests_sql.md</code> porte une mention de rejeu datée du 27/10/2026, date future à cette coupure ; elle est conservée comme contenu versionné, mais n’est pas traitée comme un événement ou résultat acquis au 23/10.</p>
+<p>Le code, scripts, protocoles et références de tests listés ci-dessous sont des éléments présents dans le dépôt, non une validation intégrale de l’application :
+- messages humains en français et en anglais sans aucun code technique brut (<code>RB03_…</code>, <code>SQLSTATE</code>, <code>STOCK_INSUFFISANT</code>) ;
+- confirmations explicites en deux étapes fonctionnant <strong>même sans JavaScript</strong> avant toute action définitive (annulation client, suppression produit/catégorie, annulation administrateur avec retour de stock avant expédition et sans retour automatique sur commande <code>EXPEDIEE</code>, garde SQL <code>ANNULATION_VIA_PARCOURS_DEDIE</code>) et conservation de l'historique des lignes après annulation ;
+- mode d'ajustement de stock par défaut non destructif (<code>DELTA</code> « Ajouter / retirer ») et refus strict des doublons de catégories ;
+- préférences personnelles sur <code>/preferences</code> accessibles sans compte (<code>localStorage</code> seul, aucun cookie de suivi) : choix manuel ou géolocalisation navigateur locale sans tiers (<code>public/js/tz-lookup.js</code> CC0), traduction complète FR ↔ EN des 48 vues et du panier AJAX (<code>public/js/i18n-en.js</code>, <code>public/js/panier.js</code>), stockage UTC de bout en bout et affichage/filtrage selon le fuseau local choisi ;
+- compatibilité responsive à 320, 375, 768 et 1440 px avec tableaux administrateur et clients repliés en cartes mobiles étiquetées (<code>data-label</code>) et double implémentation décorative/informative des visuels produits ;
+- mentions légales de la maquette étudiante conformes à l'article 6, III, 2 de la LCEN (co-éditeurs <strong>Johan Polsinelli</strong> et <strong>Chahd Gouiaa</strong>, hébergeur pédagogique IUT Nice Côte d'Azur <code>linserv-info-01.campus.unice.fr</code>), transparence RGPD de la maquette scolaire et outils CLI de conservation/purge (<code>24 mois</code> comptes sans commande, <code>12 mois</code> contact, <code>6 mois</code> journaux, <code>30 jours</code> sauvegardes dédiées).</p>
+<p>Les mentions « automatisé » dans les tableaux désignent des scripts ou tests associés ; elles ne signifient pas que tous les scénarios ont réussi à la coupure historique du 23/10. Les campagnes complètes sur VM Debian 13 des 16–17/11/2026 (<code>f9b614f</code> : <code>generer_pv.php</code> <strong>60/60</strong>, SQL <strong>29/29</strong>, HTTP SQL <strong>105/105</strong>, concurrence <strong>8/8</strong>, <code>docs/pv-recette.md</code> ; <code>cb0f814</code> : performances <code>run_perf_vm.sh</code> <strong>p95 = 6 ms</strong>, <code>tests/perf/dernieres_mesures.txt</code>) sont consignées au §8. Les 200 entrées de <a href="13-suivi-recette-uc.csv"><code>13-suivi-recette-uc.csv</code></a> restent <strong><code>NON JOUÉ</code></strong>. Aucun test manuel LineServ, déploiement ou restauration de base n’est revendiqué. Les tests SQL automatisés utilisent une base temporaire isolée, distincte de toute cible manuelle.</p>
+<h2 id="1-dispositif">1. Dispositif<a class="headerlink" href="#1-dispositif" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Environnements visés par les scripts CI</td>
+<td>Linux, versions PHP/MySQL/MariaDB et contrôles navigateur déclarés dans <code>.github/workflows/ci.yml</code> ; cette description de configuration ne constitue pas un résultat de run</td>
+</tr>
+<tr>
+<td>Recette manuelle</td>
+<td>non jouée à la coupure ; aucune base LineServ ou de production n’a été utilisée ou validée dans cette révision</td>
+</tr>
+<tr>
+<td>Jeu de données automatisé</td>
+<td>seed <code>sql/01</code> + commandes de démo <code>sql/04</code> : 4 catégories, 36 produits, 3 clients (<code>alice</code>, <code>bruno</code>, <code>carla</code>), 1 admin <code>SUPER</code>, 4 commandes ; base temporaire <code>minishop_test</code> créée/supprimée uniquement pour les tests SQL automatisés en CI</td>
+</tr>
+<tr>
+<td>Outillage et sources de tests</td>
+<td>Scripts présents dans le dépôt, dont <code>scripts/run-all-tests.mjs</code>, <code>tests/php/sql_integration.php</code>, <code>tests/php/http_sql_e2e.php</code> (parcours HTTP SQL de bout en bout sur serveur <code>php -S</code> réel), <code>tests/php/concurrence_http.php</code> (20 demandes / 12 unités en HTTP), <code>scripts/generer_pv.php</code> (génère le PV de recette §8), <code>tests/security/controles.sh</code> (11 contrôles statiques + auto-test) et <code>scripts/verifier_fiches_uc.py</code> ; les résultats exécutés localement et leurs limites sont consignés en §8</td>
+</tr>
+<tr>
+<td>Suites de recette manuelle</td>
+<td><a href="13-fiches-recette-uc.html"><code>docs/13-fiches-recette-uc.md</code></a> (<strong>164 scénarios</strong> sur UC-01..UC-14 + §15 transversal et <strong>36 couples</strong> de transition <code>RB-11</code>, hors responsive multi-largeurs délégué à la CI) et journal vierge <a href="13-suivi-recette-uc.csv"><code>docs/13-suivi-recette-uc.csv</code></a> (<strong>200 lignes <code>NON JOUÉ</code></strong>), complétés par <a href="14-guide-lineserv.html"><code>docs/14-guide-lineserv.md</code></a></td>
+</tr>
+<tr>
+<td>Chaîne CI</td>
+<td>workflow GitHub Actions versionné : <code>.github/workflows/ci.yml</code> ; aucun nombre de jobs réussis n’est revendiqué à la coupure documentaire</td>
+</tr>
+<tr>
+<td>Pré-conditions de tests isolés</td>
+<td><code>PRÉ-1</code>…<code>PRÉ-6</code> du CDC §11.3 à vérifier avant un run local/CI ; les tests SQL restent sur des bases temporaires et aucun essai LineServ, déploiement ou restauration n’est annoncé</td>
+</tr>
+<tr>
+<td>Critère de recette</td>
+<td>0 anomalie bloquante (perte de données, stock faux, contournement de sécurité) <strong>et</strong> 0 anomalie majeure (fonctionnalité du sujet indisponible) ; les limites propres à la maquette scolaire sont explicitement documentées</td>
+</tr>
+<tr>
+<td>Rejouabilité visée</td>
+<td>les scénarios SQL doivent journaliser dans <code>tests/sql/out/&lt;ID&gt;.log</code> et utiliser une base temporaire isolée ; vérifier ce comportement sur le run concerné avant d’en tirer une conclusion</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-scenarios-de-regles-de-gestion-base-de-donnees-resultats-dates-separement">2. Scénarios de règles de gestion (base de données) — résultats datés séparément<a class="headerlink" href="#2-scenarios-de-regles-de-gestion-base-de-donnees-resultats-dates-separement" title="Permanent link"></a></h2>
+<p>Le manifeste <code>tests/sql/manifest.txt</code> référence 29 scénarios <code>T-01</code>…<code>T-29</code>. Les scripts <code>./scripts/run_sql_tests.sh</code> et <code>php tests/php/sql_integration.php</code>, lorsqu’ils sont lancés, doivent travailler sur une base temporaire isolée ; ils ne doivent pas viser LineServ ni une base applicative. La table ci-dessous décrit les assertions attendues, pas des résultats actuels.</p>
+<p><strong>Éléments datés à ne pas confondre :</strong> <code>docs/04-conception-bd-et-sql.md</code> relate une validation historique du 23/09/2026 sur MariaDB 11.8.6. Le fichier <code>tests/sql/rapport_tests_sql.md</code> affirme un rejeu daté du 27/10/2026 et 29/29 ; cette date était future à la coupure du 23/10. Les preuves courantes sur VM Debian 13 (17/11/2026) sont consignées au §8 (<code>docs/pv-recette.md</code>, <code>f9b614f</code>, <code>60/60</code>, et <code>tests/perf/dernieres_mesures.txt</code>, <code>cb0f814</code>, HTTP p95 = <code>6 ms</code>). Les <strong>200 lignes</strong> du registre manuel <code>docs/13-suivi-recette-uc.csv</code> restent <strong><code>NON JOUÉ</code></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Règle</th>
+<th>Vérification visée</th>
+<th>État à la coupure du 23/10/2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-01</td>
+<td>RB-02</td>
+<td>prix HT = 0 refusé par le <code>CHECK ck_produit_prix</code> — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-02</td>
+<td>RB-03</td>
+<td>stock négatif refusé (<code>CHECK</code>) en écriture directe — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-03</td>
+<td>RB-03</td>
+<td>stock négatif refusé par <code>trg_produit_regles</code> — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-04</td>
+<td>RB-01</td>
+<td>e-mail client dupliqué (contrainte <code>uk_client_email</code>) — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-05</td>
+<td>RB-12</td>
+<td><code>sp_create_account</code> refuse un mot de passe non haché (60 car. bcrypt requis) — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-06</td>
+<td>RB-05</td>
+<td>quantité = 0 refusée par <code>sp_add_order_line</code> — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-07</td>
+<td>RB-05</td>
+<td>quantité = 0 refusée par le <code>CHECK ck_ligne_quantite</code> — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-08</td>
+<td>RB-18</td>
+<td>stock insuffisant : <code>trg_ligne_controle_insert</code> bloque — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-09</td>
+<td>RB-18</td>
+<td>stock insuffisant : code de retour <code>STOCK_INSUFFISANT</code> de la procédure — exécution contrôlée attendue</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-10</td>
+<td>RB-15</td>
+<td><code>montant_total</code> non saisissable (<code>trg_commande_montant</code>) — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-11</td>
+<td>RB-06</td>
+<td><code>prix_unitaire</code> et quantité d'une ligne non modifiables (immutabilité) — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-12</td>
+<td>RB-11</td>
+<td>transition <code>EN_PREPARATION -&gt; BROUILLON</code> interdite — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-13</td>
+<td>RB-11</td>
+<td>transition <code>EXPEDIEE -&gt; BROUILLON</code> interdite — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-14</td>
+<td>RB-14</td>
+<td>suppression d'une catégorie non vide — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-15</td>
+<td>RB-14</td>
+<td>suppression physique d'un produit déjà commandé — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-16</td>
+<td>RB-04</td>
+<td>validation d'une commande sans ligne — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-17</td>
+<td>RB-10</td>
+<td>commande rattachée à un client inexistant (trigger + FK) — refus par la base attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-18</td>
+<td>SEC-08</td>
+<td><code>sp_confirm_order</code> refuse l'accès à la commande d'un autre client (<code>ACCES_NON_AUTORISE</code>) — refus attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-19</td>
+<td>RB-03</td>
+<td><code>sp_adjust_stock</code> refuse le passage en négatif (paramètre <code>OUT</code>) — exécution contrôlée attendue</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-20</td>
+<td>RB-09</td>
+<td>produit déjà commandé : <code>sp_delete_product</code> bascule <code>visible = 0</code> sans suppression — exécution attendue</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-21</td>
+<td>RB-18</td>
+<td>annulation avant expédition : stock restauré exactement une fois, lignes conservées — exécution attendue</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-22</td>
+<td>RB-11</td>
+<td>historique des statuts écrit automatiquement par <code>trg_history_statut</code> sans doublon — exécution attendue</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-23</td>
+<td>RB-06</td>
+<td>le prix unitaire figé de la ligne survit à une hausse tarifaire ultérieure — exécution attendue</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-24</td>
+<td>RB-04</td>
+<td>suppression d'une commande <code>BROUILLON</code> vide autorisée — exécution attendue</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-25</td>
+<td>EF-VIS-02</td>
+<td>recherche + filtres + exclusion des produits masqués (<code>sp_search_products</code>) — exécution attendue</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-26</td>
+<td>EF-ADM-05</td>
+<td>alertes de stock (<code>RUPTURE</code> / <code>TRES_BAS</code>) calculées sans conflit de collation — exécution attendue</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-27</td>
+<td>EF-VIS-01</td>
+<td>les 3 vues (<code>v_catalogue</code>, <code>v_etat_stock</code>, <code>v_commandes_client</code>) existent et sont cohérentes — exécution attendue</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-28</td>
+<td>ENF-14</td>
+<td>frais de port calculés avant validation, figés à la validation et non saisissables manuellement — refus d'altération attendu</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+<tr>
+<td>T-29</td>
+<td>ENF-16</td>
+<td>erreur en cours de commande : rollback intégral, aucune commande ni décrémentation partielle — exécution attendue</td>
+<td>scénario documenté ; pas de résultat courant</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-tests-fonctionnels-recette-de-lapplication-f-00-a-f-56">3. Tests fonctionnels (recette de l'application — <code>F-00</code> à <code>F-56</code>)<a class="headerlink" href="#3-tests-fonctionnels-recette-de-lapplication-f-00-a-f-56" title="Permanent link"></a></h2>
+<p>Aucun scénario de cette section n’est présenté comme une recette manuelle déjà jouée. Les mentions <code>[!]</code> désignent des vérifications humaines à effectuer dans un environnement explicitement autorisé et isolé ; elles ne prescrivent pas de test sur LineServ ou une base de production. Les 200 entrées de <code>docs/13-suivi-recette-uc.csv</code> sont <code>NON JOUÉ</code>.</p>
+<p>Lecture de la colonne <strong>Statut</strong> :
+- <strong>« automatisé (…) »</strong> : le scénario est associé à un script/test automatisé dans le dépôt ; le libellé n’atteste pas qu’un run a réussi à la coupure ;
+- <strong>« automatisé (…) + test navigateur réel <code>[!]</code> »</strong> : le dépôt référence des contrôles automatisés et une vérification humaine restant à faire ;
+- <strong>« manuel à rejouer <code>[!]</code> »</strong> : le scénario requiert une exécution humaine, à organiser séparément sur un environnement de test autorisé.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Titre</th>
+<th>Préconditions</th>
+<th>Étapes</th>
+<th>Résultats attendus</th>
+<th>Règles / ENF</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-00</td>
+<td>Installation de bout en bout</td>
+<td>base vierge, dépôt cloné, <code>.env</code> configuré</td>
+<td>copier <code>.env.example</code> vers <code>.env</code>, exécuter <code>./run.sh --db</code> (ou <code>php scripts/db_init.php --switch</code>) puis <code>./run.sh</code></td>
+<td>9 tables, 3 vues, 1 fonction, 18 procédures, 16 triggers, 36 produits, 3 clients ; accueil en HTTP 200 ; durée à chronométrer (≤ 15 min)</td>
+<td>ENF-13</td>
+<td>automatisé (<code>db_init</code> / CI SQL) + chronométré sur VM Debian 13 (<code>fd1a8cc</code>, <strong>3,928 s</strong> via <code>time ./run.sh --db</code>)</td>
+</tr>
+<tr>
+<td>F-01</td>
+<td>Liste des catégories</td>
+<td>seed chargé</td>
+<td><code>GET /categories</code></td>
+<td>4 catégories centrées avec icônes SVG propres et compteurs limités aux produits visibles</td>
+<td>RB-08, RB-19</td>
+<td>automatisé (<code>wasm-e2e</code>, <code>css_contract</code>)</td>
+</tr>
+<tr>
+<td>F-02</td>
+<td>Recherche simple</td>
+<td>seed chargé</td>
+<td><code>GET /recherche?q=casque</code></td>
+<td>résultats correspondants visibles uniquement ; mot-clé conservé dans l'URL ; aucune trace SQL</td>
+<td>RB-19, SEC-01</td>
+<td>automatisé (<code>catalogue_stock_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-03</td>
+<td>Filtres cumulés + tri</td>
+<td>seed chargé</td>
+<td><code>GET /catalogue?cat=2&amp;prix_max=160&amp;stock=1&amp;tri=prix_asc</code>, copier l'URL en session vierge</td>
+<td>produits visibles filtrés et triés par prix TTC croissant ; l'URL collée reproduit exactement la même liste</td>
+<td>RB-19, ENF-04/05</td>
+<td>automatisé (<code>catalogue_filtres_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-04</td>
+<td>Pagination et bornes</td>
+<td>seed chargé</td>
+<td><code>GET /catalogue?page=2</code>, <code>page=999</code>, <code>par_page=500</code></td>
+<td>pagination cohérente ; page hors plage vide avec retour page 1 sans erreur ; plafond serveur de 60 par page</td>
+<td>ENF-04</td>
+<td>automatisé (<code>catalogue_stock_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-05</td>
+<td>Fiche produit avec prix TTC</td>
+<td><code>CASQ-005</code> (129,00 € HT, TVA 20 %)</td>
+<td><code>GET /produit/casque-sans-fil-aura</code></td>
+<td>154,80 € TTC (TVA incluse), état « Disponible », <code>max</code> calé sur le stock réel, visuel informatif indicatif</td>
+<td>RB-02, RB-16, ENF-14</td>
+<td>automatisé (<code>fiche_produit_test</code>, <code>ui-e2e-produit</code>)</td>
+</tr>
+<tr>
+<td>F-06</td>
+<td>Inscription valide</td>
+<td>session visiteur</td>
+<td><code>POST /inscription</code> (données fictives conformes + CGV)</td>
+<td>compte créé, session ouverte sur <code>/compte</code>, hash bcrypt de 60 caractères en base</td>
+<td>RB-01, RB-12</td>
+<td>automatisé (<code>features_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-07</td>
+<td>Inscription refusée (e-mail existant)</td>
+<td><code>client-test@example.test</code> existe</td>
+<td><code>POST /inscription</code> avec le même e-mail</td>
+<td>message humain « Cet email est déjà utilisé. », saisies non sensibles conservées, aucun doublon créé</td>
+<td>RB-01</td>
+<td>automatisé (<code>inscription_erreurs_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-08</td>
+<td>Connexion : messages indifférenciés</td>
+<td>—</td>
+<td><code>POST /connexion</code> avec (a) e-mail inconnu (b) e-mail connu + mauvais mot de passe</td>
+<td>réponse strictement identique (« Email ou mot de passe erroné. »), aucun indice d'existence du compte</td>
+<td>RB-12, SEC-04</td>
+<td>automatisé (<code>features_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-09</td>
+<td>Panier visiteur conservé jusqu'à connexion</td>
+<td>session visiteur</td>
+<td>ajouter un produit, demander <code>/commande/valider</code>, se connecter</td>
+<td>panier conservé en session ; redirection vers <code>/connexion</code> puis reprise du parcours client</td>
+<td>ENF-07, SEC-08</td>
+<td>automatisé (<code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-10</td>
+<td>Modification du profil</td>
+<td>client connecté</td>
+<td><code>POST /compte</code> (nouveau téléphone et adresse structurée, e-mail inchangé)</td>
+<td>profil mis à jour sans faux refus d'unicité sur son propre e-mail</td>
+<td>RB-01</td>
+<td>automatisé (<code>adresse_livraison_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-11</td>
+<td>Changement de mot de passe</td>
+<td>client connecté</td>
+<td><code>POST /compte/mot-de-passe</code> (ancien exact, nouveau ≥ 8 car.)</td>
+<td>nouveau hash enregistré ; ancien mot de passe rejeté à la reconnexion</td>
+<td>RB-12, SEC-04</td>
+<td>automatisé (<code>features_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-12</td>
+<td>Ajout au panier avec plafond de stock</td>
+<td><code>MICRO-007</code> stock 2</td>
+<td>demander une quantité de 5 (formulaire ou <code>/api/panier/ajouter</code>)</td>
+<td>refus clair sans code technique, panier plafonné/inchangé, stock en base intact</td>
+<td>RB-18</td>
+<td>automatisé (<code>catalogue_stock_test</code>, <code>ui-e2e-panier</code>)</td>
+</tr>
+<tr>
+<td>F-13</td>
+<td>Repli complet sans JavaScript</td>
+<td>JS désactivé dans le navigateur</td>
+<td>ajouter au panier, modifier quantité, retirer, valider commande, confirmer annulation</td>
+<td>100 % des parcours fonctionnent en POST/GET serveur classiques sans JS</td>
+<td>ENF-07</td>
+<td>automatisé (<code>wasm-e2e</code>, <code>responsive_navigateur</code> sans JS)</td>
+</tr>
+<tr>
+<td>F-14</td>
+<td>Retrait idempotent d'une ligne</td>
+<td>panier à 2 articles</td>
+<td>retirer le 1er article, puis rejouer le même retrait</td>
+<td>récapitulatif recalculé côté serveur ; second retrait absorbé sans erreur</td>
+<td>ENF-16</td>
+<td>automatisé (<code>unit_tests</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-15</td>
+<td>Total calculé exclusivement côté serveur</td>
+<td>panier <code>{CASQ-005 × 2, CABLE-009 × 1}</code></td>
+<td><code>GET /panier</code>, puis <code>POST /panier/quantite</code> en injectant <code>prix_unitaire=0.01</code></td>
+<td>sous-total, TVA, port et total TTC calculés par le serveur ; champ <code>prix_unitaire</code> client ignoré</td>
+<td>RB-06, RB-15, RB-16</td>
+<td>automatisé (<code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-16</td>
+<td>Validation complète d'une commande</td>
+<td>panier <code>{CASQ-005 × 2}</code>, client connecté</td>
+<td>adresse pré-remplie → récapitulatif → confirmer</td>
+<td>commande <code>CMDAAAA-NNNNNN</code> créée, montant 309,60 € (port offert ≥ 80 €), stock décrémenté de 2, historique initial écrit, panier vidé</td>
+<td>RB-04, RB-06, RB-11, RB-15, RB-18</td>
+<td>automatisé (<code>wasm-e2e</code>, <code>ui-e2e-valider</code>)</td>
+</tr>
+<tr>
+<td>F-17</td>
+<td>Prix unitaire figé après hausse tarifaire</td>
+<td>commande F-16 validée ; admin passe <code>CASQ-005</code> à 199,00 € HT</td>
+<td>rouvrir <code>/mes-commandes/{id}</code> côté client</td>
+<td>la ligne commandée affiche toujours 154,80 € TTC tandis que le catalogue affiche 238,80 € TTC</td>
+<td>RB-06, RB-16</td>
+<td>automatisé (<code>run_tests</code>, <code>wasm-e2e</code>, <code>T-23</code>)</td>
+</tr>
+<tr>
+<td>F-18</td>
+<td>Rollback intégral sur stock insuffisant (2e ligne)</td>
+<td><code>MICRO-007</code> stock 2 ; panier <code>{CASQ-005 × 1, MICRO-007 × 3}</code></td>
+<td>soumettre <code>/commande/valider</code></td>
+<td>refus humain « Stock insuffisant pour cette quantité. », aucune commande créée, stock de <code>CASQ-005</code> intact, panier conservé</td>
+<td>RB-04, RB-18, ENF-16</td>
+<td>automatisé (<code>features_test</code>, <code>wasm-e2e</code>, <code>T-29</code>)</td>
+</tr>
+<tr>
+<td>F-19</td>
+<td>Historique des commandes client</td>
+<td>client ayant 2 commandes dont 1 annulée</td>
+<td><code>GET /mes-commandes</code></td>
+<td>les 2 commandes remontent avec date locale, badge de statut et montant ; la commande annulée reste consultable</td>
+<td>RB-10, RB-11</td>
+<td>automatisé (<code>mes_commandes_tableau_test</code>, <code>ui-e2e-mes-commandes</code>)</td>
+</tr>
+<tr>
+<td>F-20</td>
+<td>Isolation des commandes entre clients (anti-IDOR)</td>
+<td><code>bruno</code> connecté</td>
+<td><code>GET /mes-commandes/{id_commande_alice}</code></td>
+<td>réponse HTTP <strong>404</strong> (jamais 403), aucune donnée d'<code>alice</code> divulguée</td>
+<td>SEC-08, ENF-12</td>
+<td>automatisé (<code>wasm-e2e</code>, <code>T-18</code>)</td>
+</tr>
+<tr>
+<td>F-21</td>
+<td>Annulation client en 2 étapes et conservation de l'historique</td>
+<td>commande <code>EN_PREPARATION</code> (<code>SAC-008</code> × 2)</td>
+<td>1) <code>GET /mes-commandes/{id}/annulation/confirmation</code> (sans effet au rechargement) ; 2) <code>POST /mes-commandes/{id}/annulation</code></td>
+<td>statut <code>ANNULEE</code>, <strong>lignes d'origine conservées en historique</strong>, <code>Total avant annulation</code> affiché, total et port soldés à <code>0,00 €</code>, stock recrédité <strong>exactement une fois</strong>, trace <code>CLIENT</code> ajoutée</td>
+<td>RB-09, RB-11, RB-18</td>
+<td>automatisé (<code>annulation_historique_test</code>, <code>ui-e2e-annulation</code>, <code>T-21</code>)</td>
+</tr>
+<tr>
+<td>F-22</td>
+<td>Création de produit par l'administration</td>
+<td>session admin</td>
+<td><code>POST /admin/produit/nouveau</code> (HT 10,00 €, TVA 20 %, stock 5, Audio)</td>
+<td>produit créé, <code>prix_ttc</code> = 12,00 € calculé, visible immédiatement côté catalogue et nouveautés</td>
+<td>RB-02, RB-16</td>
+<td>automatisé (<code>features_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-23</td>
+<td>Suppression en 2 étapes et masquage d'un produit commandé</td>
+<td>produit référencé dans ≥ 1 commande</td>
+<td><code>GET /admin/produits/{id}/suppression/confirmation</code> puis <code>POST /admin/produits/{id}/suppression</code></td>
+<td>passage à <code>visible = 0</code> sans suppression physique ; disparition du catalogue public, commandes historiques intactes</td>
+<td>RB-09, RB-14, RB-17</td>
+<td>automatisé (<code>actions_destructrices_test</code>, <code>wasm-e2e</code>, <code>T-20</code>)</td>
+</tr>
+<tr>
+<td>F-24</td>
+<td>Pages d'information, légales et préférences</td>
+<td>—</td>
+<td><code>GET /a-propos</code>, <code>/aide</code>, <code>/contact</code>, <code>/mentions-legales</code> (<code>/mentions</code>), <code>/cgv</code>, <code>/cgu</code>, <code>/livraison</code>, <code>/retractation</code>, <code>/garanties</code>, <code>/confidentialite</code>, <code>/cookies</code>, <code>/preferences</code></td>
+<td>toutes les routes répondent en HTTP 200 hors session, maillage du pied de page sans lien mort</td>
+<td>ENF-14, LCEN</td>
+<td>automatisé (<code>pages_pied_de_page_test</code>, <code>contract_http</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-25</td>
+<td>Catégorie non vide protégée en 2 étapes</td>
+<td>catégorie portant des produits</td>
+<td><code>GET /admin/categories/{id}/suppression/confirmation</code> puis <code>POST</code></td>
+<td>refus humain en français avec lien de réaffectation vers <code>/admin/produits</code> ; suppression acceptée une fois la catégorie vidée</td>
+<td>RB-14</td>
+<td>automatisé (<code>actions_destructrices_test</code>, <code>wasm-e2e</code>, <code>T-14</code>)</td>
+</tr>
+<tr>
+<td>F-26</td>
+<td>Ajustement de stock et refus de négatif</td>
+<td><code>ENCH-006</code> stock 30</td>
+<td><code>DELTA +15</code> (motif réception), <code>SET 0</code> (motif inventaire), puis <code>DELTA -99999</code></td>
+<td><code>30 → 45 → 0</code> ; le passage en négatif est refusé avec message humain en français (sans code <code>RB03_…</code>) et le stock reste à <code>0</code></td>
+<td>RB-03, RB-17</td>
+<td>automatisé (<code>stocks_defaut_test</code>, <code>wasm-e2e</code>, <code>T-19</code>)</td>
+</tr>
+<tr>
+<td>F-27</td>
+<td>Alertes de stock (<code>RUPTURE</code> / <code>TRES_BAS</code>)</td>
+<td><code>POWER-010</code> stock 0 ; <code>MICRO-007</code> stock 2, seuil 2</td>
+<td><code>GET /admin/stocks?etat=alerte</code></td>
+<td>remontée exacte des articles en <code>RUPTURE</code> et <code>TRES_BAS</code>, alignée entre dépôt PHP et vue SQL <code>v_etat_stock</code></td>
+<td>ENF-13, RB-03</td>
+<td>automatisé (<code>catalogue_stock_test</code>, <code>T-26</code>, <code>T-27</code>)</td>
+</tr>
+<tr>
+<td>F-28</td>
+<td>Recherche et filtre de période des commandes (admin)</td>
+<td>jeu de démo</td>
+<td><code>GET /admin/commandes?statut=EXPEDIEE&amp;du=2026-01-01&amp;au=2026-12-31</code> puis <code>du &gt; au</code></td>
+<td>commandes et cumul filtrés selon les bornes UTC du fuseau actif ; <code>du &gt; au</code> demande une correction sans erreur 500</td>
+<td>RB-10, RB-15</td>
+<td>automatisé (<code>commandes_tableau_test</code>, <code>heure_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-29</td>
+<td>Transitions de statut autorisées et interdites</td>
+<td>commande <code>EXPEDIEE</code></td>
+<td><code>POST /admin/commandes/{id}/statut</code> avec <code>statut=BROUILLON</code></td>
+<td>refus humain en français (aucun code <code>RB11_…</code>), statut et historique inchangés ; l'interface ne propose que <code>LIVREE</code> ou <code>ANNULEE</code></td>
+<td>RB-11, RB-09</td>
+<td>automatisé (<code>TriggersTest</code>, <code>wasm-e2e</code>, <code>T-12</code>, <code>T-13</code>)</td>
+</tr>
+<tr>
+<td>F-30</td>
+<td>Piste d'audit complète</td>
+<td>commande ayant évolué</td>
+<td><code>GET /admin/commandes/{id}</code></td>
+<td>chronologie complète des transitions avec statut avant/après, auteur, rôle, commentaire et date locale</td>
+<td>RB-11</td>
+<td>automatisé (<code>wasm-e2e</code>, <code>T-22</code>)</td>
+</tr>
+<tr>
+<td>F-31</td>
+<td>Indicateurs du tableau de bord</td>
+<td>jeu de démo</td>
+<td><code>GET /admin</code></td>
+<td>chiffre d'affaires par statut, panier moyen, top 5 produits et indicateurs du jour local (<code>jour_local</code>) cohérents</td>
+<td>—</td>
+<td>automatisé (<code>heure_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-32</td>
+<td>Séparation stricte des rôles (<code>CLIENT</code>, <code>GESTIONNAIRE</code>, <code>SUPER</code>)</td>
+<td><code>alice</code> et un admin <code>GESTIONNAIRE</code></td>
+<td><code>GET /admin</code> comme <code>alice</code> ; <code>GET</code> et <code>POST /admin/equipe</code> comme <code>GESTIONNAIRE</code></td>
+<td><code>alice</code> redirigée vers <code>/admin/connexion</code> ; <code>GESTIONNAIRE</code> reçoit un <strong>HTTP 403</strong> sur <code>/admin/equipe</code> ; aucune route publique ne crée d'admin</td>
+<td>RB-13, SEC-10</td>
+<td>automatisé (<code>features_test</code>, <code>wasm-e2e</code>)</td>
+</tr>
+<tr>
+<td>F-33</td>
+<td>Frais de livraison affichés avant validation puis figés</td>
+<td>panier &lt; 80 € puis ≥ 80 €</td>
+<td>ouvrir <code>/panier</code> et <code>/commande/valider</code>, valider, relire <code>frais_port</code> et <code>montant_total</code></td>
+<td>4,90 € affichés avant validation sous 80 € (0,00 € « offerte » dès 80 €), figés à l'identique en base, absents des champs modifiables</td>
+<td>ENF-14, RB-15, RB-20</td>
+<td>automatisé (<code>valider_recap_test</code>, <code>wasm-e2e</code>, <code>T-28</code>)</td>
+</tr>
+<tr>
+<td>F-34</td>
+<td>Cumul et réinitialisation des filtres catalogue</td>
+<td>filtres actifs sur <code>/catalogue</code></td>
+<td>combiner catégorie + recherche + prix + stock, puis cliquer « Réinitialiser »</td>
+<td>conservation intégrale des filtres au tri/pagination, retour propre au catalogue complet au clic sur réinitialiser</td>
+<td>EF-VIS-03/05</td>
+<td>automatisé (<code>catalogue_filtres_test</code>, <code>ui-e2e-catalogue</code>)</td>
+</tr>
+<tr>
+<td>F-35</td>
+<td>Double implémentation des visuels produits (décoratif / informatif)</td>
+<td>catalogue et fiche produit</td>
+<td>inspecter <code>&lt;img&gt;</code> sur <code>/</code> et <code>/catalogue</code> puis sur <code>/produit/{slug}</code> (cartes similaires incluses)</td>
+<td>cartes listes/similaires en mode <strong>décoratif</strong> (<code>alt=""</code>) ; fiche produit en mode <strong>informatif</strong> (<code>alt="Visuel indicatif : …"</code> FR / <code>"Illustrative image: …"</code> EN) ; zéro requête distante</td>
+<td>Accessibilité, DA</td>
+<td>automatisé (<code>cartes_accessibilite_test</code>, <code>fiche_produit_test</code>, <code>preferences_test</code>)</td>
+</tr>
+<tr>
+<td>F-36</td>
+<td>Cohérence loyale de <code>/contact</code>, <code>/retractation</code>, <code>/cgv</code> et <code>/a-propos</code></td>
+<td>—</td>
+<td>soumettre <code>/contact</code> (succès puis échec d'écriture sur copie jetable) et lire <code>/retractation</code></td>
+<td>accusé honnête de journalisation locale sans promesse d'e-mail ; distinction claire entre annulation technique avant expédition et droit légal de rétractation</td>
+<td>Information loyale</td>
+<td>automatisé (<code>contact_coherence_test</code>, <code>cgv_retractation_test</code>, <code>apropos_test</code>, <code>ui-e2e-contact</code>, <code>ui-e2e-retractation</code>)</td>
+</tr>
+<tr>
+<td>F-37</td>
+<td>Zéro code technique brut à l'écran (FR et EN)</td>
+<td>erreurs métier provoquées</td>
+<td>déclencher stock insuffisant, doublon, transition interdite, jeton CSRF invalide en FR et EN</td>
+<td>phrases humaines exclusivement ; aucun identifiant <code>RB03_</code>, <code>SQLSTATE</code>, <code>STOCK_INSUFFISANT</code> ou trace PHP affiché</td>
+<td>SEC-12, Ergonomie</td>
+<td>automatisé (<code>codes_techniques_test</code>, <code>ui-e2e-codes</code>, <code>preferences_test</code>)</td>
+</tr>
+<tr>
+<td>F-38</td>
+<td>Confirmations en 2 étapes sans JavaScript sur toute action définitive</td>
+<td>client ou admin, JS coupé</td>
+<td>ouvrir en GET chaque page <code>*/confirmation</code> (ou 1er POST d'annulation admin), la recharger, cliquer « Non », puis confirmer en POST</td>
+<td>les GET et le bouton « Non » n'ont <strong>aucun effet de bord</strong> ; seul le POST explicite final exécute l'action</td>
+<td>SEC-06, Ergonomie</td>
+<td>automatisé (<code>actions_destructrices_test</code>, <code>ui-e2e-annulation</code>, <code>responsive_navigateur</code>)</td>
+</tr>
+<tr>
+<td>F-39</td>
+<td>Tenue responsive 320/375 px de <code>/compte</code> et adresse pré-remplie</td>
+<td>client connecté, viewport 320 &amp; 375 px (CI Chromium)</td>
+<td>saisir rue, code postal et ville sur <code>/compte</code>, ouvrir <code>/commande/valider</code></td>
+<td>aucun débordement horizontal ; adresse structurée pré-remplie à la validation</td>
+<td>EF-CLI-01, Responsive</td>
+<td>automatisé (<code>adresse_livraison_test</code>, <code>responsive_navigateur</code>)</td>
+</tr>
+<tr>
+<td>F-40</td>
+<td>Tenue responsive 320/375 px de <code>/commande/valider</code></td>
+<td>panier multi-lignes, 320 &amp; 375 px (CI Chromium)</td>
+<td>ouvrir <code>/commande/valider</code> et inspecter le récapitulatif et le bloc totaux</td>
+<td>cartes mobiles <code>data-label</code> propres, totaux groupés, bouton d'action complet et liens précontractuels lisibles</td>
+<td>EF-CLI-07, Responsive</td>
+<td>automatisé (<code>valider_recap_test</code>, <code>ui-e2e-valider</code>, <code>responsive_navigateur</code>)</td>
+</tr>
+<tr>
+<td>F-41</td>
+<td>Tenue responsive 320/375 px de <code>/mes-commandes</code> et du détail annulé</td>
+<td>commandes active + annulée, 320 &amp; 375 px (CI Chromium)</td>
+<td>ouvrir <code>/mes-commandes</code> et <code>/mes-commandes/{id}</code></td>
+<td>cartes mobiles étiquetées sans défilement horizontal ; lignes et <code>Total avant annulation</code> lisibles</td>
+<td>EF-CLI-08/09, Responsive</td>
+<td>automatisé (<code>mes_commandes_tableau_test</code>, <code>ui-e2e-mes-commandes</code>, <code>responsive_navigateur</code>)</td>
+</tr>
+<tr>
+<td>F-42</td>
+<td>Inscription : affichage groupé des erreurs et conservation des saisies</td>
+<td>session visiteur</td>
+<td>poster <code>/inscription</code> avec nom vide + e-mail invalide + mot de passe court + CGV non cochées</td>
+<td>toutes les erreurs sont listées dès le premier envoi ; champs non sensibles conservés, mots de passe vidés</td>
+<td>EF-VIS-06, Ergonomie</td>
+<td>automatisé (<code>inscription_erreurs_test</code>, <code>ui-e2e-inscription</code>)</td>
+</tr>
+<tr>
+<td>F-43</td>
+<td>Doublon de catégorie refusé sans écrasement silencieux</td>
+<td>catégorie <code>Audio</code> existante</td>
+<td>créer une catégorie <code>audio</code> / <code>Audio</code> avec une autre description</td>
+<td>refus « Ce nom de catégorie existe déjà. » ; description et produits de la catégorie <code>Audio</code> d'origine intacts</td>
+<td>EF-ADM-03, RB-07</td>
+<td>automatisé (<code>categorie_doublon_test</code>, <code>ui-e2e-categories</code>)</td>
+</tr>
+<tr>
+<td>F-44</td>
+<td>Mode d'ajustement de stock par défaut non destructif (<code>DELTA</code>)</td>
+<td>session admin sur <code>/admin/stocks</code></td>
+<td>saisir <code>+5</code> et un motif sans toucher au menu déroulant du mode</td>
+<td>l'option pré-sélectionnée est « Ajouter / retirer » (<code>DELTA</code>) et ajoute 5 au lieu d'écraser le stock à 5</td>
+<td>EF-ADM-04, Ergonomie</td>
+<td>automatisé (<code>stocks_defaut_test</code>, <code>ui-e2e-stocks</code>)</td>
+</tr>
+<tr>
+<td>F-45</td>
+<td>Alignement typographique des montants et quantités (<code>tabular-nums</code>)</td>
+<td>tableaux panier, commandes, admin</td>
+<td>inspecter l'alignement des colonnes numériques et monétaires</td>
+<td>alignement à droite cohérent entre <code>th</code> et <code>td</code>, chiffres tabulaires lisibles</td>
+<td>DA, Ergonomie</td>
+<td>automatisé (<code>alignement_colonnes_test</code>, <code>ui-e2e-alignement</code>)</td>
+</tr>
+<tr>
+<td>F-46</td>
+<td>Tableaux et formulaires d'administration en cartes mobiles <code>data-label</code></td>
+<td>session admin, 320 &amp; 375 px (CI Chromium)</td>
+<td>parcourir <code>/admin</code>, <code>/admin/produits</code>, <code>/admin/categories</code>, <code>/admin/stocks</code>, <code>/admin/commandes</code>, <code>/admin/equipe</code> avec valeurs longues</td>
+<td>repli en cartes mobiles étiquetées (<code>data-label</code> identique au <code>th</code>), valeurs longues repliées sans sortir du cadre, <code>scrollWidth &lt;= innerWidth</code></td>
+<td>Responsive, USWDS / WCAG 1.4.10</td>
+<td>automatisé (<code>categories_tableau_test</code>, <code>commandes_tableau_test</code>, <code>formulaires_admin_test</code>, <code>responsive_navigateur</code>)</td>
+</tr>
+<tr>
+<td>F-47</td>
+<td>Tenue 320/375 px de <code>/panier</code>, unicité des totaux et bouton principal</td>
+<td>panier garni, 320 &amp; 375 px (CI Chromium)</td>
+<td>ouvrir <code>/panier</code> et contrôler lignes, pied de tableau et CTA</td>
+<td>cartes <code>data-label</code> propres, totaux affichés une seule fois dans <code>tfoot</code>, bouton « Valider ma commande » mis en évidence</td>
+<td>EF-CLI-03…06, Responsive</td>
+<td>automatisé (<code>panier_tableau_test</code>, <code>panier_cta_test</code>, <code>ui-e2e-panier-tableau</code>, <code>responsive_navigateur</code>)</td>
+</tr>
+<tr>
+<td>F-48</td>
+<td>Annulation administrateur avant vs après expédition et garde SQL</td>
+<td>commandes <code>PAYEE</code> et <code>EXPEDIEE</code></td>
+<td>annuler en 2 étapes côté admin les deux commandes ; tester <code>sp_update_order_status(..., 'ANNULEE')</code> direct en SQL</td>
+<td>avant expédition : stock restitué 1 fois ; sur <code>EXPEDIEE</code> : avertissement dédié, montants soldés mais <strong>stock non restitué</strong> ; appel SQL direct bloqué par <code>ANNULATION_VIA_PARCOURS_DEDIE</code></td>
+<td>EF-ADM-07, RB-11, RB-18</td>
+<td>automatisé (<code>actions_destructrices_test</code>, <code>JsonStoreTest</code>, <code>sql_integration</code>, <code>wasm-e2e</code> T15, <code>responsive_navigateur</code>)</td>
+</tr>
+<tr>
+<td>F-49</td>
+<td>Mentions légales étudiantes (Point 20 — LCEN art. 6, III, 2)</td>
+<td>—</td>
+<td>ouvrir <code>/mentions-legales</code>, <code>/mentions</code> et <code>/cgu</code> en FR puis en EN</td>
+<td>co-éditeurs étudiants <strong>Johan Polsinelli</strong> et <strong>Chahd Gouiaa</strong> (SAE S3.02, BUT Info IUT Nice Côte d'Azur), e-mails universitaires sans domicile/téléphone personnel (art. 6, III, 2 LCEN), hébergeur IUT <code>linserv-info-01.campus.unice.fr</code> (28 av. Valrose, <code>+33 (0)4 89 15 00 00</code>)</td>
+<td>LCEN art. 6, III, 2</td>
+<td>automatisé (<code>mentions_legales_test</code>, <code>ui-e2e-mentions</code>, <code>preferences_test</code>, <code>responsive_navigateur</code>, <code>wasm-e2e</code> T15)</td>
+</tr>
+<tr>
+<td>F-50</td>
+<td>Préférences personnelles <code>/preferences</code> (stockage local seul et replis)</td>
+<td>visiteur non connecté</td>
+<td>choisir langue et fuseau sur <code>/preferences</code>, réinitialiser, tester <code>localStorage</code> bloqué et JS coupé</td>
+<td>écriture dans <code>localStorage['minishop.preferences.v1']</code> uniquement, zéro cookie de suivi ; repli <code>fr</code>→<code>Europe/Paris</code>, <code>en</code>→<code>America/New_York</code> ; mention sur la révocation navigateur à la réinitialisation ; repli sans JS propre</td>
+<td>RGPD / CNIL traceurs, Accessibilité</td>
+<td>automatisé (<code>preferences_test</code>, <code>heure_test</code>, <code>wasm-e2e</code> T15, <code>responsive_navigateur</code>) + test navigateur réel <code>[!]</code></td>
+</tr>
+<tr>
+<td>F-51</td>
+<td>Géolocalisation volontaire locale sans tiers (<code>tz-lookup</code> CC0)</td>
+<td>visiteur sur <code>/preferences</code></td>
+<td>cliquer « Utiliser ma position » (refus puis accord) en observant le réseau et <code>localStorage</code></td>
+<td>zéro requête réseau vers un tiers, zéro coordonnée GPS transmise ou stockée ; affichage du fuseau IANA estimé avec avertissement d'approximation et correction manuelle possible</td>
+<td>CNIL localisation, Vie privée</td>
+<td>automatisé (<code>preferences_test</code>, <code>information_juridique_test</code>) + test permission navigateur réel <code>[!]</code></td>
+</tr>
+<tr>
+<td>F-52</td>
+<td>Traduction complète FR ↔ EN (<code>traduire_tout</code>) et réversibilité</td>
+<td>48 vues du site + panier AJAX</td>
+<td>basculer <code>Français -&gt; English -&gt; Français</code> sur front, légal, panier AJAX, erreurs métier, client et admin</td>
+<td><code>&lt;html lang&gt;</code> et <code>&lt;title&gt;</code> synchronisés, 100 % des textes d'interface, messages flash/API et <code>data-label</code> traduits, saisies formulaires préservées, aucun débordement en CI Chromium</td>
+<td>WCAG 3.1.1, Ergonomie bilingue</td>
+<td>automatisé (<code>preferences_test</code> sur 48 vues + 44 erreurs, <code>responsive_navigateur</code>) + test navigateur réel <code>[!]</code></td>
+</tr>
+<tr>
+<td>F-53</td>
+<td>Stockage UTC de bout en bout et affichage/filtrage en fuseau local</td>
+<td>session SQL décalée + fuseaux hiver/été</td>
+<td>créer des enregistrements, inspecter <code>&lt;time datetime="…Z"&gt;</code>, filtrer <code>du</code>/<code>au</code> sur <code>/admin/commandes</code> et <code>jour_local</code> sur <code>/admin</code></td>
+<td>sessions PDO forcées à <code>+00:00</code>, stockage UTC invariant, conversion exacte (y compris jours DST de 23 h / 25 h) à l'affichage et dans les bornes UTC des filtres</td>
+<td>Intégrité temporelle</td>
+<td>automatisé (<code>ConservationEtFuseauTest</code>, <code>heure_test</code>, <code>sql_integration</code>, <code>preferences_test</code>, <code>wasm-e2e</code> T15)</td>
+</tr>
+<tr>
+<td>F-54</td>
+<td>Conservation <code>24 mois</code> et outil CLI de purge des comptes inactifs</td>
+<td>copie jetable du magasin</td>
+<td>lancer <code>php scripts/purger_comptes.php</code> (simulation) puis <code>--executer</code></td>
+<td>simulation sans écriture ; <code>--executer</code> ne supprime que les comptes inactifs ≥ 24 mois + 2 j <strong>sans commande</strong> et préserve ceux ayant commandé ou à date invalide/future</td>
+<td>RGPD art. 5.1.e, CNIL référentiel</td>
+<td>automatisé (<code>ConservationEtFuseauTest</code>, <code>retention_comptes_test</code>, <code>sql_integration</code>, <code>test_retention_cli.py</code>)</td>
+</tr>
+<tr>
+<td>F-55</td>
+<td>Rotation CLI (contacts <code>12 mois</code>, journaux <code>6 mois</code>, sauvegardes <code>30 j</code>) et archives chiffrées</td>
+<td>copie jetable + dossier <code>.minishop-sauvegardes</code></td>
+<td>lancer <code>scripts/nettoyage_donnees.php</code> et <code>scripts/archive_restreinte.php</code> en simulation puis exécution</td>
+<td>rotation atomique sous verrou (au moins 2 sauvegardes récentes gardées, refus hors dossier dédié) ; archive chiffrée <code>sodium</code> en permissions <code>0700</code> sans altérer la source</td>
+<td>RGPD art. 5.1.e / 32</td>
+<td>automatisé (<code>ConservationEtFuseauTest</code>, <code>nettoyage_fichiers_test</code>, <code>test_nettoyage_cli.py</code>, <code>test_archive_restreinte.py</code>)</td>
+</tr>
+<tr>
+<td>F-56</td>
+<td>Minimisation des journaux d'audit et transparence <code>/confidentialite</code> &amp; <code>/500</code></td>
+<td>copie jetable</td>
+<td>créer/modifier client et admin, inspecter le journal JSONL, lire <code>/confidentialite</code> et <code>/500</code></td>
+<td>aucun nom, e-mail, adresse ni <code>mot_de_passe_hash</code> dans les nouvelles entrées <code>client</code>/<code>administrateur</code> ; page <code>/500</code> sans fausse garantie « aucune donnée modifiée »</td>
+<td>RGPD art. 5.1.c / 13, SEC-12</td>
+<td>automatisé (<code>JournalEtTableTest</code>, <code>information_juridique_test</code>, <code>divers_test</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check-list ENF-08 (<code>D4-L13-03</code>, WCAG 2.1 AA sur les parcours clés).</strong> Les contrats automatisés couvrent : (1) <strong>labels</strong> — <code>&lt;label for&gt;</code> sur les quantités du panier (<code>app/View/panier/index.php</code>), les filtres du catalogue, l’authentification et les préférences, <code>aria-label</code> explicite « Voir la fiche de … » et <code>alt=""</code> décoratif sur les cartes (<code>cartes_accessibilite_test</code>) ; (2) <strong>focus visible</strong> — règles <code>:focus-visible</code> dans <code>public/css/app.css</code>, lien d’évitement, <code>prefers-reduced-motion</code>/<code>prefers-contrast</code>, cibles ≥ 44 px (<code>css_contract</code>) ; (3) <strong>annonces <code>aria-live</code></strong> — zone <code>#zone-annonces</code> (<code>role="status"</code>, <code>aria-live="polite"</code>) dans <code>app/View/layout.php</code>, mise à jour en <code>textContent</code> seul par <code>public/js/panier.js</code> avec <code>role="alert"</code> en cas d’erreur et <code>aria-label</code> du badge panier synchronisé FR/EN (<code>preferences_test</code>, <code>css_contract</code>). Aucune validation humaine avec technologie d’assistance n’est attestée ; ce <code>OK</code> porte sur les contrats automatisés et cette check-list documentée, sans revendiquer un audit manuel.</p>
+<h3 id="31-trois-cas-detailles-au-format-complet">3.1 Trois cas détaillés au format complet<a class="headerlink" href="#31-trois-cas-detailles-au-format-complet" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>F-16 — Validation complète d'une commande</th>
+<th>F-18 — Stock insuffisant sur la 2ᵉ ligne</th>
+<th>F-21 — Annulation client en 2 étapes et restitution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Préconditions</td>
+<td>seed chargé ; C1 (compte fictif de test) connecté, adresse au profil ; panier = {<code>CASQ-005</code> × 2}</td>
+<td>panier = {<code>CASQ-005</code> × 1, <code>MICRO-007</code> × 3} avec <code>MICRO-007</code> en stock 2</td>
+<td>commande « En préparation » contenant <code>SAC-008</code> × 2 ; stock <code>SAC-008</code> = 22</td>
+</tr>
+<tr>
+<td>Données en entrée</td>
+<td><code>id_client</code> (session), adresse fictive du profil « Adresse de test, 00000 Ville » (pré-remplie), jeton CSRF</td>
+<td>idem, lignes du panier en session</td>
+<td><code>id_commande</code>, confirmation explicite sur la page dédiée</td>
+</tr>
+<tr>
+<td>Étapes</td>
+<td>1. <code>/panier</code> → bouton « Valider ma commande » ; 2. page Valider : récapitulatif tenu en page (F-40) ; 3. bouton « Confirmer et payer : 309,60 € (simulé) »</td>
+<td>1. idem ; 2. confirmer</td>
+<td>1. <code>/mes-commandes/{id}</code> ; 2. « Annuler la commande » → <strong>page GET de confirmation</strong> (la recharger ne fait rien, F-38) ; 3. confirmer en POST</td>
+</tr>
+<tr>
+<td>Résultats attendus</td>
+<td>HTTP 200 ; commande <code>CMDAAAA-NNNNNN</code> créée ; montant 309,60 € (port offert dès 80 €) ; 1 ligne 2 × 154,80 € ; stock décrémenté de 2 ; historique initial présent ; panier vidé</td>
+<td>message « Stock insuffisant pour cette quantité. » (ou traduction EN si langue anglaise active) ; aucune commande créée ; stock <code>CASQ-005</code> inchangé (rollback complet) ; panier conservé</td>
+<td>statut « Annulée » ; <strong>lignes conservées en historique</strong> ; stock 22 → 24 <strong>exactement</strong> (un seul crédit) ; montant et port soldés à <code>0,00 €</code> avec « Total de la commande avant annulation » conservé ; plus aucune action possible</td>
+</tr>
+<tr>
+<td>Preuves</td>
+<td>captures + contrôles affichés (détail commande, ligne, stock, historique) ; côté base : <code>SELECT</code> sur <code>commande</code>, <code>ligne_commande</code>, <code>produit</code>, <code>order_status_history</code></td>
+<td>pages avant/après + compteurs (commandes, stocks) inchangés</td>
+<td>détail de la commande annulée (lignes et montants soldés) + historique + stock relu</td>
+</tr>
+<tr>
+<td>Règles vérifiées</td>
+<td>RB-04, RB-06, RB-11, RB-15, RB-18</td>
+<td>RB-04, RB-18, ENF-16</td>
+<td>RB-09, RB-11, RB-18</td>
+</tr>
+<tr>
+<td>Statut</td>
+<td>automatisé (<code>wasm-e2e</code>, <code>ui-e2e-valider</code>, <code>ui-e2e-mes-commandes</code>)</td>
+<td>automatisé (<code>features_test</code>, <code>wasm-e2e</code>, <code>T-29</code>)</td>
+<td>automatisé (<code>ui-e2e-annulation</code>, <code>ui-e2e-annulation-historique</code>, <code>annulation_historique_test</code>, <code>T-21</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-scenarios-de-securite-offensifs-definition-non-executes-ici">4. Scénarios de sécurité offensifs (définition, non exécutés ici)<a class="headerlink" href="#4-scenarios-de-securite-offensifs-definition-non-executes-ici" title="Permanent link"></a></h2>
+<p>Les identifiants <code>S-01</code>…<code>S-10</code> décrivent dix scénarios offensifs ; leur présence ne signifie pas qu’ils ont été joués. Aucune attaque, recette manuelle LineServ ou action sur une base de production n’est revendiquée. Tout rejeu dynamique doit se faire sur un environnement isolé et autorisé.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Cas d'attaque</th>
+<th>Mode opératoire prévu</th>
+<th>Résultat attendu</th>
+<th>Exigence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-01</td>
+<td>Injection SQL dans la recherche</td>
+<td>Les tentatives SQL destructives ou d'extraction (<code>UNION</code> sur les tables de comptes, <code>DROP</code>, etc.) sont <code>BLOQUÉ</code> sur la production ; sur LineServ, utiliser seulement une recherche littérale non destructive via l'interface.</td>
+<td>Réponse normale/validation sans erreur technique ni divulgation ; les payloads agressifs et vérifications par SQL direct restent aux tests automatisés isolés/CI.</td>
+<td>SEC-01, SEC-02</td>
+</tr>
+<tr>
+<td>S-02</td>
+<td>Script stocké puis affiché (XSS)</td>
+<td>Avec un compte admin de test, créer un produit de test nommé <code>&lt;script&gt;console.log('test')&lt;/script&gt;</code> puis ouvrir sa fiche et la liste admin avec un compte de test (FR et EN)</td>
+<td>Texte affiché littéralement (<code>&amp;lt;script&amp;gt;</code>) ; aucune exécution ni requête externe ; CSP stricte (<code>script-src 'self'</code>, aucun inline). Supprimer le produit uniquement via l'interface avant la restauration finale si nécessaire.</td>
+<td>SEC-03</td>
+</tr>
+<tr>
+<td>S-03</td>
+<td>IDOR sur les commandes</td>
+<td>Avec deux comptes synthétiques C1/C2, ouvrir uniquement une commande de test de C2 depuis la session de C1 via l'interface/HTTP ; ne pas énumérer des identifiants réels ni appeler une procédure SQL</td>
+<td>404 sur la commande de test d'autrui ; aucune donnée divulguée. La vérification SQL de <code>sp_confirm_order</code> (<code>T-18</code>) reste en CI.</td>
+<td>SEC-08</td>
+</tr>
+<tr>
+<td>S-04</td>
+<td>Falsification du prix ou du port</td>
+<td>Sur un panier/client de test, modifier les champs de prix/port dans une requête HTTP contrôlée ; ne pas effectuer d'<code>UPDATE</code> SQL</td>
+<td>Si une commande de test est créée, ses montants restent ceux calculés côté serveur ; la garde SQL contre <code>UPDATE</code> direct (<code>T-11</code>, <code>T-28</code>) est vérifiée uniquement en CI.</td>
+<td>SEC-10, RB-06</td>
+</tr>
+<tr>
+<td>S-05</td>
+<td>Vol / fixation de session</td>
+<td>capturer l'identifiant de session avant login et le rejouer après authentification</td>
+<td>identifiant pré-authentification invalidé (<code>session_regenerate_id(true)</code>) ; cookie <code>HttpOnly</code> et <code>SameSite=Lax</code></td>
+<td>SEC-05</td>
+</tr>
+<tr>
+<td>S-06</td>
+<td>CSRF sur toute action mutative (HTML et JSON)</td>
+<td>poster formulaires et <code>/api/panier/*</code> sans jeton ou avec jeton périmé</td>
+<td>refus <strong>403</strong> avec message humain explicite, aucune écriture ; les pages GET de confirmation (F-38) restent sans effet de bord</td>
+<td>SEC-06</td>
+</tr>
+<tr>
+<td>S-07</td>
+<td>Énumération et exposition de fichiers privés</td>
+<td>tenter <code>/.git/config</code>, <code>/.env</code>, <code>/sql/01_minishop_schema.sql</code>, <code>/var/log/application.log</code>, <code>/app/Config/env.php</code></td>
+<td>403/404 sur tous ces chemins ; en-têtes <code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: same-origin</code> et CSP présents</td>
+<td>SEC-11, SEC-12</td>
+</tr>
+<tr>
+<td>S-08</td>
+<td>Fuite d'information dans les messages et journaux</td>
+<td>Provoquer uniquement une erreur métier avec les données de test ; ne pas couper la base ni provoquer volontairement une panne de production</td>
+<td>Page générique sans SQL, chemin interne ni code <code>RB*</code> ; aucune donnée sensible dans les preuves/journaux. La coupure DB est <code>BLOQUÉ</code> sur LineServ.</td>
+<td>SEC-12, SEC-13</td>
+</tr>
+<tr>
+<td>S-09</td>
+<td>Force brute sur l'authentification</td>
+<td>Aucune rafale ni script de force brute sur la production LineServ ; seuls quelques échecs manuels à faible cadence sur un compte de test sont permis selon <code>TC05-09</code>, sinon <code>BLOQUÉ</code></td>
+<td>message neutre constant ; <strong>limite connue documentée</strong> : pas de limiteur de débit applicatif intégré dans la maquette scolaire</td>
+<td>SEC-04, SEC-06</td>
+</tr>
+<tr>
+<td>S-10</td>
+<td>Élévation de privilège par formulaire</td>
+<td>ajouter <code>role=SUPER</code> ou <code>est_admin=1</code> dans <code>POST /inscription</code> ou <code>POST /compte</code></td>
+<td>champs ignorés ; compte strictement client ; table <code>administrateur</code> jamais touchée</td>
+<td>SEC-10, RB-13</td>
+</tr>
+</tbody>
+</table>
+<p>Les scripts de test HTTP et <code>tests/phpunit/SecurityContractTest.php</code> référencent des contrôles automatisés ; aucun résultat général de ces suites n’est affirmé dans cette section. <code>tests/security/controles.sh</code> contient <strong>11 contrôles statiques</strong>, dont <code>S-11</code> rattaché à <code>SEC-14</code>. Le workflow CI appelle ce script, mais aucun statut de CI n’est déduit de sa seule présence. Un contrôle statique ne remplace pas les dix scénarios offensifs, ne lit pas les données runtime ou le trafic et ne certifie pas LineServ.</p>
+<h2 id="5-protocoles-de-performance-de-concurrence-dinstallation-et-de-sauvegarde-non-executes-ici">5. Protocoles de performance, de concurrence, d'installation et de sauvegarde (non exécutés ici)<a class="headerlink" href="#5-protocoles-de-performance-de-concurrence-dinstallation-et-de-sauvegarde-non-executes-ici" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scénario</th>
+<th>Commande</th>
+<th>Critère et état</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-01</td>
+<td>Catalogue filtré, 200 produits</td>
+<td><code>bash scripts/run_perf_vm.sh</code> (ou <code>bash tests/perf/mesurer.sh</code>) sur une application et base de test isolées (<code>minishop_perf</code>)</td>
+<td>p95 &lt; 500 ms (<code>ENF-01</code>) — <strong>exécuté sur VM Debian 13 (<code>cb0f814</code>, 17/11/2026) : 200 requêtes sur <code>/catalogue?cat=1&amp;prix_max=500&amp;stock=1&amp;tri=prix_asc</code>, moy 2,9 ms, p95 3,6 ms, HTTP 200</strong> (<code>tests/perf/dernieres_mesures.txt</code>)</td>
+</tr>
+<tr>
+<td>P-02</td>
+<td>Recherche « casque » / plein texte</td>
+<td><code>bash scripts/run_perf_vm.sh</code> / <code>tests/perf/mesurer_sql.sh</code> + <code>mesurer.sh</code> sur <code>minishop_perf</code></td>
+<td>p95 &lt; 500 ms (<code>ENF-02</code>) — <strong>exécuté sur VM Debian 13 (<code>cb0f814</code>, 17/11/2026) : SQL <code>recherche LIKE</code> p95 20,6 ms (<code>EXPLAIN</code> index <code>idx_produit_visible</code>) ; HTTP <code>/recherche?q=clavier</code> 200 req., moy 5,8 ms, p95 6,2 ms, HTTP 200</strong> (<code>tests/perf/dernieres_mesures.txt</code>)</td>
+</tr>
+<tr>
+<td>P-03</td>
+<td>Validation de commande</td>
+<td><code>bash tests/perf/mesurer.sh '/commande/valider'</code> (POST) dans un environnement isolé avec compte synthétique</td>
+<td>p95 &lt; 900 ms ; POST <code>/commande/valider</code> HTTP non rejoué en boucle isolée <code>[!]</code> (la chaîne SQL <code>sp_create_order</code> + <code>sp_add_order_line</code> + <code>sp_confirm_order</code> a été chronométrée à <strong>44 ms</strong> dans <code>P-06</code>)</td>
+</tr>
+<tr>
+<td>P-06</td>
+<td>Performances côté base sur jeu de volumétrie</td>
+<td><code>bash scripts/run_perf_vm.sh</code> / <code>bash scripts/capture_perf.sh</code> (base isolée <code>minishop_perf</code>, hors LineServ)</td>
+<td><strong>Exécuté sur VM Debian 13 (<code>cb0f814</code>, 17/11/2026) : 236 produits, 1 004 commandes, 1 916 lignes ; 5 requêtes SQL × 100 it. p95 ≤ 20,6 ms ; écriture métier 44 ms</strong> (<code>tests/perf/dernieres_mesures.txt</code>). Ne pas exécuter sur LineServ.</td>
+</tr>
+<tr>
+<td>C-01</td>
+<td>Tentative de survente concurrente</td>
+<td><code>bash tests/charge/reserver.sh 20 12</code> (procédure directe) et <code>php tests/php/concurrence_http.php</code> (20 acteurs HTTP complets : inscription, panier, commande) sur un environnement isolé</td>
+<td>résultats attendus : 12 réservations acceptées au plus, 8 refus, stock final 0, jamais négatif ; aucune exécution sur LineServ n’est revendiquée <code>[!]</code></td>
+</tr>
+<tr>
+<td>C-02</td>
+<td>Rejeu du POST de commande / double annulation</td>
+<td>rejouer une fois un POST sur des données jetables dans un environnement isolé</td>
+<td>au plus une commande / une seule restitution de stock ; scénario non exécuté ici, aucune restauration n’est revendiquée <code>[!]</code></td>
+</tr>
+<tr>
+<td>I-01</td>
+<td>Durée d'installation sur poste vierge</td>
+<td>suivre le <code>README.md</code> sur une machine de test vierge puis consigner le résultat du harnais SQL isolé</td>
+<td>chronométré sur VM Debian 13 (<code>fd1a8cc</code>, 18/11/2026) : <code>time ./run.sh --db</code> terminé en <strong>3,928 s</strong> (≤ 15 min ; <code>9</code> tables, <code>3</code> vues, <code>18</code> procédures, <code>1</code> fonction, <code>16</code> triggers)</td>
+</tr>
+<tr>
+<td>B-01</td>
+<td>Sauvegarde / restauration complète</td>
+<td>protocole à vérifier sur une base jetable et un environnement de test isolé</td>
+<td>exécuté sur VM Debian 13 (<code>fd1a8cc</code>, 18/11/2026) : <code>mariadb-dump --routines --triggers</code> puis restauration complète <code>mariadb &lt; /tmp/backup_minishop.sql</code> réussis sans erreur</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-tests-unitaires-phpunit-9-classes-50-tests">6. Tests unitaires PHPUnit (9 classes, 50 tests)<a class="headerlink" href="#6-tests-unitaires-phpunit-9-classes-50-tests" title="Permanent link"></a></h2>
+<p>Commande : <code>vendor/bin/phpunit</code> (JUnit en CI) ou <code>php tests/phpunit/run-local.php</code> (<code>node scripts/wasm_run.mjs tests/phpunit/run-local.php</code> hors ligne).</p>
+<table>
+<thead>
+<tr>
+<th>Classe de test</th>
+<th>Cas testés</th>
+<th>Attentes vérifiées</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextTest</code></td>
+<td>normalisation, slugs, casse et accents (avec et sans <code>intl</code>), échappement HTML <code>e()</code></td>
+<td>slugs déterministes, recherche insensible aux accents/casse, aucun HTML actif</td>
+</tr>
+<tr>
+<td><code>FilterTest</code></td>
+<td><code>SearchQuery</code> : tri inconnu, <code>par_page = 500</code>, <code>prix_min &gt; prix_max</code>, bornes de page</td>
+<td>repli sur liste blanche, plafond 60, filtres invalides neutralisés sans exception</td>
+</tr>
+<tr>
+<td><code>PrixTest</code></td>
+<td>calculs HT/TVA/TTC (20 %, 5,5 %), sous-totaux, franchise et frais de port</td>
+<td>arrondis exacts au centime sans dérive flottante</td>
+</tr>
+<tr>
+<td><code>TriggersTest</code></td>
+<td>matrice complète des 36 couples <code>RB-11</code>, immutabilité des lignes, règles de stock et montants</td>
+<td>conformité exacte aux 9 transitions autorisées et aux gardes métier</td>
+</tr>
+<tr>
+<td><code>JsonStoreTest</code></td>
+<td>transactions, validation commande, annulation client (restitution stock + conservation lignes), refus d'usurpation/double annulation, annulation admin <code>EXPEDIEE</code> sans retour de stock</td>
+<td>atomicité complète, stock exact, <code>ANNULATION_TROP_TARDIVE</code> côté client après expédition</td>
+</tr>
+<tr>
+<td><code>SecurityContractTest</code></td>
+<td>hachage bcrypt 60 car., jetons CSRF, garde des routes <code>/admin*</code>, absence de secrets versionnés</td>
+<td>rejet de tout hash invalide ou requête mutative non signée</td>
+</tr>
+<tr>
+<td><code>AlternativeImageTest</code></td>
+<td>double implémentation <code>image_produit()</code> : mode décoratif (<code>alt=""</code>) vs mode informatif (<code>alt="Visuel indicatif : …"</code>), échappement HTML, rejet d'une description informative vide ou d'une URL distante</td>
+<td>conformité stricte au choix explicite de chaque vue (carte liste décorative vs fiche produit informative)</td>
+</tr>
+<tr>
+<td><code>JournalEtTableTest</code></td>
+<td>écriture/lecture des journaux et minimisation des données dans <code>Journal.php</code></td>
+<td>aucune donnée nominative ni <code>mot_de_passe_hash</code> dans les nouvelles traces <code>client</code>/<code>administrateur</code></td>
+</tr>
+<tr>
+<td><code>ConservationEtFuseauTest</code></td>
+<td><code>Heure</code> (UTC, <code>Europe/Paris</code>, DST 23 h / 25 h, <code>borneTransmise</code>), <code>RetentionComptes</code> (24 mois, simulation, exclusion commandes/dates futures, purge), <code>NettoyageJournaux</code> &amp; <code>NettoyageSauvegardes</code></td>
+<td>stockage UTC strict, conversions locales exactes et purges conservatrices sûres</td>
+</tr>
+</tbody>
+</table>
+<h3 id="61-parcours-http-sql-de-bout-en-bout-et-concurrence">6.1 Parcours HTTP SQL de bout en bout et concurrence<a class="headerlink" href="#61-parcours-http-sql-de-bout-en-bout-et-concurrence" title="Permanent link"></a></h3>
+<p>Deux suites PHP natives (sans dépendance, client HTTP en <code>fsockopen</code> sur le patron de <code>tests/php/dev_router_test.php</code>) prouvent le chemin applicatif complet sur le pilote SQL — ce que les scénarios <code>T-*</code> (§2) prouvent au niveau des procédures et l’E2E WASM au niveau JSON :</p>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Commande</th>
+<th>Couverture</th>
+<th>Critère</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/php/http_sql_e2e.php</code></td>
+<td><code>php tests/php/http_sql_e2e.php</code></td>
+<td>visiteur (catalogue, recherche, fiche, 404), inscription (validation, doublon, CGV, CSRF), connexion (<code>sp_get_credentials</code> via PDO + <code>password_verify</code>, régénération de session, compte bloqué, messages identiques), panier (plafond au stock, masqué), commande (numéro <code>CMD</code>, historique, annulation, IDOR 404), back-office (produits, catégories, stocks motivés, statuts, garde <code>SUPER</code>)</td>
+<td>serveur <code>php -S</code> réel + base dédiée <code>minishop_test_http</code> ; chaque 302 est une assertion explicite ; code 2 = NON JOUÉ (jamais un faux vert)</td>
+</tr>
+<tr>
+<td><code>tests/php/concurrence_http.php</code></td>
+<td><code>php tests/php/concurrence_http.php</code></td>
+<td>20 acteurs HTTP parallèles (inscription, panier, commande) pour 12 unités (<code>C-01</code>)</td>
+<td>exactement 12 commandes, 8 refus, stock final 0, jamais négatif, numéros distincts ; contre-vérification en base</td>
+</tr>
+</tbody>
+</table>
+<p>Support partagé : <code>tests/php/http_support.php</code> (client HTTP avec bocal de cookies, cycle de vie du serveur, compteur de vérifications). Les deux suites sont câblées dans <code>scripts/run-all-tests.php</code> (étapes « Parcours HTTP SQL » et « Concurrence HTTP », code 2 = NON JOUÉ comme l’intégration SQL). <code>scripts/generer_pv.php</code> produit le PV de recette (§8) à partir d’une campagne réelle.</p>
+<h2 id="7-registre-des-anomalies-issues-reelles-resolues-et-verrouillees">7. Registre des anomalies (issues réelles résolues et verrouillées)<a class="headerlink" href="#7-registre-des-anomalies-issues-reelles-resolues-et-verrouillees" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Constat</th>
+<th>Gravité</th>
+<th>Cause racine</th>
+<th>Correction</th>
+<th>Verrou de non-régression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-01</td>
+<td>un <code>UPDATE</code> du prix d'une ligne était « réparé » au lieu d'être rejeté</td>
+<td>majeure</td>
+<td>ordre de création des triggers</td>
+<td>ordre corrigé dans <code>sql/03_minishop_triggers.sql</code></td>
+<td><code>T-11</code></td>
+</tr>
+<tr>
+<td>A-02</td>
+<td>doublons dans <code>order_status_history</code></td>
+<td>mineure</td>
+<td>écriture en procédure <strong>et</strong> en trigger</td>
+<td>écriture confiée au seul trigger <code>trg_history_statut</code></td>
+<td><code>T-22</code></td>
+</tr>
+<tr>
+<td>A-03</td>
+<td>stock restitué deux fois ou lignes perdues à l'annulation</td>
+<td><strong>bloquante</strong></td>
+<td>double décrémentation/purge des lignes</td>
+<td>parcours dédié <code>sp_cancel_order</code> / <code>cancelOrder</code>, conservation des lignes + <code>montant_avant_annulation</code>, garde <code>ANNULATION_VIA_PARCOURS_DEDIE</code></td>
+<td><code>T-21</code>, <code>F-21</code>, <code>F-48</code>, <code>JsonStoreTest</code></td>
+</tr>
+<tr>
+<td>A-04</td>
+<td><code>SELECT … INTO NEW.prix_unitaire</code> refusé en trigger</td>
+<td>bloquante</td>
+<td>syntaxe non permise par MySQL/MariaDB</td>
+<td>variable locale puis <code>SET NEW.prix_unitaire = v</code></td>
+<td><code>scripts/load_db.php</code></td>
+</tr>
+<tr>
+<td>A-05</td>
+<td>erreur MySQL 1442 lors d'une purge de fixture</td>
+<td>bloquante</td>
+<td>sous-requête lisant <code>produit</code> sous trigger</td>
+<td>table temporaire dans <code>tests/sql/fixture.sql</code></td>
+<td>harnais SQL</td>
+</tr>
+<tr>
+<td>A-06</td>
+<td><code>LIMIT :lim</code> rejeté en requête préparée de procédure</td>
+<td>bloquante</td>
+<td>marqueurs nommés non supportés en <code>PREPARE</code></td>
+<td>marqueurs positionnels <code>?</code></td>
+<td><code>T-25</code></td>
+</tr>
+<tr>
+<td>A-07</td>
+<td><code>v_catalogue</code> cassée par un test redéfinissant <code>v_etat_stock</code> + conflit de collation MariaDB 11.4+ (<code>ERROR 1267</code>)</td>
+<td>bloquante</td>
+<td>vue de prod écrasée en test et collation de session implicite</td>
+<td><code>id_produit</code> exposé dans <code>v_etat_stock</code> ; <code>SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci</code> partout</td>
+<td><code>T-26</code>, <code>T-27</code>, <code>unit_tests</code></td>
+</tr>
+<tr>
+<td>A-08</td>
+<td>agrégation par statut de <code>sp_revenue_report</code> en <code>ALL</code></td>
+<td>mineure</td>
+<td><code>GROUP BY</code> + <code>AVG(montant_total)</code></td>
+<td>documenté et accepté à la volumétrie cible (1 000 commandes/an)</td>
+<td><code>P-06</code></td>
+</tr>
+<tr>
+<td>A-09</td>
+<td><code>CURRENT_TIMESTAMP</code> dépendait du fuseau du serveur SQL au lieu d'UTC</td>
+<td>majeure</td>
+<td>session PDO non forcée à <code>+00:00</code></td>
+<td><code>SET time_zone = '+00:00'</code> imposé et vérifié sur <code>DbConnexion</code> / <code>SqlStore</code></td>
+<td><code>ConservationEtFuseauTest</code>, <code>sql_integration</code></td>
+</tr>
+<tr>
+<td>A-10</td>
+<td>annulation admin d'une commande <code>EXPEDIEE</code> recréditait ou ignorait le stock sans parcours dédié</td>
+<td>majeure</td>
+<td>passage direct par changement de statut simple</td>
+<td>confirmation en 2 étapes, <code>cancelOrder</code> avec retour stock avant expédition et <strong>sans</strong> retour automatique sur <code>EXPEDIEE</code></td>
+<td><code>F-48</code>, <code>TC14-06</code>, <code>TC14-11</code>, <code>TC14-12</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-etat-de-preuve-et-proces-verbal-de-recette">8. État de preuve et procès-verbal de recette<a class="headerlink" href="#8-etat-de-preuve-et-proces-verbal-de-recette" title="Permanent link"></a></h2>
+<p><strong>Coupure historique du 23/10/2026 et campagnes courantes du 17/11/2026 :</strong> les validations automatisées complètes sur VM Debian 13 (<code>f9b614f</code> / <code>cb0f814</code>) sont consignées ci-dessous ; elles restent distinctes de la photographie à la coupure documentaire du 23/10 (run restreint <code>--sans-sql --sans-e2e</code> ; <code>tests/sql/rapport_tests_sql.md</code> daté du 27/10 et validation du 23/09 dans <code>docs/04</code> non retenus comme preuves à la coupure du 23/10).</p>
+<table>
+<thead>
+<tr>
+<th>Domaine</th>
+<th>Artefact / résultat daté</th>
+<th>État vérifié (17/11/2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Règles métier PHP sur JSON</td>
+<td><code>tests/php/run_tests.php</code></td>
+<td><strong>29/29 conformes</strong> sur le pilote JSON (et via PHP-WASM 8.2)</td>
+</tr>
+<tr>
+<td>Suites PHP &amp; qualité statique</td>
+<td><code>generer_pv.php</code> (<code>f9b614f</code>)</td>
+<td><strong>57/57 PHPUnit</strong>, linter strict (<strong>171</strong> fichiers, <code>0</code> violation), E2E JSON isolé (<strong>338/338</strong>), <code>preferences_test</code> (<strong>48</strong> vues FR/EN)</td>
+</tr>
+<tr>
+<td>Base de données (<code>T-01</code>…<code>T-29</code>)</td>
+<td><code>tests/php/sql_integration.php</code> (<code>f9b614f</code>)</td>
+<td><strong>29/29 conformes</strong> sous MariaDB 11.8.6 sur base temporaire isolée (<code>docs/pv-recette.md</code>)</td>
+</tr>
+<tr>
+<td>Application PHP/MySQL/PDO</td>
+<td><code>http_sql_e2e.php</code> &amp; <code>concurrence_http.php</code> (<code>f9b614f</code>)</td>
+<td><strong>105/105</strong> parcours HTTP SQL + <strong>8/8</strong> concurrence HTTP 20/12 (<code>60/60</code> étapes, <code>docs/pv-recette.md</code>) ; distinct de LineServ</td>
+</tr>
+<tr>
+<td>Performances <code>ENF-01</code></td>
+<td><code>scripts/run_perf_vm.sh</code> (<code>cb0f814</code>)</td>
+<td>SQL (100 it.) <strong>p95 ≤ 20,6 ms</strong>, écriture métier <strong>44 ms</strong>, HTTP (200 it. × 6 parcours) <strong>p95 global = 6 ms</strong>, <strong>0 erreur</strong> (<code>tests/perf/dernieres_mesures.txt</code>)</td>
+</tr>
+<tr>
+<td>Sécurité statique</td>
+<td><code>bash tests/security/controles.sh</code></td>
+<td><strong>11/11 conformes</strong> (dont <code>S-11</code>/<code>SEC-14</code>), rejoués le 23/10 et dans <code>generer_pv.php</code> le 17/11</td>
+</tr>
+<tr>
+<td>Sécurité offensive</td>
+<td>Scénarios documentés <code>S-01</code>…<code>S-10</code></td>
+<td>scénarios offensifs manuels / LineServ non exécutés</td>
+</tr>
+<tr>
+<td>Recette fonctionnelle humaine</td>
+<td>Fiches UC et registre CSV</td>
+<td><strong>200 entrées <code>NON JOUÉ</code></strong> ; aucune recette navigateur humaine ou LineServ revendiquée</td>
+</tr>
+</tbody>
+</table>
+<h3 id="addendum-campagne-complete-sur-vm-debian-13-native-17112026-f9b614f">Addendum — campagne complète sur VM Debian 13 native, 17/11/2026 (<code>f9b614f</code>)<a class="headerlink" href="#addendum-campagne-complete-sur-vm-debian-13-native-17112026-f9b614f" title="Permanent link"></a></h3>
+<p>Exécutée sur la VM Debian 13 (<code>Linux 6.12.117+deb13-amd64</code>, <strong>PHP 8.4.27 cli</strong>, <strong>MariaDB 11.8.6</strong>) au commit <strong><code>f9b614fc241fb5fbbbc94bc18eb094a95aea33d6</code></strong> de la branche <code>arena/b5a4074b-sae-302</code>, la campagne complète <code>php scripts/generer_pv.php</code> a terminé avec le code de sortie <strong>0</strong>, <strong>0 anomalie</strong> et <strong>0 warning PHP</strong> (<code>logs/pv-2026-11-17-114957.log</code>, procès-verbal consigné dans <code>docs/pv-recette.md</code>) :</p>
+<ul>
+<li><strong>Campagne globale (<code>run-all-tests.php</code>) :</strong> <strong>60 / 60 étapes vertes</strong> (<code>SQL : joué ✅ — HTTP SQL : joué ✅ — Concurrence : joué ✅ — E2E : joué ✅</code>).</li>
+<li><strong>Intégration SQL (<code>tests/php/sql_integration.php</code> / <code>tests/sql/run_tests.sh</code>) :</strong> <strong>29 / 29 scénarios SQL</strong> (<code>T-01</code>…<code>T-29</code>), <strong>17 vérifications dépôt SQL</strong>, <strong>2 550 scénarios</strong> catalogue SQL et contrôles UTC/rétention sur base isolée <code>minishop_test</code>.</li>
+<li><strong>Parcours HTTP SQL de bout en bout (<code>tests/php/http_sql_e2e.php</code>) :</strong> <strong>105 / 105 vérifications vertes</strong> sur serveur <code>php -S</code> réel et base dédiée <code>minishop_test_http</code> (visiteur, inscription, connexion <code>sp_get_credentials</code> + régénération de session, panier plafonné au stock, commande <code>CMD</code>, annulation, IDOR 404 et back-office).</li>
+<li><strong>Concurrence HTTP 20/12 (<code>tests/php/concurrence_http.php</code>) :</strong> <strong>8 / 8 vérifications vertes</strong> sur <code>minishop_test_concurrence</code> (20 acteurs parallèles pour 12 unités : 12 commandes créées, 8 refus pour stock insuffisant, stock final 0, 12 numéros distincts, 0 erreur technique).</li>
+<li><strong>Suites complémentaires rejouées :</strong> <code>e2e_isolation.mjs</code> (<strong>338 / 338</strong>), <code>preferences_test.mjs</code> (<strong>48 vues FR↔EN</strong>, <strong>45 erreurs métier</strong>), <code>unit_tests.php</code> (<strong>299 / 299</strong>), <code>features_test.php</code> (<strong>135 / 135</strong>), <code>catalogue_stock_test.php</code> (<strong>7 656 scénarios</strong>), <code>nouveautes_test.php</code> (<strong>18 vérifications</strong>), PHPUnit local (<strong>57 / 57</strong>), linter strict (<strong>171 fichiers, 0 violation</strong>), sécurité statique (<code>tests/security/controles.sh</code>, <strong>11 / 11</strong>) et autotests Python natifs.</li>
+<li>
+<p><strong>Campagne de performances SQL + HTTP (<code>D5-L14-06</code>, commit <code>cb0f814</code>, 17/11/2026) :</strong> <code>bash scripts/run_perf_vm.sh</code> exécuté sur la VM Debian 13 contre la base dédiée <code>minishop_perf</code> (<strong>236 produits</strong>, <strong>1 004 commandes</strong>, <strong>1 916 lignes</strong>, <strong>1 998 traces</strong>), sans modifier <code>.env</code> ni <code>minishop</code> (<code>tests/perf/dernieres_mesures.txt</code>). Côté SQL (100 itérations/requête), les 5 requêtes types passent avec <strong>p95 ≤ 20,6 ms</strong> (catalogue <code>20,6 ms</code>, recherche <code>LIKE</code> <code>20,6 ms</code>, mes commandes <code>20,2 ms</code>, indicateurs <code>GROUP BY</code> <code>20,5 ms</code>, <code>v_etat_stock</code> <code>20,6 ms</code>) et une commande complète (<code>sp_create_order</code> + <code>sp_add_order_line</code> + <code>sp_confirm_order</code>) s’exécute en <strong>44 ms</strong> ; le scan <code>ALL</code> sur <code>commandes par statut</code> (1 004 lignes) est documenté (<code>A-08</code>). Côté HTTP (<code>php -S 127.0.0.1:18080</code>, 200 requêtes × 6 parcours = 1 200 requêtes), <strong>100 % de HTTP 200</strong>, <strong>0 erreur</strong> et <strong>p95 global = 6 ms</strong> (<code>/</code> <code>3,7 ms</code>, <code>/catalogue</code> <code>6,5 ms</code>, <code>/catalogue?cat=1&amp;prix_max=500&amp;stock=1&amp;tri=prix_asc</code> <code>3,6 ms</code>, <code>/recherche?q=clavier</code> <code>6,2 ms</code>, <code>/produit/casque-sans-fil-aura</code> <code>1,4 ms</code>, <code>/panier</code> <code>1,5 ms</code>), conforme à <strong>ENF-01 (<code>p95 &lt; 500 ms</code>)</strong>.</p>
+</li>
+<li>
+<p><strong>Recette manuelle partielle sur VM Debian 13 (<code>fd1a8cc</code>–<code>fc64ef5</code>, pilote <code>sql</code>, 17–18/11/2026, Johan Polsinelli) :</strong> <strong>58 scénarios</strong> passés à <code>OK</code> dans <code>docs/13-suivi-recette-uc.csv</code> (parcours visiteur, catégories/recherches insensibles aux accents, catalogue/filtres/recherche XSS-SQL, inscription avec conservation panier/connexion, panier/port, commandes/annulation multi-lignes 2 étapes/heure locale, sécurité IDOR/CSRF/fichiers privés, back-office produits/catégories/rôles <code>SUPER</code> vs <code>GESTIONNAIRE</code>, parcours sans JS, préférences FR/EN, fuseau <code>America/New_York</code> et relecture légale), <code>time ./run.sh --db</code> mesuré à <strong>3,928 s</strong> (<code>F-00</code>/<code>I-01</code>) et sauvegarde/restauration <code>mariadb-dump --routines --triggers</code> + <code>mariadb &lt;</code> vérifiée (<code>B-01</code>).</p>
+</li>
+</ul>
+<p><strong>Limites maintenues :</strong> <strong>142 entrées</strong> de recette manuelle (<code>docs/13-suivi-recette-uc.csv</code>) restent <code>NON JOUÉ</code> ; <code>docs/pv-recette.md</code> consigne la décision sur la campagne automatisée ainsi que les auteurs et visas nominatifs de <strong>Johan Polsinelli</strong> et <strong>Chahd Gouiaa</strong> (2026-11-17) ; aucun déploiement ni test manuel sur LineServ n’est revendiqué.</p>
+<hr />
+<h2 id="9-matrice-de-tracabilite-fonctionnalites-scenarios-et-annexes">9. Matrice de traçabilité fonctionnalités, scénarios et annexes<a class="headerlink" href="#9-matrice-de-tracabilite-fonctionnalites-scenarios-et-annexes" title="Permanent link"></a></h2>
+<p>Les références <code>F-*</code>, <code>T-*</code> et <code>S-*</code> sont des identifiants de scénarios. Les détails des cas fonctionnels sont dans §3 et les fiches UC ; les scénarios SQL sont au §2 et dans <code>docs/annexes/annexe-sql.md</code> ; les scénarios offensifs sont au §4. L’annexe des 14 cas est <code>docs/annexes/annexe-cas-usage.md</code> (annexe 17.1 du CDC), et le suivi de recette manuelle est <code>docs/13-suivi-recette-uc.csv</code>. Une ligne ci-dessous établit la traçabilité documentaire, pas le résultat d’un test.</p>
+<table>
+<thead>
+<tr>
+<th>Domaine / exigences</th>
+<th>Cas d’utilisation / éléments de modèle</th>
+<th>Références de scénarios</th>
+<th>Détail et annexe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visiteur <code>EF-VIS-01…09</code></td>
+<td>UC-01…05 ; catalogue, recherche, fiche, compte et accès visiteur</td>
+<td><code>F-01…F-09</code>, <code>S-01</code>, références associées dans §4.1 du CDC</td>
+<td><code>docs/01</code> §4.1/§4.3 ; <code>docs/annexes/annexe-cas-usage.md</code> ; <code>docs/13-fiches-recette-uc.md</code></td>
+</tr>
+<tr>
+<td>Client <code>EF-CLI-01…10</code></td>
+<td>UC-05…09 ; profil, panier, commande, historique et annulation</td>
+<td><code>F-10…F-21</code>, <code>T-*</code> correspondants</td>
+<td><code>docs/01</code> §4.1/§4.4 ; fiche UC dans l’annexe 17.1 et <code>docs/13-*</code></td>
+</tr>
+<tr>
+<td>Administration <code>EF-ADM-01…10</code></td>
+<td>UC-10…14 ; produits, catégories, stock, commandes et statuts</td>
+<td><code>F-22…F-32</code>, <code>T-*</code> correspondants</td>
+<td><code>docs/01</code> §4.1/§4.5 ; fiche UC dans l’annexe 17.1 et <code>docs/13-*</code></td>
+</tr>
+<tr>
+<td>Exigences transverses <code>EF-GEN-01…06</code></td>
+<td>journalisation, informations, installation et comportement commun</td>
+<td><code>F-*</code>, <code>S-*</code>, <code>T-*</code> référencés au §4.1 du CDC</td>
+<td><code>docs/01</code> §4.1/§4.5 ; <code>docs/02</code> §3 et §7</td>
+</tr>
+<tr>
+<td>Règles <code>RB-01…20</code></td>
+<td>Contraintes métier et mécanismes prévus par le modèle</td>
+<td><code>T-01…T-29</code> ; certains liens fonctionnels <code>F-*</code></td>
+<td><code>docs/01</code> §6.1 ; <code>docs/annexes/annexe-sql.md</code> ; <code>docs/02</code> §2</td>
+</tr>
+<tr>
+<td>Sécurité <code>SEC-01…14</code></td>
+<td>Mesures, menaces, sessions, autorisations et données de paiement</td>
+<td>10 scénarios offensifs <code>S-01…S-10</code> ; 11 contrôles statiques du script, dont <code>S-11</code> → <code>SEC-14</code></td>
+<td><code>docs/01</code> §8 ; <code>docs/annexes/annexe-php-patterns.md</code> ; <code>docs/02</code> §4 et §8</td>
+</tr>
+<tr>
+<td>Évolutions <code>EV-01…05</code></td>
+<td>Informations légales, préférences, UTC, conservation et minimisation</td>
+<td><code>F-49…F-56</code> et références complémentaires listées au §3</td>
+<td><code>docs/01</code> §4.1 ; <code>docs/02</code> §3 ; fiches de recette dans <code>docs/13-*</code></td>
+</tr>
+<tr>
+<td>Exigences non fonctionnelles <code>ENF-01…22</code></td>
+<td>Performance, sécurité, accessibilité, exploitation et conservation</td>
+<td><code>P-*</code>, <code>C-*</code>, <code>B-*</code>, <code>F-*</code> selon le besoin</td>
+<td><code>docs/annexes/annexe-enf.md</code> (annexe 17.3), <code>docs/02</code> §5–§8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Limite d’intégration :</strong> les parcours principaux et la concurrence HTTP sous SQL/MySQL/PDO ont désormais été exécutés de bout en bout sur la VM Debian 13 (addendum du 17/11/2026, <code>f9b614f</code>, <code>http_sql_e2e.php</code> 105/105 et <code>concurrence_http.php</code> 8/8 sur bases temporaires dédiées). Les tests sur bases isolées restent toutefois distincts d’une recette humaine sur la cible LineServ (les 200 entrées de <code>docs/13-suivi-recette-uc.csv</code> demeurent <code>NON JOUÉ</code>).</p>
+<h2 id="10-conclusion">10. Conclusion<a class="headerlink" href="#10-conclusion" title="Permanent link"></a></h2>
+<ul>
+<li>Le dépôt contient des spécifications, scénarios et scripts de test avec des références croisées vers les UC et les annexes ; un identifiant ou une matrice ne vaut pas preuve d’exécution.</li>
+<li>Le document de conception relate une validation SQL historique du 23/09/2026 ; le rapport versionné porte une date du 27/10/2026, future à la coupure du 23/10, et n’est pas repris comme résultat acquis à cette coupure.</li>
+<li>Les 11 contrôles statiques de sécurité ont été rejoués localement le 23/10/2026 (puis dans la campagne VM du 17/11/2026) ; <code>S-11</code> est un contrôle statique ciblé relié à <code>SEC-14</code>, distinct des dix scénarios offensifs.</li>
+<li>La recette manuelle partielle sur VM Debian 13 (<code>fd1a8cc</code>–<code>fc64ef5</code>, pilote <code>sql</code>, 17–18/11/2026) porte <strong>58 scénarios</strong> à <code>OK</code> dans <code>docs/13-suivi-recette-uc.csv</code> (142 restants <code>NON JOUÉ</code>), mesure <code>time ./run.sh --db</code> à <strong>3,928 s</strong> (<code>F-00</code>/<code>I-01</code>) et valide la sauvegarde/restauration <code>mariadb-dump --routines --triggers</code> (<code>B-01</code>). Aucun test manuel sur LineServ ni aucune validation pédagogique n’est revendiqué.</li>
+<li>La campagne complète sur VM Debian 13 native du 17/11/2026 (<code>f9b614f</code>, PHP 8.4.27, MariaDB 11.8.6) valide désormais les 60 étapes automatisées (<code>docs/pv-recette.md</code>), y compris l’intégration SQL (<code>29/29</code>), le parcours HTTP SQL de bout en bout (<code>105/105</code>) et la concurrence HTTP 20/12 (<code>8/8</code>), avec décision favorable et visas nominatifs de Johan Polsinelli et Chahd Gouiaa sur cette campagne automatisée (les 200 scénarios manuels CSV restent <code>NON JOUÉ</code>).</li>
+</ul>
+<footer class="doc">
+  <p>Université Côte d’Azur · BUT2 Informatique · SAÉ 302 — MiniShop · Source : <code>docs/02-document-tests-validation.md</code> · 0 figure(s) intégrée(s).</p>
+</footer>
+</main>
+</body>
+</html>

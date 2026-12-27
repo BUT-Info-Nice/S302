@@ -1,0 +1,151 @@
+@startuml mcd_minishop
+title MCD — MiniShop (9 entités et cardinalités justifiées, §12.1)
+
+hide circle
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "DejaVu Sans"
+skinparam linetype ortho
+skinparam ArrowColor #0F294A
+skinparam ClassBackgroundColor #FFFFFF
+skinparam EntityBackgroundColor #FFFFFF
+skinparam ClassBorderColor #0F294A
+skinparam EntityBorderColor #0F294A
+skinparam ClassHeaderBackgroundColor #F1F5F9
+skinparam EntityHeaderBackgroundColor #F1F5F9
+skinparam NoteBackgroundColor #F8FAFC
+skinparam NoteBorderColor #1E3A5F
+
+entity "CATEGORIE" as CAT {
+  * id_categorie <<PK>>
+  --
+  nom
+  slug
+  description
+}
+
+entity "PRODUIT" as PRO {
+  * id_produit <<PK>>
+  --
+  reference
+  nom
+  slug
+  description
+  prix_ht
+  tva
+  prix_ttc
+  stock
+  stock_initial
+  seuil_alerte
+  visible
+  image_url
+  date_creation
+  date_modification
+}
+
+entity "STOCK_MOVEMENT_HISTORY" as SMH {
+  * id_mouvement <<PK>>
+  --
+  id_produit
+  reference_produit
+  nom_produit
+  mode_mouvement
+  quantite
+  stock_avant
+  stock_apres
+  motif
+  changed_by
+  changed_by_role
+  changed_at
+}
+
+entity "PARAMETRE" as PAR {
+  * cle <<PK>>
+  --
+  valeur
+  unite
+  comment
+  date_modification
+}
+
+entity "CLIENT" as CLI {
+  * id_client <<PK>>
+  --
+  nom
+  prenom
+  email
+  mot_de_passe_hash
+  telephone
+  adresse_livraison
+  code_postal
+  ville
+  actif
+  date_creation
+  derniere_connexion
+}
+
+entity "COMMANDE" as COM {
+  * id_commande <<PK>>
+  --
+  numero
+  adresse_livraison
+  statut
+  montant_total
+  frais_port
+  montant_avant_annulation
+  commentaire
+  date_commande
+  date_modification
+}
+
+entity "LIGNE_COMMANDE" as LIG {
+  * id_ligne <<PK>>
+  --
+  quantite
+  prix_unitaire
+  total_ligne
+}
+
+entity "ORDER_STATUS_HISTORY" as HIS {
+  * id <<PK>>
+  --
+  old_status
+  new_status
+  changed_by
+  changed_by_role
+  commentaire
+  changed_at
+}
+
+entity "ADMINISTRATEUR" as ADM {
+  * id_admin <<PK>>
+  --
+  nom
+  prenom
+  email
+  mot_de_passe_hash
+  role
+  actif
+  date_creation
+  derniere_connexion
+}
+
+CAT ||--o{ PRO : "CLASSER (1,1 — 0,N · RB-07/08)"
+CLI ||--o{ COM : "PASSER (1,1 — 0,N · RB-10)"
+COM ||--|{ LIG : "COMPORTER (1,1 — 1,N · RB-04)"
+PRO ||--o{ LIG : "ETRE VENDU DANS (1,1 — 0,N · RB-06)"
+COM ||--o{ HIS : "ETRE TRACEE DANS (1,1 — 0,N · RB-11)"
+PRO ..o{ SMH : "AUDITER (snapshot sans FK)"
+
+note right of ADM
+  Aucune FK vers COMMANDE ou PRODUIT :
+  l'audit trace changed_by + changed_by_role
+  dans les tables d'historique (§12.1.3).
+end note
+
+note right of PAR
+  Table de configuration (tva_defaut, frais_port,
+  franchise_port), lue par les procédures stockées :
+  aucune association métier (§12.1).
+end note
+@enduml

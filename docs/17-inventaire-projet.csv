@@ -1,0 +1,741 @@
+chemin,categorie,controle_structurel
+.env.example,Configuration et fichiers racine,Présence et non-vide uniquement
+.github/workflows/ci.yml,Outils et intégration continue,Présence et non-vide uniquement
+.github/workflows/postmortem-template.yml,CI / Outillage,Présence et non-vide uniquement
+.gitignore,Configuration et fichiers racine,Présence et non-vide uniquement
+.gitlab/merge_request_templates/Bugfix.md,Outils et intégration continue,Présence et non-vide uniquement
+.gitlab/merge_request_templates/Docs.md,Outils et intégration continue,Présence et non-vide uniquement
+.gitlab/merge_request_templates/Lot.md,Outils et intégration continue,Présence et non-vide uniquement
+.gitlab/merge_request_templates/Release.md,Outils et intégration continue,Présence et non-vide uniquement
+.php-cs-fixer.php,Configuration et fichiers racine,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+.tools/README.md,Outils et intégration continue,Présence et non-vide uniquement
+.tools/build_doc04.py,Outils et intégration continue,"Présence, non-vide, syntaxe Python"
+.tools/build_doc04_html.py,Outils et intégration continue,"Présence, non-vide, syntaxe Python"
+.tools/build_todolist.py,Outils et intégration continue,"Présence, non-vide, syntaxe Python"
+.tools/build_wbs.py,Outils et intégration continue,"Présence, non-vide, syntaxe Python"
+ARCHITECTURE.md,Documentation,Présence et non-vide uniquement
+CHANGELOG.md,Documentation,Présence et non-vide uniquement
+NOTE-VM-DEBIAN.md,Documentation,Présence et non-vide uniquement
+README.md,Configuration et fichiers racine,Présence et non-vide uniquement
+STACK.md,Documentation,Présence et non-vide uniquement
+app/Config/Database.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Config/DbConnexion.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Config/Env.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Config/env.example.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/Admin/CategorieAdminController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/Admin/CommandeAdminController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/Admin/DashboardController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/Admin/EquipeAdminController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/Admin/ParametreAdminController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/Admin/ProduitAdminController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/Admin/StockAdminController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/ApiController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/AuthController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/CatalogueController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/CommandeController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/CompteController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/Controller.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/HomeController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Controller/PanierController.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/BusinessError.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/ConstraintError.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/Errors.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/Filter.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/Journal.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/JsonStore.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/JsonTable.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/QueryError.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/RowLockingStore.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/Schema.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/SchemaError.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/Seed.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/SqlStore.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/StockMovementAuditor.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/StorageDriver.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/StoreInterface.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/StoredFunctionExecutor.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/StoredProcedureExecutor.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/StoredProcedureResultExecutor.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/Text.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/Triggers.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/Data/Views.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Model/PanierSession.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Repository/CategorieRepository.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Repository/ClientAccountGateway.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Repository/ClientAccountGatewayFactory.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Repository/ClientRepository.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Repository/CommandeRepository.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Repository/ParametreRepository.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Repository/ProduitRepository.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Repository/SqlClientAccountGateway.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Repository/StoreClientAccountGateway.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Router.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Security/AccesRefuse.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Security/Auth.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Security/Csrf.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Security/xss.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Service/NettoyageJournaux.php,Application,Présence et non-vide uniquement
+app/Service/NettoyageSauvegardes.php,Application,Présence et non-vide uniquement
+app/Service/RetentionComptes.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Tools/DbInstaller.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Tools/DbProvision.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Tools/EnvFile.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Tools/Heure.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Tools/Revision.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Tools/SqlLoader.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/Tools/VolumetryGenerator.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/Image/AlternativeDecorative.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/Image/AlternativeImage.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/Image/AlternativeInformative.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/categories.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/commande_detail.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/commandes.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/confirmer_annulation.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/confirmer_suppression_categorie.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/confirmer_suppression_produit.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/dashboard.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/equipe.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/parametres.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/produit_form.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/produits.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/admin/stocks.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/auth/admin_connexion.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/auth/connexion.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/auth/inscription.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/catalogue/index.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/catalogue/produit.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/commande/confirmer_annulation.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/commande/detail.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/commande/mes.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/commande/valider.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/compte/index.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/errors/403.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/errors/404.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/errors/500.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/aide.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/apropos.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/categories.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/cgu.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/cgv.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/confidentialite.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/contact.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/cookies.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/garanties.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/garanties_encadre.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/index.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/livraison.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/mentions_legales.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/home/preferences.php,Application PHP,Présence et non-vide ; contrôles dédiés selon le composant
+app/View/home/retractation.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/layout.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/View/panier/index.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+app/bootstrap.php,Application PHP,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+artefacts/01-cahier-des-charges-MiniShop.html,Artefacts documentaires,Présence et non-vide uniquement
+artefacts/02-document-tests-validation.html,Artefacts documentaires,Présence et non-vide uniquement
+artefacts/03-support-soutenance.html,Artefacts documentaires,Présence et non-vide uniquement
+artefacts/04-conception-bd-et-sql.html,Artefacts documentaires,Présence et non-vide uniquement
+artefacts/05-wbs-projet.html,Artefacts documentaires,Présence et non-vide uniquement
+artefacts/06-todolist.html,Artefacts documentaires,Présence et non-vide uniquement
+artefacts/README.html,Artefacts documentaires,Présence et non-vide uniquement
+catalog-info.yaml,Documentation,Présence et non-vide uniquement
+composer.json,Configuration et fichiers racine,"Présence, non-vide, structure JSON"
+data/minishop/administrateur.json,Données de démonstration,"Présence, non-vide, structure JSON"
+data/minishop/categorie.json,Données de démonstration,"Présence, non-vide, structure JSON"
+data/minishop/client.json,Données de démonstration,"Présence, non-vide, structure JSON"
+data/minishop/commande.json,Données de démonstration,"Présence, non-vide, structure JSON"
+data/minishop/ligne_commande.json,Données de démonstration,"Présence, non-vide, structure JSON"
+data/minishop/order_status_history.json,Données de démonstration,"Présence, non-vide, structure JSON"
+data/minishop/parametre.json,Données de démonstration,"Présence, non-vide, structure JSON"
+data/minishop/produit.json,Données de démonstration,"Présence, non-vide, structure JSON"
+docs/01-cahier-des-charges-MiniShop.md,Documentation,Présence et non-vide uniquement
+docs/02-document-tests-validation.md,Documentation,Présence et non-vide uniquement
+docs/03-support-soutenance.md,Documentation,Présence et non-vide uniquement
+docs/04-conception-bd-et-sql.md,Documentation,Présence et non-vide uniquement
+docs/05-wbs-projet.md,Documentation,Présence et non-vide uniquement
+docs/06-todolist.md,Documentation,Présence et non-vide uniquement
+docs/07-note-cybersecurite.md,Documentation,Présence et non-vide uniquement
+docs/08-fiche-suivi-commits.md,Documentation,Présence et non-vide uniquement
+docs/09-audit-ecarts.md,Documentation,Présence et non-vide uniquement
+docs/10-todo-corrections.md,Documentation,Présence et non-vide uniquement
+docs/11-strategie-tests.md,Documentation,Présence et non-vide uniquement
+docs/12-diaporama-soutenance.md,Documentation,Présence et non-vide uniquement
+docs/12-information-juridique.md,Documentation,Présence et non-vide uniquement
+docs/13-fiches-recette-uc.md,Documentation,Présence et non-vide uniquement
+docs/13-suivi-recette-uc.csv,Documentation,Présence et non-vide uniquement
+docs/14-guide-lineserv.md,Documentation,Présence et non-vide uniquement
+docs/15-email-recette-lineserv.md,Documentation,Présence et non-vide uniquement
+docs/16-audit-code-mort.md,Documentation,Présence et non-vide uniquement
+docs/17-audit-global-projet.md,Documentation,Présence et non-vide uniquement
+docs/17-inventaire-projet.csv,Documentation,Présence et non-vide uniquement
+docs/18-politique-conservation.md,Documentation,Présence et non-vide uniquement
+docs/19-audit-cahier-des-charges-todolist.md,Documentation,Présence et non-vide uniquement
+docs/20-charte-gitlab-revues-croisees.md,Documentation,Présence et non-vide uniquement
+docs/21-synthese-retours-audit.md,Documentation,Présence et non-vide uniquement
+docs/22-audit-coherence-fichiers.md,Documentation,Présence et non-vide uniquement
+docs/23-audit-uml-diagrammes.md,Documentation,Présence et non-vide uniquement
+docs/24-preparation-soutenance-complete.md,Documentation,Présence et non-vide uniquement
+docs/25-bilan-de-projet-methode-et-modele.md,Documentation,Présence et non-vide uniquement
+docs/26-transition-exploitation-maintenance-build-to-run.md,Documentation,Présence et non-vide uniquement
+docs/27-rapport-universitaire-projet-minishop.md,Documentation,Présence et non-vide uniquement
+docs/28-documentation-qui-survit-minishop.md,Documentation,Présence et non-vide uniquement
+docs/DA.md,Documentation,Présence et non-vide uniquement
+docs/adr/0000-utiliser-les-adr.md,Documentation,Présence et non-vide uniquement
+docs/adr/0001-double-persistance-sqlstore-jsonstore.md,Documentation,Présence et non-vide uniquement
+docs/adr/0002-procedures-stockees-triggers-mariadb.md,Documentation,Présence et non-vide uniquement
+docs/adr/0003-authentification-session-rbac-hors-ligne.md,Documentation,Présence et non-vide uniquement
+docs/adr/0004-documentation-as-code-multi-formats.md,Documentation,Présence et non-vide uniquement
+docs/adr/0005-architecture-mvc-php-natif-sans-framework.md,Documentation,Présence et non-vide uniquement
+docs/adr/adr-index.md,Documentation,Présence et non-vide uniquement
+docs/adr/template.md,Documentation,Présence et non-vide uniquement
+docs/annexes/annexe-cas-usage.md,Documentation,Présence et non-vide uniquement
+docs/annexes/annexe-enf.md,Documentation,Présence et non-vide uniquement
+docs/annexes/annexe-gitlab.md,Documentation,Présence et non-vide uniquement
+docs/annexes/annexe-php-patterns.md,Documentation,Présence et non-vide uniquement
+docs/annexes/annexe-sql.md,Documentation,Présence et non-vide uniquement
+docs/diagrams/activite_passer_commande.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/architecture_mvc.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/cas_utilisation_commandes.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/cas_utilisation_detail.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/cas_utilisation_global.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/diagramme_classes.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/etats_commande.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/mcd_minishop.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/mld_minishop.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/render.sh,Documentation,"Présence, non-vide, syntaxe Bash si disponible"
+docs/diagrams/seq_ajout_panier.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/seq_authentification.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/seq_consulter_catalogue.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/seq_passer_commande.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/seq_recherche_produit.png,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/activite_passer_commande.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/architecture_mvc.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/c4_code.puml,Diagrammes,Présence et non-vide uniquement
+docs/diagrams/src/c4_composants.puml,Diagrammes,Présence et non-vide uniquement
+docs/diagrams/src/c4_conteneurs.puml,Diagrammes et schémas,Présence et non-vide uniquement
+docs/diagrams/src/c4_contexte.puml,Diagrammes et schémas,Présence et non-vide uniquement
+docs/diagrams/src/cas_utilisation_commandes.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/cas_utilisation_detail.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/cas_utilisation_global.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/diagramme_classes.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/etats_commande.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/mcd_minishop.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/mld_minishop.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/seq_ajout_panier.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/seq_authentification.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/seq_consulter_catalogue.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/seq_passer_commande.puml,Documentation,Présence et non-vide uniquement
+docs/diagrams/src/seq_recherche_produit.puml,Documentation,Présence et non-vide uniquement
+docs/exploitation/exploitation-index.md,Documentation,Présence et non-vide uniquement
+docs/exploitation/fiche-service-minishop.md,Documentation,Présence et non-vide uniquement
+docs/exploitation/guide-postmortem-blameless.md,Documentation,Présence et non-vide uniquement
+docs/exploitation/postmortem-modele.md,Documentation,Présence et non-vide uniquement
+docs/exploitation/runbook-incidents.md,Documentation,Présence et non-vide uniquement
+docs/exploitation/runbook-sauvegarde-restauration.md,Documentation,Présence et non-vide uniquement
+docs/img/logos/backoffice.png,Documentation,Présence et non-vide uniquement
+docs/img/logos/cli_ops.png,Documentation,Présence et non-vide uniquement
+docs/img/logos/database.png,Documentation,Présence et non-vide uniquement
+docs/img/logos/espace_client.png,Documentation,Présence et non-vide uniquement
+docs/img/logos/folder.png,Documentation,Présence et non-vide uniquement
+docs/img/logos/frontoffice.png,Documentation,Présence et non-vide uniquement
+docs/img/logos/mariadb.png,Documentation,Présence et non-vide uniquement
+docs/img/logos/mysql.png,Documentation,Présence et non-vide uniquement
+docs/img/logos/php.png,Documentation,Présence et non-vide uniquement
+docs/licences/tz-lookup-CC0.txt,Documentation,Présence et non-vide ; contrôles dédiés selon le composant
+docs/pv-recette.md,Documentation,Présence et non-vide uniquement
+docs/sql-a-ecrire/requetes-sql-a-ecrire.md,Documentation,Présence et non-vide uniquement
+docs/sql-a-ecrire/requetes-sql-a-ecrire.pdf,Documentation,Présence et non-vide uniquement
+livrables/README.md,Livrables,Présence et non-vide uniquement
+livrables/docx/0000-utiliser-les-adr.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/0001-double-persistance-sqlstore-jsonstore.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/0002-procedures-stockees-triggers-mariadb.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/0003-authentification-session-rbac-hors-ligne.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/0004-documentation-as-code-multi-formats.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/0005-architecture-mvc-php-natif-sans-framework.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/01-cahier-des-charges-MiniShop.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/02-document-tests-validation.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/03-support-soutenance.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/04-conception-bd-et-sql.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/05-wbs-projet.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/06-todolist.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/07-note-cybersecurite.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/08-fiche-suivi-commits.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/09-audit-ecarts.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/10-todo-corrections.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/11-strategie-tests.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/12-diaporama-soutenance.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/12-information-juridique.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/13-fiches-recette-uc.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/14-guide-lineserv.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/15-email-recette-lineserv.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/16-audit-code-mort.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/17-audit-global-projet.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/18-politique-conservation.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/19-audit-cahier-des-charges-todolist.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/20-charte-gitlab-revues-croisees.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/21-synthese-retours-audit.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/22-audit-coherence-fichiers.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/23-audit-uml-diagrammes.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/24-preparation-soutenance-complete.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/25-bilan-de-projet-methode-et-modele.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/26-transition-exploitation-maintenance-build-to-run.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/27-rapport-universitaire-projet-minishop.docx,Livrables,Présence et non-vide uniquement
+livrables/docx/28-documentation-qui-survit-minishop.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/CHANGELOG.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/DA.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/README.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/adr-index.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/annexe-cas-usage.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/annexe-enf.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/annexe-gitlab.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/annexe-php-patterns.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/annexe-sql.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/exploitation-index.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/fiche-service-minishop.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/guide-postmortem-blameless.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/postmortem-modele.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/pv-recette.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/requetes-sql-a-ecrire.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/docx/runbook-incidents.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/runbook-sauvegarde-restauration.docx,Livrables générés,Présence et non-vide uniquement
+livrables/html/0000-utiliser-les-adr.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/0001-double-persistance-sqlstore-jsonstore.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/0002-procedures-stockees-triggers-mariadb.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/0003-authentification-session-rbac-hors-ligne.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/0004-documentation-as-code-multi-formats.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/0005-architecture-mvc-php-natif-sans-framework.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/01-cahier-des-charges-MiniShop.html,Livrables,Présence et non-vide uniquement
+livrables/html/02-document-tests-validation.html,Livrables,Présence et non-vide uniquement
+livrables/html/03-support-soutenance.html,Livrables,Présence et non-vide uniquement
+livrables/html/04-conception-bd-et-sql.html,Livrables,Présence et non-vide uniquement
+livrables/html/05-wbs-projet.html,Livrables,Présence et non-vide uniquement
+livrables/html/06-todolist.html,Livrables,Présence et non-vide uniquement
+livrables/html/07-note-cybersecurite.html,Livrables,Présence et non-vide uniquement
+livrables/html/08-fiche-suivi-commits.html,Livrables,Présence et non-vide uniquement
+livrables/html/09-audit-ecarts.html,Livrables,Présence et non-vide uniquement
+livrables/html/10-todo-corrections.html,Livrables,Présence et non-vide uniquement
+livrables/html/11-strategie-tests.html,Livrables,Présence et non-vide uniquement
+livrables/html/12-diaporama-soutenance.html,Livrables,Présence et non-vide uniquement
+livrables/html/12-information-juridique.html,Livrables,Présence et non-vide uniquement
+livrables/html/13-fiches-recette-uc.html,Livrables,Présence et non-vide uniquement
+livrables/html/14-guide-lineserv.html,Livrables,Présence et non-vide uniquement
+livrables/html/15-email-recette-lineserv.html,Livrables,Présence et non-vide uniquement
+livrables/html/16-audit-code-mort.html,Livrables,Présence et non-vide uniquement
+livrables/html/17-audit-global-projet.html,Livrables,Présence et non-vide uniquement
+livrables/html/18-politique-conservation.html,Livrables,Présence et non-vide uniquement
+livrables/html/19-audit-cahier-des-charges-todolist.html,Livrables,Présence et non-vide uniquement
+livrables/html/20-charte-gitlab-revues-croisees.html,Livrables,Présence et non-vide uniquement
+livrables/html/21-synthese-retours-audit.html,Livrables,Présence et non-vide uniquement
+livrables/html/22-audit-coherence-fichiers.html,Livrables,Présence et non-vide uniquement
+livrables/html/23-audit-uml-diagrammes.html,Livrables,Présence et non-vide uniquement
+livrables/html/24-preparation-soutenance-complete.html,Livrables,Présence et non-vide uniquement
+livrables/html/25-bilan-de-projet-methode-et-modele.html,Livrables,Présence et non-vide uniquement
+livrables/html/26-transition-exploitation-maintenance-build-to-run.html,Livrables,Présence et non-vide uniquement
+livrables/html/27-rapport-universitaire-projet-minishop.html,Livrables,Présence et non-vide uniquement
+livrables/html/28-documentation-qui-survit-minishop.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/CHANGELOG.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/DA.html,Livrables,Présence et non-vide uniquement
+livrables/html/README.html,Livrables,Présence et non-vide uniquement
+livrables/html/adr-index.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/annexe-cas-usage.html,Livrables,Présence et non-vide uniquement
+livrables/html/annexe-enf.html,Livrables,Présence et non-vide uniquement
+livrables/html/annexe-gitlab.html,Livrables,Présence et non-vide uniquement
+livrables/html/annexe-php-patterns.html,Livrables,Présence et non-vide uniquement
+livrables/html/annexe-sql.html,Livrables,Présence et non-vide uniquement
+livrables/html/exploitation-index.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/fiche-service-minishop.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/guide-postmortem-blameless.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/postmortem-modele.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/pv-recette.html,Livrables,Présence et non-vide uniquement
+livrables/html/requetes-sql-a-ecrire.html,Livrables,Présence et non-vide uniquement
+livrables/html/runbook-incidents.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/runbook-sauvegarde-restauration.html,Livrables générés,Présence et non-vide uniquement
+livrables/minishop-soutenance.pptx,Livrables,"Présence, non-vide, intégrité archive ZIP"
+livrables/pdf/0000-utiliser-les-adr.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/0001-double-persistance-sqlstore-jsonstore.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/0002-procedures-stockees-triggers-mariadb.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/0003-authentification-session-rbac-hors-ligne.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/0004-documentation-as-code-multi-formats.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/0005-architecture-mvc-php-natif-sans-framework.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/01-cahier-des-charges-MiniShop.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/02-document-tests-validation.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/03-support-soutenance.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/04-conception-bd-et-sql.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/05-wbs-projet.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/06-todolist.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/07-note-cybersecurite.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/08-fiche-suivi-commits.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/09-audit-ecarts.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/10-todo-corrections.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/11-strategie-tests.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/12-diaporama-soutenance.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/12-information-juridique.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/13-fiches-recette-uc.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/14-guide-lineserv.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/15-email-recette-lineserv.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/16-audit-code-mort.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/17-audit-global-projet.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/18-politique-conservation.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/19-audit-cahier-des-charges-todolist.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/20-charte-gitlab-revues-croisees.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/21-synthese-retours-audit.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/22-audit-coherence-fichiers.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/23-audit-uml-diagrammes.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/24-preparation-soutenance-complete.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/25-bilan-de-projet-methode-et-modele.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/26-transition-exploitation-maintenance-build-to-run.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/27-rapport-universitaire-projet-minishop.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/28-documentation-qui-survit-minishop.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/CHANGELOG.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/DA.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/README.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/adr-index.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/annexe-cas-usage.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/annexe-enf.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/annexe-gitlab.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/annexe-php-patterns.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/annexe-sql.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/exploitation-index.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/fiche-service-minishop.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/guide-postmortem-blameless.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/postmortem-modele.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/pv-recette.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/requetes-sql-a-ecrire.pdf,Livrables,Présence et non-vide uniquement
+livrables/pdf/runbook-incidents.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/runbook-sauvegarde-restauration.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/reference/php/app__Config__Database.html,Livrables,reference_api_html
+livrables/reference/php/app__Config__DbConnexion.html,Livrables,reference_api_html
+livrables/reference/php/app__Config__Env.html,Livrables,reference_api_html
+livrables/reference/php/app__Config__env.example.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__Admin__CategorieAdminController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__Admin__CommandeAdminController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__Admin__DashboardController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__Admin__EquipeAdminController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__Admin__ParametreAdminController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__Admin__ProduitAdminController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__Admin__StockAdminController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__ApiController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__AuthController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__CatalogueController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__CommandeController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__CompteController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__Controller.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__HomeController.html,Livrables,reference_api_html
+livrables/reference/php/app__Controller__PanierController.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__BusinessError.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__ConstraintError.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__Errors.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__Filter.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__Journal.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__JsonStore.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__JsonTable.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__QueryError.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__RowLockingStore.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__Schema.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__SchemaError.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__Seed.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__SqlStore.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__StockMovementAuditor.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__StorageDriver.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__StoreInterface.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__StoredFunctionExecutor.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__StoredProcedureExecutor.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__StoredProcedureResultExecutor.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__Text.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__Triggers.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__Data__Views.html,Livrables,reference_api_html
+livrables/reference/php/app__Model__PanierSession.html,Livrables,reference_api_html
+livrables/reference/php/app__Repository__CategorieRepository.html,Livrables,reference_api_html
+livrables/reference/php/app__Repository__ClientAccountGateway.html,Livrables,reference_api_html
+livrables/reference/php/app__Repository__ClientAccountGatewayFactory.html,Livrables,reference_api_html
+livrables/reference/php/app__Repository__ClientRepository.html,Livrables,reference_api_html
+livrables/reference/php/app__Repository__CommandeRepository.html,Livrables,reference_api_html
+livrables/reference/php/app__Repository__ParametreRepository.html,Livrables,reference_api_html
+livrables/reference/php/app__Repository__ProduitRepository.html,Livrables,reference_api_html
+livrables/reference/php/app__Repository__SqlClientAccountGateway.html,Livrables,reference_api_html
+livrables/reference/php/app__Repository__StoreClientAccountGateway.html,Livrables,reference_api_html
+livrables/reference/php/app__Router.html,Livrables,reference_api_html
+livrables/reference/php/app__Security__AccesRefuse.html,Livrables,reference_api_html
+livrables/reference/php/app__Security__Auth.html,Livrables,reference_api_html
+livrables/reference/php/app__Security__Csrf.html,Livrables,reference_api_html
+livrables/reference/php/app__Security__xss.html,Livrables,reference_api_html
+livrables/reference/php/app__Service__NettoyageJournaux.html,Livrables,reference_api_html
+livrables/reference/php/app__Service__NettoyageSauvegardes.html,Livrables,reference_api_html
+livrables/reference/php/app__Service__RetentionComptes.html,Livrables,reference_api_html
+livrables/reference/php/app__Tools__DbInstaller.html,Livrables,reference_api_html
+livrables/reference/php/app__Tools__DbProvision.html,Livrables,reference_api_html
+livrables/reference/php/app__Tools__EnvFile.html,Livrables,reference_api_html
+livrables/reference/php/app__Tools__Heure.html,Livrables,reference_api_html
+livrables/reference/php/app__Tools__Revision.html,Livrables,reference_api_html
+livrables/reference/php/app__Tools__SqlLoader.html,Livrables,reference_api_html
+livrables/reference/php/app__Tools__VolumetryGenerator.html,Livrables,reference_api_html
+livrables/reference/php/app__View__Image__AlternativeDecorative.html,Livrables,reference_api_html
+livrables/reference/php/app__View__Image__AlternativeImage.html,Livrables,reference_api_html
+livrables/reference/php/app__View__Image__AlternativeInformative.html,Livrables,reference_api_html
+livrables/reference/php/app__bootstrap.html,Livrables,reference_api_html
+livrables/reference/php/index.html,Livrables,reference_api_html
+livrables/reference/php/public__index.html,Livrables,reference_api_html
+livrables/reference/python/index.html,Livrables,reference_api_html
+livrables/reference/python/md_to_docx.html,Livrables,reference_api_html
+livrables/reference/python/md_to_html.html,Livrables,reference_api_html
+livrables/reference/python/md_to_pdf.html,Livrables,reference_api_html
+livrables/reference/python/md_to_pptx.html,Livrables,reference_api_html
+livrables/reference/python/nouveau_postmortem.html,Livrables générés,Présence et non-vide uniquement
+livrables/reference/python/rejeu_gitlab.html,Livrables,reference_api_html
+livrables/reference/python/search.js,Livrables,reference_api_html
+livrables/reference/python/verifier_deprecations.html,Livrables,reference_api_html
+livrables/reference/python/verifier_doc_code.html,Livrables,reference_api_html
+package-lock.json,Configuration et fichiers racine,"Présence, non-vide, structure JSON"
+package.json,Configuration et fichiers racine,"Présence, non-vide, structure JSON"
+phpstan.neon,Configuration et fichiers racine,Présence et non-vide uniquement
+phpunit.xml,Configuration et fichiers racine,"Présence, non-vide, structure XML"
+public/.htaccess,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/css/app.css,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/css/print.css,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/fonts/OFL.txt,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/fonts/minishop-euro.woff2,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/gen_volumes.php,Ressources et point d’entrée publics,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+public/img/aura.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/band.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/boom.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/favicon.svg,Ressources et point d’entrée publics,"Présence, non-vide, structure XML SVG"
+public/img/fit2.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/illustration-achat.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/k87.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/logo-mark.svg,Ressources et point d’entrée publics,"Présence, non-vide, structure XML SVG"
+public/img/logo.svg,Ressources et point d’entrée publics,"Présence, non-vide, structure XML SVG"
+public/img/power20.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/procast.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/produits/aura.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/produits/band.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/produits/boom.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/produits/fit2.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/produits/k87.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/produits/power20.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/produits/procast.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/produits/qhd27.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/produits/sac25.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/produits/turbox.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/produits/usbc.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/produits/zen14.jpg,Ressources et point d’entrée publics,Présence et non-vide uniquement
+public/img/qhd27.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/sac25.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/turbox.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/usbc.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/zen14.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/index.php,Ressources et point d’entrée publics,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+public/js/i18n-en.js,Application web,Présence et non-vide ; contrôles dédiés selon le composant
+public/js/panier.js,Ressources et point d’entrée publics,"Présence, non-vide, syntaxe Node si disponible"
+public/js/preferences.js,Application web,Présence et non-vide ; contrôles dédiés selon le composant
+public/js/tz-lookup.js,Application web,Présence et non-vide ; contrôles dédiés selon le composant
+public/js/ui.js,Ressources et point d’entrée publics,"Présence, non-vide, syntaxe Node si disponible"
+public/mesurer.php,Ressources et point d’entrée publics,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+public/minishop.css,Ressources publiques,Présence et non-vide uniquement
+requirements-docs.txt,Configuration et fichiers racine,Présence et non-vide uniquement
+ruff.toml,Outillage,ruff_config
+run.sh,Configuration et fichiers racine,"Présence, non-vide, syntaxe Bash si disponible"
+scripts/aide.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/archive_restreinte.php,Outils et intégration continue,Présence et non-vide uniquement
+scripts/build-docs.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
+scripts/capture_perf.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
+scripts/ci_php_diagnostic.py,Scripts et outillage,"Présence, non-vide, compilation Python"
+scripts/code_mort.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/code_mort_lib.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/code_mort_reference.json,Scripts et outillage,"Présence, non-vide, structure JSON"
+scripts/coverage.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/data_snapshot.mjs,Scripts et outillage,"Présence, non-vide, syntaxe Node si disponible"
+scripts/db_init.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/dev-router.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/e2e.mjs,Scripts et outillage,"Présence, non-vide, syntaxe Node si disponible"
+scripts/gen_volumes.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/gen_volumes.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
+scripts/gen_volumes_cli.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/generer_pv.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/load_db.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/load_db.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
+scripts/maj-depuis-branche.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
+scripts/md_to_docx.py,Scripts et outillage,"Présence, non-vide, syntaxe Python"
+scripts/md_to_html.py,Scripts et outillage,"Présence, non-vide, syntaxe Python"
+scripts/md_to_pdf.py,Scripts et outillage,"Présence, non-vide, syntaxe Python"
+scripts/md_to_pptx.py,Scripts et outillage,"Présence, non-vide, syntaxe Python"
+scripts/nettoyage_donnees.php,Scripts et outillage,Présence et non-vide uniquement
+scripts/nouveau_postmortem.py,Scripts,Présence et non-vide uniquement
+scripts/preparer_sql_lineserv.py,Scripts et outillage,"Présence, non-vide, syntaxe Python"
+scripts/purger_comptes.php,Outils et intégration continue,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/rejeu_gitlab.py,Scripts et outillage,"Présence, non-vide, syntaxe Python"
+scripts/run-all-tests.mjs,Scripts et outillage,"Présence, non-vide, syntaxe Node si disponible"
+scripts/run-all-tests.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/run_perf_vm.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
+scripts/run_sql_tests.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
+scripts/screenshots.mjs,Scripts et outillage,"Présence, non-vide, syntaxe Node si disponible"
+scripts/seed.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/strict_types_lint.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/ui-e2e-alignement.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-annulation-historique.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-annulation.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-apropos.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-catalogue.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-categories-tableau.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-categories.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-codes.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-commandes-tableau.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-contact.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-divers.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-formulaires.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-heure.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-inscription.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-mentions.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-mes-commandes.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-panier-tableau.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-panier.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-pied-de-page.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-produit.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-retractation.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-stocks.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/ui-e2e-valider.mjs,Scripts et outils,"Présence, non-vide ; syntaxe JavaScript par contrôle séparé"
+scripts/verifier_deprecations.py,Scripts et outillage,"Présence, non-vide, syntaxe Python"
+scripts/verifier_doc_code.py,Scripts,python_compile
+scripts/verifier_fiches_uc.py,Scripts et outillage,"Présence, non-vide, syntaxe Python"
+scripts/wasm-e2e.mjs,Scripts et outillage,"Présence, non-vide, syntaxe Node si disponible"
+scripts/wasm-serve.mjs,Scripts et outillage,"Présence, non-vide, syntaxe Node si disponible"
+scripts/wasm_lib.mjs,Scripts et outillage,"Présence, non-vide, syntaxe Node si disponible"
+scripts/wasm_run.mjs,Scripts et outillage,"Présence, non-vide, syntaxe Node si disponible"
+scripts/wasm_verdict.mjs,Scripts et outillage,"Présence, non-vide, syntaxe Node si disponible"
+sql/01_minishop_schema.sql,SQL source,Présence et non-vide uniquement
+sql/02_minishop_procedures.sql,SQL source,Présence et non-vide uniquement
+sql/03_minishop_triggers.sql,SQL source,Présence et non-vide uniquement
+sql/04_minishop_demo.sql,SQL source,Présence et non-vide uniquement
+sql/migrations/001_montant_avant_annulation_mariadb.sql,SQL source,Présence et non-vide uniquement
+sql/migrations/002_historique_lisible.sql,SQL source,Présence et non-vide uniquement
+sql/migrations/003_statut_protege.sql,SQL source,Présence et non-vide uniquement
+sql/migrations/004_conservation_comptes_24_mois.sql,SQL source,Présence et non-vide uniquement
+tests/charge/reserver.sh,Tests et fixtures,"Présence, non-vide, syntaxe Bash si disponible"
+tests/js/deprecations_wasm.mjs,Tests et fixtures,"Présence, non-vide, syntaxe Node si disponible"
+tests/node/e2e_isolation.mjs,Tests et fixtures,"Présence, non-vide, syntaxe Node si disponible"
+tests/node/preferences_test.mjs,Tests et fixtures,Présence et non-vide ; contrôles dédiés selon le composant
+tests/node/responsive_navigateur.mjs,Tests,"Présence, non-vide, syntaxe Node si disponible"
+tests/perf/dernieres_mesures.txt,Tests et fixtures,"Présence, non-vide ; rapport de mesures SQL (100 it.) et HTTP (200 it.) sur minishop_perf"
+tests/perf/mesurer.sh,Tests et fixtures,"Présence, non-vide, syntaxe Bash si disponible"
+tests/perf/mesurer_sql.sh,Tests et fixtures,"Présence, non-vide, syntaxe Bash si disponible"
+tests/php/actions_destructrices_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/adresse_livraison_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/alignement_colonnes_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/annulation_concurrente_worker.php,Tests,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/annulation_historique_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/apropos_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/cartes_accessibilite_test.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/catalogue_filtres_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/catalogue_stock_cases.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/catalogue_stock_test.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/categorie_doublon_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/categories_tableau_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/cgv_retractation_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/code_mort_test.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/codes_techniques_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/commandes_tableau_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/concurrence_http.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/concurrence_worker.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/contact_coherence_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/contract_http.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/css_contract.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/date_ajout_test.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/deprecations_bootstrap.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/dev_router_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/divers_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/engine_smoke.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/features_test.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/fiche_produit_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/formulaires_admin_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/heure_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/http_sql_e2e.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/http_support.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/information_juridique_test.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/inscription_erreurs_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/mentions_legales_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/mes_commandes_tableau_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/migration_mariadb_test.php,Tests,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/nettoyage_fichiers_test.php,Tests et validation,Présence et non-vide uniquement
+tests/php/nouveautes_cases.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/nouveautes_test.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/pages_pied_de_page_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/panier_cta_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/panier_tableau_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/responsive_contract.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/retention_comptes_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/run_tests.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/sql_integration.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/stocks_defaut_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/unit_tests.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/php/valider_recap_test.php,Tests et validation,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/AlternativeImageTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/ClientAccountGatewayTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/ConservationEtFuseauTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/FilterTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/JournalEtTableTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/JsonStoreTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/PrixTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/SecurityContractTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/TextTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/TriggersTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/bootstrap.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/phpunit/run-local.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/python/test_aide_cli.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
+tests/python/test_annulation_concurrente.py,Tests,"Présence, non-vide, syntaxe Python"
+tests/python/test_archive_restreinte.py,Tests,Présence et non-vide uniquement
+tests/python/test_audit_structurel.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
+tests/python/test_auth_403_http.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
+tests/python/test_code_mort_integration.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
+tests/python/test_deprecations.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
+tests/python/test_doc_code.py,Tests,unittest
+tests/python/test_inventaire_app.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
+tests/python/test_nettoyage_cli.py,Tests et validation,Présence et non-vide uniquement
+tests/python/test_preparer_sql_lineserv.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
+tests/python/test_retention_cli.py,Tests et validation,Présence et non-vide uniquement
+tests/python/test_securite_gitignore.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
+tests/security/controles.sh,Tests et fixtures,"Présence, non-vide, syntaxe Bash si disponible"
+tests/sql/fixture.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/manifest.txt,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/rapport_tests_sql.md,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/run_tests.sh,Tests et fixtures,"Présence, non-vide, syntaxe Bash si disponible"
+tests/sql/t01_prix_zero.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t02_stock_negatif.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t03_trigger_stock.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t04_email_duplicate.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t05_hash_obligatoire.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t06_quantite_zero.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t07_check_quantite.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t08_stock_insuffisant.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t09_stock_insuffisant_sp.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t10_montant_saisi.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t11_prix_modifie.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t12_transition.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t13_transition2.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t14_categorie_occupee.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t15_produit_commande.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t16_commande_vide.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t17_client_inexistant.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t18_a_dere.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t19_adjust_negatif.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t20_suppression_logique.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t21_annulation.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t22_historique.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t23_snapshot.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t24_purge.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t25_recherche.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t26_alerte_stock.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t27_vues.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t28_port.sql,Tests et fixtures,Présence et non-vide uniquement
+tests/sql/t29_rollback_commande.sql,Tests et fixtures,Présence et non-vide uniquement
+uploads/01_minishop_schema.txt,Copies SQL et captures,Présence et non-vide uniquement
+uploads/02_minishop_procedures.txt,Copies SQL et captures,Présence et non-vide uniquement
+uploads/03_minishop_triggers.txt,Copies SQL et captures,Présence et non-vide uniquement
+uploads/04_minishop_demo.txt,Copies SQL et captures,Présence et non-vide uniquement
+uploads/test_global_clean.png,Copies SQL et captures,Présence et non-vide uniquement
+uploads/test_global_final.png,Copies SQL et captures,Présence et non-vide uniquement
+uploads/test_global_final2.png,Copies SQL et captures,Présence et non-vide uniquement
+uploads/test_global_refait.png,Copies SQL et captures,Présence et non-vide uniquement
+uploads/test_global_ultra.png,Copies SQL et captures,Présence et non-vide uniquement
+uploads/test_global_v2.png,Copies SQL et captures,Présence et non-vide uniquement
+uploads/test_global_v3.png,Copies SQL et captures,Présence et non-vide uniquement
+uploads/test_global_v4.png,Copies SQL et captures,Présence et non-vide uniquement
+uploads/test_global_v5.png,Copies SQL et captures,Présence et non-vide uniquement
+uploads/test_global_v6_1720.png,Copies SQL et captures,Présence et non-vide uniquement
