@@ -472,6 +472,57 @@ class Redacteur:
             self.pdf.set_font("Doc", "", taille)
             self.pdf.set_text_color(*ENCRE)
 
+    def _pastille_code(self, x: float, y: float, largeur: float, hauteur: float) -> None:
+        """Dessine une pastille de code à coins arrondis avec bordure fine.
+
+        FPDF2 2.7 ne propose pas de primitive publique de rectangle arrondi. La
+        forme est donc constituée de rectangles et de disques pleins : elle reste
+        vectorielle et compatible avec la version minimale documentée du dépôt.
+        """
+        rayon = min(1.05, largeur / 2, hauteur / 2)
+        epaisseur_bordure = 0.2
+
+        def forme_arrondie(
+            origine_x: float,
+            origine_y: float,
+            largeur_forme: float,
+            hauteur_forme: float,
+            rayon_forme: float,
+            couleur: tuple[int, int, int],
+        ) -> None:
+            self.pdf.set_fill_color(*couleur)
+            self.pdf.rect(
+                origine_x + rayon_forme,
+                origine_y,
+                largeur_forme - 2 * rayon_forme,
+                hauteur_forme,
+                style="F",
+            )
+            self.pdf.rect(
+                origine_x,
+                origine_y + rayon_forme,
+                largeur_forme,
+                hauteur_forme - 2 * rayon_forme,
+                style="F",
+            )
+            for cercle_x, cercle_y in (
+                (origine_x, origine_y),
+                (origine_x + largeur_forme - 2 * rayon_forme, origine_y),
+                (origine_x, origine_y + hauteur_forme - 2 * rayon_forme),
+                (origine_x + largeur_forme - 2 * rayon_forme, origine_y + hauteur_forme - 2 * rayon_forme),
+            ):
+                self.pdf.ellipse(cercle_x, cercle_y, 2 * rayon_forme, 2 * rayon_forme, style="F")
+
+        forme_arrondie(x, y, largeur, hauteur, rayon, BORDURE_CODE_INLINE)
+        forme_arrondie(
+            x + epaisseur_bordure,
+            y + epaisseur_bordure,
+            largeur - 2 * epaisseur_bordure,
+            hauteur - 2 * epaisseur_bordure,
+            max(rayon - epaisseur_bordure, 0),
+            FOND_CODE_INLINE,
+        )
+
     def ligne_riche(self, texte: str, taille: float, hauteur_ligne: float, lien: int | None = None) -> None:
         """Écrit un texte riche, des renvois et du code Markdown sans image.
 
@@ -503,7 +554,10 @@ class Redacteur:
 
                 x = self.pdf.get_x()
                 est_debut_ligne = x <= self.pdf.l_margin + 0.01
-                marge_pastille = 0.5 if est_code else 0.0
+                marge_horizontale_pastille = 0.85
+                marge_pastille = (
+                    self.pdf.c_margin + marge_horizontale_pastille if est_code else 0.0
+                )
                 largeur = self.pdf.get_string_width(espace_en_attente + morceau) + marge_pastille
                 if not est_debut_ligne and x + largeur > limite_droite:
                     self.pdf.ln(hauteur_ligne)
@@ -516,15 +570,12 @@ class Redacteur:
                     espace_en_attente = ""
                 if est_code:
                     largeur_code = self.pdf.get_string_width(morceau)
-                    self.pdf.set_fill_color(*FOND_CODE_INLINE)
-                    self.pdf.set_draw_color(*BORDURE_CODE_INLINE)
-                    self.pdf.set_line_width(0.15)
-                    self.pdf.rect(
-                        self.pdf.get_x() - 0.2,
-                        self.pdf.get_y() + 0.35,
-                        largeur_code + 0.4,
-                        max(2.6, hauteur_ligne - 0.7),
-                        style="DF",
+                    hauteur_pastille = min(hauteur_ligne - 0.4, self.pdf.font_size + 0.85)
+                    self._pastille_code(
+                        self.pdf.get_x() + self.pdf.c_margin - marge_horizontale_pastille,
+                        self.pdf.get_y() + (hauteur_ligne - hauteur_pastille) / 2,
+                        largeur_code + 2 * marge_horizontale_pastille,
+                        hauteur_pastille,
                     )
                 self.pdf.write(hauteur_ligne, morceau, link=destination)
                 espace_en_attente = ""
