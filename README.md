@@ -208,6 +208,7 @@ Un scénario ne doit être marqué comme joué qu’après son exécution réell
 | [Audit des schémas UML](docs/23-audit-uml-diagrammes.md) | Fidélité des 14 diagrammes UML face au code |
 | [Préparation de la soutenance](docs/24-preparation-soutenance-complete.md) | Plan minuté, démo en direct, justifications et 20 Q/R jury |
 | [Stratégie de tests](docs/11-strategie-tests.md) | Périmètre et limites des tests automatisés |
+| [Rapport universitaire MiniShop](docs/27-rapport-universitaire-projet-minishop.md) | Mémoire SAÉ 302 ; PDF/HTML A4 typographiés par WeasyPrint |
 | [Étude de design](docs/DA.md) | Analyse concurrentielle et direction visuelle |
 | [Sécurité](docs/07-note-cybersecurite.md) | Mesures mises en place et limites connues |
 | [Informations juridiques](docs/12-information-juridique.md) | Cadre légal de la maquette pédagogique |
@@ -219,6 +220,18 @@ Un scénario ne doit être marqué comme joué qu’après son exécution réell
 | [Documentation vivante & C4](docs/28-documentation-qui-survit-minishop.md) | Gouvernance Diátaxis, 4 niveaux C4 (`docs/diagrams/src/c4_*.puml`) et génération PDF |
 | [Référence API PHP](livrables/reference/php/index.html) | Documentation HTML générée depuis les PHPDoc de `app/` et `public/index.php` |
 | [Référence API Python (`pdoc`)](livrables/reference/python/index.html) | Documentation HTML générée depuis les docstrings Google de `scripts/` (`ruff.toml`, `doctest`) |
+
+### Régénérer le rapport universitaire
+
+Le rendu spécialisé du rapport SAÉ 302 produit une couverture, un sommaire et une table des figures paginés avec **WeasyPrint**. Après installation des bibliothèques système Pango/Cairo/GDK-Pixbuf et des paquets Python documentaires, exécuter :
+
+```bash
+python3 -m pip install -r requirements-docs.txt
+python3 scripts/generer_rapport_weasyprint.py --html-preview
+python3 scripts/generer_rapport_weasyprint.py
+```
+
+Les livrables produits sont `livrables/html/27-rapport-universitaire-projet-minishop.html` et `livrables/pdf/27-rapport-universitaire-projet-minishop.pdf`.
 
 ## Organisation du dépôt
 

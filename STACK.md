@@ -91,8 +91,9 @@ Python **3.10+** est indiqué dans `requirements-docs.txt` pour les outils de g�
 | `fpdf2` | `>=2.7` | Production de PDF. |
 | `python-docx` | `>=1.1` | Production de documents Word. |
 | `python-pptx` | `>=0.6.23` | Production de présentations PowerPoint. |
+| `weasyprint` | `>=62` | Rendu A4 paginé du rapport universitaire SAÉ 302 (`scripts/generer_rapport_weasyprint.py`) ; requiert aussi Pango/Cairo/GDK-Pixbuf. |
 
-`bash scripts/build-docs.sh` utilise ces dépendances pour les rendus HTML, PDF, DOCX et diaporama. Il n’est pas requis pour consulter ou exécuter l’application.
+`bash scripts/build-docs.sh` utilise ces dépendances pour les rendus HTML, PDF, DOCX et diaporama. Le générateur spécialisé du rapport utilise WeasyPrint ; aucun de ces outils n’est requis pour consulter ou exécuter l’application.
 
 ## 5. CI, SQL et outils de génération
 

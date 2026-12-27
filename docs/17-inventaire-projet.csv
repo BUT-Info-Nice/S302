@@ -752,3 +752,4 @@ tests/playwright/admin.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours
 tests/playwright/client.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours client Playwright"
 tests/playwright/support.mjs,Tests navigateur,"Présence, non-vide ; fixtures et données synthétiques Playwright"
 tests/playwright/visitor.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours visiteur Playwright"
+scripts/generer_rapport_weasyprint.py,Scripts et outillage,"Présence, non-vide, syntaxe Python ; rendu WeasyPrint du rapport SAÉ 302"

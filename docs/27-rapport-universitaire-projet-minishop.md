@@ -1521,6 +1521,7 @@ Comme l’explique `docs/11-strategie-tests.md`, nous avons volontairement écar
 | **5** | Intégration SQL réelle & migrations | `tests/php/sql_integration.php` (`tests/sql/run_tests.sh`) + `migration_mariadb_test.php` | **29/29** sous **MariaDB 11.8.6** + migrations vertes | Base temporaire isolée (`minishop_test`) |
 | **6** | Parcours HTTP E2E, concurrence & DOM | `http_sql_e2e.php`, `concurrence_http.php`, `wasm-e2e.mjs`, `preferences_test.mjs` | **105/105** HTTP SQL, **8/8** concurrence, **338/338** JSON, **48** vues FR/EN | Automatisé ; navigateur humain non joué |
 | **6 bis** | Navigateur headless (CI) | `tests/node/responsive_navigateur.mjs` (Playwright Chromium `320/375/1440 px`) | Protocole prêt (exige binaire Chromium) | Contrat CSS/HTML vérifié ; Chromium en CI |
+| **6 ter** | Parcours navigateur réels isolés | `tests/playwright/` + profil Compose `tests` (Chromium, PHP/Apache, MariaDB) | **4 / 4 parcours Chromium passés en 52,1 s le 27/12/2026** | Données synthétiques locales ; ne remplace pas la recette humaine |
 | **7** | Performance & volumétrie | `scripts/run_perf_vm.sh` → `gen_volumes_cli.php` + `mesurer_sql.sh` + `mesurer.sh` | SQL **p95 <= 20,6 ms**, HTTP **p95 = 6 ms**, `0` erreur | VM locale (`cb0f814`) |
 | **8** | Recette manuelle humaine | `docs/13-fiches-recette-uc.md`, `docs/13-suivi-recette-uc.csv` | **164** scénarios + **36** couples = **200 lignes `NON JOUÉ`** | Campagne humaine restante |
 
@@ -1532,6 +1533,27 @@ Comme l’explique `docs/11-strategie-tests.md`, nous avons volontairement écar
 - **Tests de contrat statiques (`contract_http`, `css_contract`, `responsive_contract`) :** attrapent les ruptures de cohérence entre fichiers écrits séparément (route renommée dans un `<a href>`, couleur hors palette, `style=` inline bloqué par la CSP, grille `min-width` provoquant un défilement mobile).
 - **Couverture honnête sans Xdebug (`scripts/coverage.php`) :** conformément à `ENF-20` (zéro dépendance PCOV/Xdebug), mesure quels fichiers de `app/` sont chargés par les suites PHP afin de détecter les fichiers jamais exécutés (en complément de `scripts/code_mort.php` via tokens PHP et de `scripts/verifier_deprecations.py` sur le PHP CLI cible).
 - **Fiabilité du verdict (`scripts/wasm_verdict.mjs`) :** testé sur **9/9 cas** pour garantir qu’une erreur fatale (`255`), un échec `❌` (`1`) ou un `NON JOUÉ` (`2`) ne puisse jamais être classé comme succès (`0`).
+
+#### 4.3.3 Recette navigateur Docker/Playwright exécutée le 27 décembre 2026
+
+Une campagne de navigateur réelle a complété les contrôles HTTP, SQL et WebAssembly. Elle est lancée localement depuis le profil Compose `tests` : le service `playwright` utilise Chromium dans une image dédiée, rejoint le réseau interne Compose via l’alias DNS qualifié `app.minishop.test`, et contrôle l’application PHP/Apache ainsi que MariaDB sans exposer la base de données sur l’hôte. Le lanceur `scripts/run-playwright.mjs` emploie **Yargs** pour les arguments et **Pino** pour les journaux structurés ; il ne réimplémente ni analyseur d’arguments ni journaliseur.
+
+La commande de recette est la suivante :
+
+```bash
+docker compose --profile tests run --rm --build playwright --all
+```
+
+Le **27 décembre 2026**, l’exécution effective a validé **4 parcours Chromium sur 4 en 52,1 s**. Les scénarios créent des données suffixées aléatoirement dans la base locale et les artefacts d’échec (trace, capture, vidéo, rapport HTML) sont conservés dans `test-results/` et `playwright-report/`, deux répertoires exclus de Git.
+
+| Parcours validé | Preuves exercées par Chromium | Résultat observé |
+|---|---|---|
+| **Administrateur** | Connexion `SUPER`, tableau de bord, catégorie CRUD, produit CRUD puis masquage après commande, stock `DELTA`, filtre/détail/historique de commande, transition `PAYEE → EXPEDIEE`, création puis blocage d’un gestionnaire | **Passé** |
+| **Client** | Inscription, profil, changement de mot de passe avec ancien mot de passe, connexion, panier, commande simulée, accès interdit à la commande d’autrui (`404`), annulation et restitution de stock | **Passé** |
+| **Visiteur** | Pagination, catégorie Audio, recherche, filtres stock/prix, tri, fiche produit, panier anonyme et redirection vers l’authentification | **Passé** |
+| **Visiteur — refus** | Refus de doublon d’e-mail, produit masqué et route inconnue répondant tous deux par une page `404` générique | **Passé** |
+
+Cette recette ne prétend pas remplacer les **200 lignes de recette humaine** encore consignées `NON JOUÉ` : elle apporte une preuve automatisée, reproductible et navigateur de quatre chaînes transverses représentatives. Les tests se jouent uniquement sur l’environnement Compose local ; ils ne doivent jamais viser LineServ ou une base partagée.
 
 \newpage
 
