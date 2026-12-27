@@ -454,7 +454,7 @@ class Redacteur:
             self.pdf.set_text_color(*ENCRE)
         elif genre == "ital":
             self.pdf.set_font("Doc", "I", taille)
-            self.pdf.set_text_color(*ENCRE_DOUCE)
+            self.pdf.set_text_color(*ENCRE)
         else:
             self.pdf.set_font("Doc", "", taille)
             self.pdf.set_text_color(*ENCRE)
