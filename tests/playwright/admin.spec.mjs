@@ -18,7 +18,7 @@ test.describe('Administrateur — piloter le catalogue, le stock, les commandes 
     const client = await createClient(page);
     const orderPath = await createPaidOrder(page, client);
     await loginAdmin(page);
-    await expect(page.getByText('Alertes de stock')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Alertes de stock' })).toBeVisible();
     await expect(page.getByText('CA du jour')).toBeVisible();
 
     const suffix = unique('pw-admin');

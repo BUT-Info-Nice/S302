@@ -14,10 +14,11 @@ test.describe('Visiteur — découvrir puis s’inscrire', () => {
 
     await page.goto('/categories');
     await expect(page.getByRole('heading', { name: 'Nos catégories' })).toBeVisible();
-    await Promise.all([
-      page.waitForURL(/cat=/),
-      page.getByRole('link', { name: 'Audio', exact: true }).click(),
-    ]);
+    const audioCategory = page.locator('a.carte-categorie').filter({
+      has: page.getByRole('heading', { name: 'Audio' }),
+    });
+    await audioCategory.click();
+    await expect(page).toHaveURL(/\/catalogue\?cat=2/);
     await expect(page.getByRole('heading', { name: 'Catalogue' })).toBeVisible();
 
     const filters = page.locator('form[data-filtres]');

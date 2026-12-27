@@ -51,7 +51,7 @@ test.describe('Client — compte, commande, historique et annulation', () => {
       page.getByRole('button', { name: /Valider ma commande/ }).click(),
     ]);
     await expect(page.getByRole('heading', { name: 'Valider ma commande' })).toBeVisible();
-    await expect(page.getByText('Frais de port')).toBeVisible();
+    await expect(page.getByRole('table', { name: 'Récapitulatif de votre panier' }).getByRole('row', { name: /Frais de port/ })).toBeVisible();
     const checkout = page.locator('form[action="/commande/valider"]');
     await checkout.locator('#adresse').fill('12 rue Playwright, 06000 Nice');
     await Promise.all([
