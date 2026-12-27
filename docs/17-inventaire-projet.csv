@@ -937,3 +937,5 @@ docs/images/manuel/inscription.png,Illustrations du manuel utilisateur,"Présenc
 docs/images/manuel/panier.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
 docs/images/manuel/produit.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
 docs/images/manuel/validation.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+scripts/generer_rapport.py,Scripts et outillage,"Présence, non-vide, syntaxe Python ; régénération du rapport et des index automatiques"
+tests/python/test_rapport_navigation.py,Tests Python,"Présence, non-vide, syntaxe Python ; contrôle des index automatiques du rapport"

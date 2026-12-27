@@ -2430,7 +2430,7 @@ La planification a reposé sur la WBS `docs/05-wbs-projet.md`. Elle a découpé 
 | Validation et préparation du rendu | `S10` à `S12` | `L14` à `L16` | `36 h` | Harnais de tests, documentation de recette, README et support de soutenance. |
 | **Total de référence** | `S1` à `S12` | `L1` à `L16` | **348 h estimées** | WBS complète de `82` tâches ; ce total n’est pas un bilan d’heures réalisées. |
 
-*Tableau 85 — Planification WBS de référence : lots, semaines et estimations.*
+*Tableau 84 — Planification WBS de référence : lots, semaines et estimations.*
 
 L’organisation a séparé les responsabilités de planification par les rôles `A`, `B` et `C` afin de relier chaque tâche à un type de contribution, à une définition de fini et à des dépendances. Cette convention a permis de relier la WBS au RACI sans prétendre identifier la personne qui avait réalisé chaque ligne. Les noms des deux auteurs apparaissent uniquement comme membres du binôme ; les permissions GitLab (`Owner`, `Developer` et `Reporter`) sont distinctes des rôles RACI.
 
@@ -2449,7 +2449,7 @@ La réalisation a abouti à une application MiniShop versionnée comprenant une 
 | Livraison documentaire | Le README, le procès-verbal, les guides et le PDF ont été maintenus dans le dépôt. | Fichiers versionnés ; le PDF est régénéré depuis cette source Markdown. |
 | Recette humaine et mise en production | Elles n’ont pas été présentées comme achevées. | `200` lignes de recette manuelle restent `NON JOUÉ` ; LineServ et l’exploitation commerciale restent hors périmètre. |
 
-*Tableau 86 — Éléments réalisés, éléments validés et limites de preuve.*
+*Tableau 85 — Éléments réalisés, éléments validés et limites de preuve.*
 
 La campagne navigateur a complété la campagne VM avec quatre chaînes transverses : visiteur, client, administrateur et refus. Elle a vérifié un navigateur Chromium dans un environnement Compose local, sans exposer MariaDB sur l’hôte. Son résultat publié est donc `4/4` en `52,1 s` ; il ne doit pas être remplacé dans ce bilan par les `338/338` assertions du test JSON isolé, qui constituent une autre mesure.
 

@@ -265,17 +265,31 @@ Un scénario ne doit être marqué comme joué qu’après son exécution réell
 | [Référence API PHP](livrables/reference/php/index.html) | Documentation HTML générée depuis les PHPDoc de `app/` et `public/index.php` |
 | [Référence API Python (`pdoc`)](livrables/reference/python/index.html) | Documentation HTML générée depuis les docstrings Google de `scripts/` (`ruff.toml`, `doctest`) |
 
-### Régénérer le rapport universitaire
+### Régénérer le rapport universitaire et ses index automatiques
 
-Le rendu spécialisé du rapport SAÉ 302 produit une couverture, un sommaire, une table des figures et une table des tableaux paginés avec **WeasyPrint**. Les entrées de navigation et les renvois de chapitres, sections, figures, tableaux et annexes sont cliquables dans le PDF. Après installation des bibliothèques système Pango/Cairo/GDK-Pixbuf et des paquets Python documentaires, exécuter :
+Le rapport SAÉ 302 ne contient aucune liste de navigation tenue à la main. À chaque exécution, le générateur relit les titres, les légendes `Figure N` et les légendes `Tableau N` du Markdown, puis reconstruit le **sommaire**, la **table des figures** et la **table des tableaux** avec leurs pages et liens internes. Ajouter, déplacer ou retirer un titre, une figure ou un tableau ne demande donc aucune retouche manuelle de ces trois index.
+
+Installer une fois les dépendances documentaires, puis utiliser la commande unique suivante :
 
 ```bash
 python3 -m pip install -r requirements-docs.txt
-python3 scripts/generer_rapport_weasyprint.py --html-preview
-python3 scripts/generer_rapport_weasyprint.py
+python3 scripts/generer_rapport.py
 ```
 
-Les livrables produits sont `livrables/html/27-rapport-universitaire-projet-minishop.html` et `livrables/pdf/27-rapport-universitaire-projet-minishop.pdf`.
+Le générateur écrit toujours l’aperçu `livrables/html/27-rapport-universitaire-projet-minishop.html`, puis produit `livrables/pdf/27-rapport-universitaire-projet-minishop.pdf`. Il préfère **WeasyPrint** quand Pango/Cairo/GDK-Pixbuf sont disponibles et bascule automatiquement vers **FPDF2** sur un poste qui ne fournit pas ces bibliothèques natives. Les deux moteurs relisent les mêmes marqueurs `sommaire-automatique` et `reperes-automatiques` ; aucune pagination n’est stockée dans le Markdown.
+
+Options utiles :
+
+```bash
+# vérifier uniquement l’aperçu et les index HTML
+python3 scripts/generer_rapport.py --html-only
+
+# imposer le rendu autonome FPDF2
+python3 scripts/generer_rapport.py --engine fpdf
+
+# imposer WeasyPrint (échoue explicitement si les bibliothèques natives manquent)
+python3 scripts/generer_rapport.py --engine weasyprint
+```
 
 ## Organisation du dépôt
 

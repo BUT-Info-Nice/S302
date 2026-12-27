@@ -54,6 +54,14 @@ FOND_BLOC_CODE = (237, 243, 248)       # #EDF3F8
 BORDURE_BLOC_CODE = (212, 223, 233)    # #D4DFE9
 FOND_GOUTTIERE_CODE = (226, 232, 240)  # #E2E8F0
 STYLE_CODE = get_style_by_name("friendly")
+# Les trois repères déclarent qu'un document délègue ses index au générateur.
+# Les listes elles-mêmes ne figurent donc jamais dans la source Markdown : elles
+# sont reconstruites à chaque rendu, après ajout ou retrait d'un titre, d'une
+# figure ou d'un tableau.
+MARQUEUR_NAVIGATION_AUTOMATIQUE = re.compile(
+    r"^\s*<!--\s*(?:sommaire-automatique|reperes-automatiques)\s*:\s*.+?\s*-->\s*$",
+    re.IGNORECASE,
+)
 # Typographie des listes : interligne 1,5 et retrait suspendu d'un quart de
 # pouce (6,35 mm), références usuelles pour les listes longues lisibles.
 TAILLE_LISTE = 9.6
@@ -106,6 +114,23 @@ def couleur_syntaxe(token: object) -> tuple[tuple[int, int, int], bool]:
     except ValueError:
         rgb = ENCRE_CODE_INLINE
     return rgb, bool(style.get("bold"))
+
+
+def navigation_automatique_active(lignes: list[str]) -> bool:
+    """Indique si le Markdown confie ses index au moteur de rendu.
+
+    Un des marqueurs ``sommaire-automatique`` ou ``reperes-automatiques`` suffit
+    à activer le calcul en deux passes. Cette détection évite de réserver le
+    mécanisme au seul nom du rapport MiniShop et permet de régénérer les trois
+    index depuis toute source Markdown qui adopte ces marqueurs.
+
+    Args:
+        lignes: Lignes brutes du document Markdown.
+
+    Returns:
+        ``True`` lorsqu'au moins un marqueur de navigation automatique est présent.
+    """
+    return any(MARQUEUR_NAVIGATION_AUTOMATIQUE.match(ligne) for ligne in lignes)
 
 
 def normaliser_titre(texte: str) -> str:
@@ -1541,6 +1566,7 @@ def convertir(
     pdf = Document(titre_document)
     pdf.add_page()
     est_rapport_minishop = source.name == "27-rapport-universitaire-projet-minishop.md"
+    navigation_automatique = navigation_automatique_active(lignes)
     if est_rapport_minishop:
         fiche = donnees_couverture(markdown, titre_document)
         pdf.couverture_rapport(
@@ -1550,13 +1576,13 @@ def convertir(
         pdf.cartouche_initial()
     ancres = construire_ancres(lignes, pdf)
     entrees_sommaire = (
-        entrees_sommaire_automatique(lignes, ancres) if est_rapport_minishop else []
+        entrees_sommaire_automatique(lignes, ancres) if navigation_automatique else []
     )
     entrees_figures = (
-        entrees_reperes_automatiques(lignes, ancres, "Figure") if est_rapport_minishop else []
+        entrees_reperes_automatiques(lignes, ancres, "Figure") if navigation_automatique else []
     )
     entrees_tableaux = (
-        entrees_reperes_automatiques(lignes, ancres, "Tableau") if est_rapport_minishop else []
+        entrees_reperes_automatiques(lignes, ancres, "Tableau") if navigation_automatique else []
     )
     redacteur = Redacteur(pdf, source, ancres)
 
@@ -1635,9 +1661,9 @@ def convertir(
         vider_citation()
 
         if re.match(
-            r"^\s*<!--\s*(?:logos|row-images|layout|sommaire-automatique|reperes-automatiques)\s*:\s*.+?\s*-->\s*$",
+            r"^\s*<!--\s*(?:logos|row-images|layout)\s*:\s*.+?\s*-->\s*$",
             brute,
-        ):
+        ) or MARQUEUR_NAVIGATION_AUTOMATIQUE.match(brute):
             index += 1
             continue
 
@@ -1685,11 +1711,11 @@ def convertir(
                 niveau_titre,
                 lien=ancres.get(normaliser_titre(texte_titre)),
             )
-            if est_rapport_minishop and titre_normalise == "sommaire":
+            if navigation_automatique and titre_normalise == "sommaire":
                 redacteur.sommaire_automatique(entrees_sommaire, numeros_navigation or {})
-            elif est_rapport_minishop and titre_normalise == "table des figures":
+            elif navigation_automatique and titre_normalise == "table des figures":
                 redacteur.table_figures_automatique(entrees_figures, numeros_navigation or {})
-            elif est_rapport_minishop and titre_normalise == "table des tableaux":
+            elif navigation_automatique and titre_normalise == "table des tableaux":
                 redacteur.table_tableaux_automatique(entrees_tableaux, numeros_navigation or {})
             index += 1
             numero = 0
@@ -1759,7 +1785,7 @@ def convertir(
     if code:
         redacteur.code(code, langage_code)
 
-    if est_rapport_minishop and numeros_navigation is None:
+    if navigation_automatique and numeros_navigation is None:
         pagination_navigation: dict[int, str] = {}
         for _, _, lien in entrees_sommaire + entrees_figures + entrees_tableaux:
             destination = pdf.links.get(lien)
