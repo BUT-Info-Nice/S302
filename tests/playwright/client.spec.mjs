@@ -79,7 +79,7 @@ test.describe('Client — compte, commande, historique et annulation', () => {
 
     await page.goto(orderPath);
     await Promise.all([
-      page.waitForURL(/\/annulation\/confirmation$/),
+      page.waitForURL(/\/annulation\/confirmation(?:\?.*)?$/),
       page.getByRole('button', { name: 'Annuler cette commande' }).click(),
     ]);
     await expect(page.getByRole('heading', { name: 'Annuler cette commande ?' })).toBeVisible();

@@ -37,8 +37,9 @@ test.describe('Visiteur — découvrir puis s’inscrire', () => {
     await page.getByRole('link', { name: `Voir la fiche de ${PRODUCT_NAME}` }).click();
     await expect(page).toHaveURL(new RegExp(`/produit/${PRODUCT_SLUG}$`));
     await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
-    await expect(page.getByText('Prix TTC')).toBeVisible();
-    await expect(page.getByText('Disponibilité')).toBeVisible();
+    const productInformation = page.getByRole('table', { name: 'Informations produit' });
+    await expect(productInformation.getByRole('rowheader', { name: 'Prix TTC' })).toBeVisible();
+    await expect(productInformation.getByRole('rowheader', { name: 'Disponibilité' })).toBeVisible();
 
     await addCurrentProductToBasket(page, 1);
     await expect(page.getByRole('link', { name: PRODUCT_NAME })).toBeVisible();

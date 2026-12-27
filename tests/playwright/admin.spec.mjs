@@ -23,24 +23,26 @@ test.describe('Administrateur — piloter le catalogue, le stock, les commandes 
 
     const suffix = unique('pw-admin');
     const categoryName = `Catégorie ${suffix}`;
+    const categorySlug = `categorie-${suffix}`;
     const updatedCategoryName = `${categoryName} modifiée`;
 
     // Catégories : création, modification et suppression d'une catégorie vide.
     await page.goto('/admin/categories');
     const categoryCreateForm = page.locator('form[action="/admin/categories"]');
     await categoryCreateForm.locator('#nom').fill(categoryName);
-    await categoryCreateForm.locator('#slug').fill(`categorie-${suffix}`);
+    await categoryCreateForm.locator('#slug').fill(categorySlug);
     await categoryCreateForm.locator('#description').fill('Catégorie créée exclusivement par Playwright.');
     await categoryCreateForm.getByRole('button', { name: 'Créer' }).click();
     await expect(page.getByText('Catégorie enregistrée.')).toBeVisible();
 
-    let categoryRow = page.locator('tr', { hasText: categoryName });
+    // Le nom éditable est la valeur d'un input, donc il n'appartient pas au
+    // textContent de la ligne. Le slug ASCII reste stable après renommage.
+    const categoryRow = page.getByDisplayValue(categorySlug).locator('xpath=ancestor::tr');
     await expect(categoryRow).toBeVisible();
     await categoryRow.locator('input[name="nom"]').fill(updatedCategoryName);
     await categoryRow.getByRole('button', { name: 'Enregistrer' }).click();
     await expect(page.getByText('Catégorie mise à jour.')).toBeVisible();
 
-    categoryRow = page.locator('tr', { hasText: updatedCategoryName });
     await categoryRow.getByRole('button', { name: 'Supprimer' }).click();
     await expect(page.getByRole('heading', { name: 'Supprimer cette catégorie ?' })).toBeVisible();
     await page.getByRole('button', { name: 'Oui, supprimer définitivement' }).click();
