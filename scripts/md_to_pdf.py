@@ -29,8 +29,11 @@ from pathlib import Path
 try:
     from fpdf import FPDF
     from fpdf.enums import XPos, YPos
+    from pygments import lex
+    from pygments.lexers import TextLexer, get_lexer_by_name
+    from pygments.styles import get_style_by_name
 except ImportError:  # pragma: no cover
-    print("✘ module Python « fpdf2 » absent : pip install fpdf2", file=sys.stderr)
+    print("✘ modules absents : pip install fpdf2 Pygments", file=sys.stderr)
     raise SystemExit(2)
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -49,6 +52,8 @@ BORDURE_CODE_INLINE = (210, 214, 219)  # #D2D6DB
 ENCRE_CODE_INLINE = (46, 51, 56)       # #2E3338
 FOND_BLOC_CODE = (237, 243, 248)       # #EDF3F8
 BORDURE_BLOC_CODE = (212, 223, 233)    # #D4DFE9
+FOND_GOUTTIERE_CODE = (226, 232, 240)  # #E2E8F0
+STYLE_CODE = get_style_by_name("friendly")
 
 SUBSTITUTIONS = {
     "✅": "[OK]", "✔": "[OK]", "☐": "[ ]", "⬜": "[ ]", "◐": "[~]",
@@ -79,6 +84,22 @@ def nettoyer(texte: str) -> str:
     for source, cible in SUBSTITUTIONS.items():
         texte = texte.replace(source, cible)
     return re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]", "", texte)
+
+
+def couleur_syntaxe(token: object) -> tuple[tuple[int, int, int], bool]:
+    """Retourne la couleur et la graisse Pygments d'un jeton de code.
+
+    La palette ``friendly`` est conçue pour les fonds clairs : elle garde un
+    contraste confortable dans le PDF tout en distinguant commentaires,
+    mots-clés, chaînes et noms de fonctions.
+    """
+    style = STYLE_CODE.style_for_token(token)
+    couleur = style.get("color") or ""
+    try:
+        rgb = tuple(int(couleur[index:index + 2], 16) for index in (0, 2, 4))
+    except ValueError:
+        rgb = ENCRE_CODE_INLINE
+    return rgb, bool(style.get("bold"))
 
 
 def normaliser_titre(texte: str) -> str:
@@ -681,36 +702,130 @@ class Redacteur:
         self.ligne_riche(texte, 9.6, 4.8)
         self.pdf.ln(5.8)
 
-    def code(self, lignes: list[str]) -> None:
-        """Rend un bloc de code monospace sur fond gris avec filet gauche.
+    def _colorer_code(
+        self, lignes: list[str], langage: str
+    ) -> list[list[tuple[str, tuple[int, int, int], bool]]]:
+        """Découpe un bloc en fragments Pygments colorés, ligne par ligne."""
+        options: dict[str, bool] = {"stripnl": False, "ensurenl": False}
+        if langage.casefold() in {"php", "php3", "php4", "php5"}:
+            # Les extraits Markdown n'ont généralement pas leur balise ``<?php``.
+            options["startinline"] = True
+        try:
+            lexer = get_lexer_by_name(langage or "text", **options)
+        except ValueError:
+            lexer = TextLexer(**options)
+
+        resultat: list[list[tuple[str, tuple[int, int, int], bool]]] = [[]]
+        source = "\n".join(nettoyer(ligne).replace("\t", "    ") for ligne in lignes)
+        for token, valeur in lex(source, lexer):
+            couleur, gras = couleur_syntaxe(token)
+            fragments = valeur.splitlines(keepends=True)
+            for fragment in fragments:
+                contenu = fragment.rstrip("\r\n")
+                if contenu:
+                    resultat[-1].append((contenu, couleur, gras))
+                if fragment.endswith(("\n", "\r")):
+                    resultat.append([])
+        return resultat[:len(lignes)] or [[]]
+
+    def _envelopper_code(
+        self,
+        fragments: list[tuple[str, tuple[int, int, int], bool]],
+        largeur_max: float,
+    ) -> list[list[tuple[str, tuple[int, int, int], bool]]]:
+        """Enveloppe les fragments colorés sans dissocier leur style Pygments."""
+        resultat: list[list[tuple[str, tuple[int, int, int], bool]]] = [[]]
+        largeur_courante = 0.0
+
+        def ajouter(contenu: str, couleur: tuple[int, int, int], gras: bool) -> None:
+            if resultat[-1] and resultat[-1][-1][1:] == (couleur, gras):
+                precedent, _, _ = resultat[-1][-1]
+                resultat[-1][-1] = (precedent + contenu, couleur, gras)
+            else:
+                resultat[-1].append((contenu, couleur, gras))
+
+        for contenu, couleur, gras in fragments:
+            self.pdf.set_font("Mono", "B" if gras else "", 7.8)
+            for caractere in contenu:
+                largeur_caractere = self.pdf.get_string_width(caractere)
+                if largeur_courante and largeur_courante + largeur_caractere > largeur_max:
+                    resultat.append([])
+                    largeur_courante = 0.0
+                ajouter(caractere, couleur, gras)
+                largeur_courante += largeur_caractere
+        return resultat
+
+    def code(self, lignes: list[str], langage: str = "text") -> None:
+        """Rend un bloc de code coloré avec Pygments et des numéros de ligne.
+
+        Chaque fragment de page reçoit un fond uniforme : aucun filet horizontal
+        ne sépare les lignes. Les numéros restent associés à la ligne source,
+        même si une ligne longue doit être enveloppée visuellement.
 
         Args:
             lignes: Lignes brutes du bloc de code Markdown.
+            langage: Identifiant du lexer Pygments indiqué après ````` Markdown.
         """
         if not lignes:
             return
         self.pdf.ln(1.2)
-        self.pdf.set_font("Mono", "", 7.8)
         largeur = self.pdf.w - self.pdf.l_margin - self.r_margin_val
-        hauteur = 4.1
-        for brute in lignes:
-            morceaux = textwrap.wrap(
-                nettoyer(brute).replace("\t", "    "),
-                width=94,
-                replace_whitespace=False,
-                drop_whitespace=False,
-            ) or [""]
-            for morceau in morceaux:
-                if self.pdf.get_y() + hauteur > self.pdf.h - self.pdf.b_margin - 2:
+        hauteur_ligne = 4.1
+        gouttiere = 10.0
+        marge_verticale = 1.6
+        marge_horizontale = 1.9
+        largeur_code = largeur - gouttiere - 2 * marge_horizontale
+        lignes_colorees = self._colorer_code(lignes, langage)
+        lignes_visuelles: list[tuple[int | None, list[tuple[str, tuple[int, int, int], bool]]]] = []
+        for numero, fragments in enumerate(lignes_colorees, start=1):
+            for index, ligne in enumerate(self._envelopper_code(fragments, largeur_code)):
+                lignes_visuelles.append((numero if index == 0 else None, ligne))
+
+        index = 0
+        marge_initiale = self.pdf.c_margin
+        self.pdf.c_margin = 0
+        try:
+            while index < len(lignes_visuelles):
+                bas_page = self.pdf.h - self.pdf.b_margin
+                disponibles = int((bas_page - self.pdf.get_y() - 2 * marge_verticale) // hauteur_ligne)
+                if disponibles < 1:
                     self.pdf.add_page()
-                y = self.pdf.get_y()
+                    continue
+                compteur = min(disponibles, len(lignes_visuelles) - index)
+                hauteur_bloc = compteur * hauteur_ligne + 2 * marge_verticale
+                y_bloc = self.pdf.get_y()
                 self.pdf.set_fill_color(*FOND_BLOC_CODE)
                 self.pdf.set_draw_color(*BORDURE_BLOC_CODE)
                 self.pdf.set_line_width(0.2)
-                self.pdf.rect(self.pdf.l_margin, y, largeur, hauteur, style="DF")
-                self.pdf.set_xy(self.pdf.l_margin + 2.5, y)
-                self.pdf.set_text_color(*ENCRE_CODE_INLINE)
-                self.pdf.cell(largeur - 3.5, hauteur, morceau, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+                self.pdf.rect(self.pdf.l_margin, y_bloc, largeur, hauteur_bloc, style="DF")
+                self.pdf.set_fill_color(*FOND_GOUTTIERE_CODE)
+                self.pdf.rect(self.pdf.l_margin, y_bloc, gouttiere, hauteur_bloc, style="F")
+                self.pdf.set_draw_color(*BORDURE_BLOC_CODE)
+                self.pdf.line(
+                    self.pdf.l_margin + gouttiere,
+                    y_bloc,
+                    self.pdf.l_margin + gouttiere,
+                    y_bloc + hauteur_bloc,
+                )
+
+                for position in range(compteur):
+                    numero, fragments = lignes_visuelles[index + position]
+                    y_ligne = y_bloc + marge_verticale + position * hauteur_ligne
+                    if numero is not None:
+                        self.pdf.set_xy(self.pdf.l_margin + 0.8, y_ligne)
+                        self.pdf.set_font("Sans", "", 6.6)
+                        self.pdf.set_text_color(*ENCRE_DOUCE)
+                        self.pdf.cell(gouttiere - 1.5, hauteur_ligne, str(numero), align="R")
+                    self.pdf.set_xy(self.pdf.l_margin + gouttiere + marge_horizontale, y_ligne)
+                    for contenu, couleur, gras in fragments:
+                        self.pdf.set_font("Mono", "B" if gras else "", 7.8)
+                        self.pdf.set_text_color(*couleur)
+                        self.pdf.write(hauteur_ligne, contenu)
+
+                self.pdf.set_xy(self.pdf.l_margin, y_bloc + hauteur_bloc)
+                index += compteur
+        finally:
+            self.pdf.c_margin = marge_initiale
         self.pdf.ln(2.6)
         self.pdf.set_font("Doc", "", 9.8)
         self.pdf.set_text_color(*ENCRE)
@@ -970,6 +1085,7 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
     index = 0
     dans_code = False
     code: list[str] = []
+    langage_code = "text"
     table: list[list[str]] = []
     citation: list[str] = []
     numero = 0
@@ -998,10 +1114,11 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
         if brute.startswith("```"):
             vider_table(); vider_citation()
             if dans_code:
-                redacteur.code(code)
+                redacteur.code(code, langage_code)
                 code = []
                 dans_code = False
             else:
+                langage_code = brute[3:].strip().split(maxsplit=1)[0].lstrip(".") or "text"
                 dans_code = True
             index += 1
             continue
@@ -1123,7 +1240,7 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
     vider_table()
     vider_citation()
     if code:
-        redacteur.code(code)
+        redacteur.code(code, langage_code)
 
     sortie.parent.mkdir(parents=True, exist_ok=True)
     pdf.output(str(sortie))

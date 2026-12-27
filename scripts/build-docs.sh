@@ -16,7 +16,7 @@
 #            <out>/minishop-soutenance.pptx   diaporama 16:9
 #            livrables/          copie versionnée des trois formats + index
 #
-# Dépendances Python : markdown, fpdf2, python-docx, python-pptx.
+# Dépendances Python : markdown, fpdf2, Pygments, python-docx, python-pptx.
 # Aucun accès réseau n'est nécessaire. Chaque convertisseur est appelé
 # document par document : un échec isolé n'annule pas les autres rendus.
 # =====================================================================
@@ -55,15 +55,14 @@ manquants=""
 import importlib, sys
 formats = set(sys.argv[1].split())
 corresp = {
-    "html": ("markdown", "markdown"),
-    "pdf": ("fpdf", "fpdf2"),
-    "docx": ("docx", "python-docx"),
-    "slides": ("pptx", "python-pptx"),
+    "html": (("markdown", "markdown"),),
+    "pdf": (("fpdf", "fpdf2"), ("pygments", "Pygments")),
+    "docx": (("docx", "python-docx"),),
+    "slides": (("pptx", "python-pptx"),),
 }
 absents = []
 for fmt in formats:
-    if fmt in corresp:
-        module, paquet = corresp[fmt]
+    for module, paquet in corresp.get(fmt, ()):
         try:
             importlib.import_module(module)
         except ImportError:
@@ -199,7 +198,7 @@ if [ "$COPIER" -eq 1 ]; then
         echo "bash scripts/build-docs.sh --only pdf   # un seul format"
         echo '```'
         echo
-        echo "Dépendances : \`markdown\`, \`fpdf2\`, \`python-docx\`, \`python-pptx\` (\`pip install -r requirements-docs.txt\`)."
+        echo "Dépendances : \`markdown\`, \`fpdf2\`, \`Pygments\`, \`python-docx\`, \`python-pptx\` (\`pip install -r requirements-docs.txt\`)."
     } > "$LIVRABLES/README.md"
 fi
 
