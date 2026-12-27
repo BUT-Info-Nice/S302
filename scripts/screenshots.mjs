@@ -282,14 +282,16 @@ async function demarrerServeur(url) {
 // ---------------------------------------------------------------------------
 
 class Session {
-  constructor(moteur, page, type) {
+  constructor(moteur, page, typeMoteur) {
     this.moteur = moteur;
     this.page = page;
-    this.type = type;
+    // Ne pas nommer cette propriété « type » : elle masquerait la méthode
+    // Session.type() utilisée pour saisir les champs de formulaire.
+    this.typeMoteur = typeMoteur;
   }
 
   async goto(chemin, attente = 'reseau') {
-    const waitUntil = this.type === 'puppeteer'
+    const waitUntil = this.typeMoteur === 'puppeteer'
       ? (attente === 'reseau' ? 'networkidle0' : 'load')
       : (attente === 'reseau' ? 'networkidle' : 'load');
     await this.page.goto(`${this.moteur.url}${chemin}`, { waitUntil, timeout: this.moteur.timeout });
@@ -304,12 +306,12 @@ class Session {
   }
 
   async attendreNavigation() {
-    const waitUntil = this.type === 'puppeteer' ? 'networkidle0' : 'networkidle';
+    const waitUntil = this.typeMoteur === 'puppeteer' ? 'networkidle0' : 'networkidle';
     return this.page.waitForNavigation({ waitUntil, timeout: this.moteur.timeout });
   }
 
   async definirViewport(largeur, hauteur = 900) {
-    if (this.type === 'puppeteer') {
+    if (this.typeMoteur === 'puppeteer') {
       await this.page.setViewport({ width: largeur, height: hauteur, deviceScaleFactor: 1 });
     } else {
       await this.page.setViewportSize({ width: largeur, height: hauteur });
@@ -337,7 +339,7 @@ class Session {
   }
 
   async fermer() {
-    if (this.type === 'puppeteer') {
+    if (this.typeMoteur === 'puppeteer') {
       await this.page.close();
       return;
     }
