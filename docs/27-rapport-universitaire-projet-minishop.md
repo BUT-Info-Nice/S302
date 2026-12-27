@@ -48,111 +48,13 @@ Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP `8.
 
 ## Table des figures
 
-- **Figure 1** — Diagramme de cas d’utilisation du processus de commande
-- **Figure 2** — Diagramme d’activité du parcours de validation d’une commande
-- **Figure 3** — Diagramme de classes de l’application PHP
-- **Figure 4** — Diagramme de séquence : Authentification
-- **Figure 5** — Diagramme de séquence : Rechercher un produit
-- **Figure 6** — Diagramme de séquence : Ajout au panier
-- **Figure 7** — Diagramme de séquence : Passer une commande
-- **Figure 8** — Architecture 3 couches MVC et double persistance
-- **Figure 9** — Modèle Conceptuel des Données à 9 entités
-- **Figure 10** — Modèle Logique des Données normalisé
-- **Figure 11** — Automate à 6 états du cycle de vie d’une commande
+<!-- reperes-automatiques : figures -->
 
 \newpage
 
 ## Table des tableaux
 
-- **Tableau 1** — Matrice des 11 compétences pédagogiques du sujet dans MiniShop
-- **Tableau 2** — Synthèse des fonctionnalités demandées et livrées par acteur
-- **Tableau 3** — Règles métier officielles (`RB-01` à `RB-11`) et extensions (`RB-12` à `RB-20`)
-- **Tableau 4** — Contraintes techniques (`CT-01` à `CT-12`) et état de l’art PHP
-- **Tableau 5** — Comparatif des stratégies d’accès aux données (`StoreInterface` vs ORM)
-- **Tableau 6** — Benchmark multicritères : PHP 8.2+ natif face aux autres langages serveur
-- **Tableau 7** — Benchmark multicritères : MySQL / MariaDB face aux autres SGBD
-- **Tableau 8** — Comparatif technique ciblé MySQL 8.0 vs MariaDB 10.6–11.8
-- **Tableau 9** — Benchmark des 7 familles de bases de données (stockage, accès, scaling)
-- **Tableau 10** — Cartographie des 7 familles de bases de données dans MiniShop (V1 à V3)
-- **Tableau 11** — Benchmark technique des 3 familles de stockage (Bloc, Fichier, Objet)
-- **Tableau 12** — Affectation des données MiniShop (Bloc, Fichier ou Objet)
-- **Tableau 13** — Correspondance des 14 cas d’utilisation minimum du sujet
-- **Tableau 14** — Réponses techniques aux 5 spécifications de sécurité du sujet
-- **Tableau 15** — Justification détaillée des cardinalités du MCD
-- **Tableau 16** — Dépendances fonctionnelles (DF) identifiées table par table
-- **Tableau 17** — Vérification formelle 1FN, 2FN et 3FN par relation
-- **Tableau 18** — Justification des clés primaires (PK), uniques (UK) et étrangères (FK)
-- **Tableau 19** — Inventaire des redondances maîtrisées et mécanismes de contrôle
-- **Tableau 20** — Réponse aux 5 axes pédagogiques sur les procédures stockées
-- **Tableau 21** — Correspondance entre les exemples du sujet et les objets SQL livrés
-- **Tableau 22** — Douze leviers de gestion, d’optimisation et de scaling MariaDB sur MiniShop
-- **Tableau 23** — Audit des requêtes réelles, *tuning* InnoDB et partitionnement/réplication
-- **Tableau 24** — Cartographie des 8 couches applicatives et outillage (`ARCHITECTURE.md`)
-- **Tableau 25** — Taxonomie, interfaces (protocole, port, API) et plan de données vs contrôle
-- **Tableau 26** — Grille d’état (*stateful*/*stateless*), dépendances implicites et SPOF de MiniShop
-- **Tableau 27** — Cartographie des 6 formes d’état dans le code réel de MiniShop
-- **Tableau 28** — Compromis d’externalisation de l’état (mono-serveur vs multi-copies)
-- **Tableau 29** — Flux synchrones V1 vs échanges asynchrones V2 et protection anti-cascade
-- **Tableau 30** — Cohérence forte vs cohérence éventuelle, *backpressure* et idempotence
-- **Tableau 31** — Graphe des dépendances (directes, transitives, implicites) et *blast radius*
-- **Tableau 32** — Catalogue complet des 9 domaines de panne et solutions professionnelles
-- **Tableau 33** — Domaines de panne, coût d’évitement SPOF et frontières réseau vs confiance
-- **Tableau 34** — Serveur web, *reverse proxy* et *forward proxy* selon le sens du trafic
-- **Tableau 35** — État, sauvegarde, signaux `502`/`504` et compromis du point d’entrée MiniShop
-- **Tableau 36** — Audit du code MiniShop : utilité du cache, invalidation et risques par service
-- **Tableau 37** — Plan d’implémentation du cache (HTTP, *cache-aside*, résilience et métriques)
-- **Tableau 38** — Limites de la recherche SQL actuelle et apports des 3 bases spécialisées
-- **Tableau 39** — Implémentation de la recherche, des métriques et du vectoriel dans MiniShop
-- **Tableau 40** — Files de messages et *brokers* : utilité, garanties, DLQ et grille
-
-\newpage
-
-- **Tableau 41** — Implémentation : *Outbox* transactionnelle et *workers* CLI dans MiniShop
-- **Tableau 42** — Publication-abonnement et flux rejouables : comparatif file vs journal en MVC
-- **Tableau 43** — Gestion des flux en DB (MariaDB/Kafka), bus PHP MVC et côté client JS (`SSE`)
-- **Tableau 44** — Travaux différés de MiniShop : *workers*, ordonnanceurs et *workflows* Saga
-- **Tableau 45** — Plan de déploiement du *scaling* : KEDA, CronJob et orchestrateur Saga
-- **Tableau 46** — Domaine de prod, annuaire, IdP (OIDC), IAM et identité des *workloads*
-- **Tableau 47** — Frontières de confiance, panne de l’IdP, comptes de secours et DNS/TLS
-- **Tableau 48** — Benchmark ergonomique des 5 concurrents et positionnement (`docs/DA.md`)
-- **Tableau 49** — Palette chromotypographique et ratios de contraste WCAG 2.1 AA
-- **Tableau 50** — Les 12 composants UI, règles WCAG 2.1 AA et microcopy éditoriale
-- **Tableau 51** — Parcours UX anti-désorientation et conformité aux directives européennes
-- **Tableau 52** — Synthèse des exigences non fonctionnelles (`ENF-01` à `ENF-22`)
-- **Tableau 53** — Pyramide de validation complète à 9 étages (`docs/11-strategie-tests.md`)
-- **Tableau 54** — Bilan chiffré des campagnes de tests automatisés et VM Debian 13
-- **Tableau 55** — Mesures SQL détaillées (`minishop_perf`) et analyse des plans `EXPLAIN`
-- **Tableau 56** — Mesures HTTP détaillées par route (`N = 200` requêtes/URL, `ENF-01`)
-- **Tableau 57** — Mise en perspective des mesures VM face aux piles alternatives
-- **Tableau 58** — Capacité physique mono-serveur et leviers d’optimisation/scaling
-- **Tableau 59** — Répartition L4/L7, passerelle d’API et *Ingress* appliqués aux routes MiniShop
-- **Tableau 60** — État, sauvegarde, signaux et compromis des briques de répartition
-- **Tableau 61** — Disponibilité série/parallèle, durabilité et RPO/RTO de MiniShop
-- **Tableau 62** — Latence (percentiles), débit, scaling et coût d’un neuf
-- **Tableau 63** — Règle du moindre privilège : permissions et conteneurisation
-- **Tableau 64** — Couches de bordure en prod (Anti-DDoS, CDN, WAF) et règles sur notre code
-- **Tableau 65** — État, sauvegarde, signaux, compromis et parade anti-contournement
-- **Tableau 66** — Benchmark Bare-Metal, VM, Micro-VM et Conteneurs (app/système)
-- **Tableau 67** — Choix d’isolation par composant MiniShop (V1, VM et V2/Marketplace)
-- **Tableau 68** — Orchestrateur en prod : plan de contrôle vs nœuds, pannes et *serverless*
-- **Tableau 69** — Cadre légal e-commerce français (LCEN, Consommation, CNIL)
-- **Tableau 70** — Audit technique des cookies, du `localStorage` et des journaux
-- **Tableau 71** — Politique de conservation RGPD et limites assumées (`docs/18`)
-- **Tableau 72** — Les 7 points bloquants avant toute mise en vente commerciale réelle (`docs/12`)
-- **Tableau 73** — Contrôle de conformité face aux livrables et pénalités du barème
-- **Tableau 74** — Briques d’industrialisation pour une plateforme de production
-- **Tableau 75** — Pipeline de journaux et observabilité en prod : signaux, pannes et RGPD
-- **Tableau 76** — Extension du modèle 3FN vers une *Marketplace* multi-vendeurs
-- **Tableau 77** — Gestion back-office des fiches fournisseurs et approvisionnements
-- **Tableau 78** — Architecture du moteur de recommandation hybride (V1 à V3)
-- **Tableau 79** — Automatisations back-office vendeur, logistique et anti-fraude
-- **Tableau 80** — Plan de migration incrémental en 4 paliers (MiniShop → *Marketplace*)
-- **Tableau 81** — Les 6 échelles de production idéales de MiniShop selon popularité et charge
-- **Tableau 82** — Signaux déclencheurs de bascule d’une échelle à l’autre sur notre code
-- **Tableau 83** — Démarrage local : choix de procédure et responsabilités
-- **Tableau 84** — Parcours essentiels de la boutique, du compte et de l’administration
-- **Tableau 85** — Planification WBS de référence : lots, semaines et estimations
-- **Tableau 86** — Éléments réalisés, éléments validés et limites de preuve
+<!-- reperes-automatiques : tableaux -->
 
 \newpage
 
