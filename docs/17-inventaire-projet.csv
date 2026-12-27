@@ -745,3 +745,10 @@ compose.yaml,Configuration et fichiers racine,"Présence, non-vide ; manifeste C
 docker/apache-vhost.conf,Configuration des conteneurs,"Présence, non-vide ; DocumentRoot Apache limité à public/"
 docker/entrypoint.sh,Configuration des conteneurs,"Présence, non-vide ; syntaxe shell si Bash disponible"
 docs/recette/tests-sql-linserv-2026-12-07.md,Documentation,Présence et non-vide uniquement
+docker/playwright.Dockerfile,Configuration des conteneurs,"Présence, non-vide ; image Playwright dédiée"
+playwright.config.mjs,Configuration et fichiers racine,"Présence, non-vide ; configuration des parcours navigateur"
+scripts/run-playwright.mjs,Outils et intégration continue,"Présence, non-vide ; lanceur Playwright avec Pino et Yargs"
+tests/playwright/admin.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours back-office Playwright"
+tests/playwright/client.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours client Playwright"
+tests/playwright/support.mjs,Tests navigateur,"Présence, non-vide ; fixtures et données synthétiques Playwright"
+tests/playwright/visitor.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours visiteur Playwright"

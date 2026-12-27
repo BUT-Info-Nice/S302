@@ -75,7 +75,9 @@ Le code applicatif peut démarrer sans installation Composer. Composer et les pa
 |---|---:|---|
 | `@php-wasm/node` | `0.1.28` | Exécuter PHP 8.2 en WebAssembly dans la sandbox/outillage de tests (`scripts/wasm_lib.mjs`). Pas nécessaire sur un serveur PHP natif. |
 | `jsdom` | `^31.0.0` | Environnement DOM simulé pour les tests JavaScript et les scénarios d’interface. |
-| `playwright` | `^1.56.1` | Pilotage de Chromium pour les tests navigateur réels, notamment responsive. Chromium et ses dépendances système sont requis pour cette campagne. |
+| `playwright` / `@playwright/test` | `^1.66.1` | Pilotage de Chromium et runner des parcours visiteur, client et back-office. Chromium et ses dépendances système sont requis pour cette campagne. |
+| `pino` | `^9.14.0` | Journalisation structurée du lanceur et des fixtures Playwright. |
+| `yargs` | `^17.7.3` | Analyse déclarative des arguments du lanceur Playwright (`--all`, `--url`, `--workers`…). |
 
 Les tests JavaScript/Chromium et les outils sandbox sont optionnels pour lancer MiniShop. Leur présence dans `package.json` ne signifie pas que Node ou npm sont requis sur une machine servant l’application.
 

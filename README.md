@@ -115,6 +115,28 @@ docker compose up --build
 
 Pour Podman, utiliser les mêmes sous-commandes (`podman compose down -v`, puis `podman compose up --build`). Consulter les journaux avec `docker compose logs -f app db` ou `podman compose logs -f app db`. Cette configuration est destinée au développement et à la démonstration locale ; elle ne remplace pas la procédure d’hébergement et de recette LineServ.
 
+### Tests navigateur Playwright
+
+Les parcours navigateur couvrent les trois acteurs du CDC : visiteur (catalogue, filtres, recherche, fiche, panier anonyme et accès), client (compte, commande, historique, contrôle d'appartenance et annulation) et administrateur (produits, catégories, stocks, commandes, indicateurs et équipe). Les spécifications sont dans [`tests/playwright/`](tests/playwright/) et utilisent **Playwright**, avec **Pino** pour les journaux structurés et **Yargs** pour les arguments du lanceur : aucune réimplémentation locale de ces deux briques.
+
+En local, après `npm ci` et l'installation du navigateur Chromium (`npx playwright install chromium`), lancer :
+
+```bash
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:8080 npm run test:playwright
+```
+
+Le profil Compose `tests` utilise une image dédiée qui contient déjà les navigateurs, puis teste l'application depuis le réseau interne, sans exposer MariaDB :
+
+```bash
+# Docker : démarre les dépendances puis joue toute la campagne Playwright.
+docker compose --profile tests run --rm playwright --all
+
+# Podman : même manifeste Compose et même argument.
+podman compose --profile tests run --rm playwright --all
+```
+
+`--all` est l'argument explicite de la campagne complète Playwright. Les options `--url`, `--project`, `--workers`, `--headed` et `--debug` sont documentées par `npm run test:playwright -- --help`. Les tests créent uniquement des données synthétiques suffixées et utilisent la base locale de Compose ; ils ne doivent jamais être exécutés sur LineServ ou une base de démonstration partagée. Pour rejouer un environnement local vierge après une campagne, utiliser `docker compose down -v` puis `docker compose up --build`.
+
 ### Comptes de démonstration
 
 Les comptes du seed sont réservés aux environnements locaux isolés. Les adresses, mots de passe et hashes ne sont pas reproduits dans la documentation ni dans les supports. Pour une recette LineServ, utiliser uniquement un compte de test autorisé, avec les accès transmis séparément par canal privé ; ne pas réutiliser les comptes du seed sur une instance de production ou accessible au public.
