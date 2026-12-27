@@ -125,8 +125,11 @@ test.describe('Administrateur — piloter le catalogue, le stock, les commandes 
     const orderFilters = page.locator('form[action="/admin/commandes"]');
     await orderFilters.locator('#client').fill(client.email);
     await orderFilters.getByRole('button', { name: 'Filtrer' }).click();
-    await expect(page.getByText(client.email)).toBeVisible();
-    await page.getByRole('link', { name: 'Ouvrir →' }).click();
+    // La liste affiche prénom + nom (et non l'e-mail), mais le filtre par
+    // e-mail doit mener à la commande synthétique exacte créée plus haut.
+    const adminOrderLink = page.locator(`a[href="/admin/commandes/${orderPath.split('/').at(-1)}"]`);
+    await expect(adminOrderLink).toBeVisible();
+    await adminOrderLink.click();
     await expect(page.getByRole('heading', { name: /Commande / })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Historique des statuts' })).toBeVisible();
 
