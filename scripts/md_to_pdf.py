@@ -584,13 +584,48 @@ class Redacteur:
             self.pdf.ln(hauteur_ligne)
             self.pdf.set_x(x_continuation)
 
+        def fragmenter_code(contenu: str, largeur_max: float) -> list[str]:
+            """Découpe un code inline trop long sans laisser dépasser sa pastille."""
+            morceaux: list[str] = []
+            courant = ""
+            for element in re.findall(r"\s+|\S+", contenu):
+                candidat = courant + element
+                if courant and self.pdf.get_string_width(candidat) > largeur_max:
+                    morceaux.append(courant)
+                    courant = element
+                else:
+                    courant = candidat
+                while self.pdf.get_string_width(courant) > largeur_max:
+                    coupe = ""
+                    reste = courant
+                    for position, caractere in enumerate(reste):
+                        if coupe and self.pdf.get_string_width(coupe + caractere) > largeur_max:
+                            morceaux.append(coupe)
+                            courant = reste[position:]
+                            break
+                        coupe += caractere
+                    else:
+                        courant = coupe
+            if courant:
+                morceaux.append(courant)
+            return morceaux
+
         def ecrire_fragment(
             fragment: str, destination: int | str | None, est_code: bool = False
         ) -> None:
             """Écrit des mots entiers ; un code Markdown garde sa pastille unique."""
             nonlocal espace_en_attente
-            morceaux = [fragment] if est_code else re.findall(r"[^ \t\r\n]+|[ \t\r\n]+", fragment)
-            for morceau in morceaux:
+            marge_horizontale_pastille = 0.85
+            largeur_max_code = (
+                limite_droite - x_continuation - self.pdf.c_margin - marge_horizontale_pastille
+            )
+            if est_code and self.pdf.get_string_width(fragment) > largeur_max_code:
+                morceaux = fragmenter_code(fragment, largeur_max_code)
+            elif est_code:
+                morceaux = [fragment]
+            else:
+                morceaux = re.findall(r"[^ \t\r\n]+|[ \t\r\n]+", fragment)
+            for index, morceau in enumerate(morceaux):
                 if morceau.isspace():
                     espace_en_attente += morceau
                     continue
@@ -600,7 +635,6 @@ class Redacteur:
                     self.pdf.set_x(x_continuation)
                 x = self.pdf.get_x()
                 est_debut_ligne = x <= x_continuation + 0.01
-                marge_horizontale_pastille = 0.85
                 marge_pastille = (
                     self.pdf.c_margin + marge_horizontale_pastille if est_code else 0.0
                 )
@@ -625,6 +659,8 @@ class Redacteur:
                     )
                 self.pdf.write(hauteur_ligne, morceau, link=destination)
                 espace_en_attente = ""
+                if est_code and index < len(morceaux) - 1:
+                    commencer_ligne_suivante()
 
         texte = normaliser_references_navigation(texte)
         for genre, contenu in segments(nettoyer(texte)):
