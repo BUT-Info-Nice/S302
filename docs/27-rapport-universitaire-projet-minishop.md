@@ -546,6 +546,8 @@ Le sujet officiel (p. 4–5) insiste sur cinq vulnérabilités critiques à maî
 
 *Tableau 14 — Réponses vérifiées aux 5 spécifications de sécurité du sujet officiel.*
 
+\newpage
+
 Extrait vérifié du durcissement HTTP et des jetons CSRF dans `public/index.php` et `app/Security/Csrf.php` :
 
 ```php
@@ -571,7 +573,14 @@ public static function verifier(): void
 
 *Extrait de code 1 — Rejet d’une requête mutative dont le jeton CSRF est absent ou différent du jeton de session, dans `app/Security/Csrf.php`.*
 
-Cet extrait intervient avant toute écriture protégée. `hash_equals()` évite qu’une comparaison de chaînes ne divulgue un indice de temps sur le jeton attendu ; le statut `403` et le message flash ramènent ensuite le contrôle vers l’interface sans exposer d’information interne. La protection reste complémentaire à l’autorisation : un jeton valide ne confère aucun droit et les gardes de route ainsi que les contrôles d’appartenance restent nécessaires.
+Cet extrait intervient avant toute écriture protégée. Il se lit selon quatre repères :
+
+1. **En-têtes de bordure :** `nosniff`, `DENY` et `same-origin` réduisent respectivement les interprétations MIME, l’encadrement par un site tiers et la fuite de référent ; ils sont envoyés avant tout rendu HTML.
+2. **Politique CSP :** la directive `default-src 'none'` interdit toute origine par défaut ; les seules exceptions sont explicitement listées. Une donnée injectée ne peut donc pas charger librement un script externe ni être affichée dans une frame.
+3. **Jeton lié à la session :** `Auth::demarrer()` garantit que le jeton attendu appartient à la session active avant la lecture de `_csrf` dans la requête `POST`.
+4. **Comparaison et rejet :** `hash_equals()` évite qu’une comparaison de chaînes ne divulgue un indice de temps ; le statut `403` et le message flash ramènent le contrôle vers l’interface sans exposer d’information interne.
+
+La protection reste complémentaire à l’autorisation : un jeton valide ne confère aucun droit et les gardes de route ainsi que les contrôles d’appartenance restent nécessaires.
 
 ### 2.6 Architecture 3 couches MVC adaptée au système
 
@@ -710,7 +719,12 @@ CREATE TABLE produit (
 
 *Extrait de code 2 — Définition DDL de `produit` : identité technique, références métier uniques, intégrité référentielle et bornes de prix/stock.*
 
-La clé primaire `id_produit` assure une référence stable pour les jointures ; les contraintes `UNIQUE` préservent les identifiants visibles (`reference`, `slug`) ; la clé étrangère interdit une catégorie inexistante ou supprimée alors qu’elle contient des produits. Enfin, les `CHECK` constituent un premier niveau de rejet, complété par les procédures et déclencheurs lorsque l’opération porte sur plusieurs tables ou dépend de l’état concurrent du stock.
+La lecture de ce DDL met en évidence quatre décisions de conception :
+
+1. **Identité stable :** `id_produit` sert de clé technique aux jointures ; les identifiants visibles peuvent donc évoluer sans propager une modification dans les commandes historiques.
+2. **Unicité métier :** `reference` et `slug` restent uniques. La première protège la référence de catalogue ; la seconde garantit qu’une URL publique identifie un seul produit.
+3. **Intégrité référentielle :** la clé étrangère `fk_produit_categorie` interdit toute catégorie inexistante et son option `ON DELETE RESTRICT` empêche de supprimer un rayon contenant encore des produits.
+4. **Bornes locales :** les contraintes `CHECK` rejettent immédiatement un prix nul ou négatif et un stock négatif. Elles constituent le premier rempart ; les procédures et déclencheurs complètent le contrôle lorsqu’une opération porte sur plusieurs tables ou dépend de l’état concurrent du stock.
 
 \newpage
 
@@ -779,7 +793,13 @@ END;
 
 *Extrait de code 3 — Chaîne de déclencheurs protégeant l’insertion d’une ligne de commande et la décrémentation du stock.*
 
-Le déclencheur `BEFORE INSERT` lit le prix et le stock dans la même base que l’écriture, rejette un produit absent ou une quantité indisponible et interrompt la transaction par `SIGNAL`. Le déclencheur `AFTER INSERT` ne s’exécute donc qu’après cette validation. La borne `GREATEST(..., 0)` constitue une dernière protection défensive ; la condition décisive reste le contrôle préalable, associé au verrouillage transactionnel de la procédure appelante, afin d’éviter qu’une concurrence ne transforme silencieusement une rupture en stock nul.
+Les repères suivants expliquent la séquence de protection :
+
+1. **Lecture avant écriture :** `SELECT ... INTO` récupère le prix et le stock de l’article concerné dans le SGBD, plutôt que de faire confiance à une valeur transmise par le navigateur.
+2. **Rejet métier explicite :** les deux instructions `SIGNAL SQLSTATE '45000'` arrêtent l’insertion lorsque le produit est absent ou que la quantité demandée dépasse le stock disponible. Le code retourné est ensuite traduit par la couche applicative en message utilisateur.
+3. **Décrément conditionnel :** le déclencheur `AFTER INSERT` ne s’exécute qu’après la validation précédente. `GREATEST(..., 0)` ajoute une borne défensive ; la garantie déterminante reste le contrôle préalable associé au verrouillage transactionnel de la procédure appelante.
+
+Cette combinaison évite qu’une concurrence ne transforme silencieusement une rupture en stock nul et conserve la règle même si une écriture SQL contourne un contrôleur PHP.
 
 ![Automate des états et transitions d’une commande](docs/diagrams/etats_commande.png)
 
@@ -1102,9 +1122,9 @@ Dans l’architecture Web de MiniShop, trois rôles HTTP coexistent ou apparaiss
 
 #### 4.1.8 Stratégie de cache pour MiniShop : ce qu’il accélère, ce qu’il rend faux, ce qu’il casse et comment l’implémenter
 
-Un cache garde en mémoire rapide (RAM applicative, Redis/Valkey ou CDN en bordure) une **copie partielle et jetable** d’une donnée dont la source de vérité reste ailleurs (MariaDB ou disque). Comme le rappelle l’analyse architecturale de référence (*« Cache : ce qu’il accélère, ce qu’il rend faux, ce qu’il casse »*), un cache achète de la latence et du soulagement SQL au prix d’une **complexité d’invalidation**, d’un risque de **données périmées** et d’un risque d’**avalanche** à froid. L’audit direct de le code source de MiniShop permet d’établir précisément **où** un cache aide MiniShop, **où il est dangereux ou inutile**, et **comment l’implémenter proprement**.
+Un cache garde en mémoire rapide (RAM applicative, Redis/Valkey ou CDN en bordure) une **copie partielle et jetable** d’une donnée dont la source de vérité reste ailleurs (MariaDB ou disque). Comme le rappelle l’analyse architecturale de référence (*« Cache : ce qu’il accélère, ce qu’il rend faux, ce qu’il casse »*), un cache achète de la latence et du soulagement SQL au prix d’une **complexité d’invalidation**, d’un risque de **données périmées** et d’un risque d’**avalanche** à froid. L’audit direct du code source de MiniShop permet d’établir précisément **où** un cache aide MiniShop, **où il est dangereux ou inutile**, et **comment l’implémenter proprement**.
 
-1. **Diagnostic de le code de MiniShop : où le cache accélère réellement MiniShop (et où il masque un défaut) :**
+1. **Diagnostic du code de MiniShop : où le cache accélère réellement MiniShop (et où il masque un défaut) :**
    Sur la VM Debian 13 (`tests/perf/dernieres_mesures.txt`), les mesures locales montrent déjà `/produit/{slug}` à **1,4 ms p95** et `/catalogue` à **6,5 ms p95** pour `236` produits : le cache n’est donc pas nécessaire en V1 mono-serveur pour tenir `ENF-01` (`< 500 ms`). En revanche, dès le passage en production multi-frontaux (§ `6.7`, Échelle 2–3) ou au-delà de `10 000` produits, quatre goulots d’étranglement réels apparaissent dans les contrôleurs et dépôts PHP :
    - **Catégories et compteurs** (`CategorieRepository::listerAvecCompteur()`) : appelé sur **chaque** affichage de `/`, `/categories`, `/catalogue` et `/recherche`, il exécute `SELECT * FROM categorie` puis balaie **tous** les produits `visible = 1` en PHP pour compter les effectifs par catégorie. Un cache Redis/Valkey partagé divise par `20` cette charge répétitive à `95 %` de taux de succès.
    - **Paramètres commerciaux** (`ParametreRepository::fnParam()` et `tous()`) : sollicités via `PanierSession::charge()->recapitulatif()` (et donc indirectement sur `layout.php`, `/panier`, `/commande/valider`, `/a-propos`) alors que `frais_port`, `franchise_port`, `tva_defaut` et `conservation_compte` ne changent que rarement via `ParametreAdminController::enregistrer()`.
@@ -1175,7 +1195,7 @@ Le patron sépare explicitement la lecture non critique de sa source MariaDB : u
 
 #### 4.1.9 Recherche avancée et bases spécialisées : moteur de recherche, séries temporelles et vectoriel
 
-L’inspection directe de le code de MiniShop montre que la recherche actuelle de MiniShop repose sur une base relationnelle classique qui devient limitante dès que le catalogue ou le trafic grossit. En appliquant la grille architecturale de référence (*« Recherche, séries temporelles, vectoriel : les bases spécialisées »*), la question décisive devant chaque nouvelle brique consiste à distinguer **source de vérité** et **copie dérivée**, afin d’en déduire le besoin de sauvegarde, la rétention, le comportement en panne et le moment exact où une simple **extension** de MariaDB suffit avant d’ajouter un service dédié.
+L’inspection directe du code de MiniShop montre que la recherche actuelle de MiniShop repose sur une base relationnelle classique qui devient limitante dès que le catalogue ou le trafic grossit. En appliquant la grille architecturale de référence (*« Recherche, séries temporelles, vectoriel : les bases spécialisées »*), la question décisive devant chaque nouvelle brique consiste à distinguer **source de vérité** et **copie dérivée**, afin d’en déduire le besoin de sauvegarde, la rétention, le comportement en panne et le moment exact où une simple **extension** de MariaDB suffit avant d’ajouter un service dédié.
 
 1. **Audit précis des limites de la recherche actuelle dans le code de MiniShop (sp_search_products et ProduitRepository) :**
    - **Index FULLTEXT déclaré mais inutilisé :** `sql/01_minishop_schema.sql` (ligne 142) déclare déjà `ALTER TABLE produit ADD FULLTEXT KEY ft_produit_recherche (nom, description)`, **mais** la procédure stockée `sp_search_products` (`sql/02_minishop_procedures.sql`, lignes 220–222) ne l’exploite pas et exécute trois motifs génériques `p.nom LIKE CONCAT("%", ?, "%") OR p.description LIKE CONCAT("%", ?, "%") OR p.reference LIKE CONCAT("%", ?, "%")`. Avec le joker `%` en tête, MariaDB ne peut utiliser aucun index B-Tree sur le texte : `EXPLAIN` (`Tableau 55`) confirme un balayage complet des lignes visibles (`idx_produit_visible`, `rows=236` sur `minishop_perf`).
@@ -1245,7 +1265,7 @@ Une **file de messages** stocke une demande de travail asynchrone (*commande* au
 
 #### 4.1.11 Publication-abonnement et flux d’événements dans l’architecture MVC (base de données, PHP et client)
 
-Alors qu’une file de messages (§ `4.1.10`) adresse une **commande** à un destinataire précis puis l’efface après acquittement, l’architecture **publication-abonnement** (*pub/sub*) et le **journal d’événements rejouable** (`Kafka`, `Redpanda`, `Pulsar`, `NATS JetStream`) diffusent un **fait passé** (`CommandeValidee`, `StockAjuste`) à **plusieurs abonnés indépendants** tout en permettant à un service de **rejouer l’historique** en reculant son curseur (*offset*). L’analyse de le code de MiniShop MVC révèle comment ces mécanismes s’articulent proprement sur les trois étages de MiniShop : **Modèle/DB**, **Contrôleur/Service PHP** et **Vue/Navigateur client**.
+Alors qu’une file de messages (§ `4.1.10`) adresse une **commande** à un destinataire précis puis l’efface après acquittement, l’architecture **publication-abonnement** (*pub/sub*) et le **journal d’événements rejouable** (`Kafka`, `Redpanda`, `Pulsar`, `NATS JetStream`) diffusent un **fait passé** (`CommandeValidee`, `StockAjuste`) à **plusieurs abonnés indépendants** tout en permettant à un service de **rejouer l’historique** en reculant son curseur (*offset*). L’analyse du code MVC de MiniShop révèle comment ces mécanismes s’articulent proprement sur les trois étages de MiniShop : **Modèle/DB**, **Contrôleur/Service PHP** et **Vue/Navigateur client**.
 
 1. **Pourquoi le modèle MVC de MiniShop mène au Pub/Sub et au journal rejouable :**
    - **Problème du couplage dans les contrôleurs et dépôts :** aujourd’hui, lorsque `CommandeController::valider()` appelle `CommandeRepository::createOrderFromBasket()`, tout effet secondaire ajouté ultérieurement (e-mail SMTP, facture PDF, mise à jour Meilisearch, statistiques CA, moteur de fidélité) obligerait à modifier le contrôleur ou le dépôt — rétablissant le couplage par la liste des destinataires.
@@ -1281,7 +1301,7 @@ Alors qu’une file de messages (§ `4.1.10`) adresse une **commande** à un des
 
 Lorsqu’une application passe du prototype mono-serveur à une infrastructure distribuée (`Échelle 2` à `Échelle 5`, § `6.7`), les traitements exécutés **hors de la requête HTTP du client** se divisent en trois familles selon leur **déclencheur** (et non selon leur durée ni leur langage) : le **pool de workers** (déclenché par un message), l’**ordonnanceur** (déclenché à heure fixe) et le **moteur de workflow** (suite d’étapes dépendantes avec reprise et compensation). L’audit du dépôt révèle que MiniShop possède déjà des briques de la deuxième famille — souvent fragiles dès qu’on réplique les serveurs — et impose des choix précis pour la troisième lors de l’ouverture commerciale.
 
-1. **Audit de le code de MiniShop existant : les 3 tâches planifiées (scripts/db_init.php --nettoyage) face au scaling :**
+1. **Audit du code de MiniShop existant : les 3 tâches planifiées (scripts/db_init.php --nettoyage) face au scaling :**
    Aujourd’hui, MiniShop implémente déjà trois traitements différés très soignés dans `app/Service/` :
    - **RetentionComptes::traiter()** : purge RGPD des comptes inactifs sans commande, avec verrous `RowLockingStore::findForUpdate()`, vérification UTC stricte et mode simulation par défaut.
    - **NettoyageJournaux::traiter()** : rotation atomique de `var/log/contact.jsonl` et `var/journal/db.jsonl` (`flock()`, `fsync()`, `rename()`, contrôle `posix_geteuid()`).
