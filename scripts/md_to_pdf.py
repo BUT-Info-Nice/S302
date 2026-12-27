@@ -795,9 +795,9 @@ class Redacteur:
         self.pdf.ln(1.2)
         largeur = self.pdf.w - self.pdf.l_margin - self.r_margin_val
         hauteur_ligne = 4.1
-        gouttiere = 10.0
+        gouttiere = 7.2
         marge_verticale = 1.6
-        marge_horizontale = 1.9
+        marge_horizontale = 1.4
         largeur_code = largeur - gouttiere - 2 * marge_horizontale
         lignes_colorees = self._colorer_code(lignes, langage)
         lignes_visuelles: list[tuple[int | None, list[tuple[str, tuple[int, int, int], bool]]]] = []
@@ -836,10 +836,10 @@ class Redacteur:
                     numero, fragments = lignes_visuelles[index + position]
                     y_ligne = y_bloc + marge_verticale + position * hauteur_ligne
                     if numero is not None:
-                        self.pdf.set_xy(self.pdf.l_margin + 0.8, y_ligne)
+                        self.pdf.set_xy(self.pdf.l_margin + 0.3, y_ligne)
                         self.pdf.set_font("Sans", "", 6.6)
                         self.pdf.set_text_color(*ENCRE_DOUCE)
-                        self.pdf.cell(gouttiere - 1.5, hauteur_ligne, str(numero), align="R")
+                        self.pdf.cell(gouttiere - 0.6, hauteur_ligne, str(numero), align="C")
                     self.pdf.set_xy(self.pdf.l_margin + gouttiere + marge_horizontale, y_ligne)
                     for contenu, couleur, gras in fragments:
                         self.pdf.set_font("Mono", "B" if gras else "", 7.8)
