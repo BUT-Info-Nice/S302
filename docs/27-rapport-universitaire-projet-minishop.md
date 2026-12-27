@@ -1456,7 +1456,7 @@ Comme l’explique `docs/11-strategie-tests.md`, la stratégie de validation éc
 - **Isolation de `sql_integration.php` :** conçu comme une enveloppe mince autour du harnais SQL de référence `tests/sql/run_tests.sh` (évitant la divergence entre deux jeux de tests), ce script crée une base jetable `minishop_test`, rejoue `fixture.sql` avant chaque scénario, **refuse par défaut toute base déjà existante** (`--reinitialiser-base-existante` requis) et **interdit formellement de cibler `DB_NAME` applicatif**.
 - **Tests de contrat statiques (`contract_http`, `css_contract`, `responsive_contract`) :** attrapent les ruptures de cohérence entre fichiers écrits séparément (route renommée dans un `<a href>`, couleur hors palette, `style=` inline bloqué par la CSP, grille `min-width` provoquant un défilement mobile).
 - **Couverture honnête sans Xdebug (`scripts/coverage.php`) :** conformément à `ENF-20` (zéro dépendance PCOV/Xdebug), mesure quels fichiers de `app/` sont chargés par les suites PHP afin de détecter les fichiers jamais exécutés (en complément de `scripts/code_mort.php` via tokens PHP et de `scripts/verifier_deprecations.py` sur le PHP CLI cible).
-- **Fiabilité du verdict (`scripts/wasm_verdict.mjs`) :** testé sur **9/9 cas** pour garantir qu’une erreur fatale (`255`), un échec `❌` (`1`) ou un `NON JOUÉ` (`2`) ne puisse jamais être classé comme succès (`0`).
+- **Fiabilité du verdict (`scripts/wasm_verdict.mjs`) :** les **9/9 cas** de contrôle garantissent une interprétation sans ambiguïté des codes de sortie : **255** signale une erreur fatale, **1** un échec, **2** un scénario non joué et **0** un succès.
 
 #### 4.3.3 Recette navigateur Docker/Playwright exécutée le 27 décembre 2026
 
