@@ -38,6 +38,7 @@ MARKDOWN_EXTENSION_CONFIGS: Final = {
 # avec numéros de pages calculés par WeasyPrint.
 FRONT_MATTER_TO_REPLACE: Final = {"Sommaire", "Table des figures", "Table des tableaux"}
 TABLE_CAPTION: Final = re.compile(r"^\*Tableau\s+(\d+)\s+[—-]")
+FIGURE_CAPTION: Final = re.compile(r"^\*Figure\s+(\d+)\s+[—-]")
 
 
 def anchor_for_number(number: str) -> str:
@@ -47,7 +48,7 @@ def anchor_for_number(number: str) -> str:
 
 def link_cross_references(line: str) -> str:
     """Lie les références de chapitres, sections, tableaux et annexes hors code."""
-    if TABLE_CAPTION.match(line.strip()):
+    if TABLE_CAPTION.match(line.strip()) or FIGURE_CAPTION.match(line.strip()):
         return line
     pieces = re.split(r"(`[^`]*`)", line)
     for index in range(0, len(pieces), 2):
@@ -80,6 +81,12 @@ def link_cross_references(line: str) -> str:
         text = re.sub(
             r"\b(tableau)\s+(\d+)\b",
             lambda match: f"[{match.group(1)} {match.group(2)}](#table-{match.group(2)})",
+            text,
+            flags=re.IGNORECASE,
+        )
+        text = re.sub(
+            r"\b(figure)\s+(\d+)\b",
+            lambda match: f"[{match.group(1)} {match.group(2)}](#figure-{match.group(2)})",
             text,
             flags=re.IGNORECASE,
         )

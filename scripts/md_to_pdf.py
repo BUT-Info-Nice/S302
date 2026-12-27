@@ -13,7 +13,7 @@ Mise en page académique / grandes écoles (« format très droit ») :
 * tableaux de style LaTeX booktabs (filets horizontaux uniquement) ;
 * encadrés droits multi-lignes à barre latérale marine ;
 * en-tête courant avec « Page X / Y » et pied de page normalisé ;
-* sommaire et table des tableaux rendus comme liens internes cliquables ;
+* sommaire, table des figures et table des tableaux rendus comme liens internes cliquables ;
 * renvois de sections, tableaux, annexes et URL présents dans les tableaux activés.
 """
 
@@ -90,17 +90,18 @@ def normaliser_titre(texte: str) -> str:
 
 
 def construire_ancres(lignes: list[str], pdf: "Document") -> dict[str, int]:
-    """Préalloue les destinations internes des titres, tableaux et annexes Markdown.
+    """Préalloue les destinations internes des titres, figures, tableaux et annexes.
 
     Args:
         lignes: Lignes Markdown complètes du document.
         pdf: Document FPDF cible dans lequel créer les destinations.
 
     Returns:
-        Dictionnaire associant titres, numéros de sections, tableaux et annexes
-        à leurs liens PDF.
+        Dictionnaire associant titres, numéros de sections, figures, tableaux
+        et annexes à leurs liens PDF.
     """
     ancres: dict[str, int] = {}
+    nombre_figures = 0
     for ligne in lignes:
         titre_trouve = re.match(r"^(#{1,4})\s+(.+)$", ligne.rstrip())
         if titre_trouve:
@@ -122,6 +123,11 @@ def construire_ancres(lignes: list[str], pdf: "Document") -> dict[str, int]:
         tableau_trouve = re.match(r"^\*Tableau\s+(\d+)\s+[—-]", ligne.rstrip())
         if tableau_trouve:
             ancres.setdefault(f"tableau {tableau_trouve.group(1)}", pdf.add_link())
+            continue
+
+        if re.match(r"^\s*!\[[^\]]*\]\([^)\s]+[^)]*\)\s*$", ligne):
+            nombre_figures += 1
+            ancres.setdefault(f"figure {nombre_figures}", pdf.add_link())
     return ancres
 
 
@@ -147,6 +153,20 @@ def lien_sommaire(texte: str, ancres: dict[str, int]) -> int | None:
     return None
 
 
+def lien_figure(texte: str, ancres: dict[str, int]) -> int | None:
+    """Résout un libellé contenant « Figure N » vers son illustration PDF.
+
+    Args:
+        texte: Libellé de la table des figures.
+        ancres: Destinations internes préallouées.
+
+    Returns:
+        Identifiant FPDF de destination, ou ``None`` sans numéro de figure.
+    """
+    trouve = re.search(r"\bfigure\s+(\d+)\b", enlever_marquage_inline(texte), flags=re.IGNORECASE)
+    return ancres.get(f"figure {trouve.group(1)}") if trouve else None
+
+
 def lien_tableau(texte: str, ancres: dict[str, int]) -> int | None:
     """Résout un libellé contenant « Tableau N » vers son tableau PDF.
 
@@ -161,21 +181,25 @@ def lien_tableau(texte: str, ancres: dict[str, int]) -> int | None:
     return ancres.get(f"tableau {trouve.group(1)}") if trouve else None
 
 
-def lien_reference_tableau(texte: str, ancres: dict[str, int]) -> int | str | None:
-    """Résout la première référence navigable présente dans une cellule.
+def lien_reference(texte: str, ancres: dict[str, int]) -> int | str | None:
+    """Résout la première référence navigable présente dans un texte.
 
-    Les cellules peuvent pointer vers un tableau, une section (``§ 4.1.4``),
-    une annexe ou une URL HTTP(S). Le rendu conserve le texte mais le rend
-    activable dans un lecteur PDF.
+    Les paragraphes et cellules peuvent pointer vers une figure, un tableau,
+    une section (``§ 4.1.4``), une annexe ou une URL HTTP(S). Le rendu conserve
+    le texte mais le rend activable dans un lecteur PDF.
 
     Args:
-        texte: Contenu Markdown brut de la cellule.
+        texte: Contenu Markdown brut du paragraphe ou de la cellule.
         ancres: Destinations internes préallouées.
 
     Returns:
         Lien interne FPDF, URL externe, ou ``None`` si la cellule ne référence
         aucune destination connue.
     """
+    lien = lien_figure(texte, ancres)
+    if lien is not None:
+        return lien
+
     lien = lien_tableau(texte, ancres)
     if lien is not None:
         return lien
@@ -313,6 +337,10 @@ MOTIFS = [
     ("gras", re.compile(r"\*\*(.+?)\*\*")),
     ("ital", re.compile(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])")),
 ]
+REFERENCES_INTERNES = re.compile(
+    r"\b(?:figure|tableau)\s+\d+\b|§\s*\d+(?:\.\d+)+|\bannexe\s+[a-z]\b",
+    flags=re.IGNORECASE,
+)
 
 
 def segments(texte: str) -> list[tuple[str, str]]:
@@ -395,17 +423,26 @@ class Redacteur:
             self.pdf.set_text_color(*ENCRE)
 
     def ligne_riche(self, texte: str, taille: float, hauteur_ligne: float, lien: int | None = None) -> None:
-        """Écrit une ligne riche, éventuellement cliquable, avec ses styles inline.
+        """Écrit une ligne riche et active ses renvois internes connus.
 
         Args:
             texte: Chaîne Markdown inline à rendre.
             taille: Taille de police en points.
             hauteur_ligne: Hauteur de ligne en millimètres.
-            lien: Destination PDF interne appliquée à chaque fragment, si définie.
+            lien: Destination PDF appliquée à tout le fragment, si définie.
         """
         for genre, contenu in segments(nettoyer(texte)):
             self._police(genre, taille)
-            self.pdf.write(hauteur_ligne, contenu, link=lien)
+            if lien is not None:
+                self.pdf.write(hauteur_ligne, contenu, link=lien)
+                continue
+            position = 0
+            for reference in REFERENCES_INTERNES.finditer(contenu):
+                self.pdf.write(hauteur_ligne, contenu[position:reference.start()])
+                cible = lien_reference(reference.group(0), self.ancres)
+                self.pdf.write(hauteur_ligne, reference.group(0), link=cible)
+                position = reference.end()
+            self.pdf.write(hauteur_ligne, contenu[position:])
 
     def titre(self, texte: str, niveau: int, lien: int | None = None) -> None:
         """Rend un titre hiérarchique avec garde anti-titre orphelin et filet.
@@ -594,7 +631,7 @@ class Redacteur:
         ) -> None:
             """Trace une ligne et active les références présentes dans ses cellules."""
             hauteurs = []
-            destinations = [lien_reference_tableau(source, self.ancres) for source in sources]
+            destinations = [lien_reference(source, self.ancres) for source in sources]
             for index, valeur in enumerate(valeurs):
                 lignes_cellule = textwrap.wrap(valeur, width=max(8, int(largeurs[index] / 1.65))) or [""]
                 hauteurs.append(lignes_cellule)
@@ -642,12 +679,13 @@ class Redacteur:
         self.pdf.line(self.pdf.l_margin, y_fin, self.pdf.l_margin + largeur, y_fin)
         self.pdf.ln(3.2)
 
-    def image(self, chemin: str, legende: str) -> None:
-        """Insère une image centrée et sa légende éventuelle dans le PDF.
+    def image(self, chemin: str, legende: str, destination: int | None = None) -> None:
+        """Insère une image centrée, sa légende et son ancre de navigation.
 
         Args:
             chemin: Chemin relatif vers le fichier image.
             legende: Texte de légende affiché sous la figure.
+            destination: Ancre interne atteinte depuis la table des figures.
         """
         cible = (self.source.parent / chemin).resolve()
         if not cible.is_file():
@@ -660,6 +698,8 @@ class Redacteur:
         largeur = self.pdf.w - self.pdf.l_margin - self.pdf.r_margin
         if self.pdf.get_y() > self.pdf.h - self.pdf.b_margin - 55:
             self.pdf.add_page()
+        if destination is not None:
+            self.pdf.set_link(destination, page=self.pdf.page_no(), y=self.pdf.get_y())
         try:
             self.pdf.image(str(cible), w=min(largeur, 165), x=self.pdf.l_margin)
         except Exception as erreur:
@@ -705,7 +745,9 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
     citation: list[str] = []
     numero = 0
     dans_sommaire = False
+    dans_table_des_figures = False
     dans_table_des_tableaux = False
+    numero_figure = 0
 
     def vider_table() -> None:
         """Écrit le tableau accumulé puis vide le tampon."""
@@ -779,6 +821,7 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
             if niveau_titre == 2:
                 cle_titre = normaliser_titre(texte_titre)
                 dans_sommaire = cle_titre == "sommaire"
+                dans_table_des_figures = cle_titre == "table des figures"
                 dans_table_des_tableaux = cle_titre == "table des tableaux"
             redacteur.titre(
                 texte_titre,
@@ -791,7 +834,12 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
 
         trouve_image = re.match(r'^\s*!\[([^\]]*)\]\(([^)\s]+)[^)]*\)\s*$', brute)
         if trouve_image:
-            redacteur.image(trouve_image.group(2), trouve_image.group(1))
+            numero_figure += 1
+            redacteur.image(
+                trouve_image.group(2),
+                trouve_image.group(1),
+                destination=ancres.get(f"figure {numero_figure}"),
+            )
             index += 1
             continue
 
@@ -800,6 +848,8 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
             texte_puce = trouve.group(2)
             if dans_sommaire:
                 lien = lien_sommaire(texte_puce, ancres)
+            elif dans_table_des_figures:
+                lien = lien_figure(texte_puce, ancres)
             elif dans_table_des_tableaux:
                 lien = lien_tableau(texte_puce, ancres)
             else:

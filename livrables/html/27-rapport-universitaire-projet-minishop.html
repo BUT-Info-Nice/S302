@@ -1028,7 +1028,7 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 
 <h2 id="chapitre-2-modelisation-uml-25-et-specifications-de-securite">Chapitre <a href="#ref-2">2</a> — Modélisation UML 2.5 et spécifications de sécurité</h2>
 <h3 id="ref-2-1">2.1 Diagramme de cas d’utilisation et les 14 cas d’utilisation minimum</h3>
-<p>Conformément à la liste minimale des <strong>14 cas d’utilisation</strong> exigés en page 3 du sujet officiel, la couverture fonctionnelle de MiniShop est répertoriée dans le <a href="#table-13">Tableau 13</a>, complétée par les diagrammes UML Figure 1 et Figure 2.</p>
+<p>Conformément à la liste minimale des <strong>14 cas d’utilisation</strong> exigés en page 3 du sujet officiel, la couverture fonctionnelle de MiniShop est répertoriée dans le <a href="#table-13">Tableau 13</a>, complétée par les diagrammes UML <a href="#figure-1">Figure 1</a> et <a href="#figure-2">Figure 2</a>.</p>
 <table>
 <thead>
 <tr>
@@ -1205,7 +1205,7 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 <li><em>A1 (mouvement menant à un stock négatif, ex. retrait de <code>10</code> unités sur un stock de <code>3</code>) :</em> <code>sp_adjust_stock</code> renvoie le code métier <code>RB03_STOCK_NEUTRE_NEGATIF</code> ; le stock reste inchangé (<code>3</code>) et aucun mouvement erroné n’est enregistré (<code>T-19</code>).</li>
 <li><em>A2 (motif vide ou tentative d’accès par un client standard) :</em> le routeur bloque tout non-administrateur (<code>403</code>) ; le contrôleur rejette toute requête sans motif valide.</li>
 </ul>
-<p><em>(Note : le cas d’utilisation « Passer une commande » <code>UC-07</code> respecte intégralement les 11 étapes nominales du cahier des charges, illustrées par la Figure 2 et la Figure 7.)</em></p>
+<p><em>(Note : le cas d’utilisation « Passer une commande » <code>UC-07</code> respecte intégralement les 11 étapes nominales du cahier des charges, illustrées par la <a href="#figure-2">Figure 2</a> et la <a href="#figure-7">Figure 7</a>.)</em></p>
 <div class="page-break"></div>
 
 <h3 id="ref-2-3">2.3 Diagramme de classes et justification des choix de conception objet</h3>
@@ -1696,7 +1696,7 @@ public static function verifier(): void
 <h3 id="ref-3-6">3.6 Déclencheurs (16 livrés) : couverture de « Trigger 1 — Stock » et « Trigger 2 — Historique »</h3>
 <p>Le sujet impose au minimum <code>5</code> déclencheurs ; <strong>16 triggers</strong> (Annexe <a href="#annexe-C">C</a>) protègent l’intégrité des données même lors d’écritures SQL directes :
 - <strong>Couverture « Trigger 1 — Stock » :</strong> <code>trg_ligne_controle_insert</code> (<code>BEFORE INSERT</code>) vérifie la disponibilité et lève <code>STOCK_INSUFFISANT</code> si besoin ; <code>trg_ligne_decrement_stock</code> (<code>AFTER INSERT</code>) soustrait <code>quantite</code> du stock produit ; <code>trg_ligne_restore_stock</code> (<code>AFTER DELETE</code>) restitue le stock lors de l’annulation avant expédition ou purge de brouillon.
-- <strong>Couverture « Trigger 2 — Historique » :</strong> sur la table <code>order_status_history</code>, <code>trg_history_creation</code> enregistre la trace initiale <code>NULL -&gt; BROUILLON</code> et <code>trg_history_statut</code> trace automatiquement tout changement de statut avec l’auteur et son rôle, conformément à l’automate de la Figure 11.</p>
+- <strong>Couverture « Trigger 2 — Historique » :</strong> sur la table <code>order_status_history</code>, <code>trg_history_creation</code> enregistre la trace initiale <code>NULL -&gt; BROUILLON</code> et <code>trg_history_statut</code> trace automatiquement tout changement de statut avec l’auteur et son rôle, conformément à l’automate de la <a href="#figure-11">Figure 11</a>.</p>
 <pre><code class="language-sql">-- Extrait de sql/03_minishop_triggers.sql : Trigger 1 (contrôle + décrément)
 CREATE TRIGGER trg_ligne_controle_insert
 BEFORE INSERT ON ligne_commande
@@ -1881,7 +1881,7 @@ END;
 
 <h2 id="chapitre-4-realisation-applicative-design-system-strategie-de-tests-et-performances">Chapitre <a href="#ref-4">4</a> — Réalisation applicative, design system, stratégie de tests et performances</h2>
 <h3 id="ref-4-1">4.1 Architecture logicielle MVC complète et double persistance (<code>ARCHITECTURE.md</code>)</h3>
-<p>MiniShop est une application PHP rendue côté serveur (<em>Server-Side Rendering</em>) sans framework MVC tiers ni ORM, enrichie par du CSS et du JavaScript natifs. Afin de compléter le diagramme d’architecture (Figure 8) présenté au Chapitre <a href="#ref-2">2</a>, cette section détaille l’organisation interne réelle décrite dans <code>ARCHITECTURE.md</code>.</p>
+<p>MiniShop est une application PHP rendue côté serveur (<em>Server-Side Rendering</em>) sans framework MVC tiers ni ORM, enrichie par du CSS et du JavaScript natifs. Afin de compléter le diagramme d’architecture (<a href="#figure-8">Figure 8</a>) présenté au Chapitre <a href="#ref-2">2</a>, cette section détaille l’organisation interne réelle décrite dans <code>ARCHITECTURE.md</code>.</p>
 <h4 id="ref-4-1-1">4.1.1 Les 8 couches applicatives et le cycle de vie d’une requête HTTP</h4>
 <table>
 <thead>
