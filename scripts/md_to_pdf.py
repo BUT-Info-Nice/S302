@@ -438,7 +438,7 @@ class Document(FPDF):
         self.cell(largeur * 0.3, 5, "Dossier technique", align="R")
 
     def cartouche_initial(self) -> None:
-        """Dessine le bandeau institutionnel d'ouverture sur la première page."""
+        """Dessine le bandeau institutionnel d'ouverture des documents génériques."""
         self.set_font("Sans", "B", 7.8)
         self.set_text_color(*MARINE)
         self.cell(0, 4.2, "UNIVERSITÉ CÔTE D'AZUR  ·  IUT DE NICE  ·  BUT INFORMATIQUE (SAÉ 302)",
@@ -454,6 +454,89 @@ class Document(FPDF):
         self.set_line_width(0.18)
         self.line(self.l_margin, y + 1.0, self.w - self.r_margin, y + 1.0)
         self.set_y(y + 4.5)
+        self.set_text_color(*ENCRE)
+
+    def couverture_rapport(self, titre: str, auteurs: str, encadrant: str, formation: str, annee: str) -> None:
+        """Dessine une couverture de rapport projet autonome et non numérotée.
+
+        Les deux blocs typographiques de tête matérialisent l'identité choisie
+        par l'utilisateur : Université Côte d'Azur et IUT Nice Côte d'Azur.
+        Ils remplacent les marques de l'exemple UM2/Montpellier, qui ne seraient
+        pas exactes pour MiniShop.
+        """
+        largeur = self.w - self.l_margin - self.r_margin
+        self.set_fill_color(*MARINE)
+        self.rect(self.l_margin, 13.5, 7.2, 7.2, style="F")
+        self.set_font("Sans", "B", 15)
+        self.set_text_color(255, 255, 255)
+        self.text(self.l_margin + 1.0, 18.8, "U")
+        self.set_font("Sans", "B", 11.5)
+        self.set_text_color(*MARINE)
+        self.text(self.l_margin + 9.4, 17.6, "UNIVERSITÉ")
+        self.set_font("Sans", "B", 8.5)
+        self.text(self.l_margin + 9.4, 22.0, "CÔTE D'AZUR")
+
+        x_iut = self.w - self.r_margin - 49
+        self.set_draw_color(*MARINE_DOUX)
+        self.set_line_width(0.75)
+        self.line(x_iut, 15.1, x_iut, 23.2)
+        self.set_font("Sans", "B", 14)
+        self.set_text_color(*MARINE_DOUX)
+        self.text(x_iut + 3.2, 18.8, "IUT")
+        self.set_font("Sans", "B", 7.4)
+        self.text(x_iut + 3.2, 22.3, "NICE CÔTE D'AZUR")
+
+        self.set_draw_color(*MARINE)
+        self.set_line_width(0.42)
+        self.line(self.l_margin, 30.5, self.w - self.r_margin, 30.5)
+        self.set_draw_color(*TRAIT)
+        self.set_line_width(0.18)
+        self.line(self.l_margin, 31.6, self.w - self.r_margin, 31.6)
+
+        self.set_y(39)
+        self.set_font("Sans", "B", 8.6)
+        self.set_text_color(*MARINE_DOUX)
+        self.cell(0, 5, "RAPPORT DE PROJET", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+        self.set_y(50)
+        self.set_font("Sans", "B", 16.5)
+        self.set_text_color(*MARINE)
+        self.multi_cell(largeur, 8.2, nettoyer(titre), align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+        illustration = RACINE / "public" / "img" / "illustration-achat.jpg"
+        if illustration.is_file():
+            self.set_draw_color(*TRAIT)
+            self.set_line_width(0.35)
+            self.rect(42, 89, 126, 68.8)
+            self.image(str(illustration), x=42.6, y=89.6, w=124.8)
+
+        self.set_y(166)
+        self.set_font("Sans", "B", 8.1)
+        self.set_text_color(*ENCRE_DOUCE)
+        self.cell(0, 4.5, "RÉALISÉ PAR", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+        self.set_font("Sans", "B", 11)
+        self.set_text_color(*MARINE)
+        self.multi_cell(largeur, 5.4, nettoyer(auteurs), align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+        self.set_y(188)
+        self.set_font("Sans", "", 8.1)
+        self.set_text_color(*ENCRE_DOUCE)
+        self.cell(0, 4.5, "SOUS LA DIRECTION DE", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+        self.set_font("Sans", "B", 9.8)
+        self.set_text_color(*MARINE)
+        self.cell(0, 5, nettoyer(encadrant), align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+        self.set_y(218)
+        self.set_draw_color(*TRAIT)
+        self.set_line_width(0.2)
+        self.line(58, 218, 152, 218)
+        self.set_y(224)
+        self.set_font("Sans", "B", 9.2)
+        self.set_text_color(*MARINE)
+        self.cell(0, 5, nettoyer(formation), align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+        self.set_font("Sans", "", 8.8)
+        self.set_text_color(*ENCRE_DOUCE)
+        self.cell(0, 5, f"Année universitaire {nettoyer(annee)}", align="C",
+                  new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         self.set_text_color(*ENCRE)
 
 
@@ -524,6 +607,47 @@ def enlever_marquage_inline(texte: str) -> str:
     texte = re.sub(r"`([^`]+)`", r"\1", texte)
     texte = re.sub(r"\*\*(.+?)\*\*", r"\1", texte)
     return re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"\1", texte)
+
+
+def nom_avec_nom_en_majuscules(texte: str) -> str:
+    """Met le nom de famille final en capitales pour la couverture académique."""
+    morceaux = [partie.strip() for partie in re.split(r"\s*(?:&| et )\s*", texte) if partie.strip()]
+    formatés = []
+    for morceau in morceaux:
+        mots = morceau.split()
+        if mots:
+            mots[-1] = mots[-1].upper()
+        formatés.append(" ".join(mots))
+    return "  ·  ".join(formatés)
+
+
+def donnees_couverture(markdown: str, titre: str) -> dict[str, str]:
+    """Extrait les éléments factuels de la fiche académique pour la couverture."""
+    champs = {
+        "auteurs": "Johan POLSINELLI  ·  Chahd GOUIAA",
+        "encadrant": "Thanh-Phuong NGUYEN",
+        "formation": "BUT Informatique · SAÉ 302",
+        "annee": "2026 – 2027",
+    }
+    for ligne in markdown.splitlines():
+        trouve = re.match(r"^\|\s*\*\*(.+?)\*\*\s*\|\s*(.+?)\s*\|$", ligne)
+        if not trouve:
+            continue
+        cle, valeur = trouve.groups()
+        valeur = enlever_marquage_inline(valeur)
+        if cle == "Auteurs (binôme)":
+            champs["auteurs"] = nom_avec_nom_en_majuscules(valeur)
+        elif cle == "Encadrant pédagogique":
+            valeur = re.sub(r"\s*\([^)]*\)", "", valeur)
+            valeur = re.sub(r"^M(?:r|me)?\.?\s+", "", valeur, flags=re.IGNORECASE)
+            champs["encadrant"] = nom_avec_nom_en_majuscules(valeur)
+        elif cle == "Formation & Unité":
+            champs["formation"] = "BUT Informatique · SAÉ 302"
+        elif cle == "Année universitaire":
+            champs["annee"] = valeur
+    titre_sans_type = re.sub(r"^Rapport de projet universitaire\s+[—-]\s*", "", titre)
+    champs["titre"] = titre_sans_type
+    return champs
 
 
 class Redacteur:
@@ -1214,11 +1338,26 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
     lignes = markdown.splitlines()
     pdf = Document(titre_document)
     pdf.add_page()
-    pdf.cartouche_initial()
+    est_rapport_minishop = source.name == "27-rapport-universitaire-projet-minishop.md"
+    if est_rapport_minishop:
+        fiche = donnees_couverture(markdown, titre_document)
+        pdf.couverture_rapport(
+            fiche["titre"], fiche["auteurs"], fiche["encadrant"], fiche["formation"], fiche["annee"]
+        )
+    else:
+        pdf.cartouche_initial()
     ancres = construire_ancres(lignes, pdf)
     redacteur = Redacteur(pdf, source, ancres)
 
     index = 0
+    if est_rapport_minishop:
+        debut_rapport = next(
+            (position for position, ligne in enumerate(lignes) if ligne.strip() == "## Remerciements"),
+            None,
+        )
+        if debut_rapport is not None:
+            index = debut_rapport
+            pdf.add_page()
     dans_code = False
     code: list[str] = []
     langage_code = "text"

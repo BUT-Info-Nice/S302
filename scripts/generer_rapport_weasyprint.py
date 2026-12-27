@@ -258,19 +258,21 @@ body { margin:0; }
 @page guard { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
 @page titlepage { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
 @page backcover { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
-.cover { page:cover; height:297mm; padding:30mm 25mm 22mm; position:relative; page-break-after:always; color:var(--navy); }
-.cover::before { content:""; position:absolute; inset:0 0 auto; height:20mm; background:var(--navy); border-bottom:2mm solid var(--blue); }
-.cover-top { margin-top:11mm; color:var(--blue); font-size:9pt; font-weight:700; letter-spacing:.08em; }
-.cover h1 { margin:32mm 0 5mm; font-size:39pt; line-height:1.04; color:var(--navy); }
-.cover .subtitle { max-width:150mm; color:var(--blue); font-size:15pt; line-height:1.42; }
-.cover-card { margin-top:17mm; padding:8mm; background:var(--pale); border-left:3px solid var(--blue); display:grid; grid-template-columns:26mm 1fr 24mm 1fr; gap:6mm 3mm; align-items:center; }
-.cover-card strong { color:var(--navy); font-size:9pt; }
-.cover-card span { color:var(--navy); font-size:8.5pt; }
-.cover-meta { margin-top:12mm; border-collapse:collapse; width:100%; }
-.cover-meta td { padding:5mm 2mm; border-bottom:.4pt solid #e2e8f0; }
-.cover-meta td:first-child { width:36mm; color:var(--navy); font-size:8.5pt; font-weight:700; }
-.cover-meta td:last-child { color:var(--ink); font-size:8.5pt; }
-.cover-line { margin-top:10mm; color:var(--muted); font-size:8pt; }
+.cover { page:cover; height:297mm; padding:14mm 25mm 22mm; position:relative; page-break-after:always; color:var(--navy); text-align:center; }
+.cover-identities { display:flex; justify-content:space-between; align-items:center; padding-bottom:8mm; border-bottom:.8pt solid var(--navy); }
+.cover-lockup { display:flex; align-items:center; gap:3mm; text-align:left; color:var(--navy); }
+.cover-lockup__mark { width:9mm; height:9mm; display:flex; align-items:center; justify-content:center; background:var(--navy); color:#fff; font-size:13pt; font-weight:700; }
+.cover-lockup__name { font-size:10pt; font-weight:700; line-height:1.04; letter-spacing:.02em; }
+.cover-lockup--iut { border-left:1.2pt solid var(--blue); padding-left:3mm; }
+.cover-lockup--iut .cover-lockup__mark { width:auto; height:auto; display:block; padding:0; background:none; color:var(--blue); font-size:14pt; }
+.cover-type { margin:10mm 0 7mm; color:var(--blue); font-size:9pt; font-weight:700; letter-spacing:.08em; }
+.cover h1 { margin:0 0 4mm; font-size:31pt; line-height:1.04; color:var(--navy); }
+.cover .subtitle { margin:0 auto; max-width:145mm; color:var(--navy); font-size:14pt; line-height:1.34; }
+.cover-illustration { width:130mm; height:67mm; object-fit:cover; display:block; margin:11mm auto 8mm; border:.6pt solid var(--line); }
+.cover-people { color:var(--navy); font-size:10pt; font-weight:700; line-height:1.65; }
+.cover-people__label { color:var(--muted); font-size:7.5pt; letter-spacing:.06em; }
+.cover-bottom { width:84mm; margin:13mm auto 0; padding-top:5mm; border-top:.5pt solid var(--line); color:var(--navy); font-size:9pt; font-weight:700; line-height:1.5; }
+.cover-bottom span { display:block; color:var(--muted); font-size:8.5pt; font-weight:400; }
 .guard { page:guard; height:297mm; page-break-after:always; }
 .title-page { page:titlepage; height:297mm; padding:30mm 20mm; display:flex; flex-direction:column; align-items:center; text-align:center; page-break-after:always; }
 .title-eyebrow { margin:0 0 20mm; color:var(--blue); font-weight:700; font-size:13pt; letter-spacing:.04em; }
@@ -349,20 +351,16 @@ def render_html(source: str, base_href: str) -> str:
 <html lang="fr"><head><meta charset="utf-8"><base href="{html.escape(base_href, quote=True)}">
 <title>Rapport SAÉ 302 — MiniShop</title><style>{report_css()}</style></head><body>
 <section class="cover">
-  <div class="cover-top">BUT INFORMATIQUE&nbsp;&nbsp;/&nbsp;&nbsp;SEMESTRE 3</div>
+  <div class="cover-identities">
+    <div class="cover-lockup"><span class="cover-lockup__mark">U</span><span class="cover-lockup__name">UNIVERSITÉ<br>CÔTE D’AZUR</span></div>
+    <div class="cover-lockup cover-lockup--iut"><span class="cover-lockup__mark">IUT</span><span class="cover-lockup__name">NICE CÔTE D’AZUR</span></div>
+  </div>
+  <p class="cover-type">RAPPORT DE PROJET</p>
   <h1>MiniShop</h1>
   <p class="subtitle">Conception, sécurisation et validation d’une architecture e-commerce transactionnelle sans framework</p>
-  <div class="cover-card">
-    <strong>SAÉ</strong><span>S302</span><strong>FORMAT</strong><span>Projet en binôme</span>
-    <strong>PARCOURS</strong><span>BUT Informatique · S3</span><strong>ANNÉE</strong><span>2026–2027</span>
-  </div>
-  <table class="cover-meta"><tbody>
-    <tr><td>AUTEURS</td><td>Johan Polsinelli &amp; Chahd Gouiaa</td></tr>
-    <tr><td>ENCADRANT</td><td>Thanh-Phuong Nguyen</td></tr>
-    <tr><td>ÉDITION</td><td>Décembre 2026</td></tr>
-    <tr><td>RECETTE</td><td>Docker Compose · MariaDB · Chromium Playwright</td></tr>
-  </tbody></table>
-  <p class="cover-line">PHP MVC · PDO · MariaDB · JavaScript natif · Apache · Docker / Podman · Playwright</p>
+  <img class="cover-illustration" src="public/img/illustration-achat.jpg" alt="Ordinateur portable, casque audio et accessoires MiniShop">
+  <div class="cover-people"><span class="cover-people__label">RÉALISÉ PAR</span><br>Johan POLSINELLI&nbsp;&nbsp;·&nbsp;&nbsp;Chahd GOUIAA<br><br><span class="cover-people__label">SOUS LA DIRECTION DE</span><br>Thanh-Phuong NGUYEN</div>
+  <div class="cover-bottom">BUT Informatique · SAÉ 302<span>Année universitaire 2026 – 2027</span></div>
 </section>
 <div class="guard"></div>
 <section class="title-page">
