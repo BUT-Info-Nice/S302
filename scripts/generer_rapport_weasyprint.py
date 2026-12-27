@@ -257,6 +257,7 @@ body { margin:0; }
 @page cover { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
 @page guard { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
 @page titlepage { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
+@page backcover { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
 .cover { page:cover; height:297mm; padding:30mm 25mm 22mm; position:relative; page-break-after:always; color:var(--navy); }
 .cover::before { content:""; position:absolute; inset:0 0 auto; height:20mm; background:var(--navy); border-bottom:2mm solid var(--blue); }
 .cover-top { margin-top:11mm; color:var(--blue); font-size:9pt; font-weight:700; letter-spacing:.08em; }
@@ -319,8 +320,10 @@ figure img { display:block; max-width:100%; max-height:150mm; object-fit:contain
 figcaption { color:var(--muted); font-size:8pt; line-height:1.35; }
 blockquote { margin:3mm 0; padding:2mm 4mm; color:var(--muted); border-left:2px solid var(--blue); }
 hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
-.end-page { page-break-before:always; min-height:180mm; display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--navy); text-align:center; }
-.end-page h1 { font-size:24pt; }
+.back-cover { page:backcover; height:297mm; padding:34mm 28mm; display:flex; flex-direction:column; justify-content:center; color:var(--navy); text-align:left; }
+.back-cover h2 { margin:0 0 18mm; font-size:24pt; color:var(--navy); text-align:center; }
+.back-cover h3 { margin:7mm 0 3mm; color:var(--blue); }
+.back-cover p { max-width:150mm; }
 '''
 
 
@@ -332,6 +335,13 @@ def render_html(source: str, base_href: str) -> str:
         extension_configs=MARKDOWN_EXTENSION_CONFIGS,
     )
     body_html = anchor_tables_in_html(parser.convert(markdown_text))
+    back_cover_heading = re.search(r"<h2(?:\s+[^>]*)?>Quatrième de couverture</h2>", body_html)
+    if back_cover_heading is not None:
+        back_cover_marker = back_cover_heading.group(0)
+        body_html, back_cover_html = body_html.split(back_cover_marker, maxsplit=1)
+        back_cover_html = f'<section class="back-cover">{back_cover_marker}{back_cover_html}</section>'
+    else:
+        back_cover_html = ""
     toc_html = parser.toc
     figure_html = make_figure_list(figures)
     table_html = make_table_list(tables)
@@ -367,7 +377,7 @@ def render_html(source: str, base_href: str) -> str:
 <section class="front-section"><h1>Table des figures</h1>{figure_html}</section>
 <section class="front-section"><h1>Table des tableaux</h1>{table_html}</section>
 <main class="report">{body_html}</main>
-<section class="end-page"><h1>FIN DU RAPPORT</h1><p>SAÉ 302 · MiniShop</p><p>Les annexes, matrices et preuves sources restent disponibles dans le dépôt du projet.</p></section>
+{back_cover_html}
 </body></html>"""
 
 

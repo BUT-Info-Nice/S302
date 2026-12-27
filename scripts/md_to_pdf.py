@@ -194,6 +194,12 @@ def lien_sommaire(texte: str, ancres: dict[str, int]) -> int | None:
     cle = normaliser_titre(texte)
     if cle in ancres:
         return ancres[cle]
+    # Une entrée de sommaire peut détailler son contenu après un tiret long,
+    # alors que le titre cible est volontairement plus court (« Annexes
+    # techniques — A : ... »). Le libellé principal reste la destination.
+    cle_principale = normaliser_titre(re.split(r"\s+[—-]\s+", texte, maxsplit=1)[0])
+    if cle_principale in ancres:
+        return ancres[cle_principale]
     numero = re.match(r"^(\d+(?:\.\d+)*)\b", enlever_marquage_inline(texte).strip())
     if numero:
         return ancres.get(numero.group(1))
@@ -341,6 +347,8 @@ class Document(FPDF):
         super().__init__(orientation="P", unit="mm", format="A4")
         self.titre_courant = nettoyer(titre_courant)
         self.premiere_page_corps: int | None = None
+        self.premiere_page_posttexte: int | None = None
+        self.page_quatrieme_couverture: int | None = None
         self.set_auto_page_break(auto=True, margin=20)
         self.set_margins(20, 20, 20)
 
@@ -374,18 +382,34 @@ class Document(FPDF):
         if self.premiere_page_corps is None:
             self.premiere_page_corps = self.page_no() + 1
 
+    def preparer_premiere_page_posttexte(self) -> None:
+        """Déclare que la prochaine page ouvre les post-textes en chiffres romains."""
+        if self.premiere_page_posttexte is None:
+            self.premiere_page_posttexte = self.page_no() + 1
+
+    def preparer_quatrieme_couverture(self) -> None:
+        """Déclare que la prochaine page est la quatrième de couverture non numérotée."""
+        if self.page_quatrieme_couverture is None:
+            self.page_quatrieme_couverture = self.page_no() + 1
+
+    def est_page_sans_numerotation(self) -> bool:
+        """Indique si la page active est une couverture sans en-tête ni pied de page."""
+        return self.page_no() == 1 or self.page_no() == self.page_quatrieme_couverture
+
     def numero_page_affiche(self) -> str:
-        """Retourne le numéro romain des avant-textes ou arabe du corps."""
-        if self.page_no() == 1:
+        """Retourne le numéro romain des avant/post-textes ou arabe du corps."""
+        if self.est_page_sans_numerotation():
             return ""
+        if self.premiere_page_posttexte is not None and self.page_no() >= self.premiere_page_posttexte:
+            return chiffres_romains(self.page_no() - self.premiere_page_posttexte + 1)
         if self.premiere_page_corps is None or self.page_no() < self.premiere_page_corps:
             # La couverture physique est exclue du décompte des avant-textes.
             return chiffres_romains(self.page_no() - 1)
         return str(self.page_no() - self.premiere_page_corps + 1)
 
     def header(self) -> None:
-        """Trace l'en-tête, hors couverture, avec la numérotation adaptée."""
-        if self.page_no() == 1:
+        """Trace l'en-tête, hors couvertures, avec la numérotation adaptée."""
+        if self.est_page_sans_numerotation():
             return
         self.set_font("Sans", "", 7.8)
         self.set_text_color(*ENCRE_DOUCE)
@@ -400,7 +424,9 @@ class Document(FPDF):
         self.set_text_color(*ENCRE)
 
     def footer(self) -> None:
-        """Trace le pied de page institutionnel sur chaque page."""
+        """Trace le pied de page institutionnel hors couvertures."""
+        if self.est_page_sans_numerotation():
+            return
         self.set_y(-14)
         self.set_draw_color(*TRAIT)
         self.set_line_width(0.2)
@@ -1218,11 +1244,12 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
             redacteur.citation(citation)
             citation = []
 
-    def prochaine_section_est_introduction(debut: int) -> bool:
-        """Indique si le prochain bloc significatif ouvre le corps du rapport."""
+    def prochaine_section_est(debut: int, titre: str) -> bool:
+        """Indique si le prochain bloc significatif ouvre le titre Markdown attendu."""
         for ligne in lignes[debut:]:
             if ligne.strip():
-                return normaliser_titre(ligne.removeprefix("## ")) == "introduction générale"
+                titre_suivant = re.sub(r"^#{1,4}\s+", "", ligne.strip())
+                return normaliser_titre(titre_suivant) == titre
         return False
 
     while index < len(lignes):
@@ -1262,8 +1289,10 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
             continue
 
         if re.match(r"^\s*(\\newpage|<!--\s*pagebreak\s*-->)\s*$", brute):
-            if prochaine_section_est_introduction(index + 1):
+            if prochaine_section_est(index + 1, "introduction générale"):
                 pdf.preparer_premiere_page_corps()
+            elif prochaine_section_est(index + 1, "bibliographie et sitographie"):
+                pdf.preparer_premiere_page_posttexte()
             pdf.add_page()
             index += 1
             numero = 0
@@ -1283,8 +1312,15 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
         if trouve:
             niveau_titre = len(trouve.group(1))
             texte_titre = trouve.group(2)
-            if normaliser_titre(texte_titre) == "introduction générale" and pdf.premiere_page_corps is None:
+            titre_normalise = normaliser_titre(texte_titre)
+            if titre_normalise == "introduction générale" and pdf.premiere_page_corps is None:
                 pdf.preparer_premiere_page_corps()
+                pdf.add_page()
+            elif titre_normalise == "bibliographie et sitographie" and pdf.premiere_page_posttexte is None:
+                pdf.preparer_premiere_page_posttexte()
+                pdf.add_page()
+            elif titre_normalise == "quatrième de couverture" and pdf.page_quatrieme_couverture is None:
+                pdf.preparer_quatrieme_couverture()
                 pdf.add_page()
             if niveau_titre == 2:
                 cle_titre = normaliser_titre(texte_titre)

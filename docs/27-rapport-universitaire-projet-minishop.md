@@ -131,8 +131,8 @@ Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP `8.
   - 8.2 Livrables réalisés et preuves de validation
   - 8.3 Bilan réflexif, limites et suites
 - **Conclusion générale et perspectives**
-- **Bibliographie et webographie**
-- **Annexes** — A : 14 `UC` · B : 15 contrôleurs · C : 9 tables/18 proc./16 trig. · D : 39 tests · E : SQL
+- **Bibliographie et sitographie**
+- **Annexes techniques** — A : 14 `UC` · B : 15 contrôleurs · C : 9 tables/18 proc./16 trig. · D : 39 tests · E : SQL · F : dossier d’analyse · G : dossier de programmation · H : maintenance
 
 \newpage
 
@@ -2394,7 +2394,9 @@ Conscients de la frontière qui sépare une maquette académique d’une platefo
 
 \newpage
 
-## Bibliographie et webographie
+## Bibliographie et sitographie
+
+Les références ci-dessous distinguent les documents académiques et les ressources en ligne consultées pour la conception. Sauf indication contraire, les ressources Web ont été consultées le **27 décembre 2026**. Elles complètent les sources versionnées dans le dépôt ; elles ne remplacent pas les preuves de recette présentées dans le rapport.
 
 ### Textes de référence académique et cahier des charges
 - **[1] NGUYEN T.-P.** *Sujet officiel SAÉ 302 — MiniShop : Cahier des charges, Spécifications du système, Conception BD/SQL, Application PHP/PDO et Barème*, IUT de Nice Côte d’Azur, Université Côte d’Azur, 2026.
@@ -2418,7 +2420,7 @@ Conscients de la frontière qui sépare une maquette académique d’une platefo
 
 \newpage
 
-## Annexes
+## Annexes techniques
 
 ### Annexe A — Fiches synthétiques des 14 cas d’utilisation (`UC-01` à `UC-14`)
 
@@ -2550,3 +2552,154 @@ SELECT c.id_commande FROM commande c
  WHERE t.q <= 0;
 SELECT id_produit FROM produit WHERE stock < 0;
 ```
+
+### Annexe F — Dossier d’analyse
+
+Le dossier d’analyse réunit les documents qui permettent de comprendre le besoin, les choix de modélisation et les critères de validation avant de modifier le code. Les fichiers restent versionnés séparément afin que leur historique puisse être relu ; la présente annexe en donne la porte d’entrée et le rôle.
+
+| Élément d’analyse | Contenu et question traitée | Référence versionnée |
+|---|---|---|
+| Besoin et exigences | Acteurs, fonctionnalités, règles métier, contraintes et critères de recette. | `docs/01` |
+| Conception des données | MCD, MLD, dépendances fonctionnelles, normalisation 3FN, procédures et triggers. | `docs/04` et `sql/01..04` |
+| Cas d’utilisation et UML | Scénarios, diagrammes de cas d’utilisation, classes, séquences et audit de cohérence. | `docs/23` et `docs/diagrams/` |
+| Décisions d’architecture | Raisons des choix structurants, notamment double persistance, SQL transactionnel, sessions et documentation. | `docs/adr/` et ADR `0000..0005` |
+| Planification et contrôle | WBS, tâches de référence, points de contrôle et bilan traçable. | `docs/05`, `docs/06`, `docs/21` |
+| Validation | Stratégie de tests, procès-verbal, fiches et suivi de recette. | `docs/02`, `docs/11`, `pv-recette` |
+
+Ce dossier sépare volontairement le **besoin prévu**, la **solution décrite** et les **résultats réellement consignés**. Il doit être consulté avant une évolution affectant une règle métier, un modèle de données ou un parcours utilisateur.
+
+### Annexe G — Dossier de programmation et extraits de code
+
+Le dossier de programmation contient le code source complet et les scripts nécessaires à la reproduction du projet. Les extraits ci-dessous sont plus longs que ceux placés dans le corps du rapport ; ils restent du texte sélectionnable et renvoient à leur source canonique, qui prévaut en cas d’évolution.
+
+| Zone du dépôt | Rôle dans le programme | Fichiers de référence |
+|---|---|---|
+| Point d’entrée et routage | Déclaration des routes et contrôle d’accès par profil. | `public/index.php`, `app/Router.php` |
+| Contrôleurs et vues | Parcours catalogue, compte, panier, commandes et administration. | `app/Controller/`, `app/View/` |
+| Métier, sécurité et persistance | Sessions, CSRF, échappement, règles métier et abstraction SQL/JSON. | `app/Security/`, `app/Model/`, `app/Repository/` |
+| Schéma et logique SQL | Tables, données de démonstration, procédures et déclencheurs. | `sql/01_minishop_schema.sql` à `sql/04_minishop_demo.sql` |
+| Tests et automatisation | Tests PHP, SQL, navigateur, scripts documentaires et CI. | `tests/`, `scripts/`, `.github/workflows/ci.yml` |
+
+#### G.1 Extrait PHP — validation transactionnelle d’une commande
+
+L’extrait suivant est issu de `app/Controller/CommandeController.php`. Il montre le contrôle CSRF, l’identification du client, la préparation des données puis l’appel au dépôt ; le paiement reste explicitement simulé.
+
+```php
+public function valider(): void
+{
+    $this->verifierCsrf();
+    $session = Auth::exigeClient();
+    $panier = PanierSession::charge();
+
+    $adresse = $this->str('adresse', 255);
+    if ($adresse === '') {
+        $this->flashErreur('Une adresse de livraison est requise.');
+        $this->rediriger('/commande/valider');
+    }
+
+    $payee = $this->bool('paiement_simule');
+
+    try {
+        Database::store()->setActor([
+            'id' => $session['id'],
+            'role' => 'CLIENT',
+            'nom' => $session['prenom'] . ' ' . $session['nom'],
+        ]);
+        $resultat = (CommandeRepository::for(Database::store()))->createOrderFromBasket(
+            $session['id'],
+            $adresse,
+            $panier->pourCommande(),
+            $payee
+        );
+        $panier->vider();
+        $this->flashSucces('Commande ' . $resultat['numero'] . ' enregistrée. Merci !');
+        $this->rediriger('/mes-commandes/' . $resultat['id_commande']);
+    } catch (BusinessError $e) {
+        $this->flashErreur($e->messageHumain());
+        $this->rediriger('/panier');
+    }
+}
+```
+
+#### G.2 Extrait SQL — création atomique depuis le panier
+
+Cet extrait de `sql/02_minishop_procedures.sql` présente le début de `sp_create_order_from_basket`. La procédure complète et ses tests sont conservés dans le dépôt ; l’extrait met en évidence le curseur, la transaction et le retour arrière sur exception.
+
+```sql
+CREATE PROCEDURE sp_create_order_from_basket (
+  IN  p_id_client   INT UNSIGNED,
+  IN  p_adresse     VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  IN  p_panier_json JSON,
+  IN  p_payee       TINYINT,
+  OUT p_id_commande INT UNSIGNED,
+  OUT p_numero      VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  OUT p_montant     DECIMAL(10,2),
+  OUT p_code_retour VARCHAR(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+)
+BEGIN
+  DECLARE v_id_produit INT UNSIGNED;
+  DECLARE v_quantite   INT;
+  DECLARE v_done       TINYINT DEFAULT 0;
+  DECLARE v_lignes     INT DEFAULT 0;
+  DECLARE v_code       VARCHAR(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  DECLARE cur CURSOR FOR
+      SELECT j.id_produit, j.quantite FROM JSON_TABLE(p_panier_json, '$[*]'
+        COLUMNS (id_produit INT UNSIGNED PATH '$.id_produit',
+                 quantite   INT         PATH '$.quantite')) AS j;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION
+  BEGIN
+    ROLLBACK;
+    RESIGNAL;
+  END;
+
+  SET p_code_retour = 'OK';
+  IF p_panier_json IS NULL OR JSON_LENGTH(p_panier_json) = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RB19_PANIER_VIDE';
+  END IF;
+
+  START TRANSACTION;
+    CALL sp_create_order(p_id_client, p_adresse, p_id_commande, p_numero);
+    OPEN cur;
+    la: LOOP
+      FETCH cur INTO v_id_produit, v_quantite;
+      IF v_done = 1 THEN LEAVE la; END IF;
+      CALL sp_add_order_line(p_id_commande, v_id_produit, v_quantite, @id_ligne, @tot, v_code);
+      IF v_code = 'STOCK_INSUFFISANT' THEN
+        SET p_code_retour = 'STOCK_INSUFFISANT';
+      END IF;
+      SET v_lignes = v_lignes + 1;
+    END LOOP;
+    CLOSE cur;
+END $$
+```
+
+### Annexe H — Documents de maintenance et de compréhension du projet
+
+La maintenance de MiniShop s’appuie sur une documentation conservée près du code. Ces documents décrivent des procédures de préparation ou de démonstration ; ils ne valent pas attestation d’une exploitation commerciale réelle, qui reste hors périmètre de la maquette.
+
+| Finalité de maintenance | Document ou outil à consulter | Usage attendu |
+|---|---|---|
+| Démarrer et diagnostiquer localement | `README.md`, `.env.example`, `run.sh` | Installer une copie dédiée, vérifier la configuration et éviter d’exposer le serveur de développement. |
+| Comprendre l’architecture | `ARCHITECTURE.md`, `STACK.md`, diagrammes C4 et ADR | Identifier les dépendances, les frontières de responsabilité et la justification des choix. |
+| Exploiter et réagir à un incident | `docs/exploitation/` : fiche service et incidents | Rechercher le symptôme, vérifier les journaux et suivre une procédure de rétablissement. |
+| Sauvegarder et restaurer | `docs/exploitation/` : sauvegarde ; `docs/18` | Préparer une sauvegarde locale, une restauration contrôlée et la rétention des données. |
+| Capitaliser après un incident | `docs/exploitation/` : postmortems ; `scripts/nouveau_postmortem` | Documenter les faits, les causes et les actions, sans rechercher de responsabilité individuelle. |
+| Vérifier avant livraison | `docs/11`, `pv-recette`, `tests/`, CI | Distinguer contrôles joués, contrôles non joués et limites de la recette. |
+| Faire évoluer le produit | `docs/26`, `docs/28` | Mettre à jour la documentation avec le code, les tests et les décisions d’architecture. |
+
+La première lecture recommandée pour une nouvelle personne chargée de maintenir le projet est : `README.md`, `ARCHITECTURE.md`, la fiche de service, puis les ADR et les runbooks. Toute modification d’une route, d’une dépendance, d’une variable `.env` ou d’une règle de données doit s’accompagner de la mise à jour des tests et de la documentation correspondante.
+
+## Quatrième de couverture
+
+### Résumé en français
+
+MiniShop est une application Web de commerce électronique réalisée pour la SAÉ 302 du BUT Informatique. Le projet associe un catalogue public, un espace client, un panier et un back-office, construits en PHP MVC avec MySQL/MariaDB et PDO. La base relationnelle protège la cohérence des commandes grâce aux procédures stockées, aux déclencheurs et aux contrôles applicatifs. Les validations consignées couvrent SQL, HTTP, concurrence et navigateur Chromium dans Docker Compose. La maquette reste volontairement pédagogique : paiement, livraison et courriel sont simulés. Le rapport documente les choix, les limites, l’utilisation locale, les annexes techniques et les pistes de maintenance.
+
+**Mots-clés :** commerce électronique, PHP, MVC, SQL, MariaDB, procédures stockées, déclencheurs, cybersécurité, tests, maintenance.
+
+### Abstract in English
+
+MiniShop is an educational e-commerce application developed for the BUT Computer Science SAÉ 302. It combines a public catalogue, a customer area, a shopping cart and an administration back office, built with PHP MVC, MySQL/MariaDB and PDO. Its relational database protects order consistency through stored procedures, triggers and application checks. Recorded validation covers SQL, HTTP, concurrency and Chromium browser journeys run with Docker Compose. The prototype deliberately remains educational: payment, delivery and email are simulated. This report documents the design choices, limitations, local usage, technical appendices and maintenance paths needed to understand and evolve the application responsibly.
+
+**Keywords:** e-commerce, PHP, MVC, SQL, MariaDB, stored procedures, triggers, cybersecurity, testing, maintenance.

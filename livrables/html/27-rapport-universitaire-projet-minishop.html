@@ -17,6 +17,7 @@ body { margin:0; }
 @page cover { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
 @page guard { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
 @page titlepage { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
+@page backcover { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
 .cover { page:cover; height:297mm; padding:30mm 25mm 22mm; position:relative; page-break-after:always; color:var(--navy); }
 .cover::before { content:""; position:absolute; inset:0 0 auto; height:20mm; background:var(--navy); border-bottom:2mm solid var(--blue); }
 .cover-top { margin-top:11mm; color:var(--blue); font-size:9pt; font-weight:700; letter-spacing:.08em; }
@@ -79,8 +80,10 @@ figure img { display:block; max-width:100%; max-height:150mm; object-fit:contain
 figcaption { color:var(--muted); font-size:8pt; line-height:1.35; }
 blockquote { margin:3mm 0; padding:2mm 4mm; color:var(--muted); border-left:2px solid var(--blue); }
 hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
-.end-page { page-break-before:always; min-height:180mm; display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--navy); text-align:center; }
-.end-page h1 { font-size:24pt; }
+.back-cover { page:backcover; height:297mm; padding:34mm 28mm; display:flex; flex-direction:column; justify-content:center; color:var(--navy); text-align:left; }
+.back-cover h2 { margin:0 0 18mm; font-size:24pt; color:var(--navy); text-align:center; }
+.back-cover h3 { margin:7mm 0 3mm; color:var(--blue); }
+.back-cover p { max-width:150mm; }
 </style></head><body>
 <section class="cover">
   <div class="cover-top">BUT INFORMATIQUE&nbsp;&nbsp;/&nbsp;&nbsp;SEMESTRE 3</div>
@@ -185,19 +188,27 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 </ul>
 </li>
 <li><a href="#conclusion-generale-et-perspectives">Conclusion générale et perspectives</a></li>
-<li><a href="#bibliographie-et-webographie">Bibliographie et webographie</a><ul>
+<li><a href="#bibliographie-et-sitographie">Bibliographie et sitographie</a><ul>
 <li><a href="#textes-de-reference-academique-et-cahier-des-charges">Textes de référence académique et cahier des charges</a></li>
 <li><a href="#securite-applicative-modelisation-et-protection-des-donnees">Sécurité applicative, modélisation et protection des données</a></li>
 <li><a href="#documentation-technique-des-technologies-employees-et-sources-de-scaling">Documentation technique des technologies employées et sources de scaling</a></li>
 <li><a href="#ressources-graphiques-licences-et-corpus-documentaire-interne">Ressources graphiques, licences et corpus documentaire interne</a></li>
 </ul>
 </li>
-<li><a href="#annexes">Annexes</a><ul>
+<li><a href="#annexes-techniques">Annexes techniques</a><ul>
 <li><a href="#annexe-A">Annexe A — Fiches synthétiques des 14 cas d’utilisation (UC-01 à UC-14)</a></li>
 <li><a href="#annexe-B">Annexe B — Cartographie des 15 contrôleurs PHP et politiques d’accès</a></li>
 <li><a href="#annexe-C">Annexe C — Répertoire complet des 9 tables, 3 vues, 1 fonction, 18 procédures et 16 triggers SQL</a></li>
 <li><a href="#annexe-D">Annexe D — Synthèse des 29 scénarios SQL (T-01 à T-29) et des 10 scénarios offensifs (S-01 à S-10)</a></li>
 <li><a href="#annexe-E">Annexe E — Requêtes SQL de preuve de non-contradiction des redondances</a></li>
+<li><a href="#annexe-F">Annexe F — Dossier d’analyse</a></li>
+<li><a href="#annexe-G">Annexe G — Dossier de programmation et extraits de code</a></li>
+<li><a href="#annexe-H">Annexe H — Documents de maintenance et de compréhension du projet</a></li>
+</ul>
+</li>
+<li><a href="#quatrieme-de-couverture">Quatrième de couverture</a><ul>
+<li><a href="#resume-en-francais">Résumé en français</a></li>
+<li><a href="#abstract-in-english">Abstract in English</a></li>
 </ul>
 </li>
 </ul>
@@ -5214,7 +5225,8 @@ docker compose up --build
 4. <strong>Automatisation navigateur continue :</strong> extension des scénarios E2E Playwright sur l’ensemble des parcours multi-largeurs et accessibilité automatisée (<code>axe-core</code>).</p>
 <div class="page-break"></div>
 
-<h2 id="bibliographie-et-webographie">Bibliographie et webographie</h2>
+<h2 id="bibliographie-et-sitographie">Bibliographie et sitographie</h2>
+<p>Les références ci-dessous distinguent les documents académiques et les ressources en ligne consultées pour la conception. Sauf indication contraire, les ressources Web ont été consultées le <strong>27 décembre 2026</strong>. Elles complètent les sources versionnées dans le dépôt ; elles ne remplacent pas les preuves de recette présentées dans le rapport.</p>
 <h3 id="textes-de-reference-academique-et-cahier-des-charges">Textes de référence académique et cahier des charges</h3>
 <ul>
 <li><strong>[1] NGUYEN T.-P.</strong> <em>Sujet officiel SAÉ 302 — MiniShop : Cahier des charges, Spécifications du système, Conception BD/SQL, Application PHP/PDO et Barème</em>, IUT de Nice Côte d’Azur, Université Côte d’Azur, 2026.</li>
@@ -5241,7 +5253,7 @@ docker compose up --build
 </ul>
 <div class="page-break"></div>
 
-<h2 id="annexes">Annexes</h2>
+<h2 id="annexes-techniques">Annexes techniques</h2>
 <h3 id="annexe-A">Annexe <a href="#annexe-A">A</a> — Fiches synthétiques des 14 cas d’utilisation (<code>UC-01</code> à <code>UC-14</code>)</h3>
 <table>
 <thead>
@@ -5764,6 +5776,230 @@ SELECT c.id_commande FROM commande c
     ON t.id_commande = c.id_commande
  WHERE t.q &lt;= 0;
 SELECT id_produit FROM produit WHERE stock &lt; 0;
-</code></pre></main>
-<section class="end-page"><h1>FIN DU RAPPORT</h1><p>SAÉ 302 · MiniShop</p><p>Les annexes, matrices et preuves sources restent disponibles dans le dépôt du projet.</p></section>
+</code></pre>
+<h3 id="annexe-F">Annexe <a href="#annexe-F">F</a> — Dossier d’analyse</h3>
+<p>Le dossier d’analyse réunit les documents qui permettent de comprendre le besoin, les choix de modélisation et les critères de validation avant de modifier le code. Les fichiers restent versionnés séparément afin que leur historique puisse être relu ; la présente annexe en donne la porte d’entrée et le rôle.</p>
+<table>
+<thead>
+<tr>
+<th>Élément d’analyse</th>
+<th>Contenu et question traitée</th>
+<th>Référence versionnée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Besoin et exigences</td>
+<td>Acteurs, fonctionnalités, règles métier, contraintes et critères de recette.</td>
+<td><code>docs/01</code></td>
+</tr>
+<tr>
+<td>Conception des données</td>
+<td>MCD, MLD, dépendances fonctionnelles, normalisation 3FN, procédures et triggers.</td>
+<td><code>docs/04</code> et <code>sql/01..04</code></td>
+</tr>
+<tr>
+<td>Cas d’utilisation et UML</td>
+<td>Scénarios, diagrammes de cas d’utilisation, classes, séquences et audit de cohérence.</td>
+<td><code>docs/23</code> et <code>docs/diagrams/</code></td>
+</tr>
+<tr>
+<td>Décisions d’architecture</td>
+<td>Raisons des choix structurants, notamment double persistance, SQL transactionnel, sessions et documentation.</td>
+<td><code>docs/adr/</code> et ADR <code>0000..0005</code></td>
+</tr>
+<tr>
+<td>Planification et contrôle</td>
+<td>WBS, tâches de référence, points de contrôle et bilan traçable.</td>
+<td><code>docs/05</code>, <code>docs/06</code>, <code>docs/21</code></td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Stratégie de tests, procès-verbal, fiches et suivi de recette.</td>
+<td><code>docs/02</code>, <code>docs/11</code>, <code>pv-recette</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ce dossier sépare volontairement le <strong>besoin prévu</strong>, la <strong>solution décrite</strong> et les <strong>résultats réellement consignés</strong>. Il doit être consulté avant une évolution affectant une règle métier, un modèle de données ou un parcours utilisateur.</p>
+<h3 id="annexe-G">Annexe <a href="#annexe-G">G</a> — Dossier de programmation et extraits de code</h3>
+<p>Le dossier de programmation contient le code source complet et les scripts nécessaires à la reproduction du projet. Les extraits ci-dessous sont plus longs que ceux placés dans le corps du rapport ; ils restent du texte sélectionnable et renvoient à leur source canonique, qui prévaut en cas d’évolution.</p>
+<table>
+<thead>
+<tr>
+<th>Zone du dépôt</th>
+<th>Rôle dans le programme</th>
+<th>Fichiers de référence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Point d’entrée et routage</td>
+<td>Déclaration des routes et contrôle d’accès par profil.</td>
+<td><code>public/index.php</code>, <code>app/Router.php</code></td>
+</tr>
+<tr>
+<td>Contrôleurs et vues</td>
+<td>Parcours catalogue, compte, panier, commandes et administration.</td>
+<td><code>app/Controller/</code>, <code>app/View/</code></td>
+</tr>
+<tr>
+<td>Métier, sécurité et persistance</td>
+<td>Sessions, CSRF, échappement, règles métier et abstraction SQL/JSON.</td>
+<td><code>app/Security/</code>, <code>app/Model/</code>, <code>app/Repository/</code></td>
+</tr>
+<tr>
+<td>Schéma et logique SQL</td>
+<td>Tables, données de démonstration, procédures et déclencheurs.</td>
+<td><code>sql/01_minishop_schema.sql</code> à <code>sql/04_minishop_demo.sql</code></td>
+</tr>
+<tr>
+<td>Tests et automatisation</td>
+<td>Tests PHP, SQL, navigateur, scripts documentaires et CI.</td>
+<td><code>tests/</code>, <code>scripts/</code>, <code>.github/workflows/ci.yml</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="g1-extrait-php-validation-transactionnelle-dune-commande">G.1 Extrait PHP — validation transactionnelle d’une commande</h4>
+<p>L’extrait suivant est issu de <code>app/Controller/CommandeController.php</code>. Il montre le contrôle CSRF, l’identification du client, la préparation des données puis l’appel au dépôt ; le paiement reste explicitement simulé.</p>
+<pre><code class="language-php">public function valider(): void
+{
+    $this-&gt;verifierCsrf();
+    $session = Auth::exigeClient();
+    $panier = PanierSession::charge();
+
+    $adresse = $this-&gt;str('adresse', 255);
+    if ($adresse === '') {
+        $this-&gt;flashErreur('Une adresse de livraison est requise.');
+        $this-&gt;rediriger('/commande/valider');
+    }
+
+    $payee = $this-&gt;bool('paiement_simule');
+
+    try {
+        Database::store()-&gt;setActor([
+            'id' =&gt; $session['id'],
+            'role' =&gt; 'CLIENT',
+            'nom' =&gt; $session['prenom'] . ' ' . $session['nom'],
+        ]);
+        $resultat = (CommandeRepository::for(Database::store()))-&gt;createOrderFromBasket(
+            $session['id'],
+            $adresse,
+            $panier-&gt;pourCommande(),
+            $payee
+        );
+        $panier-&gt;vider();
+        $this-&gt;flashSucces('Commande ' . $resultat['numero'] . ' enregistrée. Merci !');
+        $this-&gt;rediriger('/mes-commandes/' . $resultat['id_commande']);
+    } catch (BusinessError $e) {
+        $this-&gt;flashErreur($e-&gt;messageHumain());
+        $this-&gt;rediriger('/panier');
+    }
+}
+</code></pre>
+<h4 id="g2-extrait-sql-creation-atomique-depuis-le-panier">G.2 Extrait SQL — création atomique depuis le panier</h4>
+<p>Cet extrait de <code>sql/02_minishop_procedures.sql</code> présente le début de <code>sp_create_order_from_basket</code>. La procédure complète et ses tests sont conservés dans le dépôt ; l’extrait met en évidence le curseur, la transaction et le retour arrière sur exception.</p>
+<pre><code class="language-sql">CREATE PROCEDURE sp_create_order_from_basket (
+  IN  p_id_client   INT UNSIGNED,
+  IN  p_adresse     VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  IN  p_panier_json JSON,
+  IN  p_payee       TINYINT,
+  OUT p_id_commande INT UNSIGNED,
+  OUT p_numero      VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  OUT p_montant     DECIMAL(10,2),
+  OUT p_code_retour VARCHAR(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+)
+BEGIN
+  DECLARE v_id_produit INT UNSIGNED;
+  DECLARE v_quantite   INT;
+  DECLARE v_done       TINYINT DEFAULT 0;
+  DECLARE v_lignes     INT DEFAULT 0;
+  DECLARE v_code       VARCHAR(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  DECLARE cur CURSOR FOR
+      SELECT j.id_produit, j.quantite FROM JSON_TABLE(p_panier_json, '$[*]'
+        COLUMNS (id_produit INT UNSIGNED PATH '$.id_produit',
+                 quantite   INT         PATH '$.quantite')) AS j;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION
+  BEGIN
+    ROLLBACK;
+    RESIGNAL;
+  END;
+
+  SET p_code_retour = 'OK';
+  IF p_panier_json IS NULL OR JSON_LENGTH(p_panier_json) = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RB19_PANIER_VIDE';
+  END IF;
+
+  START TRANSACTION;
+    CALL sp_create_order(p_id_client, p_adresse, p_id_commande, p_numero);
+    OPEN cur;
+    la: LOOP
+      FETCH cur INTO v_id_produit, v_quantite;
+      IF v_done = 1 THEN LEAVE la; END IF;
+      CALL sp_add_order_line(p_id_commande, v_id_produit, v_quantite, @id_ligne, @tot, v_code);
+      IF v_code = 'STOCK_INSUFFISANT' THEN
+        SET p_code_retour = 'STOCK_INSUFFISANT';
+      END IF;
+      SET v_lignes = v_lignes + 1;
+    END LOOP;
+    CLOSE cur;
+END $$
+</code></pre>
+<h3 id="annexe-H">Annexe <a href="#annexe-H">H</a> — Documents de maintenance et de compréhension du projet</h3>
+<p>La maintenance de MiniShop s’appuie sur une documentation conservée près du code. Ces documents décrivent des procédures de préparation ou de démonstration ; ils ne valent pas attestation d’une exploitation commerciale réelle, qui reste hors périmètre de la maquette.</p>
+<table>
+<thead>
+<tr>
+<th>Finalité de maintenance</th>
+<th>Document ou outil à consulter</th>
+<th>Usage attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Démarrer et diagnostiquer localement</td>
+<td><code>README.md</code>, <code>.env.example</code>, <code>run.sh</code></td>
+<td>Installer une copie dédiée, vérifier la configuration et éviter d’exposer le serveur de développement.</td>
+</tr>
+<tr>
+<td>Comprendre l’architecture</td>
+<td><code>ARCHITECTURE.md</code>, <code>STACK.md</code>, diagrammes C4 et ADR</td>
+<td>Identifier les dépendances, les frontières de responsabilité et la justification des choix.</td>
+</tr>
+<tr>
+<td>Exploiter et réagir à un incident</td>
+<td><code>docs/exploitation/</code> : fiche service et incidents</td>
+<td>Rechercher le symptôme, vérifier les journaux et suivre une procédure de rétablissement.</td>
+</tr>
+<tr>
+<td>Sauvegarder et restaurer</td>
+<td><code>docs/exploitation/</code> : sauvegarde ; <code>docs/18</code></td>
+<td>Préparer une sauvegarde locale, une restauration contrôlée et la rétention des données.</td>
+</tr>
+<tr>
+<td>Capitaliser après un incident</td>
+<td><code>docs/exploitation/</code> : postmortems ; <code>scripts/nouveau_postmortem</code></td>
+<td>Documenter les faits, les causes et les actions, sans rechercher de responsabilité individuelle.</td>
+</tr>
+<tr>
+<td>Vérifier avant livraison</td>
+<td><code>docs/11</code>, <code>pv-recette</code>, <code>tests/</code>, CI</td>
+<td>Distinguer contrôles joués, contrôles non joués et limites de la recette.</td>
+</tr>
+<tr>
+<td>Faire évoluer le produit</td>
+<td><code>docs/26</code>, <code>docs/28</code></td>
+<td>Mettre à jour la documentation avec le code, les tests et les décisions d’architecture.</td>
+</tr>
+</tbody>
+</table>
+<p>La première lecture recommandée pour une nouvelle personne chargée de maintenir le projet est : <code>README.md</code>, <code>ARCHITECTURE.md</code>, la fiche de service, puis les ADR et les runbooks. Toute modification d’une route, d’une dépendance, d’une variable <code>.env</code> ou d’une règle de données doit s’accompagner de la mise à jour des tests et de la documentation correspondante.</p>
+</main>
+<section class="back-cover"><h2 id="quatrieme-de-couverture">Quatrième de couverture</h2>
+<h3 id="resume-en-francais">Résumé en français</h3>
+<p>MiniShop est une application Web de commerce électronique réalisée pour la SAÉ 302 du BUT Informatique. Le projet associe un catalogue public, un espace client, un panier et un back-office, construits en PHP MVC avec MySQL/MariaDB et PDO. La base relationnelle protège la cohérence des commandes grâce aux procédures stockées, aux déclencheurs et aux contrôles applicatifs. Les validations consignées couvrent SQL, HTTP, concurrence et navigateur Chromium dans Docker Compose. La maquette reste volontairement pédagogique : paiement, livraison et courriel sont simulés. Le rapport documente les choix, les limites, l’utilisation locale, les annexes techniques et les pistes de maintenance.</p>
+<p><strong>Mots-clés :</strong> commerce électronique, PHP, MVC, SQL, MariaDB, procédures stockées, déclencheurs, cybersécurité, tests, maintenance.</p>
+<h3 id="abstract-in-english">Abstract in English</h3>
+<p>MiniShop is an educational e-commerce application developed for the BUT Computer Science SAÉ 302. It combines a public catalogue, a customer area, a shopping cart and an administration back office, built with PHP MVC, MySQL/MariaDB and PDO. Its relational database protects order consistency through stored procedures, triggers and application checks. Recorded validation covers SQL, HTTP, concurrency and Chromium browser journeys run with Docker Compose. The prototype deliberately remains educational: payment, delivery and email are simulated. This report documents the design choices, limitations, local usage, technical appendices and maintenance paths needed to understand and evolve the application responsibly.</p>
+<p><strong>Keywords:</strong> e-commerce, PHP, MVC, SQL, MariaDB, stored procedures, triggers, cybersecurity, testing, maintenance.</p></section>
 </body></html>
