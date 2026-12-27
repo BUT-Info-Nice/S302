@@ -2214,40 +2214,195 @@ Après le démarrage, ouvrir la page d’accueil. Les liens **Catalogue**, **Pan
 
 Le fichier `README.md` reste la référence technique complète pour les prérequis, les options de démarrage, le nettoyage et les tests. Les identifiants de démonstration ne sont pas reproduits dans ce rapport : ils sont réservés aux environnements locaux isolés et doivent être communiqués séparément lorsqu’une recette autorisée le nécessite.
 
-### 7.2 Utiliser la boutique côté visiteur et client
+### 7.2 Lire le manuel illustré et se repérer
 
-Un visiteur peut parcourir le catalogue sans créer de compte. Il peut choisir une catégorie, saisir un terme de recherche, appliquer les filtres proposés et ouvrir la fiche d’un produit. La fiche indique le prix TTC, la disponibilité et permet d’ajouter une quantité au panier. Le panier est temporairement conservé dans le navigateur pendant la session ; il ne constitue pas encore une commande.
+Les écrans suivants guident une personne qui découvre MiniShop. Ils ont été obtenus sur une installation locale avec des données de démonstration ; les produits, montants, dates, comptes et commandes visibles ne constituent donc pas des données commerciales réelles. Les captures sont prises en pleine page à une largeur de bureau de `1440 px`. L’interface adapte automatiquement sa langue aux préférences du navigateur : certains libellés visibles sont en anglais dans les figures, mais chaque action est indiquée ici par sa fonction et sa position, afin de rester utilisable en français comme en anglais.
 
-Pour acheter dans la maquette, le visiteur crée d’abord son compte ou se connecte. Depuis le panier, il peut modifier une quantité, retirer un article et vérifier le total TTC ainsi que les frais de port affichés avant validation. En choisissant **Valider ma commande**, il renseigne ou sélectionne l’adresse demandée, relit le récapitulatif puis confirme. Aucun paiement bancaire n’est effectué : le résultat est une commande simulée, avec un numéro de suivi interne et un statut.
+Le manuel suit l’ordre naturel d’un parcours : découvrir le catalogue, préparer le panier, créer ou ouvrir un compte, confirmer une commande simulée puis consulter son suivi. Le back-office constitue une partie distincte : seules les personnes autorisées y accèdent. Les Figures 12 à 31 sont appelées avant leur lecture et chacune est suivie d’une explication de l’action, du résultat attendu et de la précaution associée.
 
-| Objectif | Étapes simples | Résultat attendu | Si le résultat diffère |
-|---|---|---|---|
-| Trouver un article | Ouvrir **Catalogue**, utiliser une catégorie, la recherche ou les filtres, puis ouvrir la fiche. | La fiche affiche les informations et le bouton d’ajout si l’article est disponible. | Vérifier les filtres actifs ou revenir au catalogue avec **Tout effacer**. |
-| Préparer son panier | Choisir une quantité puis **Ajouter au panier** ; ouvrir l’icône Panier. | Les articles, quantités et totaux sont récapitulés. | Ajuster la quantité si le stock disponible a changé. |
-| Créer un compte ou se connecter | Utiliser **Créer un compte** ou **Se connecter** ; suivre les messages du formulaire. | L’espace **Mon compte** devient accessible. | Ne pas réutiliser un mot de passe personnel dans une démonstration pédagogique. |
-| Passer une commande simulée | Depuis le panier, valider, vérifier l’adresse et le récapitulatif, puis confirmer. | Une commande est créée ; les prix de ses lignes restent associés à cette commande. | Corriger le panier ou l’adresse avant de confirmer ; aucun paiement réel n’est débité. |
-| Suivre ou annuler | Ouvrir **Mes commandes**, puis le détail d’une commande. | Le client ne voit que ses propres commandes et leur historique. | L’annulation n’est possible que tant que l’état de la commande le permet ; une commande expédiée ne peut plus être annulée. |
+#### 7.2.1 Arriver sur la boutique et découvrir les catégories
 
-*Tableau 84 — Parcours essentiels de la boutique, du compte et de l’administration.*
+La Figure 12 montre la page d’accueil, point d’entrée du visiteur. La barre supérieure donne accès au catalogue, aux catégories, au contact, aux préférences, au panier, à la connexion et à la création d’un compte. Le bloc principal propose un accès direct au catalogue ; les cartes de catégories et les nouveautés constituent deux autres chemins de découverte.
 
-#### 7.2.1 Comprendre les messages de la boutique
+![Page d’accueil MiniShop avec la navigation, les catégories et les nouveautés](docs/images/manuel/accueil.png)
 
-MiniShop affiche des messages compréhensibles lorsqu’une action ne peut pas aboutir. Un article peut par exemple devenir indisponible entre son ajout au panier et la validation ; dans ce cas, la quantité est ajustée ou la commande est refusée sans créer de commande partielle. Un utilisateur non connecté est dirigé vers la connexion avant la validation ; son panier est conservé pour reprendre le parcours. Pour protéger les comptes, les messages de connexion ne précisent pas si une adresse particulière existe.
+*Figure 12 — Page d’accueil : point de départ du visiteur, accès au catalogue et aperçu des catégories et nouveautés.*
 
-Après validation, consulter **Mes commandes** pour retrouver le numéro, la date, le statut, les articles et le montant. La mise à jour du statut représente le déroulement simulé de la commande. Elle ne constitue ni un bon de livraison réel ni une preuve de paiement.
+Pour commencer, l’utilisateur sélectionne **Catalogue** dans la navigation ou le bouton d’accès au catalogue dans le bandeau principal. Les cartes de catégories conviennent lorsqu’un type de produit est déjà connu ; une fiche de nouveauté mène directement à son détail. Le compteur orange près du panier indique le nombre d’articles dans le panier courant. Il ne représente pas encore une commande ni un paiement.
+
+#### 7.2.2 Rechercher, filtrer et choisir un produit
+
+La Figure 13 illustre le catalogue après l’application d’une recherche et d’un filtre de disponibilité. Le panneau de gauche permet de saisir un terme, de limiter une catégorie, de fixer une fourchette de prix, de demander les seuls produits en stock et de modifier l’ordre de tri. Les filtres actifs apparaissent au-dessus des résultats et peuvent être retirés individuellement ou tous ensemble.
+
+![Catalogue filtré avec recherche casque, produits en stock et tri par prix](docs/images/manuel/catalogue-filtre.png)
+
+*Figure 13 — Catalogue filtré : recherche textuelle, disponibilité, tri et produits correspondant aux critères.*
+
+Pour trouver un article, il faut renseigner un ou plusieurs critères puis choisir **Appliquer les filtres**. Le résultat est lisible dans la liste de produits et dans les étiquettes de filtres actives. Si aucun article ne répond au besoin, l’action **Tout effacer** rétablit le catalogue complet. Pour poursuivre, l’utilisateur ouvre **Voir la fiche** de l’article souhaité ; il ne doit pas se fier à un prix mémorisé car le total est recalculé côté serveur.
+
+La Figure 14 montre la fiche d’un produit disponible. La partie droite rassemble le prix TTC, l’état du stock, le sélecteur de quantité et le bouton d’ajout. Les caractéristiques et la description sont placées sous l’image afin de vérifier l’article avant toute action sur le panier.
+
+![Fiche produit avec quantité, disponibilité et bouton d’ajout au panier](docs/images/manuel/produit.png)
+
+*Figure 14 — Fiche produit : vérification du prix TTC, de la disponibilité et ajout d’une quantité au panier.*
+
+L’utilisateur choisit une quantité comprise dans la limite affichée puis sélectionne **Ajouter au panier**. Un message de confirmation apparaît et le compteur du panier est mis à jour sans rechargement complet de la page. La quantité reste toutefois contrôlée par le serveur : si le stock change, la boutique corrige ou refuse l’ajout plutôt que d’autoriser une quantité indisponible.
+
+#### 7.2.3 Créer un compte ou ouvrir une session client
+
+Un compte est nécessaire pour confirmer une commande simulée et consulter son suivi. La Figure 15 présente le formulaire de création : prénom, nom, adresse e-mail, mot de passe, confirmation et acceptation des conditions sont demandés. Une adresse de démonstration doit être utilisée ; aucun mot de passe personnel ne doit être saisi dans la maquette.
+
+![Formulaire de création d’un compte client](docs/images/manuel/inscription.png)
+
+*Figure 15 — Création d’un compte client : coordonnées de démonstration, mot de passe, confirmation et acceptation des conditions.*
+
+Après avoir complété les champs obligatoires, l’utilisateur coche l’acceptation des conditions puis sélectionne **Créer mon compte**. Les messages sous les champs signalent une adresse déjà utilisée, une confirmation différente ou un mot de passe trop court. Une inscription valide ouvre l’espace client ; elle n’engage aucune relation commerciale réelle.
+
+Pour une personne déjà enregistrée, la Figure 16 montre le formulaire de connexion. Il suffit de renseigner l’adresse associée au compte de démonstration et son mot de passe, puis d’utiliser le bouton de connexion.
+
+![Formulaire de connexion à l’espace client](docs/images/manuel/connexion.png)
+
+*Figure 16 — Connexion client : accès au compte, au panier conservé et à l’historique des commandes.*
+
+Après authentification, la navigation affiche **Mon compte**, **Mes commandes** et **Déconnexion**. En cas d’échec, le message ne précise pas si l’adresse ou le mot de passe est en cause ; cette formulation protège les comptes contre l’énumération d’adresses. Il faut alors vérifier la saisie sans communiquer le mot de passe à une autre personne.
+
+#### 7.2.4 Relire le panier et confirmer une commande simulée
+
+La Figure 17 présente le panier d’un client connecté. Chaque ligne contient le produit, son prix TTC, une quantité modifiable et une action de retrait. Le panneau de synthèse sépare les marchandises, les frais de port éventuels et le total TTC avant validation.
+
+![Panier rempli avec quantité modifiable, total et bouton de validation](docs/images/manuel/panier.png)
+
+*Figure 17 — Panier client : contrôle des quantités, retrait d’un article et lecture du total TTC avant validation.*
+
+Pour modifier le panier, l’utilisateur saisit une nouvelle quantité puis choisit l’action de mise à jour de la ligne ; l’action de retrait enlève seulement l’article concerné. Après chaque modification, le serveur recalcule le prix, le stock et les frais de port. Lorsque le contenu est correct, l’utilisateur sélectionne **Valider ma commande**. Cette étape n’effectue pas encore de paiement.
+
+La Figure 18 décrit l’écran final de validation. Le récapitulatif rappelle les lignes, le montant et la livraison. L’adresse de livraison de démonstration est affichée dans le formulaire ; l’option de paiement est explicitement simulée.
+
+![Écran de validation d’une commande simulée avec adresse et total](docs/images/manuel/validation.png)
+
+*Figure 18 — Validation : récapitulatif du panier, adresse de démonstration, frais de port et confirmation d’un paiement simulé.*
+
+Avant de confirmer, il faut relire l’adresse et le total affichés. Le bouton de confirmation crée une commande dans l’environnement local et enregistre son statut ; il ne débite aucune carte et ne déclenche aucune livraison. Si une information est erronée, le lien de retour au panier permet de corriger le contenu avant la création de la commande.
+
+#### 7.2.5 Gérer le compte et suivre les commandes
+
+La Figure 19 présente l’espace personnel. Les coordonnées de démonstration peuvent être mises à jour dans le premier formulaire ; un second formulaire est réservé au changement de mot de passe. Les données affichées dans cette figure sont fictives et ne doivent pas être remplacées par des informations sensibles.
+
+![Espace client avec coordonnées et changement de mot de passe](docs/images/manuel/compte.png)
+
+*Figure 19 — Espace client : mise à jour des coordonnées de démonstration, changement de mot de passe et accès à l’historique.*
+
+Une modification est enregistrée avec le bouton de sauvegarde correspondant. Le mot de passe exige la valeur actuelle, une nouvelle valeur et sa confirmation ; cette séparation évite une modification involontaire du compte. Le lien **Voir mes commandes** conduit au suivi sans demander une seconde connexion tant que la session reste ouverte.
+
+La Figure 20 rassemble les commandes appartenant au client connecté. Chaque ligne donne le numéro, la date, le statut, le nombre d’articles et le montant TTC. Le lien de détail doit être utilisé pour comprendre une commande plutôt que d’essayer de modifier son numéro dans l’adresse du navigateur.
+
+![Historique des commandes du client connecté](docs/images/manuel/commandes-client.png)
+
+*Figure 20 — Historique client : numéros, dates, statuts et montants des seules commandes rattachées au compte courant.*
+
+L’utilisateur sélectionne **Détails** pour ouvrir une commande. La liste ne montre que les commandes du compte connecté : une adresse modifiée manuellement ne permet pas d’accéder à la commande d’un autre client. Les statuts restent ceux de la simulation ; ils servent à expliquer le cycle de vie, pas à attester une expédition réelle.
+
+La Figure 21 montre le détail d’une commande simulée : lignes, prix figés, frais de port, montant final et historique des statuts. Lorsque le statut l’autorise, le bouton d’annulation est proposé dans la partie inférieure de l’écran.
+
+![Détail d’une commande client et action d’annulation conditionnelle](docs/images/manuel/commande-client.png)
+
+*Figure 21 — Détail client : lecture des lignes et de l’historique, avec annulation disponible avant expédition.*
+
+L’annulation doit être demandée seulement après lecture du statut. La boutique la refuse lorsque l’expédition est déjà engagée ; lorsqu’elle est acceptée dans la simulation, elle restaure le stock et conserve une trace d’historique. La fonction ne remplace pas le droit de rétractation ni le traitement d’un retour réel.
+
+#### 7.2.6 Utiliser le formulaire de contact et obtenir de l’aide
+
+Le menu **Contact** ouvre le formulaire illustré par la Figure 22. Il sert à tester la validation d’un nom, d’une adresse e-mail et d’un message. La page d’aide et les informations légales, accessibles depuis le pied de page, expliquent les limites de la maquette et les opérations courantes.
+
+![Formulaire de contact de démonstration MiniShop](docs/images/manuel/contact.png)
+
+*Figure 22 — Contact : saisie d’un message de démonstration et accès aux ressources d’aide et d’information.*
+
+Le formulaire n’envoie aucun courriel et ne garantit aucune réponse. Son enregistrement local ne doit contenir ni mot de passe, ni donnée bancaire, ni donnée personnelle réelle. En cas d’erreur, l’utilisateur relit les messages associés aux champs ; pour un problème technique reproductible, il note l’adresse, l’action et le message affiché avant de consulter l’aide ou de prévenir l’administrateur local.
 
 ### 7.3 Utiliser le back-office
 
-Le back-office est séparé de la boutique publique. Son accès se fait par `http://localhost:8000/admin/connexion` pour la procédure PHP locale ou par `http://localhost:8080/admin/connexion` pour Compose. Il est réservé aux personnes auxquelles un compte administrateur de démonstration a été remis par un canal autorisé. Le site public ne permet pas de créer un administrateur.
+Le back-office est destiné aux administrateurs de l’installation locale. Il ne constitue pas un espace de gestion commerciale réel. Les captures qui suivent expliquent les écrans disponibles, mais les actions de création, de suppression, de stock et de statut doivent être réalisées uniquement avec des données de démonstration. Le rôle `SUPER` possède des droits supplémentaires, notamment pour l’équipe ; un utilisateur client ne peut pas s’inscrire comme administrateur.
 
-Après connexion, le tableau de bord récapitule les alertes de stock, les commandes et des indicateurs de démonstration. Les actions habituelles sont les suivantes :
+#### 7.3.1 Se connecter à l’administration et lire le tableau de bord
 
-1. **Produits et catégories** : créer ou modifier les informations du catalogue, puis contrôler ce qui est visible côté boutique. Avant une suppression, la confirmation demandée doit être lue attentivement ; un produit déjà présent dans une commande est masqué plutôt qu’effacé afin de préserver l’historique.
-2. **Stocks** : sélectionner l’article, saisir un ajustement et son motif. Une quantité négative ne peut pas rendre le stock inférieur à zéro. Ne pas utiliser cette fonction pour des inventaires réels : le projet reste une maquette.
-3. **Commandes** : filtrer la liste, ouvrir le détail, puis choisir seulement une transition de statut proposée par l’application. Une annulation exige un commentaire et laisse une trace dans l’historique.
-4. **Paramètres et équipe** : les réglages de boutique sont accessibles aux administrateurs autorisés ; la création ou le blocage d’un autre administrateur est réservé au rôle `SUPER`.
+La Figure 23 représente l’écran de connexion réservé au back-office. Il se distingue de la connexion client par son adresse `/admin/connexion` et par l’absence de lien de création d’un compte administrateur public.
 
-Il faut toujours utiliser les boutons et formulaires affichés par l’application, plutôt que modifier directement la base de données. Cette précaution maintient les contrôles sur les stocks, l’historique et les droits d’accès.
+![Écran de connexion du back-office](docs/images/manuel/admin-connexion.png)
+
+*Figure 23 — Connexion du back-office : accès réservé aux comptes administrateurs de démonstration autorisés.*
+
+L’administrateur saisit les identifiants transmis par le responsable de l’environnement local et valide le formulaire. Un échec de connexion doit être traité comme côté client : les données sont vérifiées sans exposer les identifiants. Une fois connecté, le lien **Quitter le BO** permet de revenir au site public ; il ne remplace pas la déconnexion lorsque la démonstration est terminée.
+
+Après connexion, la Figure 24 présente le tableau de bord. La barre latérale regroupe les modules Produits, Catégories, Stock, Commandes, Paramètres et Équipe. La zone centrale synthétise les alertes de stock, les commandes et des indicateurs calculés sur le jeu de données local.
+
+![Tableau de bord du back-office avec alertes de stock et indicateurs](docs/images/manuel/admin-tableau-de-bord.png)
+
+*Figure 24 — Tableau de bord : lecture des alertes de stock, des revenus simulés et des indicateurs de commandes.*
+
+Les cartes de chiffres servent à orienter la navigation, non à produire une comptabilité réelle. Une alerte de stock mène vers le module concerné ; la liste des commandes permet de vérifier les statuts. Avant toute action, l’administrateur choisit le module approprié plutôt que de modifier directement la base, car les formulaires appliquent les contrôles métier et l’historique.
+
+#### 7.3.2 Gérer le catalogue et les catégories
+
+La Figure 25 montre la liste des produits : recherche, catégorie, pagination, visibilité, prix, stock et actions de modification ou de suppression. Elle sert à localiser une référence avant toute intervention.
+
+![Liste des produits du back-office avec filtres et actions](docs/images/manuel/admin-produits.png)
+
+*Figure 25 — Gestion des produits : recherche, filtre de catégorie, visibilité et accès aux actions d’édition.*
+
+Pour retrouver un produit, l’administrateur renseigne la recherche ou la catégorie puis applique le filtre. L’action **Modifier** ouvre le formulaire correspondant ; la suppression doit être lue attentivement, car un article présent dans l’historique ne peut pas être effacé de manière à rompre les commandes passées. La visibilité permet de retirer un produit du catalogue public tout en préservant sa référence historique.
+
+La Figure 26 présente la création d’un produit. Les informations de référence, de catégorie, de prix, de TVA et de stock y sont regroupées afin que le serveur puisse vérifier les formats et les règles avant insertion.
+
+![Formulaire de création d’un produit dans le back-office](docs/images/manuel/admin-produit-nouveau.png)
+
+*Figure 26 — Nouveau produit : saisie contrôlée de la référence, de la catégorie, des prix, de la TVA et du stock.*
+
+L’administrateur complète les champs obligatoires puis enregistre. Les prix sont recalculés et contrôlés côté serveur ; une référence ou un identifiant d’URL déjà utilisé est refusé. La création doit être réservée aux données du jeu local : un produit ajouté pour une démonstration peut modifier les captures, les tableaux de bord et les recherches qui suivent.
+
+La Figure 27 concerne les catégories. Le formulaire supérieur crée une catégorie ; le tableau inférieur autorise la modification des catégories existantes et rappelle les contraintes avant une suppression.
+
+![Gestion des catégories avec formulaire de création et liste modifiable](docs/images/manuel/admin-categories.png)
+
+*Figure 27 — Catégories : création, édition et suppression conditionnelle lorsque des produits y sont rattachés.*
+
+Pour créer une catégorie, l’administrateur renseigne un nom et, si nécessaire, un identifiant d’URL ; laisser ce dernier vide permet sa génération. Une catégorie déjà utilisée par un produit ne doit pas être supprimée : l’application refuse l’opération afin de conserver la cohérence du catalogue. Après une modification, vérifier le résultat dans le catalogue public.
+
+#### 7.3.3 Ajuster le stock et suivre les commandes
+
+La Figure 28 illustre le module de stock. Chaque ligne affiche la référence, le stock courant, le seuil d’alerte, l’état et les contrôles d’ajustement. Le motif demandé accompagne l’écriture pour laisser une trace compréhensible dans l’historique.
+
+![Module de gestion du stock avec seuils et contrôles d’ajustement](docs/images/manuel/admin-stocks.png)
+
+*Figure 28 — Stock : lecture des alertes et ajustement traçable, sans possibilité de rendre une quantité négative.*
+
+L’administrateur choisit l’article, indique une variation autorisée et motive l’opération avant validation. Le système empêche un stock négatif et conserve la raison de l’ajustement. Ce module ne remplace pas un inventaire réel : il sert à démontrer la règle métier de cohérence et les alertes de seuil.
+
+La Figure 29 montre la liste administrative des commandes. Les filtres portent sur le statut, le client, les dates et le montant ; chaque ligne possède un lien vers le détail de la commande.
+
+![Liste administrative des commandes avec filtres combinables](docs/images/manuel/admin-commandes.png)
+
+*Figure 29 — Commandes : filtres combinables, accès au détail et lecture des statuts du jeu de démonstration.*
+
+Pour traiter une commande, l’administrateur filtre la liste puis ouvre son détail. Il applique seulement les transitions de statut proposées par l’interface et renseigne un commentaire lorsque celui-ci est demandé. Une transition interdite est refusée afin de préserver le cycle de vie et l’historique ; aucune expédition ni aucun encaissement réel ne sont déclenchés.
+
+#### 7.3.4 Paramétrer la démonstration et gérer l’équipe
+
+La Figure 30 présente les paramètres de la boutique. Les frais de port, le seuil de gratuité, le taux de TVA proposé et le délai de conservation sont affichés comme des données modifiables de l’environnement de démonstration.
+
+![Paramètres de la boutique avec règles de port, TVA et conservation](docs/images/manuel/admin-parametres.png)
+
+*Figure 30 — Paramètres : règles numériques de démonstration appliquées aux nouveaux calculs et consignées dans l’historique.*
+
+Une modification est enregistrée avec le bouton de sauvegarde puis s’applique aux calculs futurs selon la règle concernée. L’utilisateur doit relire l’explication placée sous le formulaire : modifier les frais de port ou le seuil de gratuité change les simulations suivantes, sans réécrire les commandes déjà créées. Les paramètres n’autorisent pas à contourner la conservation ou les obligations d’une exploitation réelle.
+
+La Figure 31 est réservée au rôle `SUPER`. Elle associe un formulaire de création d’administrateur à la liste des comptes existants et à leurs actions de blocage ou de réactivation.
+
+![Gestion de l’équipe d’administration réservée au rôle SUPER](docs/images/manuel/admin-equipe.png)
+
+*Figure 31 — Équipe : création, rôle, blocage et réactivation des comptes administrateurs par le seul rôle `SUPER`.*
+
+Seul un compte `SUPER` peut utiliser ce module. La création d’un administrateur nécessite des coordonnées de démonstration et un mot de passe ; le mot de passe est ensuite stocké sous forme de condensat. Les comptes administrateurs sont bloqués plutôt qu’effacés afin de préserver l’audit. Aucun compte client ne doit être créé depuis cet écran.
 
 ### 7.4 Sécurité, limites et assistance
 
