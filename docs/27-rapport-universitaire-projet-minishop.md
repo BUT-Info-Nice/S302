@@ -128,17 +128,17 @@ Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP `8.
 
 ## Table des figures
 
-- **Figure 1** — Diagramme de cas d’utilisation du processus de commande (`docs/diagrams/cas_utilisation_commandes.png`)
-- **Figure 2** — Diagramme d’activité du parcours de validation d’une commande (`docs/diagrams/activite_passer_commande.png`)
-- **Figure 3** — Diagramme de classes de l’application PHP (`docs/diagrams/diagramme_classes.png`)
-- **Figure 4** — Diagramme de séquence : Authentification (`docs/diagrams/seq_authentification.png`)
-- **Figure 5** — Diagramme de séquence : Rechercher un produit (`docs/diagrams/seq_recherche_produit.png`)
-- **Figure 6** — Diagramme de séquence : Ajout au panier (`docs/diagrams/seq_ajout_panier.png`)
-- **Figure 7** — Diagramme de séquence : Passer une commande (`docs/diagrams/seq_passer_commande.png`)
-- **Figure 8** — Architecture 3 couches MVC et double persistance (`docs/diagrams/architecture_mvc.png`)
-- **Figure 9** — Modèle Conceptuel des Données à 9 entités (`docs/diagrams/mcd_minishop.png`)
-- **Figure 10** — Modèle Logique des Données normalisé (`docs/diagrams/mld_minishop.png`)
-- **Figure 11** — Automate à 6 états du cycle de vie d’une commande (`docs/diagrams/etats_commande.png`)
+- **Figure 1** — Diagramme de cas d’utilisation du processus de commande
+- **Figure 2** — Diagramme d’activité du parcours de validation d’une commande
+- **Figure 3** — Diagramme de classes de l’application PHP
+- **Figure 4** — Diagramme de séquence : Authentification
+- **Figure 5** — Diagramme de séquence : Rechercher un produit
+- **Figure 6** — Diagramme de séquence : Ajout au panier
+- **Figure 7** — Diagramme de séquence : Passer une commande
+- **Figure 8** — Architecture 3 couches MVC et double persistance
+- **Figure 9** — Modèle Conceptuel des Données à 9 entités
+- **Figure 10** — Modèle Logique des Données normalisé
+- **Figure 11** — Automate à 6 états du cycle de vie d’une commande
 
 \newpage
 
