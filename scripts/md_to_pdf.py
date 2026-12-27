@@ -50,7 +50,7 @@ SUBSTITUTIONS = {
     "→": "->", "←": "<-", "↔": "<->", "⇄": "<->",
     "≤": "<=", "≥": ">=", "≠": "!=", "…": "...", "€": "EUR",
     "—": "-", "–": "-", "’": "'", "‘": "'", "“": '"', "”": '"',
-    "•": "-", "·": "·", " ": " ", " ": " ", "−": "-",
+    "•": "-", "·": "·", " ": " ", "−": "-",
 }
 
 
@@ -444,7 +444,7 @@ class Redacteur:
         def ecrire_fragment(fragment: str, destination: int | str | None) -> None:
             """Écrit des mots entiers en reportant l'espace entre fragments."""
             nonlocal espace_en_attente
-            for morceau in re.findall(r"\S+|\s+", fragment):
+            for morceau in re.findall(r"[^ \t\r\n]+|[ \t\r\n]+", fragment):
                 if morceau.isspace():
                     espace_en_attente += morceau
                     continue
