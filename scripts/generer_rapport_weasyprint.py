@@ -344,7 +344,7 @@ def render_html(source: str, base_href: str) -> str:
   <p class="subtitle">Conception, sécurisation et validation d’une architecture e-commerce transactionnelle sans framework</p>
   <div class="cover-card">
     <strong>SAÉ</strong><span>S302</span><strong>FORMAT</strong><span>Projet en binôme</span>
-    <strong>PARCOURS</strong><span>BUT Informatique · S3</span><strong>ANNÉE</strong><span>2025–2026</span>
+    <strong>PARCOURS</strong><span>BUT Informatique · S3</span><strong>ANNÉE</strong><span>2026–2027</span>
   </div>
   <table class="cover-meta"><tbody>
     <tr><td>AUTEURS</td><td>Johan Polsinelli &amp; Chahd Gouiaa</td></tr>

@@ -11,7 +11,7 @@
 | **Intitulé du projet** | **MiniShop** — Site e-commerce transactionnel et back-office d’administration |
 | **Auteurs (binôme)** | **Johan Polsinelli** & **Chahd Gouiaa** |
 | **Encadrant pédagogique** | **Mr Thanh-Phuong Nguyen** (`thanh-phuong.nguyen@univ-cotedazur.fr`, accès `Reporter` sur GitLab) |
-| **Année universitaire** | 2025 – 2026 (campagnes de validation VM consignées au 17 novembre 2026) |
+| **Année universitaire** | 2026 – 2027 |
 | **Références** | PHP 8.2+ / PDO / MySQL 8.0+ / MariaDB 10.6+ / JavaScript natif |
 
 ---
