@@ -10,8 +10,9 @@ LABEL org.opencontainers.image.title="MiniShop" \
 # Extensions nécessaires au pilote SQL par défaut et à l'application.
 # --no-install-recommends et la suppression des listes APT limitent la taille
 # de l'image sans ajouter d'outils de développement inutiles au runtime.
+# libicu-dev est requis par intl ; libonig-dev fournit Oniguruma à mbstring.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libicu-dev \
+    && apt-get install -y --no-install-recommends libicu-dev libonig-dev \
     && docker-php-ext-install -j"$(nproc)" intl mbstring pdo_mysql \
     && a2enmod headers rewrite \
     && rm -rf /var/lib/apt/lists/*
