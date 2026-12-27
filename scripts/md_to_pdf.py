@@ -801,14 +801,26 @@ class Redacteur:
 
         entete_prepare = preparer_ligne(entetes, entetes_bruts, True)
         bas_page = self.pdf.h - self.pdf.b_margin
-        if self.pdf.get_y() + entete_prepare[2] > bas_page:
+        premier_corps_prepare = None
+        if corps:
+            valeurs = (corps[0] + [""] * colonnes)[:colonnes]
+            sources = (corps_bruts[0] + [""] * colonnes)[:colonnes]
+            premier_corps_prepare = preparer_ligne(valeurs, sources, False)
+
+        # Un en-tête ne doit jamais finir seul en bas de page : dans ce cas,
+        # il est déplacé avec sa première ligne de données sur la page suivante.
+        espace_initial = entete_prepare[2] + (premier_corps_prepare[2] if premier_corps_prepare else 0)
+        if self.pdf.get_y() + espace_initial > bas_page:
             self.pdf.add_page()
         tracer_ligne(*entete_prepare, True, False)
 
         for index, ligne in enumerate(corps):
-            valeurs = (ligne + [""] * colonnes)[:colonnes]
-            sources = (corps_bruts[index] + [""] * colonnes)[:colonnes]
-            corps_prepare = preparer_ligne(valeurs, sources, False)
+            if index == 0 and premier_corps_prepare is not None:
+                corps_prepare = premier_corps_prepare
+            else:
+                valeurs = (ligne + [""] * colonnes)[:colonnes]
+                sources = (corps_bruts[index] + [""] * colonnes)[:colonnes]
+                corps_prepare = preparer_ligne(valeurs, sources, False)
             if self.pdf.get_y() + corps_prepare[2] > bas_page:
                 self.pdf.add_page()
                 tracer_ligne(*entete_prepare, True, False)
