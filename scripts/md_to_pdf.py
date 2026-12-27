@@ -544,7 +544,14 @@ class Redacteur:
             FOND_CODE_INLINE,
         )
 
-    def ligne_riche(self, texte: str, taille: float, hauteur_ligne: float, lien: int | None = None) -> None:
+    def ligne_riche(
+        self,
+        texte: str,
+        taille: float,
+        hauteur_ligne: float,
+        lien: int | None = None,
+        retrait_continuation: float = 0,
+    ) -> None:
         """Écrit un texte riche, des renvois et du code Markdown sans image.
 
         Les fragments Markdown peuvent changer de police au milieu d'une phrase.
@@ -557,11 +564,19 @@ class Redacteur:
             taille: Taille de police en points.
             hauteur_ligne: Hauteur de ligne en millimètres.
             lien: Destination PDF appliquée à tout le fragment, si définie.
+            retrait_continuation: Retrait en millimètres conservé après un retour
+                à la ligne ou un saut de page, pour les listes à retrait suspendu.
         """
         espace_en_attente = ""
         # ``FPDF.write`` réserve une marge interne de cellule de chaque côté.
         # On anticipe ces 2 × ``c_margin`` pour qu'il ne scinde jamais le mot.
         limite_droite = self.pdf.w - self.pdf.r_margin - 2 * self.pdf.c_margin - 0.1
+        x_continuation = self.pdf.l_margin + retrait_continuation
+
+        def commencer_ligne_suivante() -> None:
+            """Passe à la ligne en gardant le retrait suspendu de l'élément."""
+            self.pdf.ln(hauteur_ligne)
+            self.pdf.set_x(x_continuation)
 
         def ecrire_fragment(
             fragment: str, destination: int | str | None, est_code: bool = False
@@ -574,21 +589,24 @@ class Redacteur:
                     espace_en_attente += morceau
                     continue
 
+                if self.pdf.will_page_break(hauteur_ligne):
+                    self.pdf.add_page()
+                    self.pdf.set_x(x_continuation)
                 x = self.pdf.get_x()
-                est_debut_ligne = x <= self.pdf.l_margin + 0.01
+                est_debut_ligne = x <= x_continuation + 0.01
                 marge_horizontale_pastille = 0.85
                 marge_pastille = (
                     self.pdf.c_margin + marge_horizontale_pastille if est_code else 0.0
                 )
                 largeur = self.pdf.get_string_width(espace_en_attente + morceau) + marge_pastille
                 if not est_debut_ligne and x + largeur > limite_droite:
-                    self.pdf.ln(hauteur_ligne)
+                    commencer_ligne_suivante()
                     espace_en_attente = ""
                 elif not est_debut_ligne and espace_en_attente:
                     self.pdf.write(hauteur_ligne, espace_en_attente)
 
                 # Une espace en tête de ligne est volontairement abandonnée.
-                if self.pdf.get_x() <= self.pdf.l_margin + 0.01:
+                if self.pdf.get_x() <= x_continuation + 0.01:
                     espace_en_attente = ""
                 if est_code:
                     largeur_code = self.pdf.get_string_width(morceau)
@@ -669,7 +687,7 @@ class Redacteur:
                 self.pdf.add_page()
             self.pdf.set_link(destination, page=self.pdf.page_no(), y=self.pdf.get_y())
         self.pdf.set_x(self.pdf.l_margin + retrait)
-        self.ligne_riche(texte, 9.8, 4.9)
+        self.ligne_riche(texte, 9.8, 4.9, retrait_continuation=retrait)
         self.pdf.ln(6.2)
 
     def puce(self, texte: str, niveau: int = 0, lien: int | None = None) -> None:
@@ -684,9 +702,13 @@ class Redacteur:
         self.pdf.set_x(self.pdf.l_margin + retrait)
         self.pdf.set_font("Sans", "B", 9.5)
         self.pdf.set_text_color(*MARINE)
-        self.pdf.write(4.8, "• " if niveau == 0 else "– ", link=lien)
-        self.ligne_riche(texte, 9.6, 4.8, lien=lien)
-        self.pdf.ln(5.8)
+        self.pdf.write(4.8, "•" if niveau == 0 else "–", link=lien)
+        # Une respiration explicite sépare le marqueur de son texte ; le retrait
+        # est ensuite réutilisé pour chaque ligne suivante, y compris après page.
+        self.pdf.set_x(self.pdf.get_x() + 1.6)
+        retrait_continuation = self.pdf.get_x() - self.pdf.l_margin
+        self.ligne_riche(texte, 9.6, 4.8, lien=lien, retrait_continuation=retrait_continuation)
+        self.pdf.ln(6.3)
 
     def numerotee(self, numero: int, texte: str) -> None:
         """Rend un élément de liste numérotée.
@@ -698,9 +720,11 @@ class Redacteur:
         self.pdf.set_x(self.pdf.l_margin + 4)
         self.pdf.set_font("Sans", "B", 9.5)
         self.pdf.set_text_color(*MARINE)
-        self.pdf.write(4.8, f"{numero}. ")
-        self.ligne_riche(texte, 9.6, 4.8)
-        self.pdf.ln(5.8)
+        self.pdf.write(4.8, f"{numero}.")
+        self.pdf.set_x(self.pdf.get_x() + 1.4)
+        retrait_continuation = self.pdf.get_x() - self.pdf.l_margin
+        self.ligne_riche(texte, 9.6, 4.8, retrait_continuation=retrait_continuation)
+        self.pdf.ln(6.3)
 
     def _colorer_code(
         self, lignes: list[str], langage: str
