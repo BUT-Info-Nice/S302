@@ -228,6 +228,10 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 <td><em>Application Security Verification Standard</em> (standard de vérification de sécurité OWASP)</td>
 </tr>
 <tr>
+<td><strong>BUT / IUT</strong></td>
+<td>Bachelor Universitaire de Technologie / Institut Universitaire de Technologie</td>
+</tr>
+<tr>
 <td><strong>CSP / CSRF</strong></td>
 <td><em>Content Security Policy</em> / <em>Cross-Site Request Forgery</em></td>
 </tr>
@@ -309,7 +313,7 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 
 <h2 id="introduction-generale">Introduction générale</h2>
 <h3 id="contexte-pedagogique-et-genese-du-besoin">Contexte pédagogique et genèse du besoin</h3>
-<p>Dans le cadre du <strong>Bachelor Universitaire de Technologie (BUT) Informatique</strong> à l’IUT de Nice Côte d’Azur, la <strong>Situation d’Apprentissage et d’Évaluation SAÉ 302</strong> confronte les étudiants à un projet complet d’ingénierie des systèmes d’information : concevoir, modéliser, implémenter, sécuriser et valider une application de commerce électronique nommée <strong>MiniShop</strong>. L’entreprise commanditaire souhaite remplacer un suivi artisanal de ses ventes — reposant sur des tableurs partagés dépourvus d’atomicité et d’historique — par une plateforme Web structurée comportant un front-office destiné aux visiteurs et clients, ainsi qu’un back-office réservé aux gestionnaires habilités.</p>
+<p>Dans le cadre du <strong>BUT Informatique</strong> à l’<strong>IUT</strong> de Nice Côte d’Azur, la <strong>SAÉ 302</strong> confronte les étudiants à un projet complet d’ingénierie des systèmes d’information : concevoir, modéliser, implémenter, sécuriser et valider une application de commerce électronique nommée <strong>MiniShop</strong>. L’entreprise commanditaire souhaite remplacer un suivi artisanal de ses ventes — reposant sur des tableurs partagés dépourvus d’atomicité et d’historique — par une plateforme Web structurée comportant un front-office destiné aux visiteurs et clients, ainsi qu’un back-office réservé aux gestionnaires habilités.</p>
 <p>Ce fonctionnement initial sur tableurs engendre trois défaillances critiques caractéristiques des systèmes non transactionnels : (i) l’absence d’exclusion mutuelle sur les quantités disponibles, provoquant des <strong>surventes</strong> lorsque plusieurs clients commandent simultanément les dernières unités ; (ii) l’altération rétroactive des montants historiques lorsque le prix d’un article est modifié au catalogue ; et (iii) l’absence de journal d’audit fiable retraçant les changements de statut d’une commande ou les ajustements de stock.</p>
 <p>Au-delà de la livraison d’un site fonctionnel, le cahier des charges officiel de la SAÉ 302 poursuit une ambition pédagogique explicite : démontrer la maîtrise simultanée des couches conceptuelles (Merise, UML 2.5), des mécanismes internes d’un SGBD relationnel (contraintes d’intégrité, vues, procédures stockées, déclencheurs), du développement <strong>PHP 8.2+ orienté objet sans framework</strong> via PDO, du JavaScript natif côté client, et de la cybersécurité applicative selon les standards actuels.</p>
 <h3 id="problematique-scientifique-et-technique">Problématique scientifique et technique</h3>

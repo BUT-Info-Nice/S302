@@ -699,6 +699,48 @@ class Redacteur:
         total = sum(poids)
         largeurs = [largeur * p / total for p in poids]
 
+        def envelopper_cellule(valeur: str, largeur_case: float, est_entete: bool) -> list[str]:
+            """Découpe une cellule selon la largeur réelle de la police FPDF.
+
+            Le calcul par nombre de caractères est insuffisant pour les en-têtes
+            gras : « MongoDB » est bien plus large que « SQLite ». La mesure
+            typographique évite donc tout chevauchement entre colonnes.
+            """
+            taille = 7.4 if est_entete else 7.8
+            self.pdf.set_font("Sans", "B" if est_entete else "", taille)
+            disponible = largeur_case - 2.6 - 2 * self.pdf.c_margin - 0.1
+            resultat: list[str] = []
+            courante = ""
+
+            def ajouter_mot(mot: str) -> None:
+                """Ajoute un mot, en le fractionnant seulement s'il dépasse sa case."""
+                nonlocal courante
+                if self.pdf.get_string_width(mot) <= disponible:
+                    courante = mot
+                    return
+                fragment = ""
+                for caractere in mot:
+                    if fragment and self.pdf.get_string_width(fragment + caractere) > disponible:
+                        resultat.append(fragment)
+                        fragment = caractere
+                    else:
+                        fragment += caractere
+                courante = fragment
+
+            for mot in re.findall(r"\S+", valeur):
+                if not courante:
+                    ajouter_mot(mot)
+                    continue
+                candidate = f"{courante} {mot}"
+                if self.pdf.get_string_width(candidate) <= disponible:
+                    courante = candidate
+                    continue
+                resultat.append(courante)
+                ajouter_mot(mot)
+            if courante:
+                resultat.append(courante)
+            return resultat or [""]
+
         def tracer_ligne(
             valeurs: list[str], sources: list[str], est_entete: bool, pair: bool
         ) -> None:
@@ -706,8 +748,7 @@ class Redacteur:
             hauteurs = []
             destinations = [lien_reference(source, self.ancres) for source in sources]
             for index, valeur in enumerate(valeurs):
-                lignes_cellule = textwrap.wrap(valeur, width=max(8, int(largeurs[index] / 1.65))) or [""]
-                hauteurs.append(lignes_cellule)
+                hauteurs.append(envelopper_cellule(valeur, largeurs[index], est_entete))
             hauteur_ligne = 3.95
             hauteur = max(len(h) for h in hauteurs) * hauteur_ligne + 2.2
             if self.pdf.get_y() + hauteur > self.pdf.h - self.pdf.b_margin:
@@ -731,7 +772,7 @@ class Redacteur:
                 self.pdf.line(self.pdf.l_margin, y + hauteur, self.pdf.l_margin + largeur, y + hauteur)
 
             for index, contenu in enumerate(hauteurs):
-                self.pdf.set_font("Sans", "B" if est_entete else "", 7.9 if est_entete else 7.8)
+                self.pdf.set_font("Sans", "B" if est_entete else "", 7.4 if est_entete else 7.8)
                 self.pdf.set_text_color(*(MARINE if est_entete else ENCRE))
                 for numero, ligne in enumerate(contenu):
                     self.pdf.set_xy(x + 1.4, y + 1.1 + numero * hauteur_ligne)

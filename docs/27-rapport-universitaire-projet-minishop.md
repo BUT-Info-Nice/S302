@@ -240,6 +240,7 @@ Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP `8.
 | **ACID** | Atomicité, Cohérence (*Consistency*), Isolation, Durabilité |
 | **ANSSI / OWASP** | Agence Nationale de la Sécurité des Systèmes d’Information / *Open Worldwide Application Security Project* |
 | **ASVS** | *Application Security Verification Standard* (standard de vérification de sécurité OWASP) |
+| **BUT / IUT** | Bachelor Universitaire de Technologie / Institut Universitaire de Technologie |
 | **CSP / CSRF** | *Content Security Policy* / *Cross-Site Request Forgery* |
 | **CT / ENF** | Contrainte Technique / Exigence Non Fonctionnelle |
 | **DF** | Dépendance Fonctionnelle (`X -> Y`) |
@@ -266,7 +267,7 @@ Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP `8.
 
 ### Contexte pédagogique et genèse du besoin
 
-Dans le cadre du **Bachelor Universitaire de Technologie (BUT) Informatique** à l’IUT de Nice Côte d’Azur, la **Situation d’Apprentissage et d’Évaluation SAÉ 302** confronte les étudiants à un projet complet d’ingénierie des systèmes d’information : concevoir, modéliser, implémenter, sécuriser et valider une application de commerce électronique nommée **MiniShop**. L’entreprise commanditaire souhaite remplacer un suivi artisanal de ses ventes — reposant sur des tableurs partagés dépourvus d’atomicité et d’historique — par une plateforme Web structurée comportant un front-office destiné aux visiteurs et clients, ainsi qu’un back-office réservé aux gestionnaires habilités.
+Dans le cadre du **BUT Informatique** à l’**IUT** de Nice Côte d’Azur, la **SAÉ 302** confronte les étudiants à un projet complet d’ingénierie des systèmes d’information : concevoir, modéliser, implémenter, sécuriser et valider une application de commerce électronique nommée **MiniShop**. L’entreprise commanditaire souhaite remplacer un suivi artisanal de ses ventes — reposant sur des tableurs partagés dépourvus d’atomicité et d’historique — par une plateforme Web structurée comportant un front-office destiné aux visiteurs et clients, ainsi qu’un back-office réservé aux gestionnaires habilités.
 
 Ce fonctionnement initial sur tableurs engendre trois défaillances critiques caractéristiques des systèmes non transactionnels : (i) l’absence d’exclusion mutuelle sur les quantités disponibles, provoquant des **surventes** lorsque plusieurs clients commandent simultanément les dernières unités ; (ii) l’altération rétroactive des montants historiques lorsque le prix d’un article est modifié au catalogue ; et (iii) l’absence de journal d’audit fiable retraçant les changements de statut d’une commande ou les ajustements de stock.
 
