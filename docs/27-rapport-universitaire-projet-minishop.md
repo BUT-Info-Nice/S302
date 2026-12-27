@@ -877,6 +877,17 @@ Le Tableau 24a synthétise les technologies actives dans MiniShop. Les comparati
 
 *Tableau 24a — Synthèse des technologies actives dans MiniShop et de leur pertinence technique.*
 
+#### 4.0.1 Stack d’exécution Web : navigateur, Apache, PHP, PDO et MariaDB
+
+Comme l’indique la **Figure 8**, MiniShop repose sur une pile Web volontairement courte : **navigateur → Apache/PHP → MVC → PDO → MariaDB**. Chaque niveau a une responsabilité précise ; cette séparation rend la requête lisible, limite les couplages et permet d’identifier à quel endroit une règle est appliquée.
+
+- **Navigateur — HTML5, CSS3 et JavaScript natif :** le serveur produit des pages HTML complètes. Le navigateur assure donc l’affichage, la navigation, les formulaires et l’accessibilité de base sans exiger JavaScript. Les scripts `panier.js`, `ui.js` et `preferences.js` améliorent l’interaction, mais ne calculent jamais le prix facturé, le stock ni les droits d’accès : ces décisions restent côté serveur.
+- **Frontière HTTP — Apache 2.4 :** le serveur Web expose uniquement `public/` comme racine documentaire. Il retourne directement les ressources statiques, applique les règles `.htaccess` et réécrit les autres URL vers `public/index.php`. Cette frontière empêche qu’un script SQL, un fichier de configuration ou une classe PHP de `app/` soit demandé directement depuis le navigateur.
+- **Programme — PHP 8.2+ sans framework :** le point d’entrée initialise les en-têtes de sécurité, la session et l’autoloader, puis le routeur associe chaque URL à une action explicitement déclarée. Les contrôleurs valident la requête HTTP, les dépôts portent les opérations métier et les vues ne réalisent que le rendu échappé. Ce découpage MVC rend visibles les mécanismes habituellement masqués par un framework.
+- **Persistance — PDO et MariaDB/MySQL :** PDO impose le passage par des requêtes préparées et des paramètres liés. MariaDB assure les contraintes, les procédures stockées, les déclencheurs et les transactions InnoDB : une commande, un ajustement de stock ou une transition de statut reste cohérent même en présence de requêtes concurrentes. `JsonStore` ne constitue qu’un pilote secondaire de démonstration hors ligne ; il ne remplace pas ces garanties transactionnelles.
+
+#### 4.0.2 Outils de construction et de recette
+
 Les outils moins courants à ce niveau de formation sont employés de manière circonscrite : **Docker/Podman Compose** définit des services locaux reproductibles sans installer MariaDB sur l’hôte ; **Playwright** pilote Chromium pour vérifier des parcours utilisateur complets ; **GitHub Actions** rejoue les contrôles à chaque intégration ; et **Pygments/FPDF2/WeasyPrint** ne servent qu’à construire le présent livrable documentaire. Aucun de ces outils n’est une dépendance requise pour exécuter l’application Web sur le serveur cible.
 
 ### 4.1 Architecture logicielle MVC complète et double persistance (`ARCHITECTURE.md`)
