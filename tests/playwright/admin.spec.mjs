@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import {
   PRODUCT_NAME,
+  addCurrentProductToBasket,
   createClient,
   createPaidOrder,
   loginAdmin,
@@ -76,12 +77,7 @@ test.describe('Administrateur — piloter le catalogue, le stock, les commandes 
     // Une fois commandé, le même produit ne doit plus être supprimé physiquement :
     // le back-office doit le masquer afin de conserver les lignes historiques.
     await page.goto(`/produit/produit-${suffix}`);
-    const orderedProductForm = page.locator('form[action="/panier/ajouter"]');
-    await orderedProductForm.locator('input[name="quantite"]').fill('1');
-    await Promise.all([
-      page.waitForURL(/\/panier$/),
-      orderedProductForm.getByRole('button', { name: 'Ajouter au panier' }).click(),
-    ]);
+    await addCurrentProductToBasket(page, 1);
     await Promise.all([
       page.waitForURL(/\/commande\/valider$/),
       page.getByRole('button', { name: /Valider ma commande/ }).click(),

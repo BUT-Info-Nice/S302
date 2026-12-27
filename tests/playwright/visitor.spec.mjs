@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { PRODUCT_NAME, PRODUCT_SLUG, log } from './support.mjs';
+import { PRODUCT_NAME, PRODUCT_SLUG, addCurrentProductToBasket, log } from './support.mjs';
 
 test.describe('Visiteur — découvrir puis s’inscrire', () => {
   test('consulte, filtre, recherche, ouvre une fiche et conserve un panier anonyme', async ({ page }) => {
@@ -10,7 +10,7 @@ test.describe('Visiteur — découvrir puis s’inscrire', () => {
       page.waitForURL(/page=2/),
       page.getByRole('link', { name: 'Suivante →' }).click(),
     ]);
-    await expect(page.locator('[aria-current="page"]')).toHaveText('2');
+    await expect(page.getByRole('navigation', { name: 'Pagination' }).locator('[aria-current="page"]')).toHaveText('2');
 
     await page.goto('/categories');
     await expect(page.getByRole('heading', { name: 'Nos catégories' })).toBeVisible();
@@ -39,13 +39,7 @@ test.describe('Visiteur — découvrir puis s’inscrire', () => {
     await expect(page.getByText('Prix TTC')).toBeVisible();
     await expect(page.getByText('Disponibilité')).toBeVisible();
 
-    const basketForm = page.locator('form[action="/panier/ajouter"]');
-    await basketForm.locator('input[name="quantite"]').fill('1');
-    await Promise.all([
-      page.waitForURL(/\/panier$/),
-      basketForm.getByRole('button', { name: 'Ajouter au panier' }).click(),
-    ]);
-    await expect(page.getByRole('heading', { name: 'Mon panier' })).toBeVisible();
+    await addCurrentProductToBasket(page, 1);
     await expect(page.getByRole('link', { name: PRODUCT_NAME })).toBeVisible();
 
     await Promise.all([

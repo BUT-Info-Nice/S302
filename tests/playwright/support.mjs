@@ -62,17 +62,32 @@ export async function loginClient(page, client) {
   await expect(page.getByRole('heading', { name: 'Mon compte' })).toBeVisible();
 }
 
+/**
+ * Ajoute le produit affiché au panier via l'amélioration JavaScript, puis ouvre
+ * le récapitulatif HTML. Le POST classique vers /panier/ajouter est remplacé,
+ * lorsque JavaScript est actif, par le POST JSON /api/panier/ajouter.
+ */
+export async function addCurrentProductToBasket(page, quantity = 1) {
+  const form = page.locator('form[action="/panier/ajouter"]');
+  await form.locator('input[name="quantite"]').fill(String(quantity));
+  const responsePromise = page.waitForResponse((response) => {
+    const request = response.request();
+    return request.method() === 'POST'
+      && new URL(response.url()).pathname === '/api/panier/ajouter';
+  });
+  await form.getByRole('button', { name: 'Ajouter au panier' }).click();
+  const response = await responsePromise;
+  expect(response.status()).toBe(200);
+  await expect(page.locator('#zone-annonces')).toContainText('Produit ajouté au panier.');
+  await page.goto('/panier');
+  await expect(page.getByRole('heading', { name: 'Mon panier' })).toBeVisible();
+}
+
 /** Ajoute un produit du seed au panier depuis sa fiche publique. */
 export async function addSeedProductToBasket(page, quantity = 1) {
   await page.goto(`/produit/${PRODUCT_SLUG}`);
   await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
-  const form = page.locator('form[action="/panier/ajouter"]');
-  await form.locator('input[name="quantite"]').fill(String(quantity));
-  await Promise.all([
-    page.waitForURL(/\/panier$/),
-    form.getByRole('button', { name: 'Ajouter au panier' }).click(),
-  ]);
-  await expect(page.getByRole('heading', { name: 'Mon panier' })).toBeVisible();
+  await addCurrentProductToBasket(page, quantity);
   await expect(page.getByRole('link', { name: PRODUCT_NAME })).toBeVisible();
 }
 
