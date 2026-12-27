@@ -396,16 +396,20 @@ class Document(FPDF):
         """Indique si la page active est une couverture sans en-tête ni pied de page."""
         return self.page_no() == 1 or self.page_no() == self.page_quatrieme_couverture
 
+    def numero_page_pour(self, numero_physique: int) -> str:
+        """Retourne le libellé de pagination correspondant à une page physique donnée."""
+        if numero_physique == 1 or numero_physique == self.page_quatrieme_couverture:
+            return ""
+        if self.premiere_page_posttexte is not None and numero_physique >= self.premiere_page_posttexte:
+            return chiffres_romains(numero_physique - self.premiere_page_posttexte + 1)
+        if self.premiere_page_corps is None or numero_physique < self.premiere_page_corps:
+            # La couverture physique est exclue du décompte des avant-textes.
+            return chiffres_romains(numero_physique - 1)
+        return str(numero_physique - self.premiere_page_corps + 1)
+
     def numero_page_affiche(self) -> str:
         """Retourne le numéro romain des avant/post-textes ou arabe du corps."""
-        if self.est_page_sans_numerotation():
-            return ""
-        if self.premiere_page_posttexte is not None and self.page_no() >= self.premiere_page_posttexte:
-            return chiffres_romains(self.page_no() - self.premiere_page_posttexte + 1)
-        if self.premiere_page_corps is None or self.page_no() < self.premiere_page_corps:
-            # La couverture physique est exclue du décompte des avant-textes.
-            return chiffres_romains(self.page_no() - 1)
-        return str(self.page_no() - self.premiere_page_corps + 1)
+        return self.numero_page_pour(self.page_no())
 
     def header(self) -> None:
         """Trace l'en-tête, hors couvertures, avec la numérotation adaptée."""
@@ -648,6 +652,53 @@ def donnees_couverture(markdown: str, titre: str) -> dict[str, str]:
     titre_sans_type = re.sub(r"^Rapport de projet universitaire\s+[—-]\s*", "", titre)
     champs["titre"] = titre_sans_type
     return champs
+
+
+def entrees_sommaire_automatique(lignes: list[str], ancres: dict[str, int]) -> list[tuple[str, int, int]]:
+    """Construit le plan réellement publié, depuis l'introduction jusqu'aux annexes.
+
+    Les avant-textes et la quatrième de couverture sont exclus. Les chapitres
+    utilisent ``1.`` et les sections réelles conservent leur identifiant
+    ``1.1`` ; le niveau ``1.1.1`` reste disponible dans le document sans
+    dépasser les trois niveaux autorisés. Retenir ces deux niveaux dans le plan
+    donne une vue globale qui tient sur deux pages, même pour un rapport long.
+    """
+    entrees: list[tuple[str, int, int]] = []
+    apres_introduction = False
+    titres_racines = {
+        "introduction générale",
+        "conclusion générale et perspectives",
+        "bibliographie et sitographie",
+        "annexes techniques",
+    }
+    for ligne in lignes:
+        trouve = re.match(r"^(#{2,4})\s+(.+)$", ligne.rstrip())
+        if not trouve:
+            continue
+        niveau, titre = len(trouve.group(1)), trouve.group(2)
+        titre_normalise = normaliser_titre(titre)
+        if titre_normalise == "introduction générale":
+            apres_introduction = True
+        if not apres_introduction or titre_normalise == "quatrième de couverture":
+            if titre_normalise == "quatrième de couverture":
+                break
+            continue
+        lien = ancres.get(titre_normalise)
+        if lien is None:
+            continue
+        chapitre = re.match(r"^Chapitre\s+(\d+)\s+[—-]\s+(.+)$", titre, flags=re.IGNORECASE)
+        if chapitre:
+            entrees.append((f"{chapitre.group(1)}. {enlever_marquage_inline(chapitre.group(2))}", 0, lien))
+            continue
+        if titre_normalise in titres_racines:
+            entrees.append((enlever_marquage_inline(titre), 0, lien))
+            continue
+        if niveau == 3 and re.match(r"^\d+\.\d+\b", titre):
+            entrees.append((enlever_marquage_inline(titre), 1, lien))
+            continue
+        if niveau == 3 and titre_normalise.startswith("annexe "):
+            entrees.append((enlever_marquage_inline(titre), 1, lien))
+    return entrees
 
 
 class Redacteur:
@@ -938,6 +989,59 @@ class Redacteur:
             retrait_continuation=retrait_continuation,
         )
         self.pdf.ln(ESPACEMENT_LISTE)
+
+    def sommaire_automatique(
+        self, entrees: list[tuple[str, int, int]], numeros_pages: dict[int, str]
+    ) -> None:
+        """Rend le sommaire à partir des destinations et numéros de pages calculés.
+
+        Les entrées sont compactes, alignées sur une colonne de numéros à droite
+        et n'excèdent pas deux niveaux après les chapitres. Elles conservent un
+        lien PDF interne vers le titre correspondant.
+        """
+        largeur = self.pdf.w - self.pdf.l_margin - self.pdf.r_margin
+        largeur_numero = 10.0
+        for texte, niveau, lien in entrees:
+            taille = 8.25 if niveau == 0 else 7.55
+            interligne = 4.15 if niveau == 0 else 3.85
+            retrait = niveau * 5.5
+            largeur_texte = largeur - retrait - largeur_numero - 1.2
+            self.pdf.set_font("Sans", "B" if niveau == 0 else "", taille)
+            mots = re.findall(r"\S+", nettoyer(texte))
+            lignes: list[str] = []
+            courante = ""
+            for mot in mots:
+                candidate = f"{courante} {mot}".strip()
+                if courante and self.pdf.get_string_width(candidate) > largeur_texte:
+                    lignes.append(courante)
+                    courante = mot
+                else:
+                    courante = candidate
+            if courante:
+                lignes.append(courante)
+            if self.pdf.will_page_break(interligne * len(lignes) + 1.6):
+                self.pdf.add_page()
+                self.pdf.set_font("Sans", "B", 9.2)
+                self.pdf.set_text_color(*MARINE)
+                self.pdf.cell(0, 5.0, "Sommaire — suite", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+                self.pdf.set_draw_color(*TRAIT)
+                self.pdf.set_line_width(0.2)
+                y = self.pdf.get_y() + 0.35
+                self.pdf.line(self.pdf.l_margin, y, self.pdf.w - self.pdf.r_margin, y)
+                self.pdf.ln(2.0)
+            for index, ligne in enumerate(lignes):
+                self.pdf.set_x(self.pdf.l_margin + retrait)
+                self.pdf.set_font("Sans", "B" if niveau == 0 else "", taille)
+                self.pdf.set_text_color(*(MARINE if niveau == 0 else ENCRE))
+                self.pdf.cell(largeur_texte, interligne, ligne, link=lien)
+                if index == len(lignes) - 1:
+                    self.pdf.set_font("Sans", "B", taille)
+                    self.pdf.set_text_color(*MARINE)
+                    self.pdf.cell(largeur_numero, interligne, numeros_pages.get(lien, "000"),
+                                  align="R", link=lien)
+                self.pdf.ln(interligne)
+            self.pdf.ln(1.2 if niveau == 0 else 0.45)
+        self.pdf.set_text_color(*ENCRE)
 
     def numerotee(self, numero: int, texte: str) -> None:
         """Rend un élément de liste numérotée.
@@ -1321,13 +1425,24 @@ class Redacteur:
         self.pdf.ln(3)
 
 
-def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
+def convertir(
+    source: Path,
+    sortie: Path,
+    titre: str | None = None,
+    numeros_sommaire: dict[int, str] | None = None,
+) -> int:
     """Convertit un document Markdown en PDF A4 structuré.
+
+    Le rapport MiniShop est composé deux fois : la première composition localise
+    chaque titre, puis la seconde injecte les numéros de page réels dans le
+    sommaire. Les pages du plan gardent exactement la même géométrie entre les
+    deux passages, ce qui rend les numéros et liens stables au moment du rendu.
 
     Args:
         source: Chemin du fichier Markdown source.
-        sortie: Chemin du fichier PDF à créer.
+        sortie: Chemin du PDF à créer.
         titre: Titre courant optionnel remplaçant le premier H1.
+        numeros_sommaire: Pagination calculée au premier passage, interne.
 
     Returns:
         Nombre total de pages générées.
@@ -1347,6 +1462,9 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
     else:
         pdf.cartouche_initial()
     ancres = construire_ancres(lignes, pdf)
+    entrees_sommaire = (
+        entrees_sommaire_automatique(lignes, ancres) if est_rapport_minishop else []
+    )
     redacteur = Redacteur(pdf, source, ancres)
 
     index = 0
@@ -1423,7 +1541,10 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
             continue
         vider_citation()
 
-        if re.match(r"^\s*<!--\s*(?:logos|row-images|layout):\s*.+?\s*-->\s*$", brute):
+        if re.match(
+            r"^\s*<!--\s*(?:logos|row-images|layout|sommaire-automatique)\s*:\s*.+?\s*-->\s*$",
+            brute,
+        ):
             index += 1
             continue
 
@@ -1471,6 +1592,8 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
                 niveau_titre,
                 lien=ancres.get(normaliser_titre(texte_titre)),
             )
+            if est_rapport_minishop and titre_normalise == "sommaire":
+                redacteur.sommaire_automatique(entrees_sommaire, numeros_sommaire or {})
             index += 1
             numero = 0
             continue
@@ -1538,6 +1661,17 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
     vider_citation()
     if code:
         redacteur.code(code, langage_code)
+
+    if est_rapport_minishop and numeros_sommaire is None:
+        pagination_sommaire: dict[int, str] = {}
+        for _, _, lien in entrees_sommaire:
+            destination = pdf.links.get(lien)
+            numero_physique = getattr(destination, "page_number", None)
+            if numero_physique is not None:
+                pagination_sommaire[lien] = pdf.numero_page_pour(numero_physique)
+        # Le premier passage ne produit aucun fichier : il ne sert qu'à relever
+        # les positions réellement composées avant d'écrire la version finale.
+        return convertir(source, sortie, titre, pagination_sommaire)
 
     sortie.parent.mkdir(parents=True, exist_ok=True)
     pdf.output(str(sortie))

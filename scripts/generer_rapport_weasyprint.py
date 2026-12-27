@@ -238,6 +238,58 @@ def make_table_list(entries: list[tuple[str, str]]) -> str:
     return '<ol class="figure-list table-list">' + "".join(rows) + "</ol>"
 
 
+def make_report_toc(tokens: list[dict[str, object]]) -> str:
+    """Construit le plan publié à partir des titres effectivement rendus.
+
+    Le module Markdown fournit les identifiants qui seront présents dans le
+    HTML/PDF ; les liens et les numéros calculés par ``target-counter`` suivent
+    donc toujours le contenu mis en page. Le plan commence à l'introduction,
+    exclut les avant-textes et reste volontairement synthétique (chapitres,
+    sections 1.1 et annexes) afin de tenir sur deux pages.
+    """
+    titres: list[tuple[int, str, str]] = []
+
+    def parcourir(elements: list[dict[str, object]]) -> None:
+        for element in elements:
+            titres.append((
+                int(element["level"]), str(element["name"]), str(element["id"]),
+            ))
+            enfants = element.get("children", [])
+            if isinstance(enfants, list):
+                parcourir(enfants)
+
+    parcourir(tokens)
+    lignes: list[str] = []
+    apres_introduction = False
+    for niveau, titre, identifiant in titres:
+        titre_normalise = re.sub(r"\s+", " ", titre).strip().casefold()
+        if titre_normalise == "introduction générale":
+            apres_introduction = True
+        if not apres_introduction:
+            continue
+        if titre_normalise == "quatrième de couverture":
+            break
+        chapitre = re.match(r"^Chapitre\s+(\d+)\s+[—-]\s+(.+)$", titre, flags=re.IGNORECASE)
+        if chapitre:
+            libelle, profondeur = f"{chapitre.group(1)}. {chapitre.group(2)}", 0
+        elif niveau == 2 and titre_normalise in {
+            "introduction générale", "conclusion générale et perspectives",
+            "bibliographie et sitographie", "annexes techniques",
+        }:
+            libelle, profondeur = titre, 0
+        elif niveau == 3 and re.match(r"^\d+\.\d+\b", titre):
+            libelle, profondeur = titre, 1
+        elif niveau == 3 and titre_normalise.startswith("annexe "):
+            libelle, profondeur = titre, 1
+        else:
+            continue
+        lignes.append(
+            f'<li class="toc-level-{profondeur}"><a href="#{html.escape(identifiant, quote=True)}">'
+            f'{html.escape(libelle)}</a></li>'
+        )
+    return '<ol>' + "".join(lignes) + "</ol>"
+
+
 def report_css() -> str:
     """Retourne la feuille A4 WeasyPrint du rapport SAÉ 302."""
     return r'''
@@ -283,15 +335,14 @@ body { margin:0; }
 .running-header { position:running(running-header); color:var(--muted); font-size:7.5pt; border-bottom:.4pt solid #d9e1ea; width:100%; padding-bottom:3mm; }
 .front-section { page-break-before:always; }
 .front-section h1 { margin:0 0 7mm; color:var(--navy); font-size:20pt; }
-#table-of-contents ul { list-style:none; margin:0; padding-left:0; }
-#table-of-contents ul ul { padding-left:5mm; }
-#table-of-contents li { margin:1.7mm 0; }
+#table-of-contents ol { list-style:none; margin:0; padding:0; }
+#table-of-contents li { margin:1.3mm 0; }
+#table-of-contents .toc-level-1 { margin-left:5mm; color:var(--muted); font-size:8.2pt; }
 #table-of-contents a, .figure-list a { color:inherit; text-decoration:none; display:flex; gap:2mm; align-items:baseline; }
 #table-of-contents a::after { content:leader(".") " " target-counter(attr(href), page); flex:1; color:var(--muted); }
 .figure-list a::after { content:leader(".") " " target-counter(attr(href), page); flex:1; color:var(--muted); }
 .figure-list { list-style:none; padding:0; margin:0; }
 .figure-list li { margin:2mm 0; }
-#table-of-contents ul ul li { font-size:8.2pt; color:var(--muted); }
 main.report { page-break-before:always; }
 .page-break { break-before:page; }
 h1, h2, h3, h4 { break-after:avoid; color:var(--navy); line-height:1.25; }
@@ -344,7 +395,7 @@ def render_html(source: str, base_href: str) -> str:
         back_cover_html = f'<section class="back-cover">{back_cover_marker}{back_cover_html}</section>'
     else:
         back_cover_html = ""
-    toc_html = parser.toc
+    toc_html = make_report_toc(parser.toc_tokens)
     figure_html = make_figure_list(figures)
     table_html = make_table_list(tables)
     return f"""<!doctype html>
