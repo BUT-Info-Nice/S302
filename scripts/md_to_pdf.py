@@ -423,7 +423,12 @@ class Redacteur:
             self.pdf.set_text_color(*ENCRE)
 
     def ligne_riche(self, texte: str, taille: float, hauteur_ligne: float, lien: int | None = None) -> None:
-        """Écrit une ligne riche et active ses renvois internes connus.
+        """Écrit un texte riche sans couper les mots ni perdre les renvois.
+
+        Les fragments Markdown peuvent changer de police au milieu d'une phrase.
+        FPDF scinde un fragment non sécable qui arrive en fin de ligne ; chaque
+        mot est donc placé explicitement sur la ligne suivante lorsqu'il ne
+        tient pas dans l'espace restant.
 
         Args:
             texte: Chaîne Markdown inline à rendre.
@@ -431,18 +436,46 @@ class Redacteur:
             hauteur_ligne: Hauteur de ligne en millimètres.
             lien: Destination PDF appliquée à tout le fragment, si définie.
         """
+        espace_en_attente = ""
+        # ``FPDF.write`` réserve une marge interne de cellule de chaque côté.
+        # On anticipe ces 2 × ``c_margin`` pour qu'il ne scinde jamais le mot.
+        limite_droite = self.pdf.w - self.pdf.r_margin - 2 * self.pdf.c_margin - 0.1
+
+        def ecrire_fragment(fragment: str, destination: int | str | None) -> None:
+            """Écrit des mots entiers en reportant l'espace entre fragments."""
+            nonlocal espace_en_attente
+            for morceau in re.findall(r"\S+|\s+", fragment):
+                if morceau.isspace():
+                    espace_en_attente += morceau
+                    continue
+
+                x = self.pdf.get_x()
+                est_debut_ligne = x <= self.pdf.l_margin + 0.01
+                largeur = self.pdf.get_string_width(espace_en_attente + morceau)
+                if not est_debut_ligne and x + largeur > limite_droite:
+                    self.pdf.ln(hauteur_ligne)
+                    espace_en_attente = ""
+                elif not est_debut_ligne and espace_en_attente:
+                    self.pdf.write(hauteur_ligne, espace_en_attente)
+
+                # Une espace en tête de ligne est volontairement abandonnée.
+                if self.pdf.get_x() <= self.pdf.l_margin + 0.01:
+                    espace_en_attente = ""
+                self.pdf.write(hauteur_ligne, morceau, link=destination)
+                espace_en_attente = ""
+
         for genre, contenu in segments(nettoyer(texte)):
             self._police(genre, taille)
             if lien is not None:
-                self.pdf.write(hauteur_ligne, contenu, link=lien)
+                ecrire_fragment(contenu, lien)
                 continue
+
             position = 0
             for reference in REFERENCES_INTERNES.finditer(contenu):
-                self.pdf.write(hauteur_ligne, contenu[position:reference.start()])
-                cible = lien_reference(reference.group(0), self.ancres)
-                self.pdf.write(hauteur_ligne, reference.group(0), link=cible)
+                ecrire_fragment(contenu[position:reference.start()], None)
+                ecrire_fragment(reference.group(0), lien_reference(reference.group(0), self.ancres))
                 position = reference.end()
-            self.pdf.write(hauteur_ligne, contenu[position:])
+            ecrire_fragment(contenu[position:], None)
 
     def titre(self, texte: str, niveau: int, lien: int | None = None) -> None:
         """Rend un titre hiérarchique avec garde anti-titre orphelin et filet.
