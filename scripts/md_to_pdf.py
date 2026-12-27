@@ -43,6 +43,11 @@ TRAIT = (203, 213, 225)        # #CBD5E1
 TRAIT_FIN = (226, 232, 240)    # #E2E8F0
 FOND_CODE = (248, 250, 252)    # #F8FAFC
 FOND_ENTETE = (238, 242, 246)  # #EEF2F6
+# Palette Discord pour les éléments Markdown `code` conservés comme texte PDF.
+FOND_CODE_DISCORD = (47, 49, 54)       # #2F3136
+BORDURE_CODE_DISCORD = (32, 34, 37)    # #202225
+ACCENT_CODE_DISCORD = (88, 101, 242)   # #5865F2
+ENCRE_CODE_DISCORD = (220, 221, 222)   # #DCDDDE
 
 SUBSTITUTIONS = {
     "✅": "[OK]", "✔": "[OK]", "☐": "[ ]", "⬜": "[ ]", "◐": "[~]",
@@ -455,7 +460,7 @@ class Redacteur:
     def _police(self, genre: str, taille: float) -> None:
         if genre == "code":
             self.pdf.set_font("Mono", "", max(taille - 1.1, 6.5))
-            self.pdf.set_text_color(*MARINE_DOUX)
+            self.pdf.set_text_color(*ENCRE_CODE_DISCORD)
         elif genre in {"gras", "gras_ital", "gras_ital_final"}:
             self.pdf.set_font("Doc", "B", taille)
             self.pdf.set_text_color(*ENCRE)
@@ -467,7 +472,7 @@ class Redacteur:
             self.pdf.set_text_color(*ENCRE)
 
     def ligne_riche(self, texte: str, taille: float, hauteur_ligne: float, lien: int | None = None) -> None:
-        """Écrit un texte riche sans couper les mots ni perdre les renvois.
+        """Écrit un texte riche, des renvois et du code Markdown sans image.
 
         Les fragments Markdown peuvent changer de police au milieu d'une phrase.
         FPDF scinde un fragment non sécable qui arrive en fin de ligne ; chaque
@@ -485,8 +490,10 @@ class Redacteur:
         # On anticipe ces 2 × ``c_margin`` pour qu'il ne scinde jamais le mot.
         limite_droite = self.pdf.w - self.pdf.r_margin - 2 * self.pdf.c_margin - 0.1
 
-        def ecrire_fragment(fragment: str, destination: int | str | None) -> None:
-            """Écrit des mots entiers en reportant l'espace entre fragments."""
+        def ecrire_fragment(
+            fragment: str, destination: int | str | None, est_code: bool = False
+        ) -> None:
+            """Écrit des mots entiers ; le code reçoit une pastille type Discord."""
             nonlocal espace_en_attente
             for morceau in re.findall(r"[^ \t\r\n]+|[ \t\r\n]+", fragment):
                 if morceau.isspace():
@@ -495,7 +502,8 @@ class Redacteur:
 
                 x = self.pdf.get_x()
                 est_debut_ligne = x <= self.pdf.l_margin + 0.01
-                largeur = self.pdf.get_string_width(espace_en_attente + morceau)
+                marge_pastille = 0.5 if est_code else 0.0
+                largeur = self.pdf.get_string_width(espace_en_attente + morceau) + marge_pastille
                 if not est_debut_ligne and x + largeur > limite_droite:
                     self.pdf.ln(hauteur_ligne)
                     espace_en_attente = ""
@@ -505,12 +513,25 @@ class Redacteur:
                 # Une espace en tête de ligne est volontairement abandonnée.
                 if self.pdf.get_x() <= self.pdf.l_margin + 0.01:
                     espace_en_attente = ""
+                if est_code:
+                    largeur_code = self.pdf.get_string_width(morceau)
+                    self.pdf.set_fill_color(*FOND_CODE_DISCORD)
+                    self.pdf.rect(
+                        self.pdf.get_x() - 0.2,
+                        self.pdf.get_y() + 0.35,
+                        largeur_code + 0.4,
+                        max(2.6, hauteur_ligne - 0.7),
+                        style="F",
+                    )
                 self.pdf.write(hauteur_ligne, morceau, link=destination)
                 espace_en_attente = ""
 
         texte = normaliser_references_navigation(texte)
         for genre, contenu in segments(nettoyer(texte)):
             self._police(genre, taille)
+            if genre == "code":
+                ecrire_fragment(contenu, lien, est_code=True)
+                continue
             if lien is not None:
                 ecrire_fragment(contenu, lien)
                 continue
@@ -628,17 +649,17 @@ class Redacteur:
                 if self.pdf.get_y() + hauteur > self.pdf.h - self.pdf.b_margin - 2:
                     self.pdf.add_page()
                 y = self.pdf.get_y()
-                self.pdf.set_fill_color(*FOND_CODE)
-                self.pdf.set_draw_color(*TRAIT)
+                self.pdf.set_fill_color(*FOND_CODE_DISCORD)
+                self.pdf.set_draw_color(*BORDURE_CODE_DISCORD)
                 self.pdf.set_line_width(0.2)
                 self.pdf.rect(self.pdf.l_margin, y, largeur, hauteur, style="F")
                 self.pdf.line(self.pdf.l_margin, y, self.pdf.l_margin, y + hauteur)
                 self.pdf.line(self.pdf.l_margin + largeur, y, self.pdf.l_margin + largeur, y + hauteur)
-                self.pdf.set_draw_color(*MARINE)
+                self.pdf.set_draw_color(*ACCENT_CODE_DISCORD)
                 self.pdf.set_line_width(0.6)
                 self.pdf.line(self.pdf.l_margin, y, self.pdf.l_margin, y + hauteur)
                 self.pdf.set_xy(self.pdf.l_margin + 2.5, y)
-                self.pdf.set_text_color(*ENCRE)
+                self.pdf.set_text_color(*ENCRE_CODE_DISCORD)
                 self.pdf.cell(largeur - 3.5, hauteur, morceau, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         self.pdf.ln(2.6)
         self.pdf.set_font("Doc", "", 9.8)
