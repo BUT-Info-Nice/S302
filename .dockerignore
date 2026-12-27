@@ -1,0 +1,47 @@
+# Contexte de build minimal : l'image runtime ne contient que app/, public/ et
+# data/. Les exclusions évitent d'envoyer secrets, historique et artefacts lourds
+# au démon Docker/Podman (Podman/Buildah lit également ce fichier).
+.git
+.github
+.gitlab
+.env
+.env.*
+!/.env.example
+var
+vendor
+node_modules
+build
+dist
+coverage
+
+# Documentation, livrables, outils et tests : non nécessaires à l'exécution.
+docs
+artefacts
+livrables
+tests
+uploads
+.tools
+
+# Sources SQL : montées uniquement dans MariaDB au premier démarrage.
+sql
+scripts
+
+# Fichiers locaux / IDE
+*.log
+*.bak
+*.orig
+.idea
+.vscode
+.DS_Store
+Thumbs.db
+
+# La configuration de conteneur est copiée explicitement avant l'exclusion du
+# reste du dépôt ; garder le fichier de build lui-même dans le contexte.
+README.md
+ARCHITECTURE.md
+STACK.md
+run.sh
+composer.json
+package.json
+package-lock.json
+requirements-docs.txt

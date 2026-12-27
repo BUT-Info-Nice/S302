@@ -1,0 +1,74 @@
+# Compose Specification compatible avec :
+#   docker compose up --build
+#   podman compose up --build
+#
+# Usage exclusivement local/de démonstration. La base n'est volontairement pas
+# publiée sur l'hôte : seul le service PHP/Apache est accessible sur localhost.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: minishop-app:local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # Écoute uniquement sur la machine locale. Pour une démo sur un réseau,
+      # changer cette liaison consciemment et ne jamais exposer la base SQL.
+      - "127.0.0.1:${MINISHOP_HTTP_PORT:-8080}:80"
+    environment:
+      APP_ENV: "dev"
+      APP_DEBUG: "1"
+      STORAGE_DRIVER: "sql"
+      DB_HOST: "db"
+      DB_PORT: "3306"
+      # sql/01_minishop_schema.sql crée explicitement cette base : ne pas la
+      # rendre paramétrable ici sans adapter ce script d'initialisation.
+      DB_NAME: "minishop"
+      DB_USER: "${MINISHOP_DB_USER:-minishop}"
+      DB_PASSWORD: "${MINISHOP_DB_PASSWORD:-minishop-local-only-change-me}"
+      DB_SOCKET: ""
+    volumes:
+      - app_logs:/var/www/html/var/log
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          php -r '$socket = @fsockopen("127.0.0.1", 80); exit($socket === false ? 1 : 0);'
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  db:
+    # MariaDB est compatible avec la contrainte MySQL/PDO du projet et avec
+    # les procédures et déclencheurs des scripts SQL fournis.
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: "minishop"
+      MARIADB_USER: "${MINISHOP_DB_USER:-minishop}"
+      MARIADB_PASSWORD: "${MINISHOP_DB_PASSWORD:-minishop-local-only-change-me}"
+      MARIADB_ROOT_PASSWORD: "${MINISHOP_DB_ROOT_PASSWORD:-root-local-only-change-me}"
+    volumes:
+      - db_data:/var/lib/mysql
+      # Les scripts sont joués uniquement lors de la création d'un volume SQL
+      # vide, dans l'ordre schéma -> procédures -> triggers -> données démo.
+      - ./sql/01_minishop_schema.sql:/docker-entrypoint-initdb.d/01_minishop_schema.sql:ro
+      - ./sql/02_minishop_procedures.sql:/docker-entrypoint-initdb.d/02_minishop_procedures.sql:ro
+      - ./sql/03_minishop_triggers.sql:/docker-entrypoint-initdb.d/03_minishop_triggers.sql:ro
+      - ./sql/04_minishop_demo.sql:/docker-entrypoint-initdb.d/04_minishop_demo.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  # Données SQL et journaux persistent entre `up` et `down`.
+  # `compose down -v` les efface : commande réservée à une remise à zéro locale.
+  db_data:
+  app_logs:

@@ -739,3 +739,9 @@ uploads/test_global_v3.png,Copies SQL et captures,Présence et non-vide uniqueme
 uploads/test_global_v4.png,Copies SQL et captures,Présence et non-vide uniquement
 uploads/test_global_v5.png,Copies SQL et captures,Présence et non-vide uniquement
 uploads/test_global_v6_1720.png,Copies SQL et captures,Présence et non-vide uniquement
+.dockerignore,Configuration et fichiers racine,"Présence, non-vide ; exclusions du contexte de build Docker/Podman"
+Dockerfile,Configuration et fichiers racine,"Présence, non-vide ; recette OCI Docker/Podman"
+compose.yaml,Configuration et fichiers racine,"Présence, non-vide ; manifeste Compose Docker/Podman"
+docker/apache-vhost.conf,Configuration des conteneurs,"Présence, non-vide ; DocumentRoot Apache limité à public/"
+docker/entrypoint.sh,Configuration des conteneurs,"Présence, non-vide ; syntaxe shell si Bash disponible"
+docs/recette/tests-sql-linserv-2026-12-07.md,Documentation,Présence et non-vide uniquement

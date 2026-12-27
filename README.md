@@ -82,6 +82,39 @@ Pages utiles :
 
 Le serveur PHP intégré est réservé au développement local. Ne pas l’exposer directement à Internet.
 
+### Démarrage conteneurisé — Docker ou Podman
+
+Le dépôt fournit une configuration OCI unique, compatible avec **Docker Compose v2** et **Podman Compose** : [`Dockerfile`](Dockerfile) construit Apache/PHP 8.3 et [`compose.yaml`](compose.yaml) démarre l’application et MariaDB 10.11. Aucun fichier séparé par moteur ni machine virtuelle n’est nécessaire.
+
+```bash
+# Docker
+# docker compose up --build
+
+# Podman (avec un fournisseur Compose installé)
+# podman compose up --build
+```
+
+Le site est alors disponible uniquement sur [http://localhost:8080/](http://localhost:8080/). Le conteneur MariaDB n’expose aucun port sur l’hôte ; les scripts `sql/01` à `sql/04` sont chargés dans l’ordre lors de la **première** création du volume `db_data`. Les données SQL et les journaux applicatifs restent dans des volumes nommés entre les redémarrages.
+
+La configuration est prévue pour un usage local isolé. Les valeurs par défaut de base sont volontairement des valeurs de démonstration et ne doivent jamais être utilisées dans un environnement partagé ou exposé. Elles peuvent être remplacées avant le lancement :
+
+```bash
+MINISHOP_HTTP_PORT=8081 \
+MINISHOP_DB_PASSWORD='un-secret-local-different' \
+MINISHOP_DB_ROOT_PASSWORD='un-autre-secret-local' \
+docker compose up --build
+```
+
+Avec Podman, remplacer simplement `docker compose` par `podman compose`. Si les identifiants ou les scripts SQL changent, repartir d’une base locale neuve est nécessaire, car MariaDB n’exécute ses scripts d’initialisation que pour un volume vide :
+
+```bash
+# Attention : efface uniquement les volumes locaux MiniShop de Compose.
+docker compose down -v
+docker compose up --build
+```
+
+Pour Podman, utiliser les mêmes sous-commandes (`podman compose down -v`, puis `podman compose up --build`). Consulter les journaux avec `docker compose logs -f app db` ou `podman compose logs -f app db`. Cette configuration est destinée au développement et à la démonstration locale ; elle ne remplace pas la procédure d’hébergement et de recette LineServ.
+
 ### Comptes de démonstration
 
 Les comptes du seed sont réservés aux environnements locaux isolés. Les adresses, mots de passe et hashes ne sont pas reproduits dans la documentation ni dans les supports. Pour une recette LineServ, utiliser uniquement un compte de test autorisé, avec les accès transmis séparément par canal privé ; ne pas réutiliser les comptes du seed sur une instance de production ou accessible au public.
