@@ -7,7 +7,7 @@
  * être utilisé localement ou comme entrypoint du service Compose `playwright`.
  *
  *   npm run test:playwright
- *   node scripts/run-playwright.mjs --all --url http://app
+ *   node scripts/run-playwright.mjs --all --url http://app.minishop.test
  *   docker compose --profile tests run --rm playwright --all
  */
 import { spawnSync } from 'node:child_process';
@@ -64,7 +64,7 @@ const argv = yargs(hideBin(process.argv))
     }
     return true;
   })
-  .example('$0 --all --url http://app', 'lance la campagne complète depuis Compose')
+  .example('$0 --all --url http://app.minishop.test', 'lance la campagne complète depuis Compose')
   .example('$0 --headed --project chromium', 'débogue le projet Chromium localement')
   .help()
   .parse();

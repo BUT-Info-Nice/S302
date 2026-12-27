@@ -5,7 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
  *
  * La cible est injectée afin que la même suite fonctionne :
  * - localement : PLAYWRIGHT_BASE_URL=http://127.0.0.1:8080 ;
- * - dans Compose : PLAYWRIGHT_BASE_URL=http://app.
+ * - dans Compose : PLAYWRIGHT_BASE_URL=http://app.minishop.test.
  *
  * Les scénarios modifient une base de démonstration partagée mais créent leurs
  * propres données suffixées de manière aléatoire. Un seul worker est choisi
@@ -32,8 +32,8 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    // Les parcours Compose ciblent le DNS interne « app ». Chromium ne doit
-    // jamais acheminer cette cible privée via un proxy d'entreprise/hôte.
+    // Les parcours Compose ciblent l'alias DNS interne qualifié
+    // « app.minishop.test » ; Chromium ne doit jamais le passer par un proxy.
     launchOptions: {
       args: ['--no-proxy-server'],
     },

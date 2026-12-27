@@ -32,6 +32,13 @@ services:
       DB_SOCKET: ""
     volumes:
       - app_logs:/var/www/html/var/log
+    # Chromium ne joint pas de façon fiable les hôtes Docker à une seule
+    # étiquette (ex. « app ») sur tous les moteurs. Cet alias DNS qualifié
+    # reste interne au réseau Compose et est utilisé par Playwright.
+    networks:
+      default:
+        aliases:
+          - app.minishop.test
     healthcheck:
       test:
         - CMD-SHELL
@@ -79,20 +86,20 @@ services:
       app:
         condition: service_healthy
     environment:
-      APP_URL: "http://app"
-      PLAYWRIGHT_BASE_URL: "http://app"
+      APP_URL: "http://app.minishop.test"
+      PLAYWRIGHT_BASE_URL: "http://app.minishop.test"
       PLAYWRIGHT_WORKERS: "1"
       TEST_LOG_LEVEL: "info"
-      # Un navigateur ne doit jamais envoyer le DNS interne Compose « app »
-      # à un proxy défini par l'environnement ou l'image de base.
+      # Un navigateur ne doit jamais envoyer l'alias DNS interne Compose
+      # « app.minishop.test » à un proxy défini par l'environnement ou l'image.
       HTTP_PROXY: ""
       HTTPS_PROXY: ""
       ALL_PROXY: ""
       http_proxy: ""
       https_proxy: ""
       all_proxy: ""
-      NO_PROXY: "app,localhost,127.0.0.1,::1"
-      no_proxy: "app,localhost,127.0.0.1,::1"
+      NO_PROXY: "app,app.minishop.test,localhost,127.0.0.1,::1"
+      no_proxy: "app,app.minishop.test,localhost,127.0.0.1,::1"
     volumes:
       # Les artefacts sont conservés côté hôte même avec « run --rm ».
       - ./playwright-report:/work/playwright-report
