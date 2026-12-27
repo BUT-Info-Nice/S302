@@ -12,7 +12,8 @@ Mise en page académique / grandes écoles (« format très droit ») :
   avec protection anti-titre orphelin et code en DejaVu Sans Mono ;
 * tableaux de style LaTeX booktabs (filets horizontaux uniquement) ;
 * encadrés droits multi-lignes à barre latérale marine ;
-* en-tête courant avec « Page X / Y » et pied de page normalisé.
+* en-tête courant avec « Page X / Y » et pied de page normalisé ;
+* entrées du sommaire Markdown rendues comme liens internes cliquables.
 """
 
 from __future__ import annotations
@@ -71,6 +72,70 @@ def nettoyer(texte: str) -> str:
     for source, cible in SUBSTITUTIONS.items():
         texte = texte.replace(source, cible)
     return re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]", "", texte)
+
+
+def normaliser_titre(texte: str) -> str:
+    """Normalise un titre Markdown afin de l'utiliser comme clé de navigation.
+
+    Args:
+        texte: Titre ou entrée de sommaire pouvant contenir du Markdown inline.
+
+    Returns:
+        Clé insensible à la casse et aux espaces superflus.
+    """
+    texte = enlever_marquage_inline(texte)
+    texte = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", texte)
+    return re.sub(r"\s+", " ", texte).strip().casefold()
+
+
+def construire_ancres(lignes: list[str], pdf: "Document") -> dict[str, int]:
+    """Préalloue les destinations internes pour chaque titre Markdown.
+
+    Args:
+        lignes: Lignes Markdown complètes du document.
+        pdf: Document FPDF cible dans lequel créer les destinations.
+
+    Returns:
+        Dictionnaire associant titres, numéros et chapitres à leurs liens PDF.
+    """
+    ancres: dict[str, int] = {}
+    for ligne in lignes:
+        trouve = re.match(r"^(#{1,4})\s+(.+)$", ligne.rstrip())
+        if not trouve:
+            continue
+        titre = enlever_marquage_inline(trouve.group(2))
+        lien = pdf.add_link()
+        cle = normaliser_titre(titre)
+        ancres.setdefault(cle, lien)
+        numero = re.match(r"^(\d+(?:\.\d+)*)\b", titre)
+        if numero:
+            ancres.setdefault(numero.group(1), lien)
+        chapitre = re.match(r"^chapitre\s+(\d+)\b", titre, flags=re.IGNORECASE)
+        if chapitre:
+            ancres.setdefault(f"chapitre {chapitre.group(1)}", lien)
+    return ancres
+
+
+def lien_sommaire(texte: str, ancres: dict[str, int]) -> int | None:
+    """Résout une entrée du sommaire Markdown vers sa destination PDF.
+
+    Args:
+        texte: Texte de l'item de sommaire.
+        ancres: Destinations créées à partir des titres du document.
+
+    Returns:
+        Identifiant FPDF de destination, ou ``None`` si aucun titre ne correspond.
+    """
+    cle = normaliser_titre(texte)
+    if cle in ancres:
+        return ancres[cle]
+    numero = re.match(r"^(\d+(?:\.\d+)*)\b", enlever_marquage_inline(texte).strip())
+    if numero:
+        return ancres.get(numero.group(1))
+    chapitre = re.match(r"^chapitre\s+(\d+)\b", enlever_marquage_inline(texte).strip(), flags=re.IGNORECASE)
+    if chapitre:
+        return ancres.get(f"chapitre {chapitre.group(1)}")
+    return None
 
 
 def trouver_polices() -> str:
@@ -268,30 +333,34 @@ class Redacteur:
             self.pdf.set_font("Doc", "", taille)
             self.pdf.set_text_color(*ENCRE)
 
-    def ligne_riche(self, texte: str, taille: float, hauteur_ligne: float) -> None:
-        """Écrit une ligne de texte en alternant polices normale, grasse, italique et code.
+    def ligne_riche(self, texte: str, taille: float, hauteur_ligne: float, lien: int | None = None) -> None:
+        """Écrit une ligne riche, éventuellement cliquable, avec ses styles inline.
 
         Args:
             texte: Chaîne Markdown inline à rendre.
             taille: Taille de police en points.
             hauteur_ligne: Hauteur de ligne en millimètres.
+            lien: Destination PDF interne appliquée à chaque fragment, si définie.
         """
         for genre, contenu in segments(nettoyer(texte)):
             self._police(genre, taille)
-            self.pdf.write(hauteur_ligne, contenu)
+            self.pdf.write(hauteur_ligne, contenu, link=lien)
 
-    def titre(self, texte: str, niveau: int) -> None:
+    def titre(self, texte: str, niveau: int, lien: int | None = None) -> None:
         """Rend un titre hiérarchique avec garde anti-titre orphelin et filet.
 
         Args:
             texte: Intitulé du titre Markdown.
             niveau: Niveau de titre de 1 à 4.
+            lien: Destination interne préallouée pour ce titre, si définie.
         """
         tailles = {1: 16.5, 2: 12.5, 3: 10.8, 4: 9.8}
         taille = tailles.get(niveau, 9.8)
         # Garde anti-titre orphelin
         if niveau >= 2 and self.pdf.get_y() > self.pdf.h - self.pdf.b_margin - 24:
             self.pdf.add_page()
+        if lien is not None:
+            self.pdf.set_link(lien, page=self.pdf.page_no(), y=self.pdf.get_y())
         if niveau > 1:
             self.pdf.ln(3.2 if niveau == 2 else 2.2)
         self.pdf.set_font("Sans", "B", taille)
@@ -325,19 +394,20 @@ class Redacteur:
         self.ligne_riche(texte, 9.8, 4.9)
         self.pdf.ln(6.2)
 
-    def puce(self, texte: str, niveau: int = 0) -> None:
-        """Rend un élément de liste à puces indenté selon son niveau.
+    def puce(self, texte: str, niveau: int = 0, lien: int | None = None) -> None:
+        """Rend un élément de liste à puces, cliquable lorsqu'il vise une ancre.
 
         Args:
             texte: Texte de l'item Markdown.
             niveau: Profondeur d'imbrication (0 ou 1).
+            lien: Destination PDF interne, utile pour les entrées de sommaire.
         """
         retrait = 4 + niveau * 5
         self.pdf.set_x(self.pdf.l_margin + retrait)
         self.pdf.set_font("Sans", "B", 9.5)
         self.pdf.set_text_color(*MARINE)
-        self.pdf.write(4.8, "• " if niveau == 0 else "– ")
-        self.ligne_riche(texte, 9.6, 4.8)
+        self.pdf.write(4.8, "• " if niveau == 0 else "– ", link=lien)
+        self.ligne_riche(texte, 9.6, 4.8, lien=lien)
         self.pdf.ln(5.8)
 
     def numerotee(self, numero: int, texte: str) -> None:
@@ -549,18 +619,20 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
     titre_document = titre or (premier_titre.group(1).strip() if premier_titre else source.stem)
     rel_source = str(source.relative_to(RACINE)) if source.is_relative_to(RACINE) else source.name
 
+    lignes = markdown.splitlines()
     pdf = Document(titre_document, rel_source)
     pdf.add_page()
     pdf.cartouche_initial()
+    ancres = construire_ancres(lignes, pdf)
     redacteur = Redacteur(pdf, source)
 
-    lignes = markdown.splitlines()
     index = 0
     dans_code = False
     code: list[str] = []
     table: list[list[str]] = []
     citation: list[str] = []
     numero = 0
+    dans_sommaire = False
 
     def vider_table() -> None:
         """Écrit le tableau accumulé puis vide le tampon."""
@@ -629,7 +701,15 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
 
         trouve = re.match(r"^(#{1,4})\s+(.*)$", brute)
         if trouve:
-            redacteur.titre(trouve.group(2), len(trouve.group(1)))
+            niveau_titre = len(trouve.group(1))
+            texte_titre = trouve.group(2)
+            if niveau_titre == 2:
+                dans_sommaire = normaliser_titre(texte_titre) == "sommaire"
+            redacteur.titre(
+                texte_titre,
+                niveau_titre,
+                lien=ancres.get(normaliser_titre(texte_titre)),
+            )
             index += 1
             numero = 0
             continue
@@ -642,7 +722,9 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
 
         trouve = re.match(r"^(\s*)[-*+]\s+(.*)$", brute)
         if trouve:
-            redacteur.puce(trouve.group(2), 1 if len(trouve.group(1)) >= 2 else 0)
+            texte_puce = trouve.group(2)
+            lien = lien_sommaire(texte_puce, ancres) if dans_sommaire else None
+            redacteur.puce(texte_puce, 1 if len(trouve.group(1)) >= 2 else 0, lien=lien)
             index += 1
             numero = 0
             continue
