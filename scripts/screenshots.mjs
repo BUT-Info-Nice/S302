@@ -328,6 +328,29 @@ class Session {
     return this.page.waitForNavigation({ waitUntil, timeout: this.moteur.timeout });
   }
 
+  /**
+   * Attend un message dans une zone de la page, avec ou sans navigation HTTP.
+   * Les formulaires enrichis par JavaScript (panier) ne naviguent pas, tandis
+   * que le contact recharge la même URL : cette attente couvre les deux cas.
+   */
+  async attendreTexte(selecteur, texte) {
+    const limite = Date.now() + this.moteur.timeout;
+    while (Date.now() < limite) {
+      try {
+        const trouve = await this.evaluer(({ cible, attendu }) => {
+          const element = document.querySelector(cible);
+          return element !== null && !element.hidden && (element.textContent ?? '').includes(attendu);
+        }, { cible: selecteur, attendu: texte });
+        if (trouve) return;
+      } catch {
+        // Pendant un rechargement, le contexte JavaScript est brièvement
+        // détruit. La boucle reprend après un court délai sur le nouveau DOM.
+      }
+      await attendre(100);
+    }
+    throw new Error(`message attendu introuvable : ${texte} (${selecteur})`);
+  }
+
   async definirViewport(largeur, hauteur = 900) {
     if (this.typeMoteur === 'puppeteer') {
       await this.page.setViewport({ width: largeur, height: hauteur, deviceScaleFactor: 1 });
@@ -681,22 +704,24 @@ async function connecter(session, compte) {
 async function remplirPanier(session, slug) {
   for (let i = 0; i < 2; i += 1) {
     await session.goto(`/produit/${slug}`);
-    await Promise.all([
-      session.attendreNavigation(),
-      session.cliquer('form[action="/panier/ajouter"] button[type="submit"]'),
-    ]);
+    // Avec JavaScript, panier.js intercepte le formulaire et met à jour la
+    // zone aria-live sans changer d'URL. Attendre une navigation ici ferait
+    // donc expirer inutilement la campagne Playwright.
+    await session.cliquer('form[action="/panier/ajouter"] button[type="submit"]');
+    await session.attendreTexte('#zone-annonces', 'Produit ajouté au panier.');
   }
 }
 
 async function provoquerErreursContact(session) {
   await session.goto('/contact');
   await session.type('#nom', 'A');
-  await session.type('#email', 'pas-un-email');
+  // Une adresse syntaxiquement invalide bloque le POST par la validation HTML
+  // native. L'adresse est donc valide pour atteindre la règle serveur sur le
+  // message volontairement trop court.
+  await session.type('#email', 'capture@example.test');
   await session.type('#message', 'court');
-  await Promise.all([
-    session.attendreNavigation(),
-    session.cliquer('form[action="/contact"] button[type="submit"]'),
-  ]);
+  await session.cliquer('form[action="/contact"] button[type="submit"]');
+  await session.attendreTexte('.message--erreur[role="alert"]', 'Le message doit contenir au moins 10 caractères.');
 }
 
 async function decouvrirIdCommande(session, motif) {
