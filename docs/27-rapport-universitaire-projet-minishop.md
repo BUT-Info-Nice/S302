@@ -43,7 +43,8 @@ Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP `8.
 ## Sommaire
 
 - **Introduction générale**
-- **Chapitre 1 — Spécification du système : contexte, acteurs, fonctionnalités, règles métier et état de l’art**
+- **Chapitre 1 — Cahier des charges et analyse : contexte, besoins, acteurs et exigences**
+  - 1.0 Lecture contractuelle du besoin
   - 1.1 Présentation du projet, objectifs et les 11 compétences mobilisées
   - 1.2 Acteurs et fonctionnalités demandées (Visiteur, Client, Administrateur)
   - 1.3 Règles métier officielles (`RB-01` à `RB-11`) et extensions (`RB-12` à `RB-20`)
@@ -120,6 +121,15 @@ Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP `8.
   - 6.5 Automatisation back-office vendeur, réassort prédictif et logistique
   - 6.6 Trajectoire de migration incrémentale en 4 paliers (*Strangler Fig Pattern*)
   - 6.7 Échelles de production idéales selon la popularité et les besoins de *scaling*
+- **Chapitre 7 — Manuel d’utilisation**
+  - 7.1 Installation locale et démarrage
+  - 7.2 Prise en main de la boutique et de l’espace client
+  - 7.3 Back-office et gestes d’administration
+  - 7.4 Limites, sécurité et assistance
+- **Chapitre 8 — Rapport d’activité**
+  - 8.1 Planification et organisation du travail
+  - 8.2 Livrables réalisés et preuves de validation
+  - 8.3 Bilan réflexif, limites et suites
 - **Conclusion générale et perspectives**
 - **Bibliographie et webographie**
 - **Annexes** — A : 14 `UC` · B : 15 contrôleurs · C : 9 tables/18 proc./16 trig. · D : 39 tests · E : SQL
@@ -229,6 +239,10 @@ Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP `8.
 - **Tableau 80** — Plan de migration incrémental en 4 paliers (MiniShop → *Marketplace*)
 - **Tableau 81** — Les 6 échelles de production idéales de MiniShop selon popularité et charge
 - **Tableau 82** — Signaux déclencheurs de bascule d’une échelle à l’autre sur notre code
+- **Tableau 83** — Démarrage local : choix de procédure et responsabilités
+- **Tableau 84** — Parcours essentiels de la boutique, du compte et de l’administration
+- **Tableau 85** — Planification WBS de référence : lots, semaines et estimations
+- **Tableau 86** — Éléments réalisés, éléments validés et limites de preuve
 
 \newpage
 
@@ -287,21 +301,34 @@ Cette problématique se décline en quatre verrous scientifiques et techniques :
 
 ### Objectifs du projet et structuration du mémoire
 
-Afin de répondre de manière exhaustive et vérifiable à **toutes les questions, consignes et rubriques du cahier des charges officiel**, ce mémoire est organisé en cinq chapitres complémentaires suivis de cinq annexes techniques :
-- Le **Chapitre 1** pose la spécification complète du système : contexte, objectifs, acteurs, fonctionnalités, les 11 règles métier officielles et leurs extensions, les contraintes techniques et un état de l’art comparatif justifiant chaque choix d’architecture.
+Afin de répondre de manière exhaustive et vérifiable à **toutes les questions, consignes et rubriques du cahier des charges officiel**, ce mémoire est organisé en huit chapitres complémentaires suivis des annexes techniques :
+- Le **Chapitre 1** formalise le cahier des charges et l’analyse du besoin : contexte, objectifs, acteurs, fonctionnalités, règles métier, contraintes techniques et critères de réception, dans un langage destiné au commanditaire.
 - Le **Chapitre 2** développe la modélisation UML 2.5 (cas d’utilisation dont **3 descriptions textuelles détaillées hors « Passer une commande »**, diagramme d’activité, diagramme de classes justifié, **les 4 diagrammes de séquences exigés**), les **5 réponses de sécurité** illustrées par des extraits du code source, ainsi que l’architecture 3 couches MVC.
 - Le **Chapitre 3** traite intégralement l’analyse et la conception de la base de données : MCD à 9 entités et cardinalités justifiées, MLD et vues, **démonstration complète des 5 points de normalisation (DF, 1FN/2FN/3FN, PK/FK, redondances)**, scripts DDL/données, **18 procédures stockées + réponse détaillée aux 5 axes de la question pédagogique**, et **16 déclencheurs** couvrant *Stock* et *Historique*.
 - Le **Chapitre 4** expose la réalisation applicative, l’ergonomie et la direction artistique (`DA.md`), la couverture des exigences non fonctionnelles (`ENF-01` à `ENF-22`), les campagnes expérimentales sur VM Debian 13 (concurrence, SQL, E2E, `ENF-01` à `6,0 ms p95`) et l’analyse critique des limites.
 - Le **Chapitre 5** présente l’exploitation (*Build → Run*), la politique de conservation RGPD, l’analyse critique des écarts vis-à-vis du CDC initial, la gouvernance GitLab, la préparation de soutenance et la grille complète de conformité au barème officiel.
-- Le **Chapitre 6** projette enfin l’architecture MiniShop vers un système industriel professionnel multi-vendeurs de type *marketplace* (« Amazon »), en détaillant le passage à l’échelle, l’extension 3FN multi-vendeurs, un moteur de recommandation hybride et l’automatisation avancée des tâches vendeurs et logistiques.
+- Le **Chapitre 6** projette l’architecture MiniShop vers un système industriel professionnel multi-vendeurs de type *marketplace* (« Amazon »), en détaillant le passage à l’échelle, l’extension 3FN multi-vendeurs, un moteur de recommandation hybride et l’automatisation avancée des tâches vendeurs et logistiques.
+- Le **Chapitre 7** constitue le manuel d’utilisation : installation locale, prise en main de la boutique, opérations du back-office et précautions de sécurité, avec des procédures accessibles à un lecteur non spécialiste.
+- Le **Chapitre 8** présente le rapport d’activité : planification WBS, organisation documentée, réalisations, validations et bilan réflexif distinguant les faits prouvés des estimations.
 
 \newpage
 
-## Chapitre 1 — Spécification du système : contexte, acteurs, fonctionnalités, règles métier et état de l’art
+## Chapitre 1 — Cahier des charges et analyse : contexte, besoins, acteurs et exigences
+
+### 1.0 Lecture contractuelle du besoin
+
+Cette première partie s’adresse en priorité au **commanditaire** : elle fixe le besoin avant toute discussion d’implémentation. Les formulations au futur et les critères mesurables constituent la référence de portée ; les chapitres suivants décrivent ensuite la solution effectivement réalisée et les résultats de validation.
+
+| Besoin analysé | Engagement attendu du système | Critère de réception associé |
+|---|---|---|
+| Catalogue et recherche | MiniShop devra permettre de consulter, rechercher et filtrer des produits visibles, sans accès administrateur. | Les parcours `Visiteur` couvriront catégories, recherche, filtres et fiche produit. |
+| Vente sans incohérence | Le système devra refuser toute commande impossible à honorer et conserver le prix appliqué lors de l’achat. | Les règles `RB-03`, `RB-04`, `RB-05` et `RB-06` seront vérifiées en PHP et en base. |
+| Gestion interne | Les administrateurs autorisés devront administrer produits, catégories, stocks et commandes selon leur rôle. | Les parcours `GESTIONNAIRE` et `SUPER` respecteront le moindre privilège. |
+| Qualité de service | L’application devra rester utilisable avec le volume de référence et protéger les données d’authentification. | Les exigences `ENF-01` à `ENF-22` et les contrôles de sécurité constitueront les preuves attendues. |
 
 ### 1.1 Présentation du projet, objectifs et les 11 compétences mobilisées
 
-**MiniShop** est une boutique e-commerce spécialisée en matériel informatique, audio, accessoires et objets connectés, articulée autour d’un front-office de vente et d’un back-office d’administration. Sur le plan opérationnel, le système poursuit trois objectifs quantifiables : (1) offrir aux visiteurs et clients une navigation fluide respectant le seuil de latence `ENF-01` (`p95 < 500 ms`), (2) garantir l’absence de survente et la fiabilité comptable des commandes et factures, et (3) doter l’équipe de gestion d’outils traçables pour administrer catalogue, catégories, mouvements de stock et expéditions.
+**MiniShop** devra proposer une boutique e-commerce spécialisée en matériel informatique, audio, accessoires et objets connectés, avec un front-office pour les visiteurs et clients ainsi qu’un back-office d’administration. Sur le plan opérationnel, le système devra : (1) offrir une navigation fluide respectant le seuil `ENF-01` (`p95 < 500 ms`), (2) prévenir les surventes et préserver la fiabilité comptable des commandes et factures, et (3) fournir à l’équipe de gestion des outils traçables pour administrer catalogue, catégories, mouvements de stock et expéditions.
 
 | Compétence exigée par le sujet officiel | Traduction concrète dans MiniShop | Preuve dans le dépôt |
 |---|---|---|
@@ -513,7 +540,7 @@ Au-delà du moteur SGBD, toute architecture de production doit choisir la **fami
 
 ### 1.5 Organisation du travail, découpage WBS et gouvernance qualité
 
-La conduite du projet repose sur un découpage structuré (*Work Breakdown Structure*, `docs/05-wbs-projet.md` et `docs/06-todolist.md`) en cinq lots complémentaires exécutés par **Johan Polsinelli** et **Chahd Gouiaa**, sous revue croisée continue (`docs/20-charte-gitlab-revues-croisees.md`) et contrôle automatisé à chaque poussée (syntaxe PHP `8.2` et `8.5`, exécution SQL sur MySQL 8 / MariaDB 11.8, contrôles de sécurité `11/11` et audit documentaire `46/46`) :
+La planification a été structurée par une *Work Breakdown Structure* (`docs/05-wbs-projet.md` et `docs/06-todolist.md`) en cinq lots complémentaires. Les deux auteurs sont identifiés dans la fiche académique, tandis que les rôles de planification `A` / `B` / `C` restent volontairement non nominatifs : ils ne constituent pas une répartition individuelle réalisée. La charte `docs/20-charte-gitlab-revues-croisees.md` a prévu une revue croisée et les procédures de validation ont prévu des contrôles automatisés (syntaxe PHP `8.2` et `8.5`, SQL MySQL 8 / MariaDB 11.8, contrôles de sécurité et audit documentaire) ; les exécutions effectivement attestées sont distinguées au Chapitre 8.
 
 | Lot WBS | Périmètre technique principal | Livrables de sortie vérifiés |
 |---|---|---|
@@ -1921,7 +1948,7 @@ Sur le plan réflexif, les difficultés les plus formatrices ont porté sur l’
 
 ### 5.4 Gouvernance GitLab, `README.md`, soutenance (15 min) et grille de conformité au barème
 
-Le dépôt comporte un `README.md` complet (présentation, architecture, installation `./run.sh --db` et `./run.sh`, répartition entre **Johan Polsinelli** et **Chahd Gouiaa**, rôle `Reporter` pour **Mr Thanh-Phuong Nguyen**), complété par un dispositif de **documentation vivante** dans Git (`CHANGELOG.md`, `docs/adr/`, `docs/exploitation/`, diagrammes C4 dans `docs/diagrams/src/c4_*.puml` et synthèse `docs/28-documentation-qui-survit-minishop.md`). Le support de soutenance de `15` minutes est préparé (`docs/03`, `docs/12`, `livrables/minishop-soutenance.pptx`, `docs/24-preparation-soutenance-complete.md`).
+Le dépôt comporte un `README.md` complet (présentation, architecture, installation `./run.sh --db` et `./run.sh`, identification du binôme, permissions GitLab distinctes des rôles de planification et rôle `Reporter` pour **Mr Thanh-Phuong Nguyen**), complété par un dispositif de **documentation vivante** dans Git (`CHANGELOG.md`, `docs/adr/`, `docs/exploitation/`, diagrammes C4 dans `docs/diagrams/src/c4_*.puml` et synthèse `docs/28-documentation-qui-survit-minishop.md`). Le support de soutenance de `15` minutes est préparé (`docs/03`, `docs/12`, `livrables/minishop-soutenance.pptx`, `docs/24-preparation-soutenance-complete.md`).
 
 | Bloc du barème officiel (p. 8–9) | Points | Pénalités listées par le sujet | Vérification de conformité MiniShop |
 |---|---:|---|---|
@@ -2184,6 +2211,174 @@ Le passage d’un palier au suivant ne doit jamais se faire « à l’intuition 
 | **Échelle 4 → 5** (Replicas → Sharding + Polyglotte) | Saturation écritures `Primary` (`FOR UPDATE` > cap SKU/s), catalogue > millions, vendeurs tiers | Partitionner `commande` par année, introduire *sharding*, **ClickHouse/Qdrant/Neo4j** (§ `1.4.5`) et **Micro-VM** |
 
 *Tableau 82 — Matrice des signaux mesurables déclenchant le passage d’une échelle de production à la suivante.*
+
+\newpage
+
+## Chapitre 7 — Manuel d’utilisation
+
+Ce manuel explique comment utiliser MiniShop sans supposer la connaissance de PHP, de SQL ou de l’architecture interne. Il concerne **uniquement une installation locale de démonstration ou de développement**. MiniShop est une maquette pédagogique : paiement, livraison et envoi de courriel sont simulés. Il ne faut ni y saisir de données bancaires réelles ni exposer ce serveur sur Internet.
+
+### 7.1 Installer et démarrer une copie locale
+
+Avant de commencer, il faut disposer d’une copie du dépôt et choisir l’une des deux procédures ci-dessous. La procédure conteneurisée est la plus simple lorsqu’un poste possède Docker Desktop ou Podman ; elle installe aussi une base de données locale. La procédure PHP/SQL convient lorsqu’un environnement PHP et MariaDB/MySQL est déjà disponible. Les deux procédures utilisent des données de démonstration locales et ne doivent pas être reliées à une base partagée.
+
+| Situation | Procédure conseillée | Ce que fait l’utilisateur | Précaution essentielle |
+|---|---|---|---|
+| Poste avec Docker Compose v2 | Démarrage conteneurisé | Lancer Compose, attendre le démarrage, ouvrir le navigateur sur le port local. | Les valeurs de base sont réservées au poste local ; ne pas publier le port sur Internet. |
+| Poste avec Podman Compose | Même manifeste Compose | Remplacer la commande Docker par la commande Podman équivalente. | MariaDB reste interne aux conteneurs ; aucun port de base ne doit être ajouté. |
+| Poste de développement avec PHP et MariaDB/MySQL | Démarrage local | Copier le modèle de configuration, renseigner une base dédiée, initialiser puis lancer le serveur. | L’initialisation peut effacer une base existante après confirmation : vérifier son nom avant de confirmer. |
+
+*Tableau 83 — Démarrage local : choix de procédure et responsabilités.*
+
+#### 7.1.1 Procédure conteneurisée, recommandée pour une démonstration
+
+1. Ouvrir un terminal dans le dossier du projet.
+2. Démarrer l’application et sa base locale avec la commande suivante :
+
+```bash
+docker compose up --build
+```
+
+3. Attendre que les services aient démarré, puis ouvrir `http://localhost:8080/` dans un navigateur.
+4. Pour arrêter la démonstration, revenir au terminal et utiliser `Ctrl+C`. Pour arrêter les services sans les supprimer, exécuter `docker compose down`.
+
+Podman suit les mêmes étapes en remplaçant `docker compose` par `podman compose`. Les données de la démonstration sont conservées dans des volumes locaux entre deux démarrages. Si une remise à zéro complète est nécessaire après un changement de scripts SQL ou de paramètres de base, utiliser la commande suivante **uniquement après avoir vérifié que les volumes MiniShop locaux peuvent être supprimés** :
+
+```bash
+docker compose down -v
+docker compose up --build
+```
+
+Cette remise à zéro efface les données de démonstration des volumes locaux concernés. Elle ne doit jamais être employée contre une base de données contenant des données réelles.
+
+#### 7.1.2 Procédure PHP et base locale
+
+Cette procédure demande PHP `8.2` ou plus récent, les extensions `json`, `mbstring` et `pdo_mysql`, ainsi qu’un serveur MySQL `8.0.16+` ou MariaDB `10.6+`. Depuis le dossier du projet, copier d’abord le modèle de configuration :
+
+```bash
+cp .env.example .env
+```
+
+Dans `.env`, renseigner les paramètres de **sa propre base locale dédiée**. Ne pas transmettre ce fichier ni y inscrire de secret dans Git. Initialiser ensuite cette base, puis démarrer le serveur :
+
+```bash
+./run.sh --db
+./run.sh
+```
+
+Le premier lancement charge les scripts `sql/01` à `sql/04` et demande confirmation avant de supprimer des tables déjà présentes. Le second ouvre le serveur de développement ; l’adresse habituelle est `http://localhost:8000/`. Pour choisir un autre port local, par exemple `8080`, utiliser `PORT=8080 ./run.sh`.
+
+Le mode secondaire JSON est utile pour une démonstration isolée sans serveur SQL, mais il doit être choisi explicitement dans `.env` avec `STORAGE_DRIVER=json`. Le mode SQL reste le mode de référence de l’application. Dans tous les cas, le serveur intégré PHP est un outil de développement local : il ne remplace pas un hébergement sécurisé.
+
+#### 7.1.3 Vérifier que la boutique est prête
+
+Après le démarrage, ouvrir la page d’accueil. Les liens **Catalogue**, **Panier**, **Créer un compte** et **Se connecter** doivent être visibles. Si la page ne s’affiche pas :
+
+- vérifier que la commande de démarrage est toujours active dans le terminal ;
+- vérifier l’adresse et le port affichés par le terminal ;
+- avec Compose, consulter les messages avec `docker compose logs -f app db` ;
+- avec PHP local, relancer `./run.sh --check` pour obtenir le diagnostic de configuration.
+
+Le fichier `README.md` reste la référence technique complète pour les prérequis, les options de démarrage, le nettoyage et les tests. Les identifiants de démonstration ne sont pas reproduits dans ce rapport : ils sont réservés aux environnements locaux isolés et doivent être communiqués séparément lorsqu’une recette autorisée le nécessite.
+
+### 7.2 Utiliser la boutique côté visiteur et client
+
+Un visiteur peut parcourir le catalogue sans créer de compte. Il peut choisir une catégorie, saisir un terme de recherche, appliquer les filtres proposés et ouvrir la fiche d’un produit. La fiche indique le prix TTC, la disponibilité et permet d’ajouter une quantité au panier. Le panier est temporairement conservé dans le navigateur pendant la session ; il ne constitue pas encore une commande.
+
+Pour acheter dans la maquette, le visiteur crée d’abord son compte ou se connecte. Depuis le panier, il peut modifier une quantité, retirer un article et vérifier le total TTC ainsi que les frais de port affichés avant validation. En choisissant **Valider ma commande**, il renseigne ou sélectionne l’adresse demandée, relit le récapitulatif puis confirme. Aucun paiement bancaire n’est effectué : le résultat est une commande simulée, avec un numéro de suivi interne et un statut.
+
+| Objectif | Étapes simples | Résultat attendu | Si le résultat diffère |
+|---|---|---|---|
+| Trouver un article | Ouvrir **Catalogue**, utiliser une catégorie, la recherche ou les filtres, puis ouvrir la fiche. | La fiche affiche les informations et le bouton d’ajout si l’article est disponible. | Vérifier les filtres actifs ou revenir au catalogue avec **Tout effacer**. |
+| Préparer son panier | Choisir une quantité puis **Ajouter au panier** ; ouvrir l’icône Panier. | Les articles, quantités et totaux sont récapitulés. | Ajuster la quantité si le stock disponible a changé. |
+| Créer un compte ou se connecter | Utiliser **Créer un compte** ou **Se connecter** ; suivre les messages du formulaire. | L’espace **Mon compte** devient accessible. | Ne pas réutiliser un mot de passe personnel dans une démonstration pédagogique. |
+| Passer une commande simulée | Depuis le panier, valider, vérifier l’adresse et le récapitulatif, puis confirmer. | Une commande est créée ; les prix de ses lignes restent associés à cette commande. | Corriger le panier ou l’adresse avant de confirmer ; aucun paiement réel n’est débité. |
+| Suivre ou annuler | Ouvrir **Mes commandes**, puis le détail d’une commande. | Le client ne voit que ses propres commandes et leur historique. | L’annulation n’est possible que tant que l’état de la commande le permet ; une commande expédiée ne peut plus être annulée. |
+
+*Tableau 84 — Parcours essentiels de la boutique, du compte et de l’administration.*
+
+#### 7.2.1 Comprendre les messages de la boutique
+
+MiniShop affiche des messages compréhensibles lorsqu’une action ne peut pas aboutir. Un article peut par exemple devenir indisponible entre son ajout au panier et la validation ; dans ce cas, la quantité est ajustée ou la commande est refusée sans créer de commande partielle. Un utilisateur non connecté est dirigé vers la connexion avant la validation ; son panier est conservé pour reprendre le parcours. Pour protéger les comptes, les messages de connexion ne précisent pas si une adresse particulière existe.
+
+Après validation, consulter **Mes commandes** pour retrouver le numéro, la date, le statut, les articles et le montant. La mise à jour du statut représente le déroulement simulé de la commande. Elle ne constitue ni un bon de livraison réel ni une preuve de paiement.
+
+### 7.3 Utiliser le back-office
+
+Le back-office est séparé de la boutique publique. Son accès se fait par `http://localhost:8000/admin/connexion` pour la procédure PHP locale ou par `http://localhost:8080/admin/connexion` pour Compose. Il est réservé aux personnes auxquelles un compte administrateur de démonstration a été remis par un canal autorisé. Le site public ne permet pas de créer un administrateur.
+
+Après connexion, le tableau de bord récapitule les alertes de stock, les commandes et des indicateurs de démonstration. Les actions habituelles sont les suivantes :
+
+1. **Produits et catégories** : créer ou modifier les informations du catalogue, puis contrôler ce qui est visible côté boutique. Avant une suppression, la confirmation demandée doit être lue attentivement ; un produit déjà présent dans une commande est masqué plutôt qu’effacé afin de préserver l’historique.
+2. **Stocks** : sélectionner l’article, saisir un ajustement et son motif. Une quantité négative ne peut pas rendre le stock inférieur à zéro. Ne pas utiliser cette fonction pour des inventaires réels : le projet reste une maquette.
+3. **Commandes** : filtrer la liste, ouvrir le détail, puis choisir seulement une transition de statut proposée par l’application. Une annulation exige un commentaire et laisse une trace dans l’historique.
+4. **Paramètres et équipe** : les réglages de boutique sont accessibles aux administrateurs autorisés ; la création ou le blocage d’un autre administrateur est réservé au rôle `SUPER`.
+
+Il faut toujours utiliser les boutons et formulaires affichés par l’application, plutôt que modifier directement la base de données. Cette précaution maintient les contrôles sur les stocks, l’historique et les droits d’accès.
+
+### 7.4 Sécurité, limites et assistance
+
+Les formulaires comportent des protections contre les envois involontaires ou non autorisés. Ne pas contourner une confirmation, ne pas partager un compte administrateur et fermer la session avec **Déconnexion** après une démonstration. Les fichiers `.env`, journaux locaux, captures de tests et comptes de démonstration doivent rester sur le poste de travail autorisé.
+
+MiniShop n’est pas une boutique prête à vendre. Les paiements, livraisons et courriels y sont simulés ; la maquette ne doit pas recevoir de données de carte bancaire, de données personnelles réelles ou de commandes commerciales. Avant toute exploitation réelle, les prérequis juridiques, de sécurité, de RGPD, d’accessibilité et d’hébergement répertoriés au § `5.2.4` doivent être levés.
+
+En cas de problème reproductible, noter l’adresse ouverte, l’action effectuée, le message affiché et l’heure, sans copier de mot de passe ni de donnée personnelle. Cette information permet de consulter le `README.md`, les journaux locaux et la documentation de tests sans exposer de secret.
+
+\newpage
+
+## Chapitre 8 — Rapport d’activité
+
+Ce rapport d’activité distingue trois niveaux souvent confondus : le **prévu** dans la WBS, les **livrables présents** dans le dépôt et les **validations effectivement consignées**. Il ne transforme donc ni une estimation de charge en temps réellement passé, ni un rôle A/B/C en attribution nominative.
+
+### 8.1 Planification et organisation du travail
+
+La planification a reposé sur la WBS `docs/05-wbs-projet.md`. Elle a découpé MiniShop en `82` tâches de niveau 4, regroupées en `16` lots et `6` divisions, sur `12` semaines de référence (`S1` à `S12`). La charge totale de `348 h` est une **estimation ascendante de planification** : aucune capacité individuelle, aucun relevé d’heures réalisées et aucune affectation nominative par rôle ne sont établis par cette source.
+
+| Phase prévue | Semaines de référence | Lots WBS | Estimation de planification | Résultat documentaire ou logiciel associé |
+|---|---|---|---:|---|
+| Cadrage et documentation initiale | `S1` à `S3` | `L1` à `L3` | `68 h` | Cahier des charges, règles métier, diagrammes et charte de travail. |
+| Données et règles transactionnelles | `S3` à `S6` | `L4` à `L7` | `98 h` | Modèles de données, scripts SQL, procédures, déclencheurs et tests SQL. |
+| Application Web et sécurité | `S6` à `S10` | `L8` à `L13` | `146 h` | Application MVC, front-office, back-office, sessions, contrôles d’accès et interface. |
+| Validation et préparation du rendu | `S10` à `S12` | `L14` à `L16` | `36 h` | Harnais de tests, documentation de recette, README et support de soutenance. |
+| **Total de référence** | `S1` à `S12` | `L1` à `L16` | **348 h estimées** | WBS complète de `82` tâches ; ce total n’est pas un bilan d’heures réalisées. |
+
+*Tableau 85 — Planification WBS de référence : lots, semaines et estimations.*
+
+L’organisation a séparé les responsabilités de planification par les rôles `A`, `B` et `C` afin de relier chaque tâche à un type de contribution, à une définition de fini et à des dépendances. Cette convention a permis de relier la WBS au RACI sans prétendre identifier la personne qui avait réalisé chaque ligne. Les noms des deux auteurs apparaissent uniquement comme membres du binôme ; les permissions GitLab (`Owner`, `Developer` et `Reporter`) sont distinctes des rôles RACI.
+
+Le dépôt a été organisé pour rendre le travail vérifiable : les sources applicatives sont séparées des scripts SQL, des tests et des documents ; le `README.md` centralise le démarrage ; la charte de revue décrit le mode de collaboration attendu. Les contrôles automatisés ont ensuite fourni des signaux de non-régression, sans se substituer à une recette manuelle humaine.
+
+### 8.2 Réalisations et validations consignées
+
+La réalisation a abouti à une application MiniShop versionnée comprenant une boutique, un espace client et un back-office. Elle a aussi produit les scripts de base, les diagrammes, les documents d’analyse, la documentation d’exploitation et le présent rapport. Les validations ci-dessous sont formulées au passé et renvoient à une trace ; elles ne déduisent pas une activité individuelle à partir des fichiers.
+
+| Élément observé | État retenu dans le bilan | Preuve ou limite de preuve |
+|---|---|---|
+| Modélisation et règles métier | Les modèles UML, le MCD/MLD, les règles et les choix de conception ont été versionnés. | Documents `docs/01`, `docs/04`, diagrammes et audit UML ; leur présence ne vaut pas, à elle seule, validation humaine du commanditaire. |
+| Application et base | Le dépôt a intégré le front-office, le back-office, une persistance SQL de référence et un mode JSON secondaire. | Code `app/`, `public/`, `sql/` et architecture décrite dans `ARCHITECTURE.md`. |
+| Validation VM | Une campagne Debian 13 a été consignée avec `60/60` étapes, `29/29` scénarios SQL, `105/105` vérifications HTTP SQL et `8/8` scénarios de concurrence. | `docs/pv-recette.md` et résultats repris au § `4.4.1`. |
+| Validation navigateur | Une campagne Docker Compose/Chromium a exécuté `4/4` parcours Playwright en `52,1 s` le 27 décembre 2026. | § `4.3.3` ; elle a utilisé des données locales synthétiques. |
+| Livraison documentaire | Le README, le procès-verbal, les guides et le PDF ont été maintenus dans le dépôt. | Fichiers versionnés ; le PDF est régénéré depuis cette source Markdown. |
+| Recette humaine et mise en production | Elles n’ont pas été présentées comme achevées. | `200` lignes de recette manuelle restent `NON JOUÉ` ; LineServ et l’exploitation commerciale restent hors périmètre. |
+
+*Tableau 86 — Éléments réalisés, éléments validés et limites de preuve.*
+
+La campagne navigateur a complété la campagne VM avec quatre chaînes transverses : visiteur, client, administrateur et refus. Elle a vérifié un navigateur Chromium dans un environnement Compose local, sans exposer MariaDB sur l’hôte. Son résultat publié est donc `4/4` en `52,1 s` ; il ne doit pas être remplacé dans ce bilan par les `338/338` assertions du test JSON isolé, qui constituent une autre mesure.
+
+### 8.3 Bilan réflexif, limites et suites
+
+Le travail a mis en évidence l’intérêt de construire les règles critiques à deux niveaux : les contrôles de l’interface ont amélioré le retour utilisateur tandis que les procédures et déclencheurs SQL ont protégé l’intégrité même en cas de concurrence. La campagne de concurrence a apporté une preuve utile contre la survente dans son environnement de test. La séparation `StoreInterface` a également facilité les démonstrations isolées, tout en obligeant à contrôler la parité fonctionnelle entre SQL et JSON.
+
+Les difficultés documentées ont porté sur l’ordre d’exécution des déclencheurs, la cohérence des erreurs métier entre les deux pilotes et l’alignement des diagrammes avec l’implémentation finale. Elles ont conduit à conserver les tests associés, les audits UML et les références croisées dans le dépôt. Cette capitalisation a été plus fiable qu’une description rétrospective sans trace, car chaque point pouvait être relié à un script, à un document ou à un résultat de recette.
+
+Le bilan a aussi identifié des limites nettes :
+
+- le planning WBS a fourni des estimations, mais aucun relevé d’heures réalisées ne permet de comparer une charge prévue à une charge effectivement consommée ;
+- la recette automatisée a été favorable, mais les `200` scénarios manuels n’avaient pas été joués au moment de la rédaction ;
+- la maquette a simulé le paiement, la livraison et le courriel ; elle ne pouvait donc pas être considérée comme un service de commerce en production ;
+- un audit d’accessibilité avec lecteurs d’écran, les obligations commerciales et RGPD, la supervision et les sauvegardes réelles restaient des prérequis avant toute ouverture au public.
+
+Pour une itération ultérieure, l’équipe devra conserver un journal de jalons et des heures réalisées distinct du WBS, enregistrer les résultats de recette manuelle après exécution, puis lever les prérequis de production listés au § `5.2.4`. Le prolongement le plus responsable consiste à faire évoluer MiniShop par paliers contrôlés — paiement via prestataire, notifications transactionnelles, authentification renforcée, supervision et recette humaine — plutôt qu’à exposer directement la maquette actuelle.
 
 \newpage
 
