@@ -283,16 +283,14 @@ def trouver_polices() -> str:
 class Document(FPDF):
     """PDF A4 académique avec cartouche initial, en-tête paginé et pied de page."""
 
-    def __init__(self, titre_courant: str, ref_source: str) -> None:
+    def __init__(self, titre_courant: str) -> None:
         """Initialise la géométrie A4, les marges et les polices embarquées.
 
         Args:
             titre_courant: Titre affiché dans l'en-tête des pages intérieures.
-            ref_source: Chemin relatif du document Markdown source.
         """
         super().__init__(orientation="P", unit="mm", format="A4")
         self.titre_courant = nettoyer(titre_courant)
-        self.ref_source = nettoyer(ref_source)
         self.alias_nb_pages()
         self.set_auto_page_break(auto=True, margin=20)
         self.set_margins(20, 20, 20)
@@ -358,7 +356,7 @@ class Document(FPDF):
                   new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         self.set_font("Sans", "", 8)
         self.set_text_color(*ENCRE_DOUCE)
-        self.cell(0, 4.4, f"Projet MiniShop  ·  Johan Polsinelli & Chahd Gouiaa  ·  Source : {self.ref_source}",
+        self.cell(0, 4.4, "Projet MiniShop  ·  Johan Polsinelli & Chahd Gouiaa",
                   new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         y = self.get_y() + 1.2
         self.set_draw_color(*MARINE)
@@ -843,10 +841,8 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
     markdown = source.read_text(encoding="utf-8")
     premier_titre = re.search(r"^#\s+(.+)$", markdown, flags=re.M)
     titre_document = titre or (premier_titre.group(1).strip() if premier_titre else source.stem)
-    rel_source = str(source.relative_to(RACINE)) if source.is_relative_to(RACINE) else source.name
-
     lignes = markdown.splitlines()
-    pdf = Document(titre_document, rel_source)
+    pdf = Document(titre_document)
     pdf.add_page()
     pdf.cartouche_initial()
     ancres = construire_ancres(lignes, pdf)
