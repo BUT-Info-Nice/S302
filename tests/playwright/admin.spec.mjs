@@ -97,6 +97,9 @@ test.describe('Administrateur — piloter le catalogue, le stock, les commandes 
     await expect(page.getByRole('heading', { name: 'Supprimer ce produit ?' })).toBeVisible();
     await page.getByRole('button', { name: 'Oui, supprimer définitivement' }).click();
     await expect(page.getByText('Produit supprimé ou masqué')).toBeVisible();
+    // La redirection après suppression revient volontairement à la liste sans
+    // filtre ; la recherche explicite évite de dépendre de la pagination.
+    await page.goto(`/admin/produits?q=${encodeURIComponent(reference)}`);
     productRow = page.locator('tr', { hasText: reference });
     await expect(productRow).toContainText('masqué');
     const hiddenProduct = await page.goto(`/produit/produit-${suffix}`);
