@@ -32,6 +32,11 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
+    // Les parcours Compose ciblent le DNS interne « app ». Chromium ne doit
+    // jamais acheminer cette cible privée via un proxy d'entreprise/hôte.
+    launchOptions: {
+      args: ['--no-proxy-server'],
+    },
   },
   projects: [
     {

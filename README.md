@@ -135,7 +135,7 @@ docker compose --profile tests run --rm playwright --all
 podman compose --profile tests run --rm playwright --all
 ```
 
-`--all` est l'argument explicite de la campagne complète Playwright. Les options `--url`, `--project`, `--workers`, `--headed` et `--debug` sont documentées par `npm run test:playwright -- --help`. Les tests créent uniquement des données synthétiques suffixées et utilisent la base locale de Compose ; ils ne doivent jamais être exécutés sur LineServ ou une base de démonstration partagée. Pour rejouer un environnement local vierge après une campagne, utiliser `docker compose down -v` puis `docker compose up --build`.
+`--all` est l'argument explicite de la campagne complète Playwright. Les options `--url`, `--project`, `--workers`, `--headed` et `--debug` sont documentées par `npm run test:playwright -- --help`. Compose force le navigateur à joindre directement le DNS interne `app`, sans utiliser un éventuel proxy de la machine. Les traces, vidéos, captures et rapport HTML produits en échec sont conservés localement dans `test-results/` et `playwright-report/`, deux répertoires ignorés par Git. Les tests créent uniquement des données synthétiques suffixées et utilisent la base locale de Compose ; ils ne doivent jamais être exécutés sur LineServ ou une base de démonstration partagée. Pour rejouer un environnement local vierge après une campagne, utiliser `docker compose down -v` puis `docker compose up --build`.
 
 ### Comptes de démonstration
 

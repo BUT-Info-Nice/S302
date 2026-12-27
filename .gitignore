@@ -35,6 +35,8 @@ build/coverage/
 node_modules/
 __pycache__/
 *.pyc
+playwright-report/
+test-results/
 dist/
 docs/diagrams/*.svg.tmp
 docs/diagrams/*.tmp

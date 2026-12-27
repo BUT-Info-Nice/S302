@@ -83,6 +83,20 @@ services:
       PLAYWRIGHT_BASE_URL: "http://app"
       PLAYWRIGHT_WORKERS: "1"
       TEST_LOG_LEVEL: "info"
+      # Un navigateur ne doit jamais envoyer le DNS interne Compose « app »
+      # à un proxy défini par l'environnement ou l'image de base.
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      ALL_PROXY: ""
+      http_proxy: ""
+      https_proxy: ""
+      all_proxy: ""
+      NO_PROXY: "app,localhost,127.0.0.1,::1"
+      no_proxy: "app,localhost,127.0.0.1,::1"
+    volumes:
+      # Les artefacts sont conservés côté hôte même avec « run --rm ».
+      - ./playwright-report:/work/playwright-report
+      - ./test-results:/tmp/minishop-playwright-results
     command: ["--all"]
 
 volumes:
