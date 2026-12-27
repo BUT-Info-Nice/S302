@@ -695,7 +695,21 @@ class Redacteur:
             longueur = max([len(entetes[index])] + [len(l[index]) if index < len(l) else 0 for l in corps])
             poids.append(max(7, min(longueur, 45)))
         total = sum(poids)
-        largeurs = [largeur * p / total for p in poids]
+        reserve_cellule = 2.6 + 2 * self.pdf.c_margin + 0.1
+        minimums: list[float] = []
+        for index in range(colonnes):
+            largeur_mot = 0.0
+            contenus = [(entetes[index], True)] + [(ligne[index], False) for ligne in corps if index < len(ligne)]
+            for contenu, est_entete in contenus:
+                self.pdf.set_font("Sans", "B" if est_entete else "", 7.4 if est_entete else 7.8)
+                for mot in re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]+", contenu):
+                    largeur_mot = max(largeur_mot, self.pdf.get_string_width(mot))
+            minimums.append(max(7.0, largeur_mot + reserve_cellule))
+        if sum(minimums) < largeur:
+            reste = largeur - sum(minimums)
+            largeurs = [minimums[index] + reste * poids[index] / total for index in range(colonnes)]
+        else:
+            largeurs = [largeur * p / total for p in poids]
 
         def envelopper_cellule(valeur: str, largeur_case: float, est_entete: bool) -> list[str]:
             """Découpe une cellule selon la largeur réelle de la police FPDF.
@@ -706,7 +720,7 @@ class Redacteur:
             """
             taille = 7.4 if est_entete else 7.8
             self.pdf.set_font("Sans", "B" if est_entete else "", taille)
-            disponible = largeur_case - 2.6 - 2 * self.pdf.c_margin - 0.1
+            disponible = largeur_case - reserve_cellule
             resultat: list[str] = []
             courante = ""
 
