@@ -2416,59 +2416,62 @@ En cas de problème reproductible, noter l’adresse ouverte, l’action effectu
 
 ## Chapitre 8 — Rapport d’activité
 
-Ce rapport d’activité distingue trois niveaux souvent confondus : le **prévu** dans la WBS, les **livrables présents** dans le dépôt et les **validations effectivement consignées**. Il ne transforme donc ni une estimation de charge en temps réellement passé, ni un rôle A/B/C en attribution nominative.
+Ce chapitre est volontairement distinct du rapport technique : il porte sur la conduite universitaire du projet, la méthode de travail et le retour d’expérience. C’est donc la seule partie où **nous** employons la première personne et le passé pour analyser notre démarche. Les résultats techniques restent, eux, décrits et prouvés dans les chapitres spécialisés ; le présent bilan ne les transforme ni en contribution individuelle mesurée ni en validation pédagogique qui ne serait pas documentée.
 
-### 8.1 Planification et organisation du travail
+### 8.1 Démarche de développement itérative inspirée des méthodes agiles
 
-La planification a reposé sur la WBS `docs/05-wbs-projet.md`. Elle a découpé MiniShop en `82` tâches de niveau 4, regroupées en `16` lots et `6` divisions, sur `12` semaines de référence (`S1` à `S12`). La charge totale de `348 h` est une **estimation ascendante de planification** : aucune capacité individuelle, aucun relevé d’heures réalisées et aucune affectation nominative par rôle ne sont établis par cette source.
+Nous avons organisé MiniShop selon une démarche **itérative**, inspirée des principes agiles : comprendre un besoin limité, le modéliser, produire une version vérifiable, la confronter aux règles métier et aux tests, puis corriger la version suivante. Cette approche était mieux adaptée au projet qu’une réalisation en une seule séquence, car le panier, les commandes, le stock, la sécurité et le back-office dépendent les uns des autres.
 
-| Phase prévue | Semaines de référence | Lots WBS | Estimation de planification | Résultat documentaire ou logiciel associé |
+Concrètement, le travail a progressé par incréments : d’abord la lecture du sujet, les acteurs, les règles métier et les modèles ; ensuite le schéma relationnel, les procédures et les déclencheurs ; puis le socle MVC, le front-office et le back-office ; enfin les tests, les mesures et la documentation. À chaque étape, les définitions de fini de la WBS et les contrôles disponibles ont servi de critères de sortie. Lorsqu’un contrôle révélait une limite, la tâche suivante consistait à corriger le code, le test ou la documentation concernée plutôt qu’à considérer le résultat comme acquis.
+
+Cette démarche ne doit pas être présentée comme la mise en œuvre formelle de Scrum : aucun registre ne permet d’attester des sprints, des *daily meetings*, d’un *product owner* ou d’une vélocité. Le terme « agile » désigne ici l’enchaînement court entre besoin, réalisation, vérification et ajustement, ainsi que la priorité donnée aux preuves observables. Cette nuance est importante : une méthode annoncée ne vaut pas preuve de son application réelle.
+
+### 8.2 Planification prévisionnelle, constats réels et limites de suivi
+
+Nous avons utilisé la WBS `docs/05-wbs-projet.md` comme planning prévisionnel. Elle décompose MiniShop en `82` tâches de niveau 4, regroupées en `16` lots et `6` divisions, sur `12` semaines de référence (`S1` à `S12`). Son total de `348 h` est une estimation *bottom-up* : il représente une charge planifiée par rôle A/B/C, et non les heures effectivement réalisées par les membres du binôme.
+
+| Phase prévue | Semaines de référence | Lots WBS | Estimation de planification | Constat retenu dans le bilan |
 |---|---|---|---:|---|
-| Cadrage et documentation initiale | `S1` à `S3` | `L1` à `L3` | `68 h` | Cahier des charges, règles métier, diagrammes et charte de travail. |
-| Données et règles transactionnelles | `S3` à `S6` | `L4` à `L7` | `98 h` | Modèles de données, scripts SQL, procédures, déclencheurs et tests SQL. |
-| Application Web et sécurité | `S6` à `S10` | `L8` à `L13` | `146 h` | Application MVC, front-office, back-office, sessions, contrôles d’accès et interface. |
-| Validation et préparation du rendu | `S10` à `S12` | `L14` à `L16` | `36 h` | Harnais de tests, documentation de recette, README et support de soutenance. |
-| **Total de référence** | `S1` à `S12` | `L1` à `L16` | **348 h estimées** | WBS complète de `82` tâches ; ce total n’est pas un bilan d’heures réalisées. |
+| Cadrage et documentation initiale | `S1` à `S3` | `L1` à `L3` | `68 h` | Cahier des charges, règles métier, diagrammes et charte de travail versionnés. |
+| Données et règles transactionnelles | `S3` à `S6` | `L4` à `L7` | `98 h` | Modèles, scripts SQL, procédures, déclencheurs et jeux de tests présents ; les résultats VM sont consignés séparément. |
+| Application Web et sécurité | `S6` à `S10` | `L8` à `L13` | `146 h` | Boutique, espace client, back-office et protections applicatives livrés dans le dépôt. |
+| Validation et préparation du rendu | `S10` à `S12` | `L14` à `L16` | `36 h` | Harnais, documentation, rapport et support de soutenance présents ; la recette manuelle reste à jouer. |
+| **Total de référence** | `S1` à `S12` | `L1` à `L16` | **348 h estimées** | Plan prévisionnel ; ce total ne mesure ni le temps passé ni le coût réel. |
 
-*Tableau 84 — Planification WBS de référence : lots, semaines et estimations.*
+*Tableau 84 — Planification prévisionnelle et constats documentés : comparaison prudente sans inventer de planning réel.*
 
-L’organisation a séparé les responsabilités de planification par les rôles `A`, `B` et `C` afin de relier chaque tâche à un type de contribution, à une définition de fini et à des dépendances. Cette convention a permis de relier la WBS au RACI sans prétendre identifier la personne qui avait réalisé chaque ligne. Les noms des deux auteurs apparaissent uniquement comme membres du binôme ; les permissions GitLab (`Owner`, `Developer` et `Reporter`) sont distinctes des rôles RACI.
+Le planning a donné un ordre de dépendances utile : la conception des données précédait les opérations transactionnelles ; celles-ci précédaient les écrans de commande ; les contrôles intervenaient avant la clôture documentaire. Nous avons cependant constaté une limite méthodologique majeure : aucun journal hebdomadaire, aucune feuille de temps et aucun Gantt réellement mis à jour ne permettent de comparer quantitativement le prévu et le réalisé. Il serait donc faux d’affirmer qu’un jalon a été tenu à une date précise ou qu’un écart en heures a été compensé.
 
-Le dépôt a été organisé pour rendre le travail vérifiable : les sources applicatives sont séparées des scripts SQL, des tests et des documents ; le `README.md` centralise le démarrage ; la charte de revue décrit le mode de collaboration attendu. Les contrôles automatisés ont ensuite fourni des signaux de non-régression, sans se substituer à une recette manuelle humaine.
+Le « réel » peut seulement être établi à partir des traces disponibles : livrables versionnés, résultats de recette, rapports de tests et décisions documentées. Pour un projet ultérieur, nous tiendrions un tableau de bord simple par semaine — tâches prévues, tâches terminées, temps consacré, blocages, décision prise et risque résiduel — afin de produire un vrai planning réalisé et de commenter chaque décalage sans reconstitution a posteriori.
 
-### 8.2 Réalisations et validations consignées
+### 8.3 Méthodes, outils de travail et collaboration
 
-La réalisation a abouti à une application MiniShop versionnée comprenant une boutique, un espace client et un back-office. Elle a aussi produit les scripts de base, les diagrammes, les documents d’analyse, la documentation d’exploitation et le présent rapport. Les validations ci-dessous sont formulées au passé et renvoient à une trace ; elles ne déduisent pas une activité individuelle à partir des fichiers.
+Nous avons séparé les outils selon leur rôle. Git a servi au versionnement du code, des scripts SQL, des documents, des diagrammes et des configurations ; cette centralisation rend possible la relecture d’une évolution et le retour à une version antérieure. Le `README.md` a concentré les instructions de démarrage et les commandes de vérification, tandis que les documents `docs/05`, `docs/06`, `docs/20` et `docs/21` ont servi de références pour la planification, les règles de collaboration et les retours d’audit.
 
-| Élément observé | État retenu dans le bilan | Preuve ou limite de preuve |
+Le processus prévu s’appuie sur GitLab : une issue par tâche identifiable, une merge request liée à son besoin et une revue croisée avant intégration. La charte `docs/20-charte-gitlab-revues-croisees.md` décrit ce cadre et les preuves à conserver. En revanche, elle ne prouve pas à elle seule l’ouverture de merge requests ni la réalisation de revues : le registre correspondant n’est pas renseigné. De même, le workflow disponible dans ce dépôt est GitHub Actions ; il permet des contrôles automatisés, mais ne constitue pas une preuve de pipeline GitLab IUT.
+
+Les outils techniques ont également participé à la méthode de travail : Docker Compose et Playwright ont isolé les parcours navigateur, les scripts PHP/SQL et la VM Debian ont apporté des résultats de recette distincts, et les générateurs documentaires ont maintenu la cohérence du rapport. Cette diversité a amélioré la reproductibilité, mais elle a aussi imposé de distinguer les types de preuve : un test JSON isolé, une campagne VM, une campagne navigateur et une recette humaine ne répondent pas à la même question.
+
+### 8.4 Réalisations, bilan critique et suites
+
+Nous avons obtenu une application MiniShop comprenant une boutique, un espace client, un back-office, une persistance SQL de référence et un mode JSON secondaire. Nous avons également produit les scripts de base, les diagrammes, les documents d’analyse, la documentation d’exploitation et ce rapport. Le tableau suivant synthétise les résultats réellement consignés, sans attribuer arbitrairement une ligne à une personne ni convertir une présence de fichier en validation humaine.
+
+| Élément observé | Bilan retenu | Preuve ou limite de preuve |
 |---|---|---|
-| Modélisation et règles métier | Les modèles UML, le MCD/MLD, les règles et les choix de conception ont été versionnés. | Documents `docs/01`, `docs/04`, diagrammes et audit UML ; leur présence ne vaut pas, à elle seule, validation humaine du commanditaire. |
-| Application et base | Le dépôt a intégré le front-office, le back-office, une persistance SQL de référence et un mode JSON secondaire. | Code `app/`, `public/`, `sql/` et architecture décrite dans `ARCHITECTURE.md`. |
+| Modélisation et règles métier | Nous avons versionné les modèles UML, le MCD/MLD, les règles et les choix de conception. | Documents `docs/01`, `docs/04`, diagrammes et audit UML ; leur présence ne vaut pas, à elle seule, validation humaine du commanditaire. |
+| Application et base | Nous avons intégré le front-office, le back-office, la persistance SQL et le mode JSON secondaire. | Code `app/`, `public/`, `sql/` et architecture décrite dans `ARCHITECTURE.md`. |
 | Validation VM | Une campagne Debian 13 a été consignée avec `60/60` étapes, `29/29` scénarios SQL, `105/105` vérifications HTTP SQL et `8/8` scénarios de concurrence. | `docs/pv-recette.md` et résultats repris au § `4.4.1`. |
 | Validation navigateur | Une campagne Docker Compose/Chromium a exécuté `4/4` parcours Playwright en `52,1 s` le 27 décembre 2026. | § `4.3.3` ; elle a utilisé des données locales synthétiques. |
-| Livraison documentaire | Le README, le procès-verbal, les guides et le PDF ont été maintenus dans le dépôt. | Fichiers versionnés ; le PDF est régénéré depuis cette source Markdown. |
-| Recette humaine et mise en production | Elles n’ont pas été présentées comme achevées. | `200` lignes de recette manuelle restent `NON JOUÉ` ; LineServ et l’exploitation commerciale restent hors périmètre. |
+| Livraison documentaire | Nous avons maintenu le README, le procès-verbal, les guides et le PDF dans le dépôt. | Fichiers versionnés ; le rapport est régénéré depuis cette source Markdown. |
+| Recette humaine et mise en production | Nous ne les avons pas présentées comme achevées. | `200` lignes de recette manuelle restent `NON JOUÉ` ; LineServ et l’exploitation commerciale restent hors périmètre. |
 
-*Tableau 85 — Éléments réalisés, éléments validés et limites de preuve.*
+*Tableau 85 — Réalisations, validations consignées et limites de preuve du bilan d’activité.*
 
-La campagne navigateur a complété la campagne VM avec quatre chaînes transverses : visiteur, client, administrateur et refus. Elle a vérifié un navigateur Chromium dans un environnement Compose local, sans exposer MariaDB sur l’hôte. Son résultat publié est donc `4/4` en `52,1 s` ; il ne doit pas être remplacé dans ce bilan par les `338/338` assertions du test JSON isolé, qui constituent une autre mesure.
+Le résultat le plus utile de cette organisation est d’avoir relié les règles critiques à plusieurs niveaux de vérification. Nous avons constaté que les contrôles de l’interface amélioraient le retour utilisateur, tandis que les procédures et déclencheurs SQL protégeaient l’intégrité même en cas de concurrence. La séparation `StoreInterface` a facilité les démonstrations isolées, mais nous a obligés à surveiller la parité fonctionnelle entre SQL et JSON.
 
-### 8.3 Bilan réflexif, limites et suites
+Notre principale difficulté méthodologique a été la traçabilité du travail réel. La WBS est détaillée, les résultats de tests sont disponibles et les livrables sont versionnés ; en revanche, le temps réellement consacré, les écarts de dates et l’usage effectif des merge requests ne sont pas suffisamment consignés. Nous en retenons qu’un bon découpage prévisionnel ne remplace pas un suivi vivant. Dans une prochaine itération, nous compléterions chaque jalon par un point court sur l’avancement, les décisions, le temps consommé et les risques.
 
-Le travail a mis en évidence l’intérêt de construire les règles critiques à deux niveaux : les contrôles de l’interface ont amélioré le retour utilisateur tandis que les procédures et déclencheurs SQL ont protégé l’intégrité même en cas de concurrence. La campagne de concurrence a apporté une preuve utile contre la survente dans son environnement de test. La séparation `StoreInterface` a également facilité les démonstrations isolées, tout en obligeant à contrôler la parité fonctionnelle entre SQL et JSON.
-
-Les difficultés documentées ont porté sur l’ordre d’exécution des déclencheurs, la cohérence des erreurs métier entre les deux pilotes et l’alignement des diagrammes avec l’implémentation finale. Elles ont conduit à conserver les tests associés, les audits UML et les références croisées dans le dépôt. Cette capitalisation a été plus fiable qu’une description rétrospective sans trace, car chaque point pouvait être relié à un script, à un document ou à un résultat de recette.
-
-Le bilan a aussi identifié des limites nettes :
-
-- le planning WBS a fourni des estimations, mais aucun relevé d’heures réalisées ne permet de comparer une charge prévue à une charge effectivement consommée ;
-- la recette automatisée a été favorable, mais les `200` scénarios manuels n’avaient pas été joués au moment de la rédaction ;
-- la maquette a simulé le paiement, la livraison et le courriel ; elle ne pouvait donc pas être considérée comme un service de commerce en production ;
-- un audit d’accessibilité avec lecteurs d’écran, les obligations commerciales et RGPD, la supervision et les sauvegardes réelles restaient des prérequis avant toute ouverture au public.
-
-Pour une itération ultérieure, l’équipe devra conserver un journal de jalons et des heures réalisées distinct du WBS, enregistrer les résultats de recette manuelle après exécution, puis lever les prérequis de production listés au § `5.2.4`. Le prolongement le plus responsable consiste à faire évoluer MiniShop par paliers contrôlés — paiement via prestataire, notifications transactionnelles, authentification renforcée, supervision et recette humaine — plutôt qu’à exposer directement la maquette actuelle.
-
-\newpage
+Enfin, nous retenons plusieurs limites à ne pas masquer : la recette automatisée est favorable, mais les `200` scénarios manuels n’ont pas été joués ; le paiement, la livraison et le courriel restent simulés ; un audit d’accessibilité avec lecteurs d’écran, les obligations commerciales et RGPD, la supervision et les sauvegardes réelles restent nécessaires avant une ouverture au public. Cette conclusion nous conduit à privilégier une évolution par paliers contrôlés — paiement via prestataire, notifications transactionnelles, authentification renforcée, supervision et recette humaine — plutôt qu’à exposer directement la maquette actuelle.
 
 ## Conclusion générale et perspectives
 
