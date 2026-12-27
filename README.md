@@ -162,7 +162,7 @@ captures/
 └── rapport.md                          inventaire, verdicts et audit responsive
 ```
 
-Ouvrir `captures/index.html` directement dans un navigateur pour examiner les vignettes et leur version pleine taille ; `captures/rapport.md` indique les éventuels débordements et les éléments concernés. Les cinq largeurs par défaut sont 320, 390, 768, 1024 et 1440 px. Les PNG à 1440 px sont généralement les plus adaptés au manuel sur ordinateur ; les variantes mobiles servent à illustrer la navigation responsive. Le dossier `captures/` est ignoré par Git : il contient des fichiers volumineux mais entièrement régénérables, pas un livrable source à versionner.
+Ouvrir `captures/index.html` directement dans un navigateur pour examiner les vignettes et leur version pleine taille ; `captures/rapport.md` indique les éventuels débordements et les éléments concernés. Les cinq largeurs par défaut sont 320, 390, 768, 1024 et 1440 px. Les PNG à 1440 px sont généralement les plus adaptés au manuel sur ordinateur ; les variantes mobiles servent à illustrer la navigation responsive. Lors d’une relance, un PNG non vide déjà présent est réutilisé : la campagne reprend ainsi à la première capture manquante et évite de naviguer sur les pages déjà complètes. La galerie et le rapport sont toujours régénérés ; ils indiquent les images réutilisées, dont l’audit responsive n’est pas rejoué. Ajouter `--force` pour reprendre toutes les captures à zéro. Le dossier `captures/` est ignoré par Git : il contient des fichiers volumineux mais entièrement régénérables, pas un livrable source à versionner.
 
 Pour une campagne exhaustive sur les huit largeurs, une sélection ciblée, ou les versions PDF des pages imprimables, transmettre les options du script. Les arguments placés après `captures` remplacent la commande Compose par défaut ; conserver donc `--no-strict` pour produire la galerie et le rapport tout en signalant les débordements dans le rapport, sans arrêter la campagne :
 
@@ -179,7 +179,7 @@ docker compose --profile captures run --rm --build captures --no-strict \
 podman compose --profile captures run --rm --build captures --no-strict --pdf
 ```
 
-Toutes les options (`--only`, `--widths`, `--all-widths`, `--pdf`, `--no-js`, `--check`, `--timeout`) sont décrites par `node scripts/screenshots.mjs --help`. La campagne est réservée à l'environnement Compose local et à ses données de démonstration ; elle ne doit pas viser LineServ ou une instance partagée.
+Toutes les options (`--only`, `--widths`, `--all-widths`, `--pdf`, `--no-js`, `--check`, `--force`, `--timeout`) sont décrites par `node scripts/screenshots.mjs --help`. La campagne est réservée à l'environnement Compose local et à ses données de démonstration ; elle ne doit pas viser LineServ ou une instance partagée.
 
 ### Comptes de démonstration
 

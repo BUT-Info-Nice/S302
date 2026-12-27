@@ -8,7 +8,8 @@
  *   2. il enregistre une capture PLEINE PAGE (fullPage) par couple page × largeur ;
  *   3. il mesure, pour chaque capture, si la page déborde horizontalement et
  *      il nomme l'élément fautif (c'est la vérification que fait un audit
- *      WCAG 1.4.10 « Reflow » à 320 px).
+ *      WCAG 1.4.10 « Reflow » à 320 px). À la relance, les PNG non vides sont
+ *      réutilisés afin de reprendre la campagne ; --force les recapture tous.
  *
  * Sorties (par défaut dans ./captures) :
  *   captures/<page>/<largeur>.png     les captures
@@ -23,7 +24,7 @@
  */
 
 import { spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -124,6 +125,7 @@ Options
   --no-js                Ajoute une capture « JavaScript désactivé »
   --headed               Affiche le navigateur (débogage)
   --check                Vérifie tout sans capturer (serveur, CSS, plan)
+  --force                Force la recapture des PNG déjà présents dans --out
   --no-strict            Ne pas échouer en cas de débordement horizontal
   --timeout <ms>         Délai maximum par page (défaut : 20000)
   -h, --help             Cette aide
@@ -149,6 +151,7 @@ function analyserArguments(argv) {
     noJs: false,
     headed: false,
     check: false,
+    force: false,
     strict: true,
     timeout: 20000,
     aide: false,
@@ -181,6 +184,7 @@ function analyserArguments(argv) {
     else if (arg === '--no-js') options.noJs = true;
     else if (arg === '--headed') options.headed = true;
     else if (arg === '--check') options.check = true;
+    else if (arg === '--force') options.force = true;
     else if (arg === '--no-strict') options.strict = false;
     else if (arg === '--timeout') options.timeout = Number.parseInt(suivant(), 10);
     else throw new Error(`option inconnue : ${arg} (voir --help)`);
@@ -205,6 +209,20 @@ function nomLargeur(px) {
 
 function fichierLargeur(px) {
   return `${String(px).padStart(4, '0')}.png`;
+}
+
+/**
+ * Une reprise ne réutilise qu'un fichier ordinaire non vide. Un PNG interrompu
+ * (fichier absent ou vide) est donc automatiquement repris à la campagne
+ * suivante au lieu d'apparaître comme une capture exploitable dans la galerie.
+ */
+function captureDejaPrise(fichier) {
+  try {
+    const infos = statSync(fichier);
+    return infos.isFile() && infos.size > 0;
+  } catch {
+    return false;
+  }
 }
 
 function attendre(ms) {
@@ -740,14 +758,25 @@ function echapper(texte) {
 
 function construireRapport(resultats, options, moteur) {
   const total = resultats.length;
-  const debordements = resultats.filter((r) => r.debordement);
+  const reutilisees = resultats.filter((r) => r.reutilisee);
+  const auditees = resultats.filter((r) => !r.reutilisee);
+  const debordements = auditees.filter((r) => r.debordement);
   const lignes = resultats.map((r) => {
-    const verdict = r.debordement ? '❌ déborde' : '✅ ok';
-    const coupables = r.coupables.length === 0
+    const verdict = r.reutilisee
+      ? '↷ réutilisée (audit non rejoué)'
+      : (r.debordement ? '❌ déborde' : '✅ ok');
+    const coupables = r.reutilisee || r.coupables.length === 0
       ? '—'
       : r.coupables.map((c) => `<${c.balise}${c.classes ? '.' + c.classes : ''} → ${c.droite}px>`).join('<br>');
     return `| ${r.page} | ${r.largeur} px | ${verdict} | ${coupables} | ${r.fichier} |`;
   });
+
+  const bilanAudit = debordements.length === 0
+    ? `✅ Aucun débordement horizontal parmi les **${auditees.length}** captures auditées pendant cette exécution.`
+    : `⚠️ ${debordements.length} cas à corriger parmi les captures auditées (les régions \`.tableau-defilant\` sont exclues : leur défilement est voulu).`;
+  const reprise = reutilisees.length === 0
+    ? ''
+    : ` Les **${reutilisees.length}** PNG réutilisés existent déjà et n'ont pas été réaudités ; employer \`--force\` pour une campagne entièrement fraîche.`;
 
   return `# Rapport de captures responsive — MiniShop
 
@@ -757,12 +786,11 @@ function construireRapport(resultats, options, moteur) {
 ## Synthèse
 
 - **${total}** captures sur **${new Set(resultats.map((r) => r.page)).size}** pages
-- **${debordements.length}** débordement(s) horizontal(aux) détecté(s)
+- **${reutilisees.length}** PNG réutilisé(s) · **${auditees.length}** capture(s) créée(s) et auditée(s)
+- **${debordements.length}** débordement(s) horizontal(aux) détecté(s) pendant cette exécution
 - Largeurs testées : ${options.largeurs.map((l) => l + ' px').join(' · ')}
 
-${debordements.length === 0
-    ? '✅ Aucun débordement horizontal : la page tient dans la largeur à toutes les tailles testées (WCAG 1.4.10 Reflow).'
-    : `⚠️ ${debordements.length} cas à corriger (les régions \`.tableau-defilant\` sont exclues : leur défilement est voulu).`}
+${bilanAudit}${reprise}
 
 ## Détail
 
@@ -785,7 +813,9 @@ function construireGalerie(resultats, options) {
   const blocs = pages.map((page) => {
     const pourPage = resultats.filter((r) => r.page === page);
     const vignettes = pourPage.map((r) => {
-      const badge = r.debordement ? ' <span class="ko">déborde</span>' : '';
+      const badge = r.debordement
+        ? ' <span class="ko">déborde</span>'
+        : (r.reutilisee ? ' <span class="reutilisee">réutilisée</span>' : '');
       return `      <figure>
         <a href="${echapper(r.fichier)}"><img src="${echapper(r.fichier)}" alt="Capture ${echapper(page)} à ${r.largeur} px" loading="lazy"></a>
         <figcaption>${r.largeur} px <small>${echapper(nomLargeur(r.largeur))}</small>${badge}</figcaption>
@@ -800,7 +830,8 @@ ${vignettes.join('\n')}
   });
 
   const total = resultats.length;
-  const debordements = resultats.filter((r) => r.debordement).length;
+  const reutilisees = resultats.filter((r) => r.reutilisee).length;
+  const debordements = resultats.filter((r) => !r.reutilisee && r.debordement).length;
 
   return `<!doctype html>
 <html lang="fr">
@@ -822,6 +853,7 @@ figure img { width:100%; height:auto; display:block; border-radius: 6px; backgro
 figcaption { font-size:.8rem; padding:.4rem .2rem 0; display:flex; gap:.4rem; align-items:baseline; }
 figcaption small { color: var(--douce); }
 .ko { color: var(--ko); font-weight:700; margin-left:auto; }
+.reutilisee { color: var(--douce); margin-left:auto; }
 .entete { display:flex; flex-wrap:wrap; gap:1rem; align-items:baseline; justify-content:space-between; }
 .bilan { font-weight:700; }
 </style>
@@ -829,7 +861,7 @@ figcaption small { color: var(--douce); }
 <body>
 <header class="entete">
   <h1>Captures responsive — MiniShop</h1>
-  <p class="bilan">${total} captures · ${debordements === 0 ? '<span style="color:#166534">aucun débordement</span>' : `<span style="color:#991b1b">${debordements} débordement(s)</span>`}</p>
+  <p class="bilan">${total} captures${reutilisees ? ` · ${reutilisees} réutilisée(s)` : ''} · ${debordements === 0 ? '<span style="color:#166534">aucun débordement audité</span>' : `<span style="color:#991b1b">${debordements} débordement(s)</span>`}</p>
 </header>
 <p class="chapo">Générées le ${new Date().toLocaleString('fr-FR')} sur ${echapper(options.url)} — largeurs : ${options.largeurs.map((l) => l + ' px').join(' · ')}. Cliquez sur une capture pour l'ouvrir en pleine taille. Les pages longues sont capturées en entier (full page).</p>
 ${blocs.join('\n')}
@@ -860,6 +892,7 @@ async function main() {
   log(`   URL      : ${options.url}`);
   log(`   largeurs : ${options.largeurs.join(', ')} px`);
   log(`   sortie   : ${path.relative(process.cwd(), path.resolve(RACINE, options.out)) || options.out}`);
+  log(`   reprise  : ${options.force ? 'désactivée (--force)' : 'PNG existants réutilisés'}`);
   log('');
 
   // ---- 1. base de données présente ?
@@ -1050,8 +1083,38 @@ async function main() {
       return chemin;
     };
 
+    const cheminImage = (dossierPage, largeur) => path.join(dossierSortie, dossierPage, fichierLargeur(largeur));
+    const ajouterCaptureReutilisee = (page, dossierPage, largeur) => {
+      resultats.push({
+        page: page.cle,
+        titre: page.titre,
+        largeur,
+        // L'audit d'une ancienne image ne peut pas être déduit du PNG. Il est
+        // donc signalé comme non rejoué dans le rapport plutôt que supposé OK.
+        debordement: false,
+        coupables: [],
+        fichier: `${dossierPage}/${fichierLargeur(largeur)}`,
+        reutilisee: true,
+      });
+    };
+
     let numero = 0;
     for (const page of pagesRetenues) {
+      const dossierPage = page.cle;
+      const pageDejaComplete = !options.force
+        && options.largeurs.every((largeur) => captureDejaPrise(cheminImage(dossierPage, largeur)));
+
+      // Le raccourci est placé avant la préparation de session : reprendre une
+      // page client/admin déjà complète n'entraîne ni connexion ni navigation.
+      if (pageDejaComplete) {
+        for (const largeur of options.largeurs) {
+          numero += 1;
+          ajouterCaptureReutilisee(page, dossierPage, largeur);
+          log(`  [${String(numero).padStart(3, ' ')}/${plan}] ${page.cle} @ ${largeur}px → ↷ déjà capturée`);
+        }
+        continue;
+      }
+
       let session;
       if (page.session === 'client') session = await sessionClient();
       else if (page.session === 'admin') session = await sessionAdmin();
@@ -1067,11 +1130,16 @@ async function main() {
         continue;
       }
 
-      const dossierPage = page.cle;
       await mkdir(path.join(dossierSortie, dossierPage), { recursive: true });
 
       for (const largeur of options.largeurs) {
         numero += 1;
+        if (!options.force && captureDejaPrise(cheminImage(dossierPage, largeur))) {
+          ajouterCaptureReutilisee(page, dossierPage, largeur);
+          log(`  [${String(numero).padStart(3, ' ')}/${plan}] ${page.cle} @ ${largeur}px → ↷ déjà capturée`);
+          continue;
+        }
+
         await session.definirViewport(largeur);
         try {
           const resultat = await capturer(session, chemin, dossierPage, largeur);
@@ -1084,6 +1152,7 @@ async function main() {
             debordement: resultat.debordement,
             coupables: resultat.coupables,
             fichier: resultat.fichier,
+            reutilisee: false,
           });
         } catch (erreur) {
           echecs += 1;
@@ -1149,10 +1218,11 @@ async function main() {
   );
   await writeFile(path.join(dossierSortie, 'index.html'), construireGalerie(resultats, options), 'utf8');
 
-  const debordements = resultats.filter((r) => r.debordement);
+  const reutilisees = resultats.filter((r) => r.reutilisee);
+  const debordements = resultats.filter((r) => !r.reutilisee && r.debordement);
   log('');
   log('──────────────────────────────────────────────────────────────');
-  log(`captures : ${resultats.length} · échecs : ${echecs} · débordements : ${debordements.length}`);
+  log(`captures : ${resultats.length} · nouvelles : ${resultats.length - reutilisees.length} · réutilisées : ${reutilisees.length} · échecs : ${echecs} · débordements : ${debordements.length}`);
   if (debordements.length > 0) {
     for (const cas of debordements.slice(0, 10)) {
       const details = cas.coupables.map((c) => `<${c.balise}${c.classes ? '.' + c.classes : ''}>`).join(', ');
