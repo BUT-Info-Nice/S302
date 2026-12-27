@@ -545,9 +545,10 @@ class Redacteur:
         def ecrire_fragment(
             fragment: str, destination: int | str | None, est_code: bool = False
         ) -> None:
-            """Écrit des mots entiers ; le code reçoit une pastille gris clair."""
+            """Écrit des mots entiers ; un code Markdown garde sa pastille unique."""
             nonlocal espace_en_attente
-            for morceau in re.findall(r"[^ \t\r\n]+|[ \t\r\n]+", fragment):
+            morceaux = [fragment] if est_code else re.findall(r"[^ \t\r\n]+|[ \t\r\n]+", fragment)
+            for morceau in morceaux:
                 if morceau.isspace():
                     espace_en_attente += morceau
                     continue
