@@ -50,6 +50,8 @@ def link_cross_references(line: str) -> str:
     """Lie les références de chapitres, sections, tableaux et annexes hors code."""
     if TABLE_CAPTION.match(line.strip()) or FIGURE_CAPTION.match(line.strip()):
         return line
+    if re.search(r"\bchapitres?\s+", line, flags=re.IGNORECASE):
+        line = re.sub(r"`(\d+(?:\.\d+)*)`", r"\1", line)
     pieces = re.split(r"(`[^`]*`)", line)
     for index in range(0, len(pieces), 2):
         text = pieces[index]
@@ -57,17 +59,18 @@ def link_cross_references(line: str) -> str:
         def reference(number: str) -> str:
             return f"[{number}](#{anchor_for_number(number)})"
 
+        def chapter_sequence(match: re.Match[str]) -> str:
+            numbers = re.sub(r"\d+(?:\.\d+)*", lambda item: reference(item.group(0)), match.group(2))
+            return f"{match.group(1)} {numbers}"
+
         text = re.sub(
-            r"\b(chapitres?)\s+(\d+)\s+(et|,)\s+(\d+)\b",
-            lambda match: (
-                f"{match.group(1)} {reference(match.group(2))} "
-                f"{match.group(3)} {reference(match.group(4))}"
-            ),
+            r"\b(chapitres?)\s+(\d+(?:\.\d+)*(?:\s*(?:,|et|à|–|-)\s*\d+(?:\.\d+)*)*)",
+            chapter_sequence,
             text,
             flags=re.IGNORECASE,
         )
         text = re.sub(
-            r"\b(chapitre|chapitres|section|sections)\s+(\d+(?:\.\d+)*)",
+            r"\b(section|sections)\s+(\d+(?:\.\d+)*)",
             lambda match: f"{match.group(1)} {reference(match.group(2))}",
             text,
             flags=re.IGNORECASE,
@@ -100,6 +103,9 @@ def heading_with_anchor(line: str) -> str:
     if not match:
         return line
     marks, title = match.groups()
+    chapter = re.match(r"^Chapitre\s+(\d+)\b", title, flags=re.IGNORECASE)
+    if chapter:
+        return f"{marks} {title} {{#{anchor_for_number(chapter.group(1))}}}"
     number = re.match(r"^(\d+(?:\.\d+)*)\b", title)
     if number:
         return f"{marks} {title} {{#{anchor_for_number(number.group(1))}}}"

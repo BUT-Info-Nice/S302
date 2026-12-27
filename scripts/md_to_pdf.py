@@ -14,7 +14,7 @@ Mise en page académique / grandes écoles (« format très droit ») :
 * encadrés droits multi-lignes à barre latérale marine ;
 * en-tête courant avec « Page X / Y » et pied de page normalisé ;
 * sommaire, table des figures et table des tableaux rendus comme liens internes cliquables ;
-* renvois de sections, tableaux, annexes et URL présents dans les tableaux activés.
+* renvois de chapitres, sections, tableaux, annexes et URL présents dans les tableaux activés.
 """
 
 from __future__ import annotations
@@ -89,6 +89,23 @@ def normaliser_titre(texte: str) -> str:
     return re.sub(r"\s+", " ", texte).strip().casefold()
 
 
+def normaliser_references_navigation(texte: str) -> str:
+    """Retire le code Markdown des numéros cités après un chapitre ou une section.
+
+    Cette normalisation limitée laisse les identifiants techniques intacts mais permet
+    de reconnaître ``Chapitres `4.4`, `5.1` et `6``` comme une référence navigable.
+
+    Args:
+        texte: Texte Markdown inline à préparer avant son rendu.
+
+    Returns:
+        Texte dont les numéros de chapitre ou de section sont exploitables.
+    """
+    if not re.search(r"\b(?:chapitre|chapitres|section|sections)\s+", texte, flags=re.IGNORECASE):
+        return texte
+    return re.sub(r"`(\d+(?:\.\d+)*)`", r"\1", texte)
+
+
 def construire_ancres(lignes: list[str], pdf: "Document") -> dict[str, int]:
     """Préalloue les destinations internes des titres, figures, tableaux et annexes.
 
@@ -153,6 +170,23 @@ def lien_sommaire(texte: str, ancres: dict[str, int]) -> int | None:
     return None
 
 
+def lien_chapitre(texte: str, ancres: dict[str, int]) -> int | None:
+    """Résout une mention de chapitre ou de sous-section vers son ancre PDF.
+
+    Args:
+        texte: Fragment contenant « Chapitre 4 » ou « Chapitres 4.4, 5.1 et 6 ».
+        ancres: Destinations internes préallouées.
+
+    Returns:
+        Identifiant FPDF de destination, ou ``None`` sans chapitre résoluble.
+    """
+    trouve = re.search(r"\bchapitres?\s+(\d+(?:\.\d+)*)", texte, flags=re.IGNORECASE)
+    if not trouve:
+        return None
+    numero = trouve.group(1)
+    return ancres.get(f"chapitre {numero}") or ancres.get(numero)
+
+
 def lien_figure(texte: str, ancres: dict[str, int]) -> int | None:
     """Résout un libellé contenant « Figure N » vers son illustration PDF.
 
@@ -196,6 +230,10 @@ def lien_reference(texte: str, ancres: dict[str, int]) -> int | str | None:
         Lien interne FPDF, URL externe, ou ``None`` si la cellule ne référence
         aucune destination connue.
     """
+    lien = lien_chapitre(texte, ancres)
+    if lien is not None:
+        return lien
+
     lien = lien_figure(texte, ancres)
     if lien is not None:
         return lien
@@ -338,7 +376,8 @@ MOTIFS = [
     ("ital", re.compile(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])")),
 ]
 REFERENCES_INTERNES = re.compile(
-    r"\b(?:figure|tableau)\s+\d+\b|§\s*\d+(?:\.\d+)+|\bannexe\s+[a-z]\b",
+    r"\bchapitres?\s+\d+(?:\.\d+)*(?:\s*(?:,|et|à|–|-)\s*\d+(?:\.\d+)*)*"
+    r"|\b(?:figure|tableau)\s+\d+\b|§\s*\d+(?:\.\d+)+|\bannexe\s+[a-z]\b",
     flags=re.IGNORECASE,
 )
 
@@ -464,6 +503,7 @@ class Redacteur:
                 self.pdf.write(hauteur_ligne, morceau, link=destination)
                 espace_en_attente = ""
 
+        texte = normaliser_references_navigation(texte)
         for genre, contenu in segments(nettoyer(texte)):
             self._police(genre, taille)
             if lien is not None:
