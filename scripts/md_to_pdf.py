@@ -292,6 +292,22 @@ def lien_reference(texte: str, ancres: dict[str, int]) -> int | str | None:
     return url.group(0).rstrip(".,;:") if url else None
 
 
+def chiffres_romains(nombre: int) -> str:
+    """Convertit un numéro de page positif en chiffres romains minuscules."""
+    if nombre < 1:
+        raise ValueError("Un numéro romain doit être strictement positif")
+    valeurs = (
+        (1000, "m"), (900, "cm"), (500, "d"), (400, "cd"),
+        (100, "c"), (90, "xc"), (50, "l"), (40, "xl"),
+        (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"),
+    )
+    resultat: list[str] = []
+    for valeur, symbole in valeurs:
+        repetitions, nombre = divmod(nombre, valeur)
+        resultat.append(symbole * repetitions)
+    return "".join(resultat)
+
+
 def trouver_polices() -> str:
     """Recherche le dossier contenant les polices DejaVu TrueType sur le système.
 
@@ -324,7 +340,7 @@ class Document(FPDF):
         """
         super().__init__(orientation="P", unit="mm", format="A4")
         self.titre_courant = nettoyer(titre_courant)
-        self.alias_nb_pages()
+        self.premiere_page_corps: int | None = None
         self.set_auto_page_break(auto=True, margin=20)
         self.set_margins(20, 20, 20)
 
@@ -353,15 +369,29 @@ class Document(FPDF):
         self.set_font("Doc", "", 9.8)
         self.set_text_color(*ENCRE)
 
+    def preparer_premiere_page_corps(self) -> None:
+        """Déclare que la prochaine page sera la page arabe 1 du corps."""
+        if self.premiere_page_corps is None:
+            self.premiere_page_corps = self.page_no() + 1
+
+    def numero_page_affiche(self) -> str:
+        """Retourne le numéro romain des avant-textes ou arabe du corps."""
+        if self.page_no() == 1:
+            return ""
+        if self.premiere_page_corps is None or self.page_no() < self.premiere_page_corps:
+            # La couverture physique est exclue du décompte des avant-textes.
+            return chiffres_romains(self.page_no() - 1)
+        return str(self.page_no() - self.premiere_page_corps + 1)
+
     def header(self) -> None:
-        """Trace l'en-tête paginé à partir de la deuxième page."""
+        """Trace l'en-tête, hors couverture, avec la numérotation adaptée."""
         if self.page_no() == 1:
             return
         self.set_font("Sans", "", 7.8)
         self.set_text_color(*ENCRE_DOUCE)
         largeur = self.w - self.l_margin - self.r_margin
         self.cell(largeur * 0.78, 5, self.titre_courant[:82], align="L")
-        self.cell(largeur * 0.22, 5, f"Page {self.page_no()} / {{nb}}", align="R",
+        self.cell(largeur * 0.22, 5, f"Page {self.numero_page_affiche()}", align="R",
                   new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         self.set_draw_color(*TRAIT)
         self.set_line_width(0.2)
@@ -1188,6 +1218,13 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
             redacteur.citation(citation)
             citation = []
 
+    def prochaine_section_est_introduction(debut: int) -> bool:
+        """Indique si le prochain bloc significatif ouvre le corps du rapport."""
+        for ligne in lignes[debut:]:
+            if ligne.strip():
+                return normaliser_titre(ligne.removeprefix("## ")) == "introduction générale"
+        return False
+
     while index < len(lignes):
         brute = lignes[index].rstrip()
 
@@ -1225,6 +1262,8 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
             continue
 
         if re.match(r"^\s*(\\newpage|<!--\s*pagebreak\s*-->)\s*$", brute):
+            if prochaine_section_est_introduction(index + 1):
+                pdf.preparer_premiere_page_corps()
             pdf.add_page()
             index += 1
             numero = 0
@@ -1244,6 +1283,9 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
         if trouve:
             niveau_titre = len(trouve.group(1))
             texte_titre = trouve.group(2)
+            if normaliser_titre(texte_titre) == "introduction générale" and pdf.premiere_page_corps is None:
+                pdf.preparer_premiere_page_corps()
+                pdf.add_page()
             if niveau_titre == 2:
                 cle_titre = normaliser_titre(texte_titre)
                 dans_sommaire = cle_titre == "sommaire"
