@@ -79,7 +79,7 @@ test.describe('Administrateur — piloter le catalogue, le stock, les commandes 
     await page.goto(`/produit/produit-${suffix}`);
     await addCurrentProductToBasket(page, 1);
     await Promise.all([
-      page.waitForURL(/\/commande\/valider$/),
+      page.waitForURL(/\/commande\/valider(?:\?.*)?$/),
       page.getByRole('button', { name: /Valider ma commande/ }).click(),
     ]);
     const productCheckout = page.locator('form[action="/commande/valider"]');

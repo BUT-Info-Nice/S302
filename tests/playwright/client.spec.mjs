@@ -42,11 +42,12 @@ test.describe('Client — compte, commande, historique et annulation', () => {
     const cartLine = page.locator('tr', { hasText: PRODUCT_NAME });
     await cartLine.locator('input[name="quantite"]').fill('2');
     await cartLine.getByRole('button', { name: 'Mettre à jour' }).click();
-    await expect(page.locator('main')).toContainText('2 articles');
+    await expect(cartLine.locator('input[name="quantite"]')).toHaveValue('2');
+    await expect(cartLine).toContainText('309,60 €');
     await expect(page.locator('main')).toContainText('Total TTC');
 
     await Promise.all([
-      page.waitForURL(/\/commande\/valider$/),
+      page.waitForURL(/\/commande\/valider(?:\?.*)?$/),
       page.getByRole('button', { name: /Valider ma commande/ }).click(),
     ]);
     await expect(page.getByRole('heading', { name: 'Valider ma commande' })).toBeVisible();

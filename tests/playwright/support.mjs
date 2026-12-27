@@ -95,7 +95,7 @@ export async function addSeedProductToBasket(page, quantity = 1) {
 export async function createPaidOrder(page, client) {
   await addSeedProductToBasket(page, 1);
   await Promise.all([
-    page.waitForURL(/\/commande\/valider$/),
+    page.waitForURL(/\/commande\/valider(?:\?.*)?$/),
     page.getByRole('button', { name: /Valider ma commande/ }).click(),
   ]);
   await expect(page.getByRole('heading', { name: 'Valider ma commande' })).toBeVisible();

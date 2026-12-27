@@ -16,7 +16,7 @@ test.describe('Visiteur — découvrir puis s’inscrire', () => {
     await expect(page.getByRole('heading', { name: 'Nos catégories' })).toBeVisible();
     await Promise.all([
       page.waitForURL(/cat=/),
-      page.getByRole('link', { name: /Informatique/ }).click(),
+      page.getByRole('link', { name: 'Audio', exact: true }).click(),
     ]);
     await expect(page.getByRole('heading', { name: 'Catalogue' })).toBeVisible();
 
