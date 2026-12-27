@@ -463,32 +463,39 @@ class Document(FPDF):
     def couverture_rapport(self, titre: str, auteurs: str, encadrant: str, formation: str, annee: str) -> None:
         """Dessine une couverture de rapport projet autonome et non numérotée.
 
-        Les deux blocs typographiques de tête matérialisent l'identité choisie
-        par l'utilisateur : Université Côte d'Azur et IUT Nice Côte d'Azur.
-        Ils remplacent les marques de l'exemple UM2/Montpellier, qui ne seraient
-        pas exactes pour MiniShop.
+        Les signatures graphiques de tête matérialisent l'identité choisie par
+        l'utilisateur : Université Côte d'Azur et IUT Nice Côte d'Azur. Elles
+        remplacent les marques de l'exemple UM2/Montpellier, inexactes ici.
         """
         largeur = self.w - self.l_margin - self.r_margin
-        self.set_fill_color(*MARINE)
-        self.rect(self.l_margin, 13.5, 7.2, 7.2, style="F")
-        self.set_font("Sans", "B", 15)
-        self.set_text_color(255, 255, 255)
-        self.text(self.l_margin + 1.0, 18.8, "U")
-        self.set_font("Sans", "B", 11.5)
-        self.set_text_color(*MARINE)
-        self.text(self.l_margin + 9.4, 17.6, "UNIVERSITÉ")
-        self.set_font("Sans", "B", 8.5)
-        self.text(self.l_margin + 9.4, 22.0, "CÔTE D'AZUR")
+        logo_uca = RACINE / "public" / "img" / "logo-universite-cote-azur.png"
+        logo_iut = RACINE / "public" / "img" / "logo-iut-nice-cote-azur.png"
+        if logo_uca.is_file() and logo_iut.is_file():
+            # Les fichiers fournis reprennent les signatures institutionnelles
+            # complètes, plutôt qu'une reconstruction typographique approchée.
+            self.image(str(logo_uca), x=self.l_margin, y=12.7, w=50.0)
+            self.image(str(logo_iut), x=self.w - self.r_margin - 46.0, y=12.7, w=46.0)
+        else:
+            self.set_fill_color(*MARINE)
+            self.rect(self.l_margin, 13.5, 7.2, 7.2, style="F")
+            self.set_font("Sans", "B", 15)
+            self.set_text_color(255, 255, 255)
+            self.text(self.l_margin + 1.0, 18.8, "U")
+            self.set_font("Sans", "B", 11.5)
+            self.set_text_color(*MARINE)
+            self.text(self.l_margin + 9.4, 17.6, "UNIVERSITÉ")
+            self.set_font("Sans", "B", 8.5)
+            self.text(self.l_margin + 9.4, 22.0, "CÔTE D'AZUR")
 
-        x_iut = self.w - self.r_margin - 49
-        self.set_draw_color(*MARINE_DOUX)
-        self.set_line_width(0.75)
-        self.line(x_iut, 15.1, x_iut, 23.2)
-        self.set_font("Sans", "B", 14)
-        self.set_text_color(*MARINE_DOUX)
-        self.text(x_iut + 3.2, 18.8, "IUT")
-        self.set_font("Sans", "B", 7.4)
-        self.text(x_iut + 3.2, 22.3, "NICE CÔTE D'AZUR")
+            x_iut = self.w - self.r_margin - 49
+            self.set_draw_color(*MARINE_DOUX)
+            self.set_line_width(0.75)
+            self.line(x_iut, 15.1, x_iut, 23.2)
+            self.set_font("Sans", "B", 14)
+            self.set_text_color(*MARINE_DOUX)
+            self.text(x_iut + 3.2, 18.8, "IUT")
+            self.set_font("Sans", "B", 7.4)
+            self.text(x_iut + 3.2, 22.3, "NICE CÔTE D'AZUR")
 
         self.set_draw_color(*MARINE)
         self.set_line_width(0.42)
@@ -1035,9 +1042,6 @@ class Redacteur:
         liens internes, avec des points de conduite entre les deux, comme dans
         une publication académique.
         """
-        largeur = self.pdf.w - self.pdf.l_margin - self.pdf.r_margin
-        largeur_numero = 9.0
-        x_numero = self.pdf.l_margin + largeur - largeur_numero
         tailles = {0: 8.25, 1: 7.55, 2: 6.65} if est_sommaire else {0: 8.0}
         interlignes = {0: 4.15, 1: 3.85, 2: 3.25} if est_sommaire else {0: 4.15}
         espacements = {0: 1.2, 1: 0.45, 2: 0.15} if est_sommaire else {0: 0.65}
@@ -1056,9 +1060,14 @@ class Redacteur:
             taille = tailles[niveau]
             interligne = interlignes[niveau]
             retrait = niveau * 5.5 if est_sommaire else 0.0
-            largeur_ligne = x_numero - (self.pdf.l_margin + retrait) - 15.0
             police = "Sans" if est_sommaire else "Doc"
             style = "B" if est_sommaire and niveau == 0 else ""
+            numero_page = numeros_pages.get(lien, "000")
+            style_numero = "B" if est_sommaire and niveau == 0 else ""
+            self.pdf.set_font("Sans", style_numero, taille)
+            largeur_numero = self.pdf.get_string_width(numero_page)
+            x_numero = self.pdf.w - self.pdf.r_margin - largeur_numero
+            largeur_ligne = x_numero - (self.pdf.l_margin + retrait) - 4.0
             self.pdf.set_font(police, style, taille)
             mots = re.findall(r"\S+", nettoyer(texte))
             lignes: list[str] = []
@@ -1084,7 +1093,7 @@ class Redacteur:
                 largeur_texte = self.pdf.get_string_width(ligne)
                 self.pdf.cell(largeur_texte, interligne, ligne, link=lien)
                 if position == len(lignes) - 1:
-                    ecart = x_numero - self.pdf.get_x() - 0.8
+                    ecart = x_numero - self.pdf.get_x()
                     self.pdf.set_font("Doc", "", taille)
                     largeur_point = self.pdf.get_string_width(".")
                     repetitions = max(0, int(ecart / largeur_point))
@@ -1096,10 +1105,9 @@ class Redacteur:
                             link=lien,
                         )
                     self.pdf.set_x(x_numero)
-                    self.pdf.set_font("Sans", "B", taille)
+                    self.pdf.set_font("Sans", style_numero, taille)
                     self.pdf.set_text_color(*MARINE)
-                    self.pdf.cell(largeur_numero, interligne, numeros_pages.get(lien, "000"),
-                                  align="R", link=lien)
+                    self.pdf.cell(largeur_numero, interligne, numero_page, link=lien)
                 self.pdf.ln(interligne)
             self.pdf.ln(espacements[niveau])
         self.pdf.set_text_color(*ENCRE)

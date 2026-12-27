@@ -314,12 +314,10 @@ body { margin:0; }
 @page titlepage { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
 @page backcover { size:A4; margin:0; @top-left { content:none } @bottom-left { content:none } @bottom-right { content:none } }
 .cover { page:cover; height:297mm; padding:14mm 25mm 22mm; position:relative; page-break-after:always; color:var(--navy); text-align:center; }
-.cover-identities { display:flex; justify-content:space-between; align-items:center; padding-bottom:8mm; border-bottom:.8pt solid var(--navy); }
-.cover-lockup { display:flex; align-items:center; gap:3mm; text-align:left; color:var(--navy); }
-.cover-lockup__mark { width:9mm; height:9mm; display:flex; align-items:center; justify-content:center; background:var(--navy); color:#fff; font-size:13pt; font-weight:700; }
-.cover-lockup__name { font-size:10pt; font-weight:700; line-height:1.04; letter-spacing:.02em; }
-.cover-lockup--iut { border-left:1.2pt solid var(--blue); padding-left:3mm; }
-.cover-lockup--iut .cover-lockup__mark { width:auto; height:auto; display:block; padding:0; background:none; color:var(--blue); font-size:14pt; }
+.cover-identities { display:flex; justify-content:space-between; align-items:center; min-height:17mm; padding-bottom:6mm; border-bottom:.8pt solid var(--navy); }
+.cover-logo { display:block; width:auto; height:auto; object-fit:contain; }
+.cover-logo--uca { width:53mm; }
+.cover-logo--iut { width:46mm; }
 .cover-type { margin:10mm 0 7mm; color:var(--blue); font-size:9pt; font-weight:700; letter-spacing:.08em; }
 .cover h1 { margin:0 0 4mm; font-size:31pt; line-height:1.04; color:var(--navy); }
 .cover .subtitle { margin:0 auto; max-width:145mm; color:var(--navy); font-size:14pt; line-height:1.34; }
@@ -407,8 +405,8 @@ def render_html(source: str, base_href: str) -> str:
 <title>Rapport SAÉ 302 — MiniShop</title><style>{report_css()}</style></head><body>
 <section class="cover">
   <div class="cover-identities">
-    <div class="cover-lockup"><span class="cover-lockup__mark">U</span><span class="cover-lockup__name">UNIVERSITÉ<br>CÔTE D’AZUR</span></div>
-    <div class="cover-lockup cover-lockup--iut"><span class="cover-lockup__mark">IUT</span><span class="cover-lockup__name">NICE CÔTE D’AZUR</span></div>
+    <img class="cover-logo cover-logo--uca" src="public/img/logo-universite-cote-azur.png" alt="Université Côte d’Azur">
+    <img class="cover-logo cover-logo--iut" src="public/img/logo-iut-nice-cote-azur.png" alt="IUT Nice Côte d’Azur">
   </div>
   <p class="cover-type">RAPPORT DE PROJET</p>
   <h1>MiniShop</h1>
