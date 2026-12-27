@@ -370,6 +370,8 @@ class Document(FPDF):
 
 MOTIFS = [
     ("code", re.compile(r"`([^`]+)`")),
+    ("gras_ital", re.compile(r"\*\*\*([^*\n]+?)\*\*\*")),
+    ("gras_ital_final", re.compile(r"\*\*(.+?)\*\*\*")),
     ("gras", re.compile(r"\*\*(.+?)\*\*")),
     ("ital", re.compile(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])")),
 ]
@@ -407,7 +409,12 @@ def segments(texte: str) -> list[tuple[str, str]]:
         trouve, genre = meilleur
         if trouve.start() > 0:
             sortie.append(("texte", reste[: trouve.start()]))
-        sortie.append((genre, trouve.group(1)))
+        contenu = trouve.group(1)
+        if genre in {"gras", "gras_ital", "gras_ital_final"}:
+            # Les italiques imbriqués dans un gras (ex. **titre *terme**)
+            # ne doivent jamais laisser leurs marqueurs Markdown dans le PDF.
+            contenu = contenu.replace("*", "")
+        sortie.append((genre, contenu))
         reste = reste[trouve.end():]
     return sortie
 
@@ -449,7 +456,7 @@ class Redacteur:
         if genre == "code":
             self.pdf.set_font("Mono", "", max(taille - 1.1, 6.5))
             self.pdf.set_text_color(*MARINE_DOUX)
-        elif genre == "gras":
+        elif genre in {"gras", "gras_ital", "gras_ital_final"}:
             self.pdf.set_font("Doc", "B", taille)
             self.pdf.set_text_color(*ENCRE)
         elif genre == "ital":
