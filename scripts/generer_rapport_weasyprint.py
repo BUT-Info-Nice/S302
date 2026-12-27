@@ -31,7 +31,7 @@ HTML_PREVIEW: Final = ROOT / "livrables" / "html" / "27-rapport-universitaire-pr
 
 MARKDOWN_EXTENSIONS: Final = ["tables", "fenced_code", "toc", "attr_list", "sane_lists"]
 MARKDOWN_EXTENSION_CONFIGS: Final = {
-    "toc": {"title": "", "toc_depth": "1-3", "permalink": False},
+    "toc": {"title": "", "toc_depth": "1-4", "permalink": False},
 }
 # Le Markdown source contient déjà ces pages frontales pour les convertisseurs
 # historiques. Elles sont remplacées ici par un sommaire et une liste de figures
@@ -244,8 +244,9 @@ def make_report_toc(tokens: list[dict[str, object]]) -> str:
     Le module Markdown fournit les identifiants qui seront présents dans le
     HTML/PDF ; les liens et les numéros calculés par ``target-counter`` suivent
     donc toujours le contenu mis en page. Le plan commence à l'introduction,
-    exclut les avant-textes et reste volontairement synthétique (chapitres,
-    sections 1.1 et annexes) afin de tenir sur deux pages.
+    exclut les avant-textes et présente au plus trois niveaux (chapitres,
+    sections ``1.1``, sous-sections ``1.1.1`` et annexes) afin de tenir sur deux
+    pages.
     """
     titres: list[tuple[int, str, str]] = []
 
@@ -279,6 +280,8 @@ def make_report_toc(tokens: list[dict[str, object]]) -> str:
             libelle, profondeur = titre, 0
         elif niveau == 3 and re.match(r"^\d+\.\d+\b", titre):
             libelle, profondeur = titre, 1
+        elif niveau == 4 and re.match(r"^\d+\.\d+\.\d+\b", titre):
+            libelle, profondeur = titre, 2
         elif niveau == 3 and titre_normalise.startswith("annexe "):
             libelle, profondeur = titre, 1
         else:
@@ -338,6 +341,7 @@ body { margin:0; }
 #table-of-contents ol { list-style:none; margin:0; padding:0; }
 #table-of-contents li { margin:1.3mm 0; }
 #table-of-contents .toc-level-1 { margin-left:5mm; color:var(--muted); font-size:8.2pt; }
+#table-of-contents .toc-level-2 { margin-left:10mm; color:var(--muted); font-size:7.4pt; }
 #table-of-contents a, .figure-list a { color:inherit; text-decoration:none; display:flex; gap:2mm; align-items:baseline; }
 #table-of-contents a::after { content:leader(".") " " target-counter(attr(href), page); flex:1; color:var(--muted); }
 .figure-list a::after { content:leader(".") " " target-counter(attr(href), page); flex:1; color:var(--muted); }

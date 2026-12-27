@@ -658,10 +658,10 @@ def entrees_sommaire_automatique(lignes: list[str], ancres: dict[str, int]) -> l
     """Construit le plan réellement publié, depuis l'introduction jusqu'aux annexes.
 
     Les avant-textes et la quatrième de couverture sont exclus. Les chapitres
-    utilisent ``1.`` et les sections réelles conservent leur identifiant
-    ``1.1`` ; le niveau ``1.1.1`` reste disponible dans le document sans
-    dépasser les trois niveaux autorisés. Retenir ces deux niveaux dans le plan
-    donne une vue globale qui tient sur deux pages, même pour un rapport long.
+    utilisent ``1.``, les sections conservent leur identifiant ``1.1`` et les
+    sous-sections numérotées ``1.1.1`` forment le troisième et dernier niveau.
+    Cette sélection donne une vue globale fidèle qui tient sur deux pages, même
+    pour un rapport long.
     """
     entrees: list[tuple[str, int, int]] = []
     apres_introduction = False
@@ -695,6 +695,9 @@ def entrees_sommaire_automatique(lignes: list[str], ancres: dict[str, int]) -> l
             continue
         if niveau == 3 and re.match(r"^\d+\.\d+\b", titre):
             entrees.append((enlever_marquage_inline(titre), 1, lien))
+            continue
+        if niveau == 4 and re.match(r"^\d+\.\d+\.\d+\b", titre):
+            entrees.append((enlever_marquage_inline(titre), 2, lien))
             continue
         if niveau == 3 and titre_normalise.startswith("annexe "):
             entrees.append((enlever_marquage_inline(titre), 1, lien))
@@ -1002,8 +1005,11 @@ class Redacteur:
         largeur = self.pdf.w - self.pdf.l_margin - self.pdf.r_margin
         largeur_numero = 10.0
         for texte, niveau, lien in entrees:
-            taille = 8.25 if niveau == 0 else 7.55
-            interligne = 4.15 if niveau == 0 else 3.85
+            tailles = {0: 8.25, 1: 7.55, 2: 6.65}
+            interlignes = {0: 4.15, 1: 3.85, 2: 3.25}
+            espacements = {0: 1.2, 1: 0.45, 2: 0.15}
+            taille = tailles[niveau]
+            interligne = interlignes[niveau]
             retrait = niveau * 5.5
             largeur_texte = largeur - retrait - largeur_numero - 1.2
             self.pdf.set_font("Sans", "B" if niveau == 0 else "", taille)
@@ -1040,7 +1046,7 @@ class Redacteur:
                     self.pdf.cell(largeur_numero, interligne, numeros_pages.get(lien, "000"),
                                   align="R", link=lien)
                 self.pdf.ln(interligne)
-            self.pdf.ln(1.2 if niveau == 0 else 0.45)
+            self.pdf.ln(espacements[niveau])
         self.pdf.set_text_color(*ENCRE)
 
     def numerotee(self, numero: int, texte: str) -> None:
