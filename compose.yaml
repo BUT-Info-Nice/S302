@@ -36,7 +36,7 @@ services:
       test:
         - CMD-SHELL
         - >-
-          php -r 'exit(@fsockopen("127.0.0.1", 80) === false ? 1 : 0);'
+          php -r 'exit(@file_get_contents("http://127.0.0.1/") === false ? 1 : 0);'
       interval: 10s
       timeout: 3s
       retries: 5
