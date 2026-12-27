@@ -739,18 +739,24 @@ class Redacteur:
                 resultat.append(courante)
             return resultat or [""]
 
-        def tracer_ligne(
-            valeurs: list[str], sources: list[str], est_entete: bool, pair: bool
-        ) -> None:
-            """Trace une ligne et active les références présentes dans ses cellules."""
-            hauteurs = []
+        def preparer_ligne(
+            valeurs: list[str], sources: list[str], est_entete: bool
+        ) -> tuple[list[list[str]], list[int | str | None], float]:
+            """Calcule les lignes visuelles, liens et hauteur d'une ligne de tableau."""
+            hauteurs = [
+                envelopper_cellule(valeur, largeurs[index], est_entete)
+                for index, valeur in enumerate(valeurs)
+            ]
             destinations = [lien_reference(source, self.ancres) for source in sources]
-            for index, valeur in enumerate(valeurs):
-                hauteurs.append(envelopper_cellule(valeur, largeurs[index], est_entete))
+            hauteur = max(len(cellule) for cellule in hauteurs) * 3.95 + 2.2
+            return hauteurs, destinations, hauteur
+
+        def tracer_ligne(
+            hauteurs: list[list[str]], destinations: list[int | str | None], hauteur: float,
+            est_entete: bool, pair: bool,
+        ) -> None:
+            """Trace une ligne préparée sans déclencher de saut de page implicite."""
             hauteur_ligne = 3.95
-            hauteur = max(len(h) for h in hauteurs) * hauteur_ligne + 2.2
-            if self.pdf.get_y() + hauteur > self.pdf.h - self.pdf.b_margin:
-                self.pdf.add_page()
             y = self.pdf.get_y()
             x = self.pdf.l_margin
             fond = FOND_ENTETE if est_entete else (FOND_CODE if pair else None)
@@ -779,11 +785,20 @@ class Redacteur:
             self.pdf.set_xy(self.pdf.l_margin, y + hauteur)
             self.pdf.set_text_color(*ENCRE)
 
-        tracer_ligne(entetes, entetes_bruts, True, False)
+        entete_prepare = preparer_ligne(entetes, entetes_bruts, True)
+        bas_page = self.pdf.h - self.pdf.b_margin
+        if self.pdf.get_y() + entete_prepare[2] > bas_page:
+            self.pdf.add_page()
+        tracer_ligne(*entete_prepare, True, False)
+
         for index, ligne in enumerate(corps):
             valeurs = (ligne + [""] * colonnes)[:colonnes]
             sources = (corps_bruts[index] + [""] * colonnes)[:colonnes]
-            tracer_ligne(valeurs, sources, False, bool(index % 2))
+            corps_prepare = preparer_ligne(valeurs, sources, False)
+            if self.pdf.get_y() + corps_prepare[2] > bas_page:
+                self.pdf.add_page()
+                tracer_ligne(*entete_prepare, True, False)
+            tracer_ligne(*corps_prepare, False, bool(index % 2))
         # Filet bas booktabs
         y_fin = self.pdf.get_y()
         self.pdf.set_draw_color(*MARINE)
