@@ -37,6 +37,7 @@ MARKDOWN_EXTENSION_CONFIGS: Final = {
 # historiques. Elles sont remplacées ici par un sommaire et une liste de figures
 # avec numéros de pages calculés par WeasyPrint.
 FRONT_MATTER_TO_REPLACE: Final = {"Sommaire", "Table des figures", "Table des tableaux"}
+TABLE_CAPTION: Final = re.compile(r"^\*Tableau\s+(\d+)\s+[—-]")
 
 
 def anchor_for_number(number: str) -> str:
@@ -45,7 +46,9 @@ def anchor_for_number(number: str) -> str:
 
 
 def link_cross_references(line: str) -> str:
-    """Lie les références de chapitres, sections et annexes hors code inline."""
+    """Lie les références de chapitres, sections, tableaux et annexes hors code."""
+    if TABLE_CAPTION.match(line.strip()):
+        return line
     pieces = re.split(r"(`[^`]*`)", line)
     for index in range(0, len(pieces), 2):
         text = pieces[index]
@@ -71,6 +74,12 @@ def link_cross_references(line: str) -> str:
         text = re.sub(
             r"\b(annexe|annexes)\s+([A-H])\b",
             lambda match: f"{match.group(1)} [{match.group(2)}](#annexe-{match.group(2).upper()})",
+            text,
+            flags=re.IGNORECASE,
+        )
+        text = re.sub(
+            r"\b(tableau)\s+(\d+)\b",
+            lambda match: f"[{match.group(1)} {match.group(2)}](#table-{match.group(2)})",
             text,
             flags=re.IGNORECASE,
         )
@@ -130,8 +139,29 @@ def process_figures(lines: list[str]) -> tuple[list[str], list[tuple[str, str]]]
     return output, entries
 
 
-def extract_report_body(source: str) -> tuple[str, list[tuple[str, str]]]:
-    """Prépare le corps du rapport pour Markdown et collecte les figures."""
+def collect_table_entries(lines: list[str]) -> list[tuple[str, str]]:
+    """Collecte les légendes numérotées qui alimentent la table des tableaux."""
+    entries: list[tuple[str, str]] = []
+    for line in lines:
+        match = TABLE_CAPTION.match(line.strip())
+        if not match:
+            continue
+        caption = line.strip().strip("*").strip()
+        entries.append((match.group(1), caption))
+    return entries
+
+
+def anchor_tables_in_html(body_html: str) -> str:
+    """Place une cible HTML stable sur chaque légende de tableau rendue."""
+    return re.sub(
+        r"<p><em>(Tableau\s+(\d+)\s+[—-].*?)</em></p>",
+        lambda match: f'<p id="table-{match.group(2)}"><em>{match.group(1)}</em></p>',
+        body_html,
+    )
+
+
+def extract_report_body(source: str) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]]]:
+    """Prépare le corps du rapport et collecte ses figures et tableaux."""
     lines = source.splitlines()
     start = next((index for index, line in enumerate(lines) if line.strip() == "## Remerciements"), 0)
     end = next((index for index in range(start, len(lines)) if lines[index].strip() == "## Fin du rapport"), len(lines))
@@ -163,8 +193,9 @@ def extract_report_body(source: str) -> tuple[str, list[tuple[str, str]]]:
         line = link_cross_references(line)
         transformed.append(line)
 
+    tables = collect_table_entries(transformed)
     transformed, figures = process_figures(transformed)
-    return "\n".join(transformed), figures
+    return "\n".join(transformed), figures, tables
 
 
 def make_figure_list(entries: list[tuple[str, str]]) -> str:
@@ -178,6 +209,20 @@ def make_figure_list(entries: list[tuple[str, str]]) -> str:
             f'<span class="page-number" data-target="#{figure_id}"></span></a></li>'
         )
     return '<ol class="figure-list">' + "".join(rows) + "</ol>"
+
+
+def make_table_list(entries: list[tuple[str, str]]) -> str:
+    """Construit la table des tableaux avec des destinations PDF internes."""
+    if not entries:
+        return '<p class="empty-figure-list">Aucun tableau dans cette édition.</p>'
+    rows = []
+    for number, caption in entries:
+        rows.append(
+            f'<li><a href="#table-{number}"><span class="figure-label">'
+            f'{html.escape(caption)}</span><span class="page-number" '
+            f'data-target="#table-{number}"></span></a></li>'
+        )
+    return '<ol class="figure-list table-list">' + "".join(rows) + "</ol>"
 
 
 def report_css() -> str:
@@ -265,15 +310,16 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 
 
 def render_html(source: str, base_href: str) -> str:
-    """Rend le Markdown en HTML complet avec couverture, sommaire et figures."""
-    markdown_text, figures = extract_report_body(source)
+    """Rend le Markdown complet avec navigations internes et listes cliquables."""
+    markdown_text, figures, tables = extract_report_body(source)
     parser = markdown.Markdown(
         extensions=MARKDOWN_EXTENSIONS,
         extension_configs=MARKDOWN_EXTENSION_CONFIGS,
     )
-    body_html = parser.convert(markdown_text)
+    body_html = anchor_tables_in_html(parser.convert(markdown_text))
     toc_html = parser.toc
     figure_html = make_figure_list(figures)
+    table_html = make_table_list(tables)
     return f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><base href="{html.escape(base_href, quote=True)}">
 <title>Rapport SAÉ 302 — MiniShop</title><style>{report_css()}</style></head><body>
@@ -304,6 +350,7 @@ def render_html(source: str, base_href: str) -> str:
 <div class="running-header">SAÉ 302&nbsp;&nbsp;|&nbsp;&nbsp;MiniShop — Rapport de projet universitaire</div>
 <section class="front-section"><h1>Sommaire</h1><nav id="table-of-contents">{toc_html}</nav></section>
 <section class="front-section"><h1>Table des figures</h1>{figure_html}</section>
+<section class="front-section"><h1>Table des tableaux</h1>{table_html}</section>
 <main class="report">{body_html}</main>
 <section class="end-page"><h1>FIN DU RAPPORT</h1><p>SAÉ 302 · MiniShop</p><p>Les annexes, matrices et preuves sources restent disponibles dans le dépôt du projet.</p></section>
 </body></html>"""

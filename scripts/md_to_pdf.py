@@ -13,7 +13,8 @@ Mise en page académique / grandes écoles (« format très droit ») :
 * tableaux de style LaTeX booktabs (filets horizontaux uniquement) ;
 * encadrés droits multi-lignes à barre latérale marine ;
 * en-tête courant avec « Page X / Y » et pied de page normalisé ;
-* entrées du sommaire Markdown rendues comme liens internes cliquables.
+* sommaire et table des tableaux rendus comme liens internes cliquables ;
+* renvois de sections, tableaux, annexes et URL présents dans les tableaux activés.
 """
 
 from __future__ import annotations
@@ -89,30 +90,38 @@ def normaliser_titre(texte: str) -> str:
 
 
 def construire_ancres(lignes: list[str], pdf: "Document") -> dict[str, int]:
-    """Préalloue les destinations internes pour chaque titre Markdown.
+    """Préalloue les destinations internes des titres, tableaux et annexes Markdown.
 
     Args:
         lignes: Lignes Markdown complètes du document.
         pdf: Document FPDF cible dans lequel créer les destinations.
 
     Returns:
-        Dictionnaire associant titres, numéros et chapitres à leurs liens PDF.
+        Dictionnaire associant titres, numéros de sections, tableaux et annexes
+        à leurs liens PDF.
     """
     ancres: dict[str, int] = {}
     for ligne in lignes:
-        trouve = re.match(r"^(#{1,4})\s+(.+)$", ligne.rstrip())
-        if not trouve:
+        titre_trouve = re.match(r"^(#{1,4})\s+(.+)$", ligne.rstrip())
+        if titre_trouve:
+            titre = enlever_marquage_inline(titre_trouve.group(2))
+            lien = pdf.add_link()
+            cle = normaliser_titre(titre)
+            ancres.setdefault(cle, lien)
+            numero = re.match(r"^(\d+(?:\.\d+)*)\b", titre)
+            if numero:
+                ancres.setdefault(numero.group(1), lien)
+            chapitre = re.match(r"^chapitre\s+(\d+)\b", titre, flags=re.IGNORECASE)
+            if chapitre:
+                ancres.setdefault(f"chapitre {chapitre.group(1)}", lien)
+            annexe = re.match(r"^annexe\s+([a-z])\b", titre, flags=re.IGNORECASE)
+            if annexe:
+                ancres.setdefault(f"annexe {annexe.group(1).upper()}", lien)
             continue
-        titre = enlever_marquage_inline(trouve.group(2))
-        lien = pdf.add_link()
-        cle = normaliser_titre(titre)
-        ancres.setdefault(cle, lien)
-        numero = re.match(r"^(\d+(?:\.\d+)*)\b", titre)
-        if numero:
-            ancres.setdefault(numero.group(1), lien)
-        chapitre = re.match(r"^chapitre\s+(\d+)\b", titre, flags=re.IGNORECASE)
-        if chapitre:
-            ancres.setdefault(f"chapitre {chapitre.group(1)}", lien)
+
+        tableau_trouve = re.match(r"^\*Tableau\s+(\d+)\s+[—-]", ligne.rstrip())
+        if tableau_trouve:
+            ancres.setdefault(f"tableau {tableau_trouve.group(1)}", pdf.add_link())
     return ancres
 
 
@@ -136,6 +145,56 @@ def lien_sommaire(texte: str, ancres: dict[str, int]) -> int | None:
     if chapitre:
         return ancres.get(f"chapitre {chapitre.group(1)}")
     return None
+
+
+def lien_tableau(texte: str, ancres: dict[str, int]) -> int | None:
+    """Résout un libellé contenant « Tableau N » vers son tableau PDF.
+
+    Args:
+        texte: Libellé de la table des tableaux ou d'une cellule.
+        ancres: Destinations internes préallouées.
+
+    Returns:
+        Identifiant FPDF de destination, ou ``None`` sans numéro de tableau.
+    """
+    trouve = re.search(r"\btableau\s+(\d+)\b", enlever_marquage_inline(texte), flags=re.IGNORECASE)
+    return ancres.get(f"tableau {trouve.group(1)}") if trouve else None
+
+
+def lien_reference_tableau(texte: str, ancres: dict[str, int]) -> int | str | None:
+    """Résout la première référence navigable présente dans une cellule.
+
+    Les cellules peuvent pointer vers un tableau, une section (``§ 4.1.4``),
+    une annexe ou une URL HTTP(S). Le rendu conserve le texte mais le rend
+    activable dans un lecteur PDF.
+
+    Args:
+        texte: Contenu Markdown brut de la cellule.
+        ancres: Destinations internes préallouées.
+
+    Returns:
+        Lien interne FPDF, URL externe, ou ``None`` si la cellule ne référence
+        aucune destination connue.
+    """
+    lien = lien_tableau(texte, ancres)
+    if lien is not None:
+        return lien
+
+    brut = enlever_marquage_inline(texte)
+    section = re.search(r"§\s*(\d+(?:\.\d+)+)", brut)
+    if section:
+        lien = ancres.get(section.group(1))
+        if lien is not None:
+            return lien
+
+    annexe = re.search(r"\bannexe\s+([a-z])\b", brut, flags=re.IGNORECASE)
+    if annexe:
+        lien = ancres.get(f"annexe {annexe.group(1).upper()}")
+        if lien is not None:
+            return lien
+
+    url = re.search(r"https?://[^\s`|)]+", brut)
+    return url.group(0).rstrip(".,;:") if url else None
 
 
 def trouver_polices() -> str:
@@ -309,15 +368,17 @@ def enlever_marquage_inline(texte: str) -> str:
 class Redacteur:
     """Moteur de mise en page des blocs Markdown vers un objet Document FPDF."""
 
-    def __init__(self, pdf: Document, source: Path) -> None:
-        """Associe un document PDF cible et le fichier Markdown source.
+    def __init__(self, pdf: Document, source: Path, ancres: dict[str, int]) -> None:
+        """Associe le document PDF, la source Markdown et ses destinations.
 
         Args:
             pdf: Instance ``Document`` dans laquelle écrire.
             source: Chemin du fichier source servant de référence aux images.
+            ancres: Destinations internes préallouées pour la navigation.
         """
         self.pdf = pdf
         self.source = source
+        self.ancres = ancres
 
     def _police(self, genre: str, taille: float) -> None:
         if genre == "code":
@@ -383,13 +444,18 @@ class Redacteur:
             self.pdf.ln(1.4)
         self.pdf.set_text_color(*ENCRE)
 
-    def paragraphe(self, texte: str, retrait: float = 0) -> None:
+    def paragraphe(self, texte: str, retrait: float = 0, destination: int | None = None) -> None:
         """Rend un paragraphe justifié à gauche avec retrait optionnel.
 
         Args:
             texte: Contenu du paragraphe Markdown.
             retrait: Décalage horizontal en millimètres depuis la marge gauche.
+            destination: Ancre interne positionnée au début du paragraphe.
         """
+        if destination is not None:
+            if self.pdf.get_y() > self.pdf.h - self.pdf.b_margin - 12:
+                self.pdf.add_page()
+            self.pdf.set_link(destination, page=self.pdf.page_no(), y=self.pdf.get_y())
         self.pdf.set_x(self.pdf.l_margin + retrait)
         self.ligne_riche(texte, 9.8, 4.9)
         self.pdf.ln(6.2)
@@ -509,8 +575,10 @@ class Redacteur:
         """
         if len(lignes) < 2:
             return
-        entetes = [nettoyer(enlever_marquage_inline(c)).strip() for c in lignes[0]]
-        corps = [[nettoyer(enlever_marquage_inline(c)).strip() for c in ligne] for ligne in lignes[2:]]
+        entetes_bruts = lignes[0]
+        corps_bruts = lignes[2:]
+        entetes = [nettoyer(enlever_marquage_inline(c)).strip() for c in entetes_bruts]
+        corps = [[nettoyer(enlever_marquage_inline(c)).strip() for c in ligne] for ligne in corps_bruts]
         colonnes = len(entetes)
         largeur = self.pdf.w - self.pdf.l_margin - self.pdf.r_margin
 
@@ -521,9 +589,12 @@ class Redacteur:
         total = sum(poids)
         largeurs = [largeur * p / total for p in poids]
 
-        def tracer_ligne(valeurs: list[str], est_entete: bool, pair: bool) -> None:
-            """Trace une ligne du tableau avec retour à la ligne multi-cellules."""
+        def tracer_ligne(
+            valeurs: list[str], sources: list[str], est_entete: bool, pair: bool
+        ) -> None:
+            """Trace une ligne et active les références présentes dans ses cellules."""
             hauteurs = []
+            destinations = [lien_reference_tableau(source, self.ancres) for source in sources]
             for index, valeur in enumerate(valeurs):
                 lignes_cellule = textwrap.wrap(valeur, width=max(8, int(largeurs[index] / 1.65))) or [""]
                 hauteurs.append(lignes_cellule)
@@ -554,15 +625,16 @@ class Redacteur:
                 self.pdf.set_text_color(*(MARINE if est_entete else ENCRE))
                 for numero, ligne in enumerate(contenu):
                     self.pdf.set_xy(x + 1.4, y + 1.1 + numero * hauteur_ligne)
-                    self.pdf.cell(largeurs[index] - 2.6, hauteur_ligne, ligne)
+                    self.pdf.cell(largeurs[index] - 2.6, hauteur_ligne, ligne, link=destinations[index])
                 x += largeurs[index]
             self.pdf.set_xy(self.pdf.l_margin, y + hauteur)
             self.pdf.set_text_color(*ENCRE)
 
-        tracer_ligne(entetes, True, False)
+        tracer_ligne(entetes, entetes_bruts, True, False)
         for index, ligne in enumerate(corps):
             valeurs = (ligne + [""] * colonnes)[:colonnes]
-            tracer_ligne(valeurs, False, bool(index % 2))
+            sources = (corps_bruts[index] + [""] * colonnes)[:colonnes]
+            tracer_ligne(valeurs, sources, False, bool(index % 2))
         # Filet bas booktabs
         y_fin = self.pdf.get_y()
         self.pdf.set_draw_color(*MARINE)
@@ -624,7 +696,7 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
     pdf.add_page()
     pdf.cartouche_initial()
     ancres = construire_ancres(lignes, pdf)
-    redacteur = Redacteur(pdf, source)
+    redacteur = Redacteur(pdf, source, ancres)
 
     index = 0
     dans_code = False
@@ -633,6 +705,7 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
     citation: list[str] = []
     numero = 0
     dans_sommaire = False
+    dans_table_des_tableaux = False
 
     def vider_table() -> None:
         """Écrit le tableau accumulé puis vide le tampon."""
@@ -704,7 +777,9 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
             niveau_titre = len(trouve.group(1))
             texte_titre = trouve.group(2)
             if niveau_titre == 2:
-                dans_sommaire = normaliser_titre(texte_titre) == "sommaire"
+                cle_titre = normaliser_titre(texte_titre)
+                dans_sommaire = cle_titre == "sommaire"
+                dans_table_des_tableaux = cle_titre == "table des tableaux"
             redacteur.titre(
                 texte_titre,
                 niveau_titre,
@@ -723,7 +798,12 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
         trouve = re.match(r"^(\s*)[-*+]\s+(.*)$", brute)
         if trouve:
             texte_puce = trouve.group(2)
-            lien = lien_sommaire(texte_puce, ancres) if dans_sommaire else None
+            if dans_sommaire:
+                lien = lien_sommaire(texte_puce, ancres)
+            elif dans_table_des_tableaux:
+                lien = lien_tableau(texte_puce, ancres)
+            else:
+                lien = None
             redacteur.puce(texte_puce, 1 if len(trouve.group(1)) >= 2 else 0, lien=lien)
             index += 1
             numero = 0
@@ -754,7 +834,10 @@ def convertir(source: Path, sortie: Path, titre: str | None = None) -> int:
                 break
             paragraphe.append(candidat.strip())
             suivant += 1
-        redacteur.paragraphe(" ".join(paragraphe))
+        texte_paragraphe = " ".join(paragraphe)
+        tableau_trouve = re.match(r"^\*Tableau\s+(\d+)\s+[—-]", texte_paragraphe)
+        destination = ancres.get(f"tableau {tableau_trouve.group(1)}") if tableau_trouve else None
+        redacteur.paragraphe(texte_paragraphe, destination=destination)
         index = suivant
         numero = 0
 

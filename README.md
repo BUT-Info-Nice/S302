@@ -223,7 +223,7 @@ Un scénario ne doit être marqué comme joué qu’après son exécution réell
 
 ### Régénérer le rapport universitaire
 
-Le rendu spécialisé du rapport SAÉ 302 produit une couverture, un sommaire et une table des figures paginés avec **WeasyPrint**. Après installation des bibliothèques système Pango/Cairo/GDK-Pixbuf et des paquets Python documentaires, exécuter :
+Le rendu spécialisé du rapport SAÉ 302 produit une couverture, un sommaire, une table des figures et une table des tableaux paginés avec **WeasyPrint**. Les entrées de navigation et les renvois de sections, tableaux et annexes sont cliquables dans le PDF. Après installation des bibliothèques système Pango/Cairo/GDK-Pixbuf et des paquets Python documentaires, exécuter :
 
 ```bash
 python3 -m pip install -r requirements-docs.txt
