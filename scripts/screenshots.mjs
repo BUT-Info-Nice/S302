@@ -329,17 +329,20 @@ class Session {
   }
 
   /**
-   * Attend un message dans une zone de la page, avec ou sans navigation HTTP.
-   * Les formulaires enrichis par JavaScript (panier) ne naviguent pas, tandis
-   * que le contact recharge la même URL : cette attente couvre les deux cas.
+   * Attend un élément visible, avec ou sans navigation HTTP. Les formulaires
+   * enrichis par JavaScript (panier) ne naviguent pas, tandis que le contact
+   * recharge la même URL : cette attente couvre les deux cas. Le texte est
+   * facultatif, car l'interface peut être affichée en français ou en anglais.
    */
-  async attendreTexte(selecteur, texte) {
+  async attendreElement(selecteur, texte = null) {
     const limite = Date.now() + this.moteur.timeout;
     while (Date.now() < limite) {
       try {
         const trouve = await this.evaluer(({ cible, attendu }) => {
           const element = document.querySelector(cible);
-          return element !== null && !element.hidden && (element.textContent ?? '').includes(attendu);
+          return element !== null
+            && !element.hidden
+            && (attendu === null || (element.textContent ?? '').includes(attendu));
         }, { cible: selecteur, attendu: texte });
         if (trouve) return;
       } catch {
@@ -348,7 +351,7 @@ class Session {
       }
       await attendre(100);
     }
-    throw new Error(`message attendu introuvable : ${texte} (${selecteur})`);
+    throw new Error(`élément attendu introuvable : ${selecteur}`);
   }
 
   async definirViewport(largeur, hauteur = 900) {
@@ -708,7 +711,7 @@ async function remplirPanier(session, slug) {
     // zone aria-live sans changer d'URL. Attendre une navigation ici ferait
     // donc expirer inutilement la campagne Playwright.
     await session.cliquer('form[action="/panier/ajouter"] button[type="submit"]');
-    await session.attendreTexte('#zone-annonces', 'Produit ajouté au panier.');
+    await session.attendreElement('#zone-annonces.message--succes:not([hidden])');
   }
 }
 
@@ -721,7 +724,7 @@ async function provoquerErreursContact(session) {
   await session.type('#email', 'capture@example.test');
   await session.type('#message', 'court');
   await session.cliquer('form[action="/contact"] button[type="submit"]');
-  await session.attendreTexte('.message--erreur[role="alert"]', 'Le message doit contenir au moins 10 caractères.');
+  await session.attendreElement('.message--erreur[role="alert"]');
 }
 
 async function decouvrirIdCommande(session, motif) {
