@@ -101,7 +101,7 @@ Le rapport suit cette démarche de façon progressive. **D’abord**, le premier
 
 \newpage
 
-## Chapitre 1 — Cahier des charges et analyse : contexte, besoins, acteurs et exigences
+## Chapitre 1 — Cahier des charges et analyse du besoin
 
 ### 1.0 Lecture contractuelle du besoin
 
@@ -114,9 +114,22 @@ Cette première partie s’adresse en priorité au **commanditaire** : elle fixe
 | Gestion interne | Les administrateurs autorisés devront administrer produits, catégories, stocks et commandes selon leur rôle. | Les parcours `GESTIONNAIRE` et `SUPER` respecteront le moindre privilège. |
 | Qualité de service | L’application devra rester utilisable avec le volume de référence et protéger les données d’authentification. | Les exigences `ENF-01` à `ENF-22` et les contrôles de sécurité constitueront les preuves attendues. |
 
-### 1.1 Présentation du projet, objectifs et les 11 compétences mobilisées
+### 1.1 Analyse du sujet, de l’existant et de l’environnement d’utilisation
 
-**MiniShop** devra proposer une boutique e-commerce spécialisée en matériel informatique, audio, accessoires et objets connectés, avec un front-office pour les visiteurs et clients ainsi qu’un back-office d’administration. Sur le plan opérationnel, le système devra : (1) offrir une navigation fluide respectant le seuil `ENF-01` (`p95 < 500 ms`), (2) prévenir les surventes et préserver la fiabilité comptable des commandes et factures, et (3) fournir à l’équipe de gestion des outils traçables pour administrer catalogue, catégories, mouvements de stock et expéditions.
+Le sujet place MiniShop dans le contexte d’un commerce de matériel informatique, audio, accessoires et objets connectés qui souhaite numériser sa vente à distance. Il s’agit d’une **maquette pédagogique** : l’entreprise et ses données commerciales sont fictives, mais les difficultés à résoudre correspondent à celles d’une petite structure qui centralise encore catalogue, stock et commandes dans des documents bureautiques. L’analyse porte donc à la fois sur le besoin métier et sur les contraintes imposées par le référentiel de la SAÉ 302.
+
+L’existant repose sur un catalogue diffusé manuellement, des commandes reçues par téléphone ou courriel et un tableur partagé pour le suivi des stocks. Cette organisation ne fournit ni recherche autonome pour le client, ni mise à jour atomique des quantités, ni historique fiable des prix ou des changements de statut. Deux personnes peuvent notamment enregistrer une vente sur le même article sans coordination ; le stock devient alors incohérent. L’application à concevoir doit remplacer ces échanges dispersés par une source de vérité relationnelle et des parcours distincts selon le rôle de l’utilisateur.
+
+L’environnement cible comprend trois espaces complémentaires : un **navigateur Web** utilisé par les visiteurs et clients, un navigateur utilisé par les gestionnaires pour le back-office, et un serveur applicatif PHP relié à une base MySQL/MariaDB. Le front-office doit rester accessible sur un poste courant, avec ou sans JavaScript pour les parcours essentiels ; le back-office est protégé par authentification et contrôle des droits. Dans le périmètre de la maquette, le paiement, l’expédition et la messagerie sont simulés : aucune donnée bancaire réelle ni aucune intégration à un système d’information externe ne doivent être utilisés.
+
+| Élément analysé | Limite de l’existant | Réponse attendue de MiniShop |
+|---|---|---|
+| **Catalogue et disponibilité** | Fichiers diffusés et stock mis à jour manuellement ; aucune recherche ni garantie de fraîcheur. | Catalogue centralisé, recherche et filtres ; disponibilité issue de la donnée applicative. |
+| **Prise de commande** | Appels et courriels recopiés dans un tableur ; prix et quantités peuvent diverger. | Panier, validation contrôlée, prix figé à l’achat et historique de commande. |
+| **Gestion interne** | Absence de séparation entre les intervenants et de trace exploitable. | Back-office réservé, rôles différenciés, mouvements de stock et changements de statut tracés. |
+| **Écosystème technique** | Aucun SI tiers ni paiement réel dans la maquette. | PHP/PDO, MySQL ou MariaDB, HTML/CSS/JS natifs ; interfaces externes explicitement simulées. |
+
+**MiniShop** devra donc proposer une boutique e-commerce avec un front-office pour les visiteurs et clients ainsi qu’un back-office d’administration. Sur le plan opérationnel, le système devra : (1) offrir une navigation fluide respectant le seuil `ENF-01` (`p95 < 500 ms`), (2) prévenir les surventes et préserver la fiabilité comptable des commandes et factures, et (3) fournir à l’équipe de gestion des outils traçables pour administrer catalogue, catégories, mouvements de stock et expéditions.
 
 | Compétence exigée par le sujet officiel | Traduction concrète dans MiniShop | Preuve dans le dépôt |
 |---|---|---|
@@ -134,7 +147,9 @@ Cette première partie s’adresse en priorité au **commanditaire** : elle fixe
 
 *Tableau 1 — Couverture des 11 compétences pédagogiques imposées par le cahier des charges.*
 
-### 1.2 Acteurs et fonctionnalités demandées (Visiteur, Client, Administrateur)
+### 1.2 Analyse des besoins et spécifications fonctionnelles
+
+Les besoins fonctionnels sont formulés du point de vue des utilisateurs : le système doit permettre au visiteur de découvrir l’offre, au client de préparer puis suivre ses achats et au personnel autorisé de maintenir le catalogue et de piloter les commandes. Les fonctionnalités sont précisées par des parcours, des préconditions et des critères de réception afin d’éviter une spécification limitée à une simple liste d’écrans.
 
 Le cahier des charges définit **trois acteurs principaux** (`Visiteur`, `Client`, `Administrateur`), que notre conception raffine en dissociant l’acteur `Administrateur` en deux niveaux de privilèges (`GESTIONNAIRE` et `SUPER`) conformément au principe de moindre privilège (OWASP ASVS V4.1.3) :
 - **Le Visiteur** : consulte librement le catalogue, les catégories, la recherche multicritères, les fiches produits, les mentions légales et la page de contact, et constitue un panier temporaire en session.
@@ -151,6 +166,19 @@ Le cahier des charges définit **trois acteurs principaux** (`Visiteur`, `Client
 *Tableau 2 — Correspondance exhaustive entre les fonctionnalités demandées et les fonctionnalités livrées.*
 
 **Périmètre hors maquette assumé :** afin de concentrer l’effort d’ingénierie sur l’architecture transactionnelle et la sécurité, les paiements bancaires et l’expédition logistique sont simulés, et les messages envoyés via `/contact` sont journalisés localement (`var/log/contact.jsonl`) sans serveur SMTP externe.
+
+#### 1.2.1 Parcours de référence, écrans et diagrammes d’analyse
+
+Les spécifications fonctionnelles se matérialisent dans les parcours ci-dessous. Les écrans de référence sont décrits par leur objectif, leurs entrées et leur résultat attendu ; la direction artistique, les composants et les règles d’accessibilité qui les concrétisent sont détaillés au § `4.2`.
+
+| Parcours ou écran de référence | Utilisateur | Spécification fonctionnelle vérifiable | Modèle d’analyse associé |
+|---|---|---|---|
+| **Catalogue, recherche et filtres** | Visiteur | Consulter les catégories et produits visibles, rechercher, filtrer, trier et ouvrir une fiche sans compte. | Cas d’utilisation `UC-01` à `UC-03` ; séquence de recherche (§ `2.4`). |
+| **Compte, panier et commande** | Client | Créer un compte, modifier les quantités, connaître le TTC et le port avant confirmation, puis consulter l’historique. | Cas d’utilisation `UC-04` à `UC-09` ; activité et séquence de commande (§ `2.1`, § `2.4`). |
+| **Catalogue et stocks** | Gestionnaire | Créer, modifier ou retirer un produit, ajuster le stock avec motif et empêcher toute valeur négative. | Cas d’utilisation `UC-10` à `UC-12` ; diagramme de classes et MCD (§ `2.3`, § `3.1`). |
+| **Commandes et paramétrage** | Gestionnaire / SUPER | Consulter les commandes, appliquer exclusivement les transitions autorisées et réserver l’équipe/les paramètres au rôle `SUPER`. | Cas d’utilisation `UC-13` à `UC-14` ; automate d’états (§ `3.4`). |
+
+Les diagrammes UML et Merise ne sont pas décoratifs : ils servent à lever les ambiguïtés avant la réalisation. Le diagramme de cas d’utilisation fixe la frontière des services rendus, le diagramme de classes et le MCD portent les concepts métier et leurs cardinalités, tandis que les diagrammes de séquence précisent les échanges sensibles (authentification, recherche, panier et commande). Ils sont regroupés et commentés au **chapitre 2**, puis la traduction relationnelle est établie au **chapitre 3** afin de ne pas mélanger l’analyse du besoin et le détail d’implémentation.
 
 ### 1.3 Règles métier officielles (`RB-01` à `RB-11`) et extensions (`RB-12` à `RB-20`)
 
@@ -326,7 +354,22 @@ Au-delà du moteur SGBD, toute architecture de production doit choisir la **fami
 
 \newpage
 
-### 1.5 Organisation du travail, découpage WBS et gouvernance qualité
+### 1.5 Besoins non fonctionnels et contraintes ergonomiques, juridiques et de conformité
+
+Au-delà des services à rendre, l’analyse retient des qualités de service qui conditionnent l’acceptabilité de la solution. Elles sont formulées ici comme des **objectifs de conception mesurables** ; leur mise en œuvre et leurs résultats de validation sont développés aux §§ `4.2`, `4.3` et `5.2`. Cette séparation évite de confondre le besoin initial avec la preuve apportée après réalisation.
+
+| Famille d’exigences | Spécification attendue | Critère d’acceptation ou référence |
+|---|---|---|
+| **Fiabilité et intégrité** | Refuser toute quantité ou tout prix invalide, préserver le prix appliqué et empêcher une survente, y compris sous accès concurrents. | Règles `RB-02` à `RB-06`, `RB-18` ; transactions, contraintes et scénarios de concurrence. |
+| **Performance et volumétrie** | Maintenir une navigation réactive avec le volume de référence du sujet. | `ENF-01` : `p95 < 500 ms` ; `ENF-02` : au moins `200` produits et `1 000` commandes/an. |
+| **Ergonomie et accessibilité** | Rendre les actions et leur résultat compréhensibles sur ordinateur et mobile, au clavier, avec contrastes suffisants et sans dépendre de JavaScript. | `ENF-04` à `ENF-08` ; WCAG 2.1 AA, parcours sans JS, cibles tactiles et conservation des saisies. |
+| **Sécurité et confidentialité** | Protéger les comptes, les sessions et les données personnelles, et limiter chaque utilisateur à ses seules ressources. | Authentification, PDO préparé, CSRF, prévention XSS/IDOR, CSP et journalisation contrôlée (§ `2.5`). |
+| **Conformité juridique** | Informer clairement sur les prix, conditions et données personnelles ; ne pas mettre en production les fonctions simulées. | Pages légales, politique de conservation et audit RGPD/e-commerce au § `5.2`. |
+| **Licence et portabilité** | Éviter les dépendances opaques et toute ressource d’exécution externe ; identifier les composants réutilisés. | PHP/HTML/CSS/JS natifs, aucune dépendance CDN ; police sous SIL OFL 1.1 et icônes sous ISC documentées au § `4.2`. |
+
+Les contraintes techniques imposées par le commanditaire — PHP `8.2+` sans framework, accès exclusif via PDO, MySQL `8.0.16+` ou MariaDB `10.6+`, HTML5/CSS3/JavaScript natifs, séparation front-office/back-office et traçabilité Git — sont détaillées au § `1.4`. Les exigences fonctionnelles, non fonctionnelles et réglementaires restent ainsi reliées à des identifiants vérifiables, plutôt que présentées comme des intentions générales.
+
+### 1.6 Organisation du travail, découpage WBS et gouvernance qualité
 
 La planification a été structurée par une *Work Breakdown Structure* (`docs/05-wbs-projet.md` et `docs/06-todolist.md`) en cinq lots complémentaires. Les deux auteurs sont identifiés dans la fiche académique, tandis que les rôles de planification `A` / `B` / `C` restent volontairement non nominatifs : ils ne constituent pas une répartition individuelle réalisée. La charte `docs/20-charte-gitlab-revues-croisees.md` a prévu une revue croisée et les procédures de validation ont prévu des contrôles automatisés (syntaxe PHP `8.2` et `8.5`, SQL MySQL 8 / MariaDB 11.8, contrôles de sécurité et audit documentaire) ; les exécutions effectivement attestées sont distinguées au Chapitre 8.
 
