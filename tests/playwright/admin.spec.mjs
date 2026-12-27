@@ -37,7 +37,7 @@ test.describe('Administrateur — piloter le catalogue, le stock, les commandes 
 
     // Le nom éditable est la valeur d'un input, donc il n'appartient pas au
     // textContent de la ligne. Le slug ASCII reste stable après renommage.
-    const categoryRow = page.getByDisplayValue(categorySlug).locator('xpath=ancestor::tr');
+    const categoryRow = page.locator(`input[name="slug"][value="${categorySlug}"]`).locator('xpath=ancestor::tr');
     await expect(categoryRow).toBeVisible();
     await categoryRow.locator('input[name="nom"]').fill(updatedCategoryName);
     await categoryRow.getByRole('button', { name: 'Enregistrer' }).click();

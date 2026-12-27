@@ -88,7 +88,7 @@ test.describe('Client — compte, commande, historique et annulation', () => {
       page.getByRole('button', { name: 'Oui, annuler définitivement' }).click(),
     ]);
     await expect(page.getByText(/Commande annulée/)).toBeVisible();
-    await expect(page.getByText('Annulée')).toBeVisible();
+    await expect(page.getByRole('cell', { name: 'Annulée', exact: true })).toBeVisible();
     log.info({ email: client.email, orderPath }, 'Parcours client commande et annulation validé');
   });
 });
