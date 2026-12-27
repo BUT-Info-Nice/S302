@@ -43,11 +43,12 @@ TRAIT = (203, 213, 225)        # #CBD5E1
 TRAIT_FIN = (226, 232, 240)    # #E2E8F0
 FOND_CODE = (248, 250, 252)    # #F8FAFC
 FOND_ENTETE = (238, 242, 246)  # #EEF2F6
-# Palette Discord pour les éléments Markdown `code` conservés comme texte PDF.
-FOND_CODE_DISCORD = (47, 49, 54)       # #2F3136
-BORDURE_CODE_DISCORD = (32, 34, 37)    # #202225
-ACCENT_CODE_DISCORD = (88, 101, 242)   # #5865F2
-ENCRE_CODE_DISCORD = (220, 221, 222)   # #DCDDDE
+# Palette claire des éléments Markdown `code`, conservés comme texte PDF.
+FOND_CODE_INLINE = (235, 237, 240)     # #EBEDF0
+BORDURE_CODE_INLINE = (210, 214, 219)  # #D2D6DB
+ENCRE_CODE_INLINE = (46, 51, 56)       # #2E3338
+FOND_BLOC_CODE = (237, 243, 248)       # #EDF3F8
+BORDURE_BLOC_CODE = (212, 223, 233)    # #D4DFE9
 
 SUBSTITUTIONS = {
     "✅": "[OK]", "✔": "[OK]", "☐": "[ ]", "⬜": "[ ]", "◐": "[~]",
@@ -460,7 +461,7 @@ class Redacteur:
     def _police(self, genre: str, taille: float) -> None:
         if genre == "code":
             self.pdf.set_font("Mono", "", max(taille - 1.1, 6.5))
-            self.pdf.set_text_color(*ENCRE_CODE_DISCORD)
+            self.pdf.set_text_color(*ENCRE_CODE_INLINE)
         elif genre in {"gras", "gras_ital", "gras_ital_final"}:
             self.pdf.set_font("Doc", "B", taille)
             self.pdf.set_text_color(*ENCRE)
@@ -493,7 +494,7 @@ class Redacteur:
         def ecrire_fragment(
             fragment: str, destination: int | str | None, est_code: bool = False
         ) -> None:
-            """Écrit des mots entiers ; le code reçoit une pastille type Discord."""
+            """Écrit des mots entiers ; le code reçoit une pastille gris clair."""
             nonlocal espace_en_attente
             for morceau in re.findall(r"[^ \t\r\n]+|[ \t\r\n]+", fragment):
                 if morceau.isspace():
@@ -515,13 +516,15 @@ class Redacteur:
                     espace_en_attente = ""
                 if est_code:
                     largeur_code = self.pdf.get_string_width(morceau)
-                    self.pdf.set_fill_color(*FOND_CODE_DISCORD)
+                    self.pdf.set_fill_color(*FOND_CODE_INLINE)
+                    self.pdf.set_draw_color(*BORDURE_CODE_INLINE)
+                    self.pdf.set_line_width(0.15)
                     self.pdf.rect(
                         self.pdf.get_x() - 0.2,
                         self.pdf.get_y() + 0.35,
                         largeur_code + 0.4,
                         max(2.6, hauteur_ligne - 0.7),
-                        style="F",
+                        style="DF",
                     )
                 self.pdf.write(hauteur_ligne, morceau, link=destination)
                 espace_en_attente = ""
@@ -649,17 +652,12 @@ class Redacteur:
                 if self.pdf.get_y() + hauteur > self.pdf.h - self.pdf.b_margin - 2:
                     self.pdf.add_page()
                 y = self.pdf.get_y()
-                self.pdf.set_fill_color(*FOND_CODE_DISCORD)
-                self.pdf.set_draw_color(*BORDURE_CODE_DISCORD)
+                self.pdf.set_fill_color(*FOND_BLOC_CODE)
+                self.pdf.set_draw_color(*BORDURE_BLOC_CODE)
                 self.pdf.set_line_width(0.2)
-                self.pdf.rect(self.pdf.l_margin, y, largeur, hauteur, style="F")
-                self.pdf.line(self.pdf.l_margin, y, self.pdf.l_margin, y + hauteur)
-                self.pdf.line(self.pdf.l_margin + largeur, y, self.pdf.l_margin + largeur, y + hauteur)
-                self.pdf.set_draw_color(*ACCENT_CODE_DISCORD)
-                self.pdf.set_line_width(0.6)
-                self.pdf.line(self.pdf.l_margin, y, self.pdf.l_margin, y + hauteur)
+                self.pdf.rect(self.pdf.l_margin, y, largeur, hauteur, style="DF")
                 self.pdf.set_xy(self.pdf.l_margin + 2.5, y)
-                self.pdf.set_text_color(*ENCRE_CODE_DISCORD)
+                self.pdf.set_text_color(*ENCRE_CODE_INLINE)
                 self.pdf.cell(largeur - 3.5, hauteur, morceau, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         self.pdf.ln(2.6)
         self.pdf.set_font("Doc", "", 9.8)

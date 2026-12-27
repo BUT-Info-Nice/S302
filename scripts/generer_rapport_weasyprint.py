@@ -299,8 +299,8 @@ h4 { font-size:9.3pt; margin:4mm 0 2mm; }
 p { margin:0 0 3mm; text-align:left; orphans:3; widows:3; }
 strong { color:var(--navy); }
 a { color:var(--blue); text-decoration:underline; }
-code { font-family:"DejaVu Mono", monospace; font-size:8.2pt; color:#dcddde; background:#2f3136; border:.6pt solid #202225; border-radius:3pt; padding:.6pt 2.4pt; }
-pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:4mm; margin:3mm 0 4mm; color:#dcddde; background:#2f3136; border:.6pt solid #202225; border-left:2pt solid #5865f2; border-radius:3pt; font:7.5pt/1.4 "DejaVu Mono", monospace; break-inside:avoid; }
+code { font-family:"DejaVu Mono", monospace; font-size:8.2pt; color:#2e3338; background:#ebedf0; border:.6pt solid #d2d6db; border-radius:3pt; padding:.6pt 2.4pt; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:4mm; margin:3mm 0 4mm; color:#202833; background:#edf3f8; border:.6pt solid #d4dfe9; border-radius:3pt; font:7.5pt/1.4 "DejaVu Mono", monospace; break-inside:avoid; }
 pre code { border:0; padding:0; background:transparent; color:inherit; font-size:inherit; }
 ul { list-style:none; padding-left:5mm; margin:2mm 0 3mm; }
 ul > li { position:relative; margin:1.1mm 0; }
