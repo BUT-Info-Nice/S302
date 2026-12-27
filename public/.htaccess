@@ -25,7 +25,9 @@ RewriteRule ^ index.php [QSA,L]
   </FilesMatch>
 </IfModule>
 <FilesMatch "\.(log|sql|md)$">
-  <IfModule mod_authz_core.c>Require all denied</IfModule>
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
 </FilesMatch>
 
 # En-têtes (si mod_headers présent)
