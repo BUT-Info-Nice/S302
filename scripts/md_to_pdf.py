@@ -54,6 +54,12 @@ FOND_BLOC_CODE = (237, 243, 248)       # #EDF3F8
 BORDURE_BLOC_CODE = (212, 223, 233)    # #D4DFE9
 FOND_GOUTTIERE_CODE = (226, 232, 240)  # #E2E8F0
 STYLE_CODE = get_style_by_name("friendly")
+# Typographie des listes : interligne 1,5 et retrait suspendu d'un quart de
+# pouce (6,35 mm), références usuelles pour les listes longues lisibles.
+TAILLE_LISTE = 9.6
+INTERLIGNE_LISTE = 5.1
+RETRAIT_SUSPENDU_LISTE = 6.35
+ESPACEMENT_LISTE = 7.2
 
 SUBSTITUTIONS = {
     "✅": "[OK]", "✔": "[OK]", "☐": "[ ]", "⬜": "[ ]", "◐": "[~]",
@@ -698,17 +704,24 @@ class Redacteur:
             niveau: Profondeur d'imbrication (0 ou 1).
             lien: Destination PDF interne, utile pour les entrées de sommaire.
         """
-        retrait = 4 + niveau * 5
-        self.pdf.set_x(self.pdf.l_margin + retrait)
-        self.pdf.set_font("Sans", "B", 9.5)
+        retrait = 4 + niveau * RETRAIT_SUSPENDU_LISTE
+        x_marqueur = self.pdf.l_margin + retrait
+        self.pdf.set_x(x_marqueur)
+        self.pdf.set_font("Sans", "B", TAILLE_LISTE)
         self.pdf.set_text_color(*MARINE)
-        self.pdf.write(4.8, "•" if niveau == 0 else "–", link=lien)
-        # Une respiration explicite sépare le marqueur de son texte ; le retrait
-        # est ensuite réutilisé pour chaque ligne suivante, y compris après page.
-        self.pdf.set_x(self.pdf.get_x() + 1.6)
-        retrait_continuation = self.pdf.get_x() - self.pdf.l_margin
-        self.ligne_riche(texte, 9.6, 4.8, lien=lien, retrait_continuation=retrait_continuation)
-        self.pdf.ln(6.3)
+        self.pdf.write(INTERLIGNE_LISTE, "•" if niveau == 0 else "–", link=lien)
+        # Un retrait suspendu fixe sépare le marqueur de son texte. Les retours
+        # à la ligne et les changements de page conservent ce même alignement.
+        retrait_continuation = retrait + RETRAIT_SUSPENDU_LISTE
+        self.pdf.set_x(self.pdf.l_margin + retrait_continuation)
+        self.ligne_riche(
+            texte,
+            TAILLE_LISTE,
+            INTERLIGNE_LISTE,
+            lien=lien,
+            retrait_continuation=retrait_continuation,
+        )
+        self.pdf.ln(ESPACEMENT_LISTE)
 
     def numerotee(self, numero: int, texte: str) -> None:
         """Rend un élément de liste numérotée.
@@ -717,14 +730,21 @@ class Redacteur:
             numero: Numéro d'ordre affiché.
             texte: Contenu de l'élément de liste.
         """
-        self.pdf.set_x(self.pdf.l_margin + 4)
-        self.pdf.set_font("Sans", "B", 9.5)
+        retrait = 4.0
+        x_marqueur = self.pdf.l_margin + retrait
+        self.pdf.set_x(x_marqueur)
+        self.pdf.set_font("Sans", "B", TAILLE_LISTE)
         self.pdf.set_text_color(*MARINE)
-        self.pdf.write(4.8, f"{numero}.")
-        self.pdf.set_x(self.pdf.get_x() + 1.4)
-        retrait_continuation = self.pdf.get_x() - self.pdf.l_margin
-        self.ligne_riche(texte, 9.6, 4.8, retrait_continuation=retrait_continuation)
-        self.pdf.ln(6.3)
+        self.pdf.write(INTERLIGNE_LISTE, f"{numero}.")
+        retrait_continuation = retrait + RETRAIT_SUSPENDU_LISTE
+        self.pdf.set_x(self.pdf.l_margin + retrait_continuation)
+        self.ligne_riche(
+            texte,
+            TAILLE_LISTE,
+            INTERLIGNE_LISTE,
+            retrait_continuation=retrait_continuation,
+        )
+        self.pdf.ln(ESPACEMENT_LISTE)
 
     def _colorer_code(
         self, lignes: list[str], langage: str

@@ -302,10 +302,12 @@ a { color:var(--blue); text-decoration:underline; }
 code { font-family:"DejaVu Mono", monospace; font-size:8.2pt; color:#2e3338; background:#ebedf0; border:.6pt solid #d2d6db; border-radius:3pt; padding:.6pt 2.4pt; }
 pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:4mm; margin:3mm 0 4mm; color:#202833; background:#edf3f8; border:.6pt solid #d4dfe9; border-radius:3pt; font:7.5pt/1.4 "DejaVu Mono", monospace; break-inside:avoid; }
 pre code { border:0; padding:0; background:transparent; color:inherit; font-size:inherit; }
-ul { list-style:none; padding-left:5mm; margin:2mm 0 3mm; }
-ul > li { position:relative; margin:1.1mm 0; }
-ul > li::before { content:"–"; position:absolute; left:-4mm; color:var(--blue); }
-ol { padding-left:7mm; margin:2mm 0 3mm; }
+ul, ol { margin:5.1mm 0; }
+ul { list-style:none; padding-left:10.35mm; }
+ul > li { position:relative; margin:2.1mm 0; line-height:1.5; }
+ul > li::before { content:"–"; position:absolute; left:-6.35mm; color:var(--blue); }
+ol { padding-left:10.35mm; }
+ol > li { margin:2.1mm 0; line-height:1.5; }
 li { margin:1mm 0; }
 table { width:100%; border-collapse:collapse; margin:3mm 0 5mm; font-size:7.7pt; line-height:1.35; break-inside:auto; }
 thead { display:table-header-group; }
