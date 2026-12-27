@@ -474,7 +474,7 @@ class Document(FPDF):
             # Les fichiers fournis reprennent les signatures institutionnelles
             # complètes, plutôt qu'une reconstruction typographique approchée.
             self.image(str(logo_uca), x=self.l_margin, y=12.7, w=50.0)
-            self.image(str(logo_iut), x=self.w - self.r_margin - 46.0, y=12.7, w=46.0)
+            self.image(str(logo_iut), x=self.w - self.r_margin - 18.0, y=8.5, w=18.0)
         else:
             self.set_fill_color(*MARINE)
             self.rect(self.l_margin, 13.5, 7.2, 7.2, style="F")
@@ -499,10 +499,10 @@ class Document(FPDF):
 
         self.set_draw_color(*MARINE)
         self.set_line_width(0.42)
-        self.line(self.l_margin, 30.5, self.w - self.r_margin, 30.5)
+        self.line(self.l_margin, 34.0, self.w - self.r_margin, 34.0)
         self.set_draw_color(*TRAIT)
         self.set_line_width(0.18)
-        self.line(self.l_margin, 31.6, self.w - self.r_margin, 31.6)
+        self.line(self.l_margin, 35.1, self.w - self.r_margin, 35.1)
 
         self.set_y(39)
         self.set_font("Sans", "B", 8.6)
