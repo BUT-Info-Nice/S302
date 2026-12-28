@@ -8,8 +8,6 @@
 | Référentiel | [`sujetSAE.pdf`](sujetSAE.pdf), p. 1 à 5 et p. 8–9 |
 | Portée | Document autonome de remise ; le rapport complet, le CDC détaillé et les sources de code restent les références approfondies. |
 
-> Ce document reprend sans réécriture de fond les sections du rapport consacrées au besoin, aux règles métier, aux contraintes, à l’UML, à la sécurité et à l’architecture. Les diagrammes, les tableaux et les extraits de code restent liés aux fichiers versionnés du dépôt. La palette institutionnelle, les blocs de code et la typographie sont appliqués par les convertisseurs Markdown du projet lors de la production des formats HTML, PDF et DOCX.
-
 ## Référentiel et contrôle de couverture du barème officiel
 
 | Pénalité officielle (p. 8–9) | Partie reprise dans ce document | Preuve principale |
