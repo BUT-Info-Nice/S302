@@ -93,6 +93,233 @@ Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP `8.
 | **WCAG** | *Web Content Accessibility Guidelines* (référentiel d’accessibilité Web niveau AA) |
 | **XSS** | *Cross-Site Scripting* (injection de code côté client) |
 
+
+### Abréviations et sigles techniques complémentaires
+
+| Terme | Définition française dans le rapport |
+|---|---|
+| **API** | *Application Programming Interface* : interface permettant à deux programmes de communiquer. |
+| **ASIN** | *Amazon Standard Identification Number* : identifiant catalogue utilisé par Amazon pour une fiche produit. |
+| **B-Tree** | Structure d’index arborescente équilibrée, adaptée aux recherches et plages de valeurs. |
+| **CDN** | *Content Delivery Network* : réseau distribué qui rapproche les contenus statiques des visiteurs. |
+| **CI/CD** | *Continuous Integration / Continuous Delivery* : intégration et livraison continues automatisées. |
+| **CLI** | *Command-Line Interface* : interface utilisée depuis le terminal. |
+| **CRUD** | *Create, Read, Update, Delete* : créer, lire, modifier et supprimer une donnée. |
+| **CTA** | *Call To Action* : bouton ou lien qui invite explicitement à réaliser une action. |
+| **DDoS** | *Distributed Denial of Service* : saturation distribuée visant à rendre un service indisponible. |
+| **DLQ** | *Dead Letter Queue* : file qui reçoit les messages rejetés après leurs tentatives de traitement. |
+| **DNS** | *Domain Name System* : service qui associe un nom de domaine à une adresse réseau. |
+| **DTO** | *Data Transfer Object* : objet simple transportant des données entre couches applicatives. |
+| **FULLTEXT** | Index de recherche textuelle intégrale de MySQL/MariaDB. |
+| **IAM** | *Identity and Access Management* : gestion des identités, rôles et autorisations. |
+| **IdP** | *Identity Provider* : fournisseur qui authentifie les utilisateurs et délivre leur identité. |
+| **JVM** | *Java Virtual Machine* : machine virtuelle qui exécute notamment les applications Java. |
+| **KMS** | *Key Management Service* : service de gestion des clés cryptographiques. |
+| **MFA** | *Multi-Factor Authentication* : authentification qui exige plusieurs facteurs de preuve. |
+| **MOQ** | *Minimum Order Quantity* : quantité minimale commandable auprès d’un fournisseur. |
+| **MVCC** | *Multi-Version Concurrency Control* : gestion concurrente fondée sur plusieurs versions de données. |
+| **N+1** | Anti-modèle où une requête initiale est suivie d’une requête supplémentaire pour chacun des `N` résultats. |
+| **NDCG** | *Normalized Discounted Cumulative Gain* : mesure de qualité d’un classement de recherche ou de recommandation. |
+| **NTP** | *Network Time Protocol* : protocole de synchronisation de l’heure des machines. |
+| **OIDC** | *OpenID Connect* : couche d’identité construite sur OAuth 2.0. |
+| **OOM** | *Out Of Memory* : arrêt ou erreur provoqué(e) par l’épuisement de la mémoire disponible. |
+| **ORM** | *Object-Relational Mapping* : couche qui représente les données relationnelles sous forme d’objets. |
+| **OTIF** | *On-Time In-Full* : indicateur de livraison à l’heure et complète. |
+| **PITR** | *Point-In-Time Recovery* : restauration d’une base à un instant précis. |
+| **PSP** | *Payment Service Provider* : prestataire de services de paiement. |
+| **RAG** | *Retrieval-Augmented Generation* : génération enrichie par la recherche de documents pertinents. |
+| **RPO / RTO** | *Recovery Point Objective / Recovery Time Objective* : perte de données maximale acceptable / durée maximale de reprise. |
+| **SDK** | *Software Development Kit* : ensemble d’outils et bibliothèques pour intégrer un service. |
+| **SLA / SLO** | *Service-Level Agreement / Objective* : engagement contractuel / objectif mesurable de niveau de service. |
+| **SMTP** | *Simple Mail Transfer Protocol* : protocole d’envoi de courriels. |
+| **SPOF** | *Single Point Of Failure* : composant dont la panne arrête à elle seule le service. |
+| **SRE** | *Site Reliability Engineering* : discipline qui applique des pratiques d’ingénierie à la fiabilité d’exploitation. |
+| **SSO** | *Single Sign-On* : authentification unique partagée entre plusieurs applications. |
+| **SSRF** | *Server-Side Request Forgery* : attaque qui force le serveur à émettre une requête non souhaitée. |
+| **TTL** | *Time To Live* : durée de validité d’une donnée mise en cache. |
+| **UI / UX** | *User Interface / User Experience* : interface / expérience vécue par la personne qui utilise le service. |
+| **URL** | *Uniform Resource Locator* : adresse d’une ressource Web. |
+| **WAF** | *Web Application Firewall* : filtre spécialisé pour les requêtes HTTP d’une application Web. |
+| **WBS** | *Work Breakdown Structure* : découpage hiérarchique d’un projet en travaux élémentaires. |
+| **RLE** | *Run-Length Encoding* : compression qui remplace une répétition de valeurs identiques par leur valeur et leur nombre. |
+| **WORM** | *Write Once, Read Many* : stockage qui interdit la modification après écriture pendant la durée de rétention. |
+| **FaaS** | *Function as a Service* : exécution à la demande de courtes fonctions, sans administrer de serveur permanent. |
+
+### Termes anglais et anglicismes techniques employés
+
+Les noms de fichiers, les identifiants de code, les marques et les titres de documentation ne sont pas répétés ci-dessous : ce tableau définit les **termes anglais utilisés comme notions** dans l’analyse, la conception, l’exploitation et le manuel.
+
+| Terme employé | Traduction ou sens retenu dans le rapport |
+|---|---|
+| **A/B testing** | Comparaison contrôlée de deux variantes auprès de groupes d’utilisateurs afin de mesurer leur effet. |
+| **Active Record** | Patron ORM où l’objet métier porte directement ses opérations de persistance. |
+| **API Gateway** | Passerelle qui centralise l’exposition, le routage et les contrôles transverses d’une API. |
+| **append-only** | Journal ou stockage auquel on ajoute des entrées sans modifier les précédentes. |
+| **async** | Asynchrone : l’appelant ne bloque pas nécessairement en attendant la réponse. |
+| **Authenticated Origin Pulls** | Mécanisme qui authentifie le CDN auprès du serveur d’origine afin d’empêcher les accès directs non autorisés. |
+| **autoscaling** | Ajustement automatique du nombre de ressources selon la charge. |
+| **backend** | Partie serveur qui applique les règles métier et accède aux données. |
+| **back-office** | Interface réservée aux gestionnaires et administrateurs. |
+| **backlog** | Ensemble ordonné des travaux ou messages restant à traiter. |
+| **backoff** | Délai, souvent croissant, appliqué entre deux nouvelles tentatives pour ne pas amplifier une surcharge. |
+| **backpressure** | Mécanisme qui ralentit l’entrée de nouvelles tâches lorsqu’un consommateur est saturé. |
+| **bare-metal** | Exécuté directement sur le matériel physique, sans couche de virtualisation. |
+| **batch** | Traitement groupé exécuté sur un lot de données. |
+| **benchmark** | Mesure comparative réalisée selon un protocole défini pour évaluer des performances ou des solutions. |
+| **Big Bang** | Migration ou bascule globale effectuée en une seule fois. |
+| **binlog** | Journal binaire MariaDB/MySQL qui enregistre les modifications et sert notamment à la réplication ou à la restauration. |
+| **Black Friday** | Période commerciale de fortes promotions, utilisée ici comme exemple de pic de trafic. |
+| **blast radius** | Étendue maximale des composants affectés par une panne ou une modification. |
+| **bottom-up** | Démarche qui construit une estimation à partir des tâches élémentaires. |
+| **break-glass** | Procédure d’accès exceptionnel, journalisé et réservé à une urgence. |
+| **broker** | Intermédiaire qui reçoit, stocke et distribue des messages entre producteurs et consommateurs. |
+| **bucket** | Conteneur logique de stockage d’objets. |
+| **Build → Run** | Passage de la construction et de la livraison du logiciel à son exécution et son exploitation. |
+| **Buy Box** | Zone de vente principale qui met en avant l’offre sélectionnée sur une fiche produit. |
+| **cache** | Mémoire temporaire qui évite de recalculer ou relire une donnée fréquemment demandée. |
+| **cache hit** | Consultation dont la donnée a été trouvée dans le cache. |
+| **cache-aside** | Patron où l’application lit d’abord le cache, puis la source et alimente le cache en cas d’absence. |
+| **Certificate Transparency** | Journaux publics qui permettent de vérifier l’émission de certificats TLS. |
+| **cgroup** | Groupe de contrôle Linux qui limite et comptabilise les ressources attribuées à des processus. |
+| **checkout** | Étape de validation du panier qui conduit à la création de la commande. |
+| **circuit breaker** | Disjoncteur qui bloque temporairement des appels vers une dépendance défaillante. |
+| **cluster** | Groupe de machines ou nœuds qui coopèrent pour fournir un même service. |
+| **cold start** | Délai supplémentaire au premier démarrage d’une fonction ou d’un service inactif. |
+| **connection pooler** | Composant qui maintient et réutilise un ensemble de connexions à la base de données. |
+| **cookie** | Petite donnée conservée par le navigateur, notamment pour identifier une session. |
+| **copy-on-write** | Technique qui ne copie une donnée qu’au moment où une écriture la modifie. |
+| **cron** | Planificateur Unix qui déclenche une commande à des horaires définis. |
+| **crypto-shredding** | Effacement logique obtenu par destruction de la clé permettant de déchiffrer les données. |
+| **daily meeting** | Réunion quotidienne courte de synchronisation d’une équipe. |
+| **dark pattern** | Interface qui oriente ou trompe l’utilisateur au détriment de son choix éclairé. |
+| **dashboard** | Tableau de bord synthétisant des indicateurs et alertes. |
+| **Data Mapper** | Patron ORM qui sépare les objets métier de la logique de persistance. |
+| **data-label** | Attribut HTML utilisé ici pour afficher l’intitulé d’une cellule de tableau dans une mise en page mobile. |
+| **Dead Letter Queue** | File destinée aux messages qui n’ont pas pu être traités correctement. |
+| **dead man’s switch** | Surveillance qui déclenche une alerte lorsqu’un signal attendu cesse d’être reçu. |
+| **design** | Conception visuelle et fonctionnelle d’une interface. |
+| **downsampling** | Réduction de la densité d’une série temporelle tout en conservant des agrégats utiles. |
+| **egress** | Trafic sortant d’un réseau ou d’un environnement d’exécution. |
+| **embedding** | Vecteur numérique qui représente le sens d’un texte, d’un produit ou d’un document. |
+| **endpoint** | Point d’accès précis d’une API, généralement associé à une URL et une méthode HTTP. |
+| **Enterprise** | Édition ou offre destinée aux grandes organisations, souvent avec des fonctions d’exploitation avancées. |
+| **event loop** | Boucle qui traite successivement événements et rappels asynchrones. |
+| **eventual consistency** | Cohérence éventuelle : les copies convergent après un délai, sans être identiques immédiatement. |
+| **exchange fanout** | Échange de messages qui diffuse une publication vers toutes les files qui y sont liées. |
+| **fail-closed** | En cas de doute ou de panne, le système refuse l’action pour préserver la sécurité. |
+| **fail-open** | En cas de panne, le système laisse passer l’action afin de préserver la disponibilité. |
+| **failure domain** | Ensemble de composants susceptibles de tomber simultanément pour une même cause. |
+| **fanout** | Diffusion d’un même message vers plusieurs consommateurs. |
+| **fencing** | Mécanisme qui empêche un ancien nœud de continuer à écrire après la prise de relais d’un autre. |
+| **fixture** | Jeu de données contrôlé utilisé par un test. |
+| **flash** | Message temporaire conservé le temps d’une redirection pour confirmer ou signaler une action à l’utilisateur. |
+| **focus** | Élément actuellement actif pour la navigation au clavier ou la saisie. |
+| **forward proxy** | Mandataire placé devant les clients internes pour contrôler leurs accès sortants. |
+| **framework** | Cadre logiciel qui impose une structure et fournit des services réutilisables. |
+| **front-office** | Interface publique destinée aux visiteurs et clients. |
+| **fsync** | Opération qui force l’écriture des données de la mémoire vers le support de stockage. |
+| **GameDay** | Exercice volontaire de panne destiné à vérifier les procédures et la résilience. |
+| **Gateway API** | Famille de ressources Kubernetes qui décrit l’exposition et le routage du trafic à travers une passerelle. |
+| **GitOps** | Pratique où les configurations d’infrastructure sont versionnées dans Git et appliquées automatiquement. |
+| **graceful degradation** | Maintien d’un service dégradé mais utilisable lorsqu’une fonction secondaire devient indisponible. |
+| **health check** | Vérification automatisée qui indique si un composant répond encore correctement. |
+| **hit ratio** | Proportion de lectures satisfaites par le cache. |
+| **hot SKU** | Référence produit très demandée, susceptible de concentrer les accès concurrents. |
+| **Ingress** | Point d’entrée ou ressource Kubernetes qui route le trafic HTTP vers des services internes. |
+| **jitter** | Variation aléatoire ajoutée à un délai pour éviter que des clients réessaient simultanément. |
+| **job** | Tâche ponctuelle exécutée jusqu’à son achèvement. |
+| **Learning to Rank** | Apprentissage d’un modèle qui ordonne les résultats ou recommandations selon leur pertinence. |
+| **least connections** | Stratégie de répartition qui choisit la cible ayant le moins de connexions actives. |
+| **lift** | Mesure qui évalue la force d’une association au-delà de sa fréquence brute. |
+| **LineServ** | Environnement pédagogique d’hébergement cible mentionné par le sujet. |
+| **linter** | Outil qui détecte automatiquement des erreurs de style ou de qualité dans le code. |
+| **liveness** | Indicateur qui vérifie qu’un processus est encore vivant. |
+| **load balancer** | Répartiteur de charge qui distribue les requêtes vers plusieurs serveurs. |
+| **log** | Enregistrement horodaté d’un événement technique ou métier, utilisé pour la trace et le diagnostic. |
+| **machine learning** | Apprentissage automatique : méthodes qui apprennent un modèle à partir de données. |
+| **Market Basket Analysis** | Analyse des achats associés dans un panier pour produire des recommandations. |
+| **marketplace** | Place de marché qui réunit plusieurs vendeurs sur une même plateforme. |
+| **message queue** | File de messages qui découple un producteur d’un consommateur. |
+| **microcopy** | Micro-texte d’interface : libellé, aide ou message bref qui guide une action. |
+| **middleware** | Composant intermédiaire qui apporte un service technique entre deux couches. |
+| **MIME** | *Multipurpose Internet Mail Extensions* : type déclaré d’un contenu transmis, tel qu’une image ou un document. |
+| **multi-DNS** | Recours à plusieurs résolutions ou fournisseurs DNS pour réduire un point de panne. |
+| **multi-primary** | Réplication où plusieurs nœuds acceptent des écritures en parallèle. |
+| **mutex** | Verrou d’exclusion mutuelle qui n’autorise qu’un seul détenteur à la fois. |
+| **namespace** | Espace de noms qui isole des identifiants ou des ressources, notamment dans Linux, Redis ou Kubernetes. |
+| **node** | Machine ou instance participante d’un cluster. |
+| **Object Lock** | Fonction de stockage objet qui applique une rétention empêchant une suppression ou modification anticipée. |
+| **offset** | Position d’un consommateur dans un journal ou une liste ordonnée de messages. |
+| **Outbox** | Patron qui enregistre un événement à publier dans la même transaction que la donnée métier. |
+| **overlayfs** | Système de fichiers Linux en couches, notamment utilisé par les images de conteneurs. |
+| **page cache** | Cache géré par le système d’exploitation pour les pages de fichiers lues en mémoire. |
+| **payload** | Donnée utile transportée par une requête ou un message. |
+| **Pending** | État « en attente » d’une ressource qui n’est pas encore planifiée ou finalisée. |
+| **plugin** | Extension ajoutée à un logiciel pour lui apporter une fonction. |
+| **pod** | Plus petite unité déployable dans Kubernetes, regroupant un ou plusieurs conteneurs. |
+| **Polyglot Persistence** | Usage coordonné de plusieurs modèles de stockage selon la nature des données. |
+| **Primary** | Nœud principal autorisé à recevoir les écritures dans une réplication. |
+| **product owner** | Rôle qui priorise les besoins métier dans une démarche agile. |
+| **pub/sub** | *Publish/Subscribe* : modèle où des abonnés reçoivent les messages publiés sur un canal. |
+| **pull-through cache** | Cache qui récupère automatiquement une donnée auprès de sa source lorsqu’elle est absente. |
+| **Queue** | File ordonnée de travaux ou de messages à traiter. |
+| **race condition** | Défaut où le résultat dépend de l’ordre imprévisible d’opérations concurrentes. |
+| **rack anti-affinity** | Règle qui répartit des répliques dans des baies physiques différentes. |
+| **rate limiting** | Limitation du nombre de requêtes admises sur une période donnée. |
+| **Read Replica** | Réplique destinée aux lectures afin de soulager le nœud d’écriture. |
+| **Read-Your-Own-Writes** | Garantie selon laquelle un utilisateur relit immédiatement ses propres écritures. |
+| **Repricing** | Recalcul automatique de prix, par exemple selon la concurrence ou le stock. |
+| **request-response** | Modèle où une requête reçoit une réponse dans le même échange. |
+| **responsive** | Interface dont la mise en page s’adapte à la taille de l’écran. |
+| **retry** | Nouvelle tentative contrôlée après un échec transitoire. |
+| **reverse proxy** | Mandataire placé devant les serveurs pour recevoir et redistribuer les requêtes entrantes. |
+| **rollback** | Annulation d’une transaction ou retour à un état antérieur cohérent. |
+| **rolling update** | Mise à jour progressive des instances sans interruption globale du service. |
+| **round-robin** | Répartition cyclique des requêtes entre plusieurs cibles. |
+| **Row-Level Security** | Politique de sécurité qui filtre les lignes visibles selon l’identité de l’appelant. |
+| **RUM** | *Real User Monitoring* : mesure de performances observées chez de vrais utilisateurs. |
+| **runbook** | Procédure opérationnelle pas à pas pour une tâche d’exploitation ou une réponse à incident. |
+| **Saga** | Patron qui coordonne une transaction distribuée par étapes et compensations. |
+| **sandbox** | Environnement isolé de test, sans effet sur les systèmes réels. |
+| **scale-up** | Augmentation de la puissance d’une machine unique. |
+| **scaler** | Composant ou règle qui augmente ou réduit le nombre d’instances selon la charge. |
+| **scaling** | Passage à l’échelle : adaptation des ressources à l’augmentation de charge. |
+| **Security Group** | Règles de filtrage réseau associées à une ressource de cloud. |
+| **Seller Central** | Interface Amazon destinée aux vendeurs partenaires. |
+| **Server-Side Rendering** | Génération du HTML sur le serveur avant son envoi au navigateur. |
+| **serverless** | Mode d’exécution à la demande dans lequel l’infrastructure de serveurs est gérée par le fournisseur. |
+| **Session Handling** | Gestion de session : création, lecture, renouvellement et suppression de l’état de connexion. |
+| **sharding** | Partitionnement horizontal qui répartit les données sur plusieurs nœuds. |
+| **shared-nothing** | Architecture où chaque requête ou nœud ne partage pas d’état mémoire applicatif avec les autres. |
+| **sliding window** | Fenêtre glissante utilisée, par exemple, pour limiter un débit sur une durée récente. |
+| **Slow Query Log** | Journal des requêtes qui dépassent un seuil de durée. |
+| **snapshot** | Instantané cohérent d’un état de données ou de configuration. |
+| **split order** | Découpage d’une commande en sous-commandes, par exemple par vendeur. |
+| **Split Payment** | Répartition d’un paiement entre plusieurs bénéficiaires, par exemple une place de marché et ses vendeurs. |
+| **split-brain** | Situation où deux nœuds se croient simultanément maîtres d’un même service. |
+| **stack** | Ensemble cohérent des technologies qui composent un système. |
+| **Standby** | Nœud de secours prêt à prendre le relais du primaire. |
+| **stateful** | Qui conserve un état entre plusieurs requêtes ou exécutions. |
+| **stateless** | Qui ne conserve pas d’état local entre deux requêtes indépendantes. |
+| **sticky session** | Affinité qui renvoie durablement une session vers la même instance applicative. |
+| **Strangler Fig Pattern** | Migration progressive où les nouvelles fonctions remplacent peu à peu l’ancien système. |
+| **stream** | Flux ordonné et continu de données ou de messages. |
+| **Streaming Read Replica** | Réplique qui reçoit en continu les modifications du primaire afin de les servir en lecture. |
+| **switch ToR** | Top of Rack switch : commutateur réseau situé au sommet d’une baie. |
+| **telemetry** | Mesures techniques émises par un système pour suivre son fonctionnement. |
+| **timeout** | Durée maximale au-delà de laquelle une opération est interrompue. |
+| **timer** | Mécanisme qui déclenche une action à une date ou après une durée. |
+| **token** | Jeton : valeur de preuve ou d’état utilisée, par exemple, pour le CSRF, une session ou une identité. |
+| **topic** | Canal thématique auquel des consommateurs peuvent s’abonner. |
+| **vendor lock-in** | Dépendance forte à un fournisseur qui rend un changement coûteux. |
+| **visibility timeout** | Durée pendant laquelle un message reçu reste invisible aux autres consommateurs. |
+| **warm JVM** | Machine virtuelle Java déjà démarrée et optimisée, sans coût de démarrage à froid. |
+| **watchdog** | Surveillance externe qui détecte l’absence d’un signal attendu et déclenche une alerte. |
+| **webhook** | Appel HTTP déclenché automatiquement pour notifier un système d’un événement. |
+| **worker** | Processus ou instance qui exécute une tâche en arrière-plan. |
+| **workflow** | Enchaînement défini d’étapes de traitement ou de validation. |
+| **workload** | Charge de travail exécutée par une plateforme ou un service. |
+
 \newpage
 
 ## Introduction générale
