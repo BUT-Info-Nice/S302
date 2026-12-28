@@ -349,7 +349,7 @@ footer.doc p { text-align: left; margin: 0; }
 <p>La terminologie a été corrigée : <strong>SAÉ</strong> signifie « Situation d’Apprentissage et d’Évaluation ». Les exemples de session sont maintenant distingués du code réel : le PDF illustre <code>$_SESSION['user_id']</code>, tandis que MiniShop emploie <code>client_id</code> et <code>admin_id</code> avec <code>Auth::exigeClient()</code>, <code>Auth::exigeAdmin()</code> et <code>Auth::exigeSuper()</code>.</p>
 <h3 id="32-uml-couverture-suffisante-lisibilite-a-controler">3.2 UML : couverture suffisante, lisibilité à contrôler<a class="headerlink" href="#32-uml-couverture-suffisante-lisibilite-a-controler" title="Permanent link"></a></h3>
 <p>Les éléments explicitement demandés sont présents : acteurs et UC, classes avec attributs/méthodes/cardinalités justifiées, puis séquences d’authentification, recherche, ajout panier et commande. L’activité, les états, la cinquième séquence et les sources C4 sont des compléments ; ils ne sont pas nécessaires au décompte minimum.</p>
-<p><code>docs/diagrams/src/</code> contient 18 sources alors que 14 PNG sont publiés. Les quatre C4 non rendus (<code>c4_contexte</code>, <code>c4_conteneurs</code>, <code>c4_composants</code>, <code>c4_code</code>) doivent soit être rendus et appelés, soit rester clairement présentés comme des travaux complémentaires. Le script de rendu n’a pas été rejoué dans cet environnement faute de Java/PlantUML/Graphviz.</p>
+<p><code>docs/diagrams/src/</code> contient 18 sources alors que 14 PNG sont publiés. Les quatre C4 non rendus (<code>c4_contexte</code>, <code>c4_conteneurs</code>, <code>c4_composants</code>, <code>c4_code</code>) sont conservés comme sources documentaires complémentaires, mais sont <strong>retirés du périmètre des rendus finaux</strong> : ils ne sont ni appelés par le CDC ni comptés parmi les diagrammes requis. Aucune régénération PlantUML ni publication C4 supplémentaire n’est donc attendue pour cette remise. Le script de rendu n’a pas été rejoué dans cet environnement faute de Java/PlantUML/Graphviz ; ce point n’est plus une action bloquante. L’utilisateur indique en outre avoir vérifié le rendu du rapport, sans correction visuelle supplémentaire demandée.</p>
 <h3 id="33-regles-metier-origine-corrigee">3.3 Règles métier : origine corrigée<a class="headerlink" href="#33-regles-metier-origine-corrigee" title="Permanent link"></a></h3>
 <p>La correspondance avait auparavant décalé la neuvième règle. Elle est rectifiée : <strong><code>RB-09</code> est « un client peut passer plusieurs commandes »</strong>, et l’immutabilité des commandes validées devient l’extension <strong><code>RB-21</code></strong>. Ainsi, <code>RB-01..RB-11</code> suit l’ordre exact de la p. 2 ; les règles supplémentaires ne sont plus attribuées à l’enseignant.</p>
 <h3 id="34-contraintes-pas-de-sur-attribution">3.4 Contraintes : pas de sur-attribution<a class="headerlink" href="#34-contraintes-pas-de-sur-attribution" title="Permanent link"></a></h3>
@@ -364,11 +364,6 @@ footer.doc p { text-align: left; margin: 0; }
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>P1</strong></td>
-<td>Régénérer les diagrammes PlantUML sur une machine équipée et vérifier leur lisibilité dans le PDF.</td>
-<td>Les rendus appelés sont à jour et lisibles ; les sources C4 sont rendues/appelées ou maintenues hors du rendu annoncé.</td>
-</tr>
 <tr>
 <td><strong>P1</strong></td>
 <td>Vérifier sur le dépôt GitLab IUT l’historique de contribution, l’accès enseignant et le README d’installation.</td>
@@ -386,6 +381,9 @@ footer.doc p { text-align: left; margin: 0; }
 </tr>
 </tbody>
 </table>
+<blockquote>
+<p><strong>Décision de périmètre :</strong> la régénération PlantUML et le rendu des quatre sources C4 sont retirés de cette remise. Les 14 PNG déjà publiés couvrent les diagrammes appelés ; les C4 restent des sources de travail non livrées comme diagrammes finaux.</p>
+</blockquote>
 <h2 id="5-verdict-de-remise">5. Verdict de remise<a class="headerlink" href="#5-verdict-de-remise" title="Permanent link"></a></h2>
 <pre><code class="language-text">Pénalités constatées par cet audit documentaire : 0 point
 Note attribuable par cet audit : aucune — décision réservée à l’enseignant

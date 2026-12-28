@@ -41,7 +41,7 @@ La terminologie a été corrigée : **SAÉ** signifie « Situation d’Apprentis
 
 Les éléments explicitement demandés sont présents : acteurs et UC, classes avec attributs/méthodes/cardinalités justifiées, puis séquences d’authentification, recherche, ajout panier et commande. L’activité, les états, la cinquième séquence et les sources C4 sont des compléments ; ils ne sont pas nécessaires au décompte minimum.
 
-`docs/diagrams/src/` contient 18 sources alors que 14 PNG sont publiés. Les quatre C4 non rendus (`c4_contexte`, `c4_conteneurs`, `c4_composants`, `c4_code`) doivent soit être rendus et appelés, soit rester clairement présentés comme des travaux complémentaires. Le script de rendu n’a pas été rejoué dans cet environnement faute de Java/PlantUML/Graphviz.
+`docs/diagrams/src/` contient 18 sources alors que 14 PNG sont publiés. Les quatre C4 non rendus (`c4_contexte`, `c4_conteneurs`, `c4_composants`, `c4_code`) sont conservés comme sources documentaires complémentaires, mais sont **retirés du périmètre des rendus finaux** : ils ne sont ni appelés par le CDC ni comptés parmi les diagrammes requis. Aucune régénération PlantUML ni publication C4 supplémentaire n’est donc attendue pour cette remise. Le script de rendu n’a pas été rejoué dans cet environnement faute de Java/PlantUML/Graphviz ; ce point n’est plus une action bloquante. L’utilisateur indique en outre avoir vérifié le rendu du rapport, sans correction visuelle supplémentaire demandée.
 
 ### 3.3 Règles métier : origine corrigée
 
@@ -55,10 +55,11 @@ Le sujet demande PHP/MySQL/PDO, MVC, procédures, triggers, GitLab, un document 
 
 | Priorité | Action | Critère de sortie |
 |---|---|---|
-| **P1** | Régénérer les diagrammes PlantUML sur une machine équipée et vérifier leur lisibilité dans le PDF. | Les rendus appelés sont à jour et lisibles ; les sources C4 sont rendues/appelées ou maintenues hors du rendu annoncé. |
 | **P1** | Vérifier sur le dépôt GitLab IUT l’historique de contribution, l’accès enseignant et le README d’installation. | Les exigences externes des p. 8–9 disposent de preuves adaptées. |
 | **P1** | Répéter la soutenance avec le support de 15 minutes. | Durée et démonstration ne sont plus seulement préparées sur le papier. |
 | **P2** | Conserver les limites sécurité/production dans la section hors périmètre. | Les extensions et perspectives ne sont jamais confondues avec les protections livrées ou imposées. |
+
+> **Décision de périmètre :** la régénération PlantUML et le rendu des quatre sources C4 sont retirés de cette remise. Les 14 PNG déjà publiés couvrent les diagrammes appelés ; les C4 restent des sources de travail non livrées comme diagrammes finaux.
 
 ## 5. Verdict de remise
 
