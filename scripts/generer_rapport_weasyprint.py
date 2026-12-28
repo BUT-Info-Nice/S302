@@ -36,7 +36,9 @@ MARKDOWN_EXTENSION_CONFIGS: Final = {
 # Le Markdown source contient déjà ces pages frontales pour les convertisseurs
 # historiques. Elles sont remplacées ici par un sommaire et une liste de figures
 # avec numéros de pages calculés par WeasyPrint.
-FRONT_MATTER_TO_REPLACE: Final = {"Sommaire", "Table des figures", "Table des tableaux"}
+FRONT_MATTER_TO_REPLACE: Final = {
+    "Sommaire", "Table des figures", "Table des tableaux", "Table des annexes",
+}
 TABLE_CAPTION: Final = re.compile(r"^\*Tableau\s+(\d+)\s+[—-]")
 FIGURE_CAPTION: Final = re.compile(r"^\*Figure\s+(\d+)\s+[—-]")
 FOOTNOTE_CALL: Final = re.compile(r"\[\^([A-Za-z0-9_-]+)\]")
@@ -78,7 +80,7 @@ def link_cross_references(line: str) -> str:
             flags=re.IGNORECASE,
         )
         text = re.sub(
-            r"\b(annexe|annexes)\s+([A-H])\b",
+            r"\b(annexe|annexes)\s+([A-Z])\b",
             lambda match: f"{match.group(1)} [{match.group(2)}](#annexe-{match.group(2).upper()})",
             text,
             flags=re.IGNORECASE,
@@ -114,7 +116,7 @@ def heading_with_anchor(line: str) -> str:
     number = re.match(r"^(\d+\.\d+(?:\.\d+)*)\b", title)
     if number:
         return f"{marks} {title} {{#{anchor_for_number(number.group(1))}}}"
-    appendix = re.match(r"^Annexe\s+([A-H])\b", title, re.IGNORECASE)
+    appendix = re.match(r"^Annexe\s+([A-Z])\b", title, re.IGNORECASE)
     if appendix:
         return f"{marks} {title} {{#annexe-{appendix.group(1).upper()}}}"
     return line
@@ -169,6 +171,19 @@ def collect_table_entries(lines: list[str]) -> list[tuple[str, str]]:
     return entries
 
 
+def collect_appendix_entries(lines: list[str]) -> list[tuple[str, str]]:
+    """Collecte les annexes titrées pour la table des annexes automatique."""
+    entries: list[tuple[str, str]] = []
+    pattern = re.compile(r"^#{3,4}\s+(Annexe\s+([A-Z])\s+[—-]\s+.+?)\s*$", re.IGNORECASE)
+    for line in lines:
+        match = pattern.match(line.rstrip())
+        if not match:
+            continue
+        title, letter = match.groups()
+        entries.append((f"annexe-{letter.upper()}", title))
+    return entries
+
+
 def anchor_tables_in_html(body_html: str) -> str:
     """Place une cible HTML stable sur chaque légende de tableau rendue."""
     return re.sub(
@@ -178,8 +193,10 @@ def anchor_tables_in_html(body_html: str) -> str:
     )
 
 
-def extract_report_body(source: str) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]], dict[str, str]]:
-    """Prépare le corps du rapport et collecte figures, tableaux et notes."""
+def extract_report_body(
+    source: str,
+) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]], list[tuple[str, str]], dict[str, str]]:
+    """Prépare le corps et collecte figures, tableaux, annexes et notes."""
     notes: dict[str, str] = {}
     lignes_sans_definitions: list[str] = []
     for line in source.splitlines():
@@ -220,8 +237,9 @@ def extract_report_body(source: str) -> tuple[str, list[tuple[str, str]], list[t
         transformed.append(line)
 
     tables = collect_table_entries(transformed)
+    appendices = collect_appendix_entries(body_lines)
     transformed, figures = process_figures(transformed)
-    return "\n".join(transformed), figures, tables, notes
+    return "\n".join(transformed), figures, tables, appendices, notes
 
 
 def inline_markdown_to_html(texte: str) -> str:
@@ -315,6 +333,20 @@ def make_table_list(entries: list[tuple[str, str]]) -> str:
             f'data-target="#table-{number}"></span></a></li>'
         )
     return '<ol class="figure-list table-list">' + "".join(rows) + "</ol>"
+
+
+def make_appendix_list(entries: list[tuple[str, str]]) -> str:
+    """Construit la table des annexes avec titres, pages et ancres internes."""
+    if not entries:
+        return '<p class="empty-figure-list">Aucune annexe dans cette édition.</p>'
+    rows = []
+    for appendix_id, caption in entries:
+        rows.append(
+            f'<li><a href="#{appendix_id}"><span class="figure-label">'
+            f'{html.escape(caption)}</span><span class="page-number" '
+            f'data-target="#{appendix_id}"></span></a></li>'
+        )
+    return '<ol class="figure-list appendix-list">' + "".join(rows) + "</ol>"
 
 
 def make_report_toc(tokens: list[dict[str, object]]) -> str:
@@ -468,7 +500,7 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 
 def render_html(source: str, base_href: str) -> str:
     """Rend le Markdown complet avec navigations internes et listes cliquables."""
-    markdown_text, figures, tables, notes = extract_report_body(source)
+    markdown_text, figures, tables, appendices, notes = extract_report_body(source)
     parser = markdown.Markdown(
         extensions=MARKDOWN_EXTENSIONS,
         extension_configs=MARKDOWN_EXTENSION_CONFIGS,
@@ -485,6 +517,7 @@ def render_html(source: str, base_href: str) -> str:
     toc_html = make_report_toc(parser.toc_tokens)
     figure_html = make_figure_list(figures)
     table_html = make_table_list(tables)
+    appendix_html = make_appendix_list(appendices)
     return f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><base href="{html.escape(base_href, quote=True)}">
 <title>Rapport SAÉ 302 — MiniShop</title><style>{report_css()}</style></head><body>
@@ -512,6 +545,7 @@ def render_html(source: str, base_href: str) -> str:
 <section class="front-section"><h1>Sommaire</h1><nav id="table-of-contents">{toc_html}</nav></section>
 <section class="front-section"><h1>Table des figures</h1>{figure_html}</section>
 <section class="front-section"><h1>Table des tableaux</h1>{table_html}</section>
+<section class="front-section"><h1>Table des annexes</h1>{appendix_html}</section>
 <main class="report">{body_html}</main>
 {back_cover_html}
 </body></html>"""

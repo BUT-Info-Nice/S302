@@ -14,6 +14,7 @@ sys.path.insert(0, str(SCRIPTS))
 from generer_rapport_weasyprint import insert_footnotes, render_html  # noqa: E402
 from md_to_pdf import (  # noqa: E402
     construire_ancres,
+    entrees_annexes_automatiques,
     entrees_reperes_automatiques,
     entrees_sommaire_automatique,
     extraire_notes_de_bas_de_page,
@@ -46,7 +47,7 @@ class NavigationRapportTest(unittest.TestCase):
         cls.ancres = construire_ancres(cls.lignes, FauxPdf())
 
     def test_marqueurs_declenchent_la_navigation_automatique(self) -> None:
-        """Les trois repères signalent au moteur de régénérer les index."""
+        """Les repères signalent au moteur de régénérer tous les index."""
         self.assertTrue(navigation_automatique_active(self.lignes))
         self.assertFalse(navigation_automatique_active(["## Document sans index"] ))
 
@@ -72,6 +73,18 @@ class NavigationRapportTest(unittest.TestCase):
         self.assertEqual(len(numeros), len(set(numeros)))
         self.assertEqual(numeros[-3:], ["83", "84", "85"])
 
+    def test_table_des_annexes_suit_les_titres_et_les_huit_annexes(self) -> None:
+        """Les annexes titrées sont listées, paginées et liées sans saisie manuelle."""
+        entrees = entrees_annexes_automatiques(self.lignes, self.ancres)
+        self.assertEqual([entree[0].split(" —", maxsplit=1)[0] for entree in entrees], [
+            f"Annexe {lettre}" for lettre in "ABCDEFGH"
+        ])
+        self.assertIn("Documents de maintenance", entrees[-1][0])
+        self.assertTrue(all(entree[2] for entree in entrees))
+        corps_rapport = "\n".join(self.lignes).split("## Annexes techniques", maxsplit=1)[0]
+        for lettre in "ABCDEFGH":
+            self.assertIn(f"Annexe {lettre}", corps_rapport)
+
     def test_definitions_de_notes_sont_retirees_du_flux_et_toutes_appelees(self) -> None:
         """Les appels source restent près du texte, sans définitions imprimées à la fin."""
         corps, notes = extraire_notes_de_bas_de_page(self.lignes)
@@ -88,6 +101,8 @@ class NavigationRapportTest(unittest.TestCase):
         self.assertIn('href="#note-1-1" id="appel-note-1-1">[1]</a>', rendu)
         self.assertIn('id="note-1-1"', rendu)
         self.assertIn("<em>Sujet officiel SAÉ 302", rendu)
+        self.assertIn('<h1>Table des annexes</h1>', rendu)
+        self.assertIn('href="#annexe-H"', rendu)
         self.assertNotRegex(rendu, r"\[\^[A-Za-z0-9_-]+\]")
         self.assertNotIn("[^1]:", rendu)
 

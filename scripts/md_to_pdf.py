@@ -13,7 +13,7 @@ Mise en page académique / grandes écoles (« format très droit ») :
 * tableaux de style LaTeX booktabs (filets horizontaux uniquement) ;
 * encadrés droits multi-lignes à barre latérale marine ;
 * en-tête courant avec « Page X / Y » et pied de page normalisé ;
-* sommaire, table des figures et table des tableaux rendus comme liens internes cliquables ;
+* sommaire, tables des figures, tableaux et annexes rendus comme liens internes cliquables ;
 * renvois de chapitres, sections, tableaux, annexes et URL présents dans les tableaux activés.
 """
 
@@ -54,7 +54,7 @@ FOND_BLOC_CODE = (237, 243, 248)       # #EDF3F8
 BORDURE_BLOC_CODE = (212, 223, 233)    # #D4DFE9
 FOND_GOUTTIERE_CODE = (226, 232, 240)  # #E2E8F0
 STYLE_CODE = get_style_by_name("friendly")
-# Les trois repères déclarent qu'un document délègue ses index au générateur.
+# Les repères déclarent qu'un document délègue ses index au générateur.
 # Les listes elles-mêmes ne figurent donc jamais dans la source Markdown : elles
 # sont reconstruites à chaque rendu, après ajout ou retrait d'un titre, d'une
 # figure ou d'un tableau.
@@ -871,6 +871,32 @@ def entrees_reperes_automatiques(
     return resultats
 
 
+def entrees_annexes_automatiques(
+    lignes: list[str], ancres: dict[str, int]
+) -> list[tuple[str, int, int]]:
+    """Construit la table des annexes depuis leurs titres effectivement publiés.
+
+    Args:
+        lignes: Contenu Markdown complet du rapport.
+        ancres: Destinations internes déjà réservées.
+
+    Returns:
+        Titres d'annexes, niveau visuel et destinations internes dans l'ordre.
+    """
+    entree = re.compile(r"^#{3,4}\s+(Annexe\s+([A-Z])\s+[—-]\s+.+?)\s*$", re.IGNORECASE)
+    resultats: list[tuple[str, int, int]] = []
+    for ligne in lignes:
+        trouve = entree.match(ligne.rstrip())
+        if not trouve:
+            continue
+        titre, lettre = trouve.groups()
+        lien = ancres.get(f"annexe {lettre.upper()}")
+        if lien is None:
+            continue
+        resultats.append((enlever_marquage_inline(titre), 0, lien))
+    return resultats
+
+
 class Redacteur:
     """Moteur de mise en page des blocs Markdown vers un objet Document FPDF."""
 
@@ -1321,6 +1347,12 @@ class Redacteur:
         """Rend la table des tableaux au format académique à points de conduite."""
         self.reperes_automatiques(entrees, numeros_pages, "Table des tableaux — suite")
 
+    def table_annexes_automatique(
+        self, entrees: list[tuple[str, int, int]], numeros_pages: dict[int, str]
+    ) -> None:
+        """Rend la table des annexes numérotée, paginée et cliquable."""
+        self.reperes_automatiques(entrees, numeros_pages, "Table des annexes — suite")
+
     def numerotee(self, numero: int, texte: str) -> None:
         """Rend un élément de liste numérotée.
 
@@ -1752,6 +1784,9 @@ def convertir(
     entrees_tableaux = (
         entrees_reperes_automatiques(lignes, ancres, "Tableau") if navigation_automatique else []
     )
+    entrees_annexes = (
+        entrees_annexes_automatiques(lignes, ancres) if navigation_automatique else []
+    )
     redacteur = Redacteur(pdf, source, ancres, notes_de_bas_de_page)
 
     index = 0
@@ -1772,6 +1807,7 @@ def convertir(
     dans_sommaire = False
     dans_table_des_figures = False
     dans_table_des_tableaux = False
+    dans_table_des_annexes = False
     numero_figure = 0
 
     def vider_table() -> None:
@@ -1874,6 +1910,7 @@ def convertir(
                 dans_sommaire = cle_titre == "sommaire"
                 dans_table_des_figures = cle_titre == "table des figures"
                 dans_table_des_tableaux = cle_titre == "table des tableaux"
+                dans_table_des_annexes = cle_titre == "table des annexes"
             redacteur.titre(
                 texte_titre,
                 niveau_titre,
@@ -1885,6 +1922,8 @@ def convertir(
                 redacteur.table_figures_automatique(entrees_figures, numeros_navigation or {})
             elif navigation_automatique and titre_normalise == "table des tableaux":
                 redacteur.table_tableaux_automatique(entrees_tableaux, numeros_navigation or {})
+            elif navigation_automatique and titre_normalise == "table des annexes":
+                redacteur.table_annexes_automatique(entrees_annexes, numeros_navigation or {})
             index += 1
             numero = 0
             continue
@@ -1909,6 +1948,8 @@ def convertir(
                 lien = lien_figure(texte_puce, ancres)
             elif dans_table_des_tableaux:
                 lien = lien_tableau(texte_puce, ancres)
+            elif dans_table_des_annexes:
+                lien = lien_reference(texte_puce, ancres)
             else:
                 lien = None
             redacteur.puce(texte_puce, 1 if len(trouve.group(1)) >= 2 else 0, lien=lien)
@@ -1955,7 +1996,7 @@ def convertir(
 
     if navigation_automatique and numeros_navigation is None:
         pagination_navigation: dict[int, str] = {}
-        for _, _, lien in entrees_sommaire + entrees_figures + entrees_tableaux:
+        for _, _, lien in entrees_sommaire + entrees_figures + entrees_tableaux + entrees_annexes:
             destination = pdf.links.get(lien)
             numero_physique = getattr(destination, "page_number", None)
             if numero_physique is not None:

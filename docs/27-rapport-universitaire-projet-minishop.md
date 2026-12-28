@@ -58,6 +58,12 @@ Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP `8.
 
 \newpage
 
+## Table des annexes
+
+<!-- reperes-automatiques : annexes -->
+
+\newpage
+
 ## Glossaire des sigles et acronymes
 
 | Sigle | Définition exacte |
@@ -120,7 +126,7 @@ Le sujet place MiniShop dans le contexte d’un commerce de matériel informatiq
 
 L’existant repose sur un catalogue diffusé manuellement, des commandes reçues par téléphone ou courriel et un tableur partagé pour le suivi des stocks. Cette organisation ne fournit ni recherche autonome pour le client, ni mise à jour atomique des quantités, ni historique fiable des prix ou des changements de statut. Deux personnes peuvent notamment enregistrer une vente sur le même article sans coordination ; le stock devient alors incohérent. L’application à concevoir doit remplacer ces échanges dispersés par une source de vérité relationnelle et des parcours distincts selon le rôle de l’utilisateur.
 
-L’environnement cible comprend trois espaces complémentaires : un **navigateur Web** utilisé par les visiteurs et clients, un navigateur utilisé par les gestionnaires pour le back-office, et un serveur applicatif PHP relié à une base MySQL/MariaDB. Le front-office doit rester accessible sur un poste courant, avec ou sans JavaScript pour les parcours essentiels ; le back-office est protégé par authentification et contrôle des droits. Dans le périmètre de la maquette, le paiement, l’expédition et la messagerie sont simulés : aucune donnée bancaire réelle ni aucune intégration à un système d’information externe ne doivent être utilisés.
+L’environnement cible comprend trois espaces complémentaires : un **navigateur Web** utilisé par les visiteurs et clients, un navigateur utilisé par les gestionnaires pour le back-office, et un serveur applicatif PHP relié à une base MySQL/MariaDB. Le front-office doit rester accessible sur un poste courant, avec ou sans JavaScript pour les parcours essentiels ; le back-office est protégé par authentification et contrôle des droits. Dans le périmètre de la maquette, le paiement, l’expédition et la messagerie sont simulés : aucune donnée bancaire réelle ni aucune intégration à un système d’information externe ne doivent être utilisés. Les documents qui fondent cette analyse sont recensés et orientés dans l’**Annexe F**.
 
 | Élément analysé | Limite de l’existant | Réponse attendue de MiniShop |
 |---|---|---|
@@ -911,6 +917,8 @@ MiniShop est une application PHP rendue côté serveur (*Server-Side Rendering*)
 
 *Tableau 24 — Cartographie complète des 8 couches applicatives et de l’outillage (`ARCHITECTURE.md`).*
 
+La correspondance détaillée entre les `15` contrôleurs, leurs responsabilités et leurs gardes de route est fournie en **Annexe B** ; elle complète le niveau de synthèse du Tableau 24.
+
 L’arborescence suivante montre le découpage opérationnel du dépôt. Elle rend visible la séparation entre le code servi au navigateur (`public/`), le code métier non exposé (`app/`), la logique de données (`sql/`) et les moyens de preuve (`tests/`, `scripts/`, `docs/`).
 
 ```text
@@ -930,6 +938,8 @@ MiniShop/
 ```
 
 *Arborescence 1 — Découpage fonctionnel du dépôt MiniShop ; aucun fichier de `app/`, `sql/`, `tests/` ou `scripts/` n’est servi directement par le serveur Web.*
+
+Les extraits représentatifs de programmation et leur contexte de dépôt sont regroupés en **Annexe G** afin de prolonger cette lecture sans alourdir les sections d’architecture.
 
 **Cycle de vie exact d’une requête HTTP en 8 étapes :**
 1. **Réception :** Apache (`.htaccess`) ou `scripts/dev-router.php` sert directement les fichiers statiques existants et transmet les autres URL à `public/index.php`.
@@ -1468,6 +1478,8 @@ L’ergonomie d’une boutique en ligne ne vise pas uniquement l’esthétique :
 
 *Tableau 52 — Synthèse des exigences non fonctionnelles clés (`docs/annexes/annexe-enf.md`).*
 
+Le détail des `29` scénarios SQL et des `10` scénarios offensifs, avec leur règle associée et leur preuve, est consultable en **Annexe D**.
+
 #### 4.3.1 La pyramide des tests à 9 étages et sa justification méthodologique
 
 Comme l’explique `docs/11-strategie-tests.md`, la stratégie de validation écarte 400 tests unitaires fondés sur un `PDO` simulé, car ils ne prouveraient que le passage d’une chaîne SQL à un bouchon. L’essentiel de la logique critique résidant dans le SGBD (`9` tables, `18` procédures, `16` triggers), la validation est structurée en **pyramide à 9 étages** testant chaque règle là où elle s’exécute réellement :
@@ -1887,7 +1899,7 @@ Trois points demandent une vigilance particulière dans toute évolution : l’o
 
 ### 5.4 Gouvernance GitLab, `README.md`, soutenance (15 min) et grille de conformité au barème
 
-Le dépôt comporte un `README.md` complet (présentation, architecture, installation `./run.sh --db` et `./run.sh`, identification du binôme, permissions GitLab distinctes des rôles de planification et rôle `Reporter` pour **Mr Thanh-Phuong Nguyen**), complété par un dispositif de **documentation vivante** dans Git (`CHANGELOG.md`, `docs/adr/`, `docs/exploitation/`, diagrammes C4 dans `docs/diagrams/src/c4_*.puml` et synthèse `docs/28-documentation-qui-survit-minishop.md`). Le support de soutenance de `15` minutes est préparé (`docs/03`, `docs/12`, `livrables/minishop-soutenance.pptx`, `docs/24-preparation-soutenance-complete.md`).
+Le dépôt comporte un `README.md` complet (présentation, architecture, installation `./run.sh --db` et `./run.sh`, identification du binôme, permissions GitLab distinctes des rôles de planification et rôle `Reporter` pour **Mr Thanh-Phuong Nguyen**), complété par un dispositif de **documentation vivante** dans Git (`CHANGELOG.md`, `docs/adr/`, `docs/exploitation/`, diagrammes C4 dans `docs/diagrams/src/c4_*.puml` et synthèse `docs/28-documentation-qui-survit-minishop.md`). Le support de soutenance de `15` minutes est préparé (`docs/03`, `docs/12`, `livrables/minishop-soutenance.pptx`, `docs/24-preparation-soutenance-complete.md`). Les documents de maintenance à consulter pour reprendre le projet sont inventoriés en **Annexe H**.
 
 | Bloc du barème officiel (p. 8–9) | Points | Pénalités listées par le sujet | Vérification de conformité MiniShop |
 |---|---:|---|---|
