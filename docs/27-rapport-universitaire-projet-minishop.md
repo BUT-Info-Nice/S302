@@ -30,7 +30,7 @@ Enfin, nous exprimons notre gratitude aux membres du jury qui consacrent leur te
 
 ## Résumé
 
-Ce rapport présente l’étude complète, la conception, la sécurisation, l’implémentation et la validation expérimentale de **MiniShop**, une plateforme Web de commerce électronique dotée d’un back-office d’administration, réalisée dans le cadre de la SAÉ 302 du BUT Informatique à l’IUT de Nice Côte d’Azur. Répondant aux spécifications du cahier des charges officiel[^1], le projet mobilise conjointement les onze compétences fondamentales attendues : modélisation Merise et UML 2.5[^4], SQL avancé sous MySQL/MariaDB[^7][^8], développement PHP 8.2+ orienté objet sans framework, accès aux données par PDO[^6], interactions progressives en JavaScript natif, gestion durcie des sessions, sécurité applicative selon l’OWASP et l’ANSSI[^2][^3], procédures stockées, déclencheurs SQL et validation expérimentale multi-niveaux.
+Ce rapport présente l’étude complète, la conception, la sécurisation, l’implémentation et la validation expérimentale de **MiniShop**, une plateforme Web de commerce électronique dotée d’un back-office d’administration, réalisée dans le cadre de la SAÉ 302 du BUT Informatique à l’IUT de Nice Côte d’Azur. Répondant aux spécifications du cahier des charges officiel[^1], le projet mobilise conjointement les onze compétences fondamentales attendues : modélisation Merise et UML 2.5, SQL avancé sous MySQL/MariaDB, développement PHP 8.2+ orienté objet sans framework, accès aux données par PDO, interactions progressives en JavaScript natif, gestion durcie des sessions, sécurité applicative selon l’OWASP et l’ANSSI, procédures stockées, déclencheurs SQL et validation expérimentale multi-niveaux.
 
 La problématique d’ingénierie consiste à garantir l’intégrité stricte des stocks, l’immutabilité tarifaire des commandes passées et la résistance aux vulnérabilités Web courantes sans recourir à un framework industriel tiers, tout en offrant une portabilité vers un moteur de persistance secondaire JSON via le contrat `StoreInterface`. La base relationnelle implémente **9 tables normalisées en 3FN** (incluant deux dénormalisations comptables volontaires et verrouillées par déclencheurs), **3 vues SQL**, **1 fonction** (`fn_param`), **18 procédures stockées** (minimum imposé : `5`) et **16 déclencheurs** (minimum imposé : `5`).
 
@@ -402,7 +402,7 @@ Chaque figure, diagramme et extrait renvoie à un artefact versionné. Les diagr
 
 ### 2.1 Diagramme de cas d’utilisation et les 14 cas d’utilisation minimum
 
-Conformément à la liste minimale des **14 cas d’utilisation** exigés en page 3 du sujet officiel, la couverture fonctionnelle de MiniShop est répertoriée dans le Tableau 13, complétée par les diagrammes UML Figure 1 et Figure 2.
+Conformément à la liste minimale des **14 cas d’utilisation** exigés en page 3 du sujet officiel, la couverture fonctionnelle de MiniShop est répertoriée dans le Tableau 13, complétée par les diagrammes UML Figure 1 et Figure 2. La représentation retient les acteurs, cas d’utilisation et associations prévus par la spécification UML 2.5.1[^4].
 
 | N° sujet | Cas d’utilisation minimum exigé | ID interne | Acteur principal | Point d’entrée / Preuve |
 |---:|---|---|---|---|
@@ -533,7 +533,7 @@ Le cahier des charges (p. 4) exige au moins **4 diagrammes de séquences** inté
 
 ### 2.5 Réponses détaillées aux 5 spécifications de sécurité du cahier des charges
 
-Le sujet officiel (p. 4–5) insiste sur cinq vulnérabilités critiques à maîtriser avec PHP/PDO/MySQL. Le Tableau 14 et les extraits de code vérifiés ci-dessous apportent la preuve technique pour chacune d’elles :
+Le sujet officiel (p. 4–5) insiste sur cinq vulnérabilités critiques à maîtriser avec PHP/PDO/MySQL. Les contrôles présentés ci-dessous sont rapprochés des exigences de vérification OWASP et des recommandations ANSSI pour les applications Web[^2][^3]. Le Tableau 14 et les extraits de code vérifiés ci-dessous apportent la preuve technique pour chacune d’elles :
 
 | Exigence du sujet (p. 4–5) | Règle imposée par le professeur | Implémentation exacte dans MiniShop & preuve |
 |---|---|---|
@@ -545,6 +545,8 @@ Le sujet officiel (p. 4–5) insiste sur cinq vulnérabilités critiques à maî
 | **Complément CSRF & En-têtes** | Protection des écritures POST et anti-clickjacking. | Jeton CSPRNG (`random_bytes(32)`) vérifié par `hash_equals()` dans `Csrf::verifier()` sur les `12` contrôleurs POST mutatifs (`[07/11]`) ; `X-Frame-Options: DENY` ; zéro inscription admin publique (`[08/11]`). |
 
 *Tableau 14 — Réponses vérifiées aux 5 spécifications de sécurité du sujet officiel.*
+
+La documentation de PHP précise le rôle de PDO dans la préparation et l’exécution des requêtes paramétrées, mécanisme mobilisé par `SqlStore` pour les accès aux données[^6].
 
 \newpage
 

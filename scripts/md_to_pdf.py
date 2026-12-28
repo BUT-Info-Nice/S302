@@ -28,7 +28,7 @@ from pathlib import Path
 
 try:
     from fpdf import FPDF
-    from fpdf.enums import XPos, YPos
+    from fpdf.enums import CharVPos, XPos, YPos
     from pygments import lex
     from pygments.lexers import TextLexer, get_lexer_by_name
     from pygments.styles import get_style_by_name
@@ -577,6 +577,7 @@ class Document(FPDF):
 
 
 MOTIFS = [
+    ("appel_note", re.compile(r"\uFFF0note:([A-Za-z0-9_-]+)\uFFF1")),
     ("code", re.compile(r"`([^`]+)`")),
     ("gras_ital", re.compile(r"\*\*\*([^*\n]+?)\*\*\*")),
     ("gras_ital_final", re.compile(r"\*\*(.+?)\*\*\*")),
@@ -624,7 +625,7 @@ def extraire_notes_de_bas_de_page(lignes: list[str]) -> tuple[list[str], dict[st
 
 
 def segments(texte: str) -> list[tuple[str, str]]:
-    """Découpe une ligne Markdown en segments (texte, code, gras, italique).
+    """Découpe une ligne Markdown en segments (texte, appel, code, gras, italique).
 
     Args:
         texte: Chaîne Markdown inline à segmenter.
@@ -818,7 +819,7 @@ class Redacteur:
         self.pdf = pdf
         self.source = source
         self.ancres = ancres
-        self.notes_de_bas_de_page = notes_de_bas_de_page or {}
+        self.definitions_notes_de_bas_de_page = notes_de_bas_de_page or {}
 
     def _police(self, genre: str, taille: float) -> None:
         if genre == "code":
@@ -999,6 +1000,18 @@ class Redacteur:
 
         texte = normaliser_references_navigation(texte)
         for genre, contenu in segments(nettoyer(texte)):
+            if genre == "appel_note":
+                # FPDF2 applique l'élévation et l'échelle dans ce contexte local
+                # sans modifier la police ou la ligne de base du texte suivant.
+                with self.pdf.local_context(
+                    char_vpos=CharVPos.SUP,
+                    font_family="Sans",
+                    font_style="B",
+                    font_size_pt=max(6.0, taille * 0.68),
+                    text_color=MARINE,
+                ):
+                    ecrire_fragment(f"[{contenu}]", lien)
+                continue
             self._police(genre, taille)
             if genre == "code":
                 ecrire_fragment(contenu, lien, est_code=True)
@@ -1065,40 +1078,64 @@ class Redacteur:
 
         def remplacer(trouve: re.Match[str]) -> str:
             identifiant = trouve.group(1)
-            contenu = self.notes_de_bas_de_page.get(identifiant)
-            if contenu is not None and identifiant not in deja_vus:
+            contenu = self.definitions_notes_de_bas_de_page.get(identifiant)
+            if contenu is None:
+                return trouve.group(0)
+            if identifiant not in deja_vus:
                 appels.append((identifiant, contenu))
                 deja_vus.add(identifiant)
-            return f"[{identifiant}]"
+            # Ce marqueur non imprimable est ensuite rendu par ``ligne_riche``
+            # comme un appel en exposant, sans confondre son numéro avec le
+            # texte courant ni avec une référence de figure ou de tableau.
+            return f"\uFFF0note:{identifiant}\uFFF1"
 
         return MOTIF_APPEL_NOTE.sub(remplacer, texte), appels
 
     def note_de_bas_de_page(self, identifiant: str, contenu: str) -> None:
-        """Rend une note source en petit corps sous le paragraphe qui l'appelle.
-
-        Une note est placée immédiatement après son appel afin de rester sur la
-        même page que l'affirmation référencée, même lorsqu'un paragraphe arrive
-        près d'un saut de page. Son format distinct la sépare du texte courant
-        tout en gardant l'adresse ou l'ouvrage visible au moment de la lecture.
+        """Rend une source dans un groupe de notes déjà matérialisé.
 
         Args:
             identifiant: Numéro ou identifiant affiché dans l'appel de note.
             contenu: Référence bibliographique ou sitographique complète.
         """
-        hauteur_estimee = 10.0
+        self.pdf.set_font("Sans", "I", 6.7)
+        self.pdf.set_text_color(*ENCRE_DOUCE)
+        note = f"Note {identifiant} — {enlever_marquage_inline(contenu)}"
+        self.pdf.multi_cell(
+            0,
+            3.05,
+            nettoyer(note),
+            align="L",
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
+        )
+        self.pdf.set_text_color(*ENCRE)
+
+    def notes_de_bas_de_page(self, appels: list[tuple[str, str]]) -> None:
+        """Rend sous un même filet les sources d'un même bloc de texte.
+
+        Un seul séparateur évite l'effet de « tableau » produit par un filet par
+        note. Les références ne sont pas justifiées : les URL et les noms
+        propres restent alors naturellement espacés et faciles à lire.
+
+        Args:
+            appels: Notes, dans l'ordre où elles ont été rencontrées dans le bloc.
+        """
+        if not appels:
+            return
+        hauteur_estimee = min(24.0, 3.8 + 5.0 * len(appels))
         if self.pdf.will_page_break(hauteur_estimee):
             self.pdf.add_page()
-        y = self.pdf.get_y() + 0.7
+        y = self.pdf.get_y() + 0.55
         self.pdf.set_draw_color(*TRAIT)
         self.pdf.set_line_width(0.16)
         self.pdf.line(self.pdf.l_margin, y, self.pdf.w - self.pdf.r_margin, y)
-        self.pdf.ln(2.0)
-        self.pdf.set_font("Sans", "I", 7.1)
-        self.pdf.set_text_color(*ENCRE_DOUCE)
-        note = f"Note {identifiant} — {enlever_marquage_inline(contenu)}"
-        self.pdf.multi_cell(0, 3.35, nettoyer(note), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-        self.pdf.set_text_color(*ENCRE)
-        self.pdf.ln(1.6)
+        self.pdf.ln(1.65)
+        for position, (identifiant, contenu) in enumerate(appels):
+            self.note_de_bas_de_page(identifiant, contenu)
+            if position < len(appels) - 1:
+                self.pdf.ln(0.65)
+        self.pdf.ln(1.8)
 
     def paragraphe(self, texte: str, retrait: float = 0, destination: int | None = None) -> None:
         """Rend un paragraphe justifié à gauche avec retrait optionnel.
@@ -1116,10 +1153,7 @@ class Redacteur:
         self.pdf.set_x(self.pdf.l_margin + retrait)
         self.ligne_riche(texte, 9.8, 4.9, retrait_continuation=retrait)
         self.pdf.ln(2.4 if appels else 6.2)
-        for identifiant, contenu in appels:
-            self.note_de_bas_de_page(identifiant, contenu)
-        if appels:
-            self.pdf.ln(2.2)
+        self.notes_de_bas_de_page(appels)
 
     def puce(self, texte: str, niveau: int = 0, lien: int | None = None) -> None:
         """Rend un élément de liste à puces, cliquable lorsqu'il vise une ancre.
@@ -1148,8 +1182,7 @@ class Redacteur:
             retrait_continuation=retrait_continuation,
         )
         self.pdf.ln(ESPACEMENT_LISTE)
-        for identifiant, contenu in appels:
-            self.note_de_bas_de_page(identifiant, contenu)
+        self.notes_de_bas_de_page(appels)
 
     def reperes_automatiques(
         self,
@@ -1276,8 +1309,7 @@ class Redacteur:
             retrait_continuation=retrait_continuation,
         )
         self.pdf.ln(ESPACEMENT_LISTE)
-        for identifiant, contenu in appels:
-            self.note_de_bas_de_page(identifiant, contenu)
+        self.notes_de_bas_de_page(appels)
 
     def _colorer_code(
         self, lignes: list[str], langage: str

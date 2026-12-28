@@ -456,6 +456,7 @@ blockquote { margin:3mm 0; padding:2mm 4mm; color:var(--muted); border-left:2px 
 .footnote-call { margin-left:1pt; font-size:7pt; line-height:0; vertical-align:super; }
 .footnote-call a { color:var(--blue); text-decoration:none; font-weight:700; }
 .footnote { margin:-1.5mm 0 3.5mm; padding:1.8mm 0 0; border-top:.45pt solid var(--line); color:var(--muted); font-size:7.2pt; line-height:1.38; break-inside:avoid; }
+.footnote + .footnote { margin-top:-3.5mm; padding-top:1.1mm; border-top:0; }
 .footnote-back { color:var(--muted); text-decoration:none; font-weight:700; }
 hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 .back-cover { page:backcover; height:297mm; padding:34mm 28mm; display:flex; flex-direction:column; justify-content:center; color:var(--navy); text-align:left; }
