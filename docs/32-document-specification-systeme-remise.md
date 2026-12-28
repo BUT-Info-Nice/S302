@@ -18,8 +18,6 @@
 | Contrainte technique manquante (`−2`) | §1.4 : `CT-01` à `CT-12`, avec décisions projet distinguées du sujet | `README.md`, `STACK.md`, sources applicatives |
 | Analyse d’architecture manquante (`−2`) | §2.6 : MVC trois couches, routeur, responsabilités et persistance | Figure 8 et `ARCHITECTURE.md` |
 
-> Le tableau prépare la vérification des pénalités ; il ne constitue pas une note. La conclusion détaillée de l’audit est disponible dans [`29-audit-specification-systeme.md`](29-audit-specification-systeme.md).
-
 ## Introduction générale
 
 Dans le cadre du BUT Informatique à l’IUT Nice Côte d’Azur, la SAÉ 302 place les étudiants dans une situation d’ingénierie complète : concevoir, modéliser, implémenter, sécuriser et valider une application Web. Le projet MiniShop répond au besoin d’une entreprise qui souhaite remplacer un suivi artisanal des ventes, fondé sur des tableurs, par une boutique en ligne structurée. Le système attendu doit offrir un front-office pour les visiteurs et les clients, ainsi qu’un back-office réservé aux gestionnaires, tout en garantissant la cohérence des données de catalogue, de stock et de commande.

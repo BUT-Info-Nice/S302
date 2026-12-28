@@ -317,9 +317,6 @@ footer.doc p { text-align: left; margin: 0; }
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>Le tableau prépare la vérification des pénalités ; il ne constitue pas une note. La conclusion détaillée de l’audit est disponible dans <a href="29-audit-specification-systeme.html"><code>29-audit-specification-systeme.md</code></a>.</p>
-</blockquote>
 <h2 id="introduction-generale">Introduction générale<a class="headerlink" href="#introduction-generale" title="Permanent link"></a></h2>
 <p>Dans le cadre du BUT Informatique à l’IUT Nice Côte d’Azur, la SAÉ 302 place les étudiants dans une situation d’ingénierie complète : concevoir, modéliser, implémenter, sécuriser et valider une application Web. Le projet MiniShop répond au besoin d’une entreprise qui souhaite remplacer un suivi artisanal des ventes, fondé sur des tableurs, par une boutique en ligne structurée. Le système attendu doit offrir un front-office pour les visiteurs et les clients, ainsi qu’un back-office réservé aux gestionnaires, tout en garantissant la cohérence des données de catalogue, de stock et de commande.</p>
 <p>Toutefois, un suivi non transactionnel rend impossible une gestion fiable de l’activité commerciale : deux achats simultanés peuvent conduire à une survente, une modification de prix peut altérer l’historique d’une commande et l’absence de journal d’audit empêche de retracer précisément une évolution de stock ou de statut. La problématique est donc la suivante : comment concevoir une application e-commerce en PHP orienté objet, sans framework, capable de préserver l’intégrité des stocks sous accès concurrents, de figer les données financières d’une commande et de résister aux vulnérabilités Web courantes, tout en restant portable et démontrable dans un cadre pédagogique ?</p>
