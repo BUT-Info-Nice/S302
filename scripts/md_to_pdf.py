@@ -143,7 +143,6 @@ def normaliser_titre(texte: str) -> str:
         Clé insensible à la casse et aux espaces superflus.
     """
     texte = enlever_marquage_inline(texte)
-    texte = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", texte)
     return re.sub(r"\s+", " ", texte).strip().casefold()
 
 
@@ -649,6 +648,46 @@ class Document(FPDF):
         self.set_text_color(*ENCRE)
 
 
+# Les liens sont utiles dans les sources Markdown et les rendus HTML, mais un
+# PDF imprimé ne doit jamais exposer sa syntaxe ``[libellé](cible)``. Les liens
+# d'images/badges sont traités avant les liens textuels car leur libellé contient
+# lui-même une paire de crochets.
+MOTIF_LIEN_IMAGE = re.compile(
+    r"\[!\[([^\]\n]*)\]\((?:[^()]|\([^()]*\))*\)\]\((?:[^()]|\([^()]*\))*\)"
+)
+MOTIF_LIEN_MARKDOWN = re.compile(
+    r"(?<!!)\[([^\]\n]+)\]\((?:[^()]|\([^()]*\))*\)"
+)
+
+
+def aplatir_liens_markdown(texte: str) -> str:
+    """Conserve le libellé d'un lien Markdown sans imprimer sa cible dans le PDF.
+
+    Les chemins et URL restent actifs dans les sources et les exports HTML. Le
+    PDF académique affiche en revanche seulement le libellé, notamment le nom
+    d'un fichier quand la source emploie ``[`guide.md`](guide.md)``. Le retrait
+    des accents graves évite de dessiner une pastille de code grise autour de
+    ces simples renvois documentaires.
+
+    Args:
+        texte: Texte Markdown inline potentiellement porteur de liens.
+
+    Returns:
+        Texte sans la syntaxe ``[...](...)`` des liens Markdown.
+
+    Example:
+        >>> aplatir_liens_markdown("Lire [`guide.md`](guide.md) et [la référence](https://example.test/a).")
+        'Lire guide.md et la référence.'
+        >>> aplatir_liens_markdown("[![CI](badge.svg)](https://example.test)")
+        'CI'
+    """
+    def libelle(trouve: re.Match[str]) -> str:
+        return re.sub(r"`([^`]+)`", r"\1", trouve.group(1)).strip()
+
+    texte = MOTIF_LIEN_IMAGE.sub(lambda trouve: trouve.group(1).strip() or "Illustration", texte)
+    return MOTIF_LIEN_MARKDOWN.sub(libelle, texte)
+
+
 MOTIFS = [
     ("appel_note", re.compile(r"\uFFF0note:([A-Za-z0-9_-]+)\uFFF1")),
     ("code", re.compile(r"`([^`]+)`")),
@@ -747,6 +786,7 @@ def enlever_marquage_inline(texte: str) -> str:
         >>> enlever_marquage_inline("**Titre** avec *accent* et `code`")
         'Titre avec accent et code'
     """
+    texte = aplatir_liens_markdown(texte)
     texte = re.sub(r"`([^`]+)`", r"\1", texte)
     texte = re.sub(r"\*\*(.+?)\*\*", r"\1", texte)
     return re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"\1", texte)
@@ -1098,7 +1138,7 @@ class Redacteur:
                     commencer_ligne_suivante()
 
         texte = normaliser_references_navigation(texte)
-        for genre, contenu in segments(nettoyer(texte)):
+        for genre, contenu in segments(nettoyer(aplatir_liens_markdown(texte))):
             if genre == "appel_note":
                 # FPDF2 applique l'élévation et l'échelle dans ce contexte local
                 # sans modifier la police ou la ligne de base du texte suivant.
