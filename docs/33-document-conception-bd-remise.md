@@ -8,8 +8,6 @@
 | Référentiel | [`sujetSAE.pdf`](sujetSAE.pdf), p. 6 à 8 |
 | Sources SQL canoniques | [`../sql/01_minishop_schema.sql`](../sql/01_minishop_schema.sql) à [`../sql/04_minishop_demo.sql`](../sql/04_minishop_demo.sql) |
 
-> Ce document isole les sections du rapport consacrées au MCD, au MLD, à la normalisation, au script d’installation, aux procédures stockées et aux déclencheurs. Les extraits sont volontairement courts ; les fichiers SQL liés restent la source exécutable. Les figures, tableaux et blocs SQL conservent le rendu académique commun lors de la conversion Markdown en HTML, PDF et DOCX.
-
 ## Référentiel et contrôle de couverture du barème officiel
 
 | Pénalité officielle (p. 8) | Partie reprise dans ce document | Preuve principale |
@@ -19,8 +17,6 @@
 | Script SQL manquant (`−3`) | §3.4 : chaîne `sql/01` à `sql/04` et données de démonstration | `scripts/load_db.sh`, `sql/01_minishop_schema.sql` |
 | Entité MCD manquante (`−2`) | §3.1 : 9 entités et leur rôle | `mcd_minishop.png`, `sql/01_minishop_schema.sql` |
 | Cardinalité MCD erronée (`−1`) | §3.1 : cardinalités justifiées et traduction DDL | FKs, `RB-04` à `RB-11`, scénarios SQL |
-
-> Le tableau prépare la vérification des pénalités ; il ne constitue pas une note. La conclusion détaillée de l’audit est disponible dans [`31-audit-conception-bd.md`](31-audit-conception-bd.md).
 
 ## 1. Analyse et conception de la base de données (Merise, normalisation et SQL)
 
