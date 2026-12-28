@@ -1,4 +1,5 @@
 chemin,categorie,controle_structurel
+.dockerignore,Configuration et fichiers racine,"Présence, non-vide ; exclusions du contexte de build Docker/Podman"
 .env.example,Configuration et fichiers racine,Présence et non-vide uniquement
 .github/workflows/ci.yml,Outils et intégration continue,Présence et non-vide uniquement
 .github/workflows/postmortem-template.yml,CI / Outillage,Présence et non-vide uniquement
@@ -15,6 +16,7 @@ chemin,categorie,controle_structurel
 .tools/build_wbs.py,Outils et intégration continue,"Présence, non-vide, syntaxe Python"
 ARCHITECTURE.md,Documentation,Présence et non-vide uniquement
 CHANGELOG.md,Documentation,Présence et non-vide uniquement
+Dockerfile,Configuration et fichiers racine,"Présence, non-vide ; recette OCI Docker/Podman"
 NOTE-VM-DEBIAN.md,Documentation,Présence et non-vide uniquement
 README.md,Configuration et fichiers racine,Présence et non-vide uniquement
 STACK.md,Documentation,Présence et non-vide uniquement
@@ -138,6 +140,7 @@ artefacts/05-wbs-projet.html,Artefacts documentaires,Présence et non-vide uniqu
 artefacts/06-todolist.html,Artefacts documentaires,Présence et non-vide uniquement
 artefacts/README.html,Artefacts documentaires,Présence et non-vide uniquement
 catalog-info.yaml,Documentation,Présence et non-vide uniquement
+compose.yaml,Configuration et fichiers racine,"Présence, non-vide ; manifeste Compose Docker/Podman"
 composer.json,Configuration et fichiers racine,"Présence, non-vide, structure JSON"
 data/minishop/administrateur.json,Données de démonstration,"Présence, non-vide, structure JSON"
 data/minishop/categorie.json,Données de démonstration,"Présence, non-vide, structure JSON"
@@ -147,6 +150,9 @@ data/minishop/ligne_commande.json,Données de démonstration,"Présence, non-vid
 data/minishop/order_status_history.json,Données de démonstration,"Présence, non-vide, structure JSON"
 data/minishop/parametre.json,Données de démonstration,"Présence, non-vide, structure JSON"
 data/minishop/produit.json,Données de démonstration,"Présence, non-vide, structure JSON"
+docker/apache-vhost.conf,Configuration des conteneurs,"Présence, non-vide ; DocumentRoot Apache limité à public/"
+docker/entrypoint.sh,Configuration des conteneurs,"Présence, non-vide ; syntaxe shell si Bash disponible"
+docker/playwright.Dockerfile,Configuration des conteneurs,"Présence, non-vide ; image Playwright dédiée"
 docs/01-cahier-des-charges-MiniShop.md,Documentation,Présence et non-vide uniquement
 docs/02-document-tests-validation.md,Documentation,Présence et non-vide uniquement
 docs/03-support-soutenance.md,Documentation,Présence et non-vide uniquement
@@ -178,6 +184,8 @@ docs/25-bilan-de-projet-methode-et-modele.md,Documentation,Présence et non-vide
 docs/26-transition-exploitation-maintenance-build-to-run.md,Documentation,Présence et non-vide uniquement
 docs/27-rapport-universitaire-projet-minishop.md,Documentation,Présence et non-vide uniquement
 docs/28-documentation-qui-survit-minishop.md,Documentation,Présence et non-vide uniquement
+docs/29-audit-specification-systeme.md,Documentation,Présence et non-vide ; audit de conformité du document de spécification selon le barème i
+docs/30-matrice-tracabilite-sujet-officiel.md,Documentation,Présence et non-vide ; matrice pages/citations du sujet officiel
 docs/DA.md,Documentation,Présence et non-vide uniquement
 docs/adr/0000-utiliser-les-adr.md,Documentation,Présence et non-vide uniquement
 docs/adr/0001-double-persistance-sqlstore-jsonstore.md,Documentation,Présence et non-vide uniquement
@@ -231,6 +239,26 @@ docs/exploitation/guide-postmortem-blameless.md,Documentation,Présence et non-v
 docs/exploitation/postmortem-modele.md,Documentation,Présence et non-vide uniquement
 docs/exploitation/runbook-incidents.md,Documentation,Présence et non-vide uniquement
 docs/exploitation/runbook-sauvegarde-restauration.md,Documentation,Présence et non-vide uniquement
+docs/images/manuel/accueil.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/admin-categories.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/admin-commandes.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/admin-connexion.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/admin-equipe.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/admin-parametres.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/admin-produit-nouveau.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/admin-produits.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/admin-stocks.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/admin-tableau-de-bord.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/catalogue-filtre.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/commande-client.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/commandes-client.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/compte.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/connexion.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/contact.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/inscription.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/panier.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/produit.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
+docs/images/manuel/validation.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
 docs/img/logos/backoffice.png,Documentation,Présence et non-vide uniquement
 docs/img/logos/cli_ops.png,Documentation,Présence et non-vide uniquement
 docs/img/logos/database.png,Documentation,Présence et non-vide uniquement
@@ -242,8 +270,10 @@ docs/img/logos/mysql.png,Documentation,Présence et non-vide uniquement
 docs/img/logos/php.png,Documentation,Présence et non-vide uniquement
 docs/licences/tz-lookup-CC0.txt,Documentation,Présence et non-vide ; contrôles dédiés selon le composant
 docs/pv-recette.md,Documentation,Présence et non-vide uniquement
+docs/recette/tests-sql-linserv-2026-12-07.md,Documentation,Présence et non-vide uniquement
 docs/sql-a-ecrire/requetes-sql-a-ecrire.md,Documentation,Présence et non-vide uniquement
 docs/sql-a-ecrire/requetes-sql-a-ecrire.pdf,Documentation,Présence et non-vide uniquement
+docs/sujetSAE.pdf,Source officielle,"Présence, non-vide ; PDF officiel fourni par l’enseignant, SHA-256 documenté dans docs/30"
 livrables/README.md,Livrables,Présence et non-vide uniquement
 livrables/docx/0000-utiliser-les-adr.docx,Livrables générés,Présence et non-vide uniquement
 livrables/docx/0001-double-persistance-sqlstore-jsonstore.docx,Livrables générés,Présence et non-vide uniquement
@@ -280,6 +310,8 @@ livrables/docx/25-bilan-de-projet-methode-et-modele.docx,Livrables,Présence et 
 livrables/docx/26-transition-exploitation-maintenance-build-to-run.docx,Livrables,Présence et non-vide uniquement
 livrables/docx/27-rapport-universitaire-projet-minishop.docx,Livrables,Présence et non-vide uniquement
 livrables/docx/28-documentation-qui-survit-minishop.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/29-audit-specification-systeme.docx,Livrables générés,Présence et non-vide uniquement
+livrables/docx/30-matrice-tracabilite-sujet-officiel.docx,Livrables générés,Présence et non-vide uniquement
 livrables/docx/CHANGELOG.docx,Livrables générés,Présence et non-vide uniquement
 livrables/docx/DA.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
 livrables/docx/README.docx,Livrables,"Présence, non-vide, intégrité archive ZIP"
@@ -332,6 +364,8 @@ livrables/html/25-bilan-de-projet-methode-et-modele.html,Livrables,Présence et 
 livrables/html/26-transition-exploitation-maintenance-build-to-run.html,Livrables,Présence et non-vide uniquement
 livrables/html/27-rapport-universitaire-projet-minishop.html,Livrables,Présence et non-vide uniquement
 livrables/html/28-documentation-qui-survit-minishop.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/29-audit-specification-systeme.html,Livrables générés,Présence et non-vide uniquement
+livrables/html/30-matrice-tracabilite-sujet-officiel.html,Livrables générés,Présence et non-vide uniquement
 livrables/html/CHANGELOG.html,Livrables générés,Présence et non-vide uniquement
 livrables/html/DA.html,Livrables,Présence et non-vide uniquement
 livrables/html/README.html,Livrables,Présence et non-vide uniquement
@@ -385,6 +419,8 @@ livrables/pdf/25-bilan-de-projet-methode-et-modele.pdf,Livrables,Présence et no
 livrables/pdf/26-transition-exploitation-maintenance-build-to-run.pdf,Livrables,Présence et non-vide uniquement
 livrables/pdf/27-rapport-universitaire-projet-minishop.pdf,Livrables,Présence et non-vide uniquement
 livrables/pdf/28-documentation-qui-survit-minishop.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/29-audit-specification-systeme.pdf,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/30-matrice-tracabilite-sujet-officiel.pdf,Livrables générés,Présence et non-vide uniquement
 livrables/pdf/CHANGELOG.pdf,Livrables générés,Présence et non-vide uniquement
 livrables/pdf/DA.pdf,Livrables,Présence et non-vide uniquement
 livrables/pdf/README.pdf,Livrables,Présence et non-vide uniquement
@@ -488,6 +524,7 @@ package-lock.json,Configuration et fichiers racine,"Présence, non-vide, structu
 package.json,Configuration et fichiers racine,"Présence, non-vide, structure JSON"
 phpstan.neon,Configuration et fichiers racine,Présence et non-vide uniquement
 phpunit.xml,Configuration et fichiers racine,"Présence, non-vide, structure XML"
+playwright.config.mjs,Configuration et fichiers racine,"Présence, non-vide ; configuration des parcours navigateur"
 public/.htaccess,Ressources et point d’entrée publics,Présence et non-vide uniquement
 public/css/app.css,Ressources et point d’entrée publics,Présence et non-vide uniquement
 public/css/print.css,Ressources et point d’entrée publics,Présence et non-vide uniquement
@@ -503,7 +540,9 @@ public/img/illustration-achat.jpg,Ressources et point d’entrée publics,Prése
 public/img/logo-iut-nice-cote-azur.png,Ressources publiques,Présence et non-vide uniquement
 public/img/logo-universite-cote-azur.png,Ressources publiques,Présence et non-vide uniquement
 public/img/k87.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
+public/img/logo-iut-nice-cote-azur.png,Ressources publiques,Présence et non-vide uniquement
 public/img/logo-mark.svg,Ressources et point d’entrée publics,"Présence, non-vide, structure XML SVG"
+public/img/logo-universite-cote-azur.png,Ressources publiques,Présence et non-vide uniquement
 public/img/logo.svg,Ressources et point d’entrée publics,"Présence, non-vide, structure XML SVG"
 public/img/power20.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
 public/img/procast.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
@@ -552,6 +591,8 @@ scripts/gen_volumes.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP 
 scripts/gen_volumes.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
 scripts/gen_volumes_cli.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
 scripts/generer_pv.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/generer_rapport.py,Scripts et outillage,"Présence, non-vide, syntaxe Python ; régénération du rapport et des index automatiques"
+scripts/generer_rapport_weasyprint.py,Scripts et outillage,"Présence, non-vide, syntaxe Python ; rendu WeasyPrint du rapport SAÉ 302"
 scripts/load_db.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
 scripts/load_db.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
 scripts/maj-depuis-branche.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
@@ -566,6 +607,7 @@ scripts/purger_comptes.php,Outils et intégration continue,"Présence, non-vide 
 scripts/rejeu_gitlab.py,Scripts et outillage,"Présence, non-vide, syntaxe Python"
 scripts/run-all-tests.mjs,Scripts et outillage,"Présence, non-vide, syntaxe Node si disponible"
 scripts/run-all-tests.php,Scripts et outillage,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+scripts/run-playwright.mjs,Outils et intégration continue,"Présence, non-vide ; lanceur Playwright avec Pino et Yargs"
 scripts/run_perf_vm.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
 scripts/run_sql_tests.sh,Scripts et outillage,"Présence, non-vide, syntaxe Bash si disponible"
 scripts/screenshots.mjs,Scripts et outillage,"Présence, non-vide, syntaxe Node si disponible"
@@ -680,6 +722,10 @@ tests/phpunit/TextTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP 
 tests/phpunit/TriggersTest.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
 tests/phpunit/bootstrap.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
 tests/phpunit/run-local.php,Tests et fixtures,"Présence, non-vide ; syntaxe PHP par contrôle séparé"
+tests/playwright/admin.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours back-office Playwright"
+tests/playwright/client.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours client Playwright"
+tests/playwright/support.mjs,Tests navigateur,"Présence, non-vide ; fixtures et données synthétiques Playwright"
+tests/playwright/visitor.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours visiteur Playwright"
 tests/python/test_aide_cli.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
 tests/python/test_annulation_concurrente.py,Tests,"Présence, non-vide, syntaxe Python"
 tests/python/test_archive_restreinte.py,Tests,Présence et non-vide uniquement
@@ -691,6 +737,7 @@ tests/python/test_doc_code.py,Tests,unittest
 tests/python/test_inventaire_app.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
 tests/python/test_nettoyage_cli.py,Tests et validation,Présence et non-vide uniquement
 tests/python/test_preparer_sql_lineserv.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
+tests/python/test_rapport_navigation.py,Tests Python,"Présence, non-vide, syntaxe Python ; contrôle des index automatiques du rapport"
 tests/python/test_retention_cli.py,Tests et validation,Présence et non-vide uniquement
 tests/python/test_securite_gitignore.py,Tests et fixtures,"Présence, non-vide, syntaxe Python"
 tests/security/controles.sh,Tests et fixtures,"Présence, non-vide, syntaxe Bash si disponible"

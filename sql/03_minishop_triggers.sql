@@ -8,7 +8,7 @@
 --     inversement).
 --   * Les triggers sont la DERNIÈRE barrière : même un UPDATE écrit à la
 --     main depuis mysql, phpMyAdmin ou un contrôleur non MVC ne peut pas
---     violer RB-02 / RB-03 / RB-05 / RB-06 / RB-09 / RB-11 / RB-14.
+--     violer RB-02 / RB-03 / RB-05 / RB-06 / RB-21 / RB-11 / RB-14.
 --   * ORDER_STATUS_HISTORY n'est alimentée QUE par trg_history_statut :
 --     l'application ne peut pas « oublier » de tracer (audit fiable).
 --   * ORDRE DE CRÉATION : MySQL exécute les triggers d'un même évènement
@@ -77,11 +77,11 @@ BEGIN
 END $$
 
 -- =====================================================================
--- BLOC B — PRIX, IMMUTABILITÉ (RB-02, RB-06, RB-09, RB-14, RB-16)
+-- BLOC B — PRIX, IMMUTABILITÉ (RB-02, RB-06, RB-21, RB-14, RB-16)
 -- =====================================================================
 
 -- TRG-B1 — une ligne de commande est définitive : produit, quantité et prix
---          ne se réécrivent plus (RB-09 + RB-06).
+--          ne se réécrivent plus (RB-21 + RB-06).
 DROP TRIGGER IF EXISTS trg_ligne_immutable $$
 CREATE TRIGGER trg_ligne_immutable
 BEFORE UPDATE ON ligne_commande
@@ -268,7 +268,7 @@ BEFORE DELETE ON commande
 FOR EACH ROW
 BEGIN
   IF OLD.statut NOT IN ('BROUILLON','EN_PREPARATION') THEN
-    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RB09_COMMANDE_VALIDATEE_INTERDITE_DE_SUPPRIMER';
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RB21_COMMANDE_VALIDATEE_INTERDITE_DE_SUPPRIMER';
   END IF;
   IF EXISTS (SELECT 1 FROM ligne_commande WHERE id_commande = OLD.id_commande) THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RB04_COMMANDE_DOIT_CONTENIR_AU_MOINS_UNE_LIGNE';

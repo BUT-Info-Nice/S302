@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Université Côte d'Azur — SAÉ 302 MiniShop : Audit du document de spécification du système — barème i (20 points)">
+<title>Audit du document de spécification du système — barème i (20 points) — MiniShop (SAÉ 302)</title>
+<style>
+:root {
+  --encre: #0f172a;
+  --encre-douce: #475569;
+  --marine: #0f294a;
+  --marine-clair: #f1f5f9;
+  --fond-bureau: #e2e8f0;
+  --papier: #ffffff;
+  --trait: #cbd5e1;
+  --trait-fin: #e2e8f0;
+  --code-fond: #f8fafc;
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 2rem 1rem 3.5rem;
+  background: var(--fond-bureau);
+  color: var(--encre);
+  font-family: Georgia, "DejaVu Serif", "Liberation Serif", "Times New Roman", serif;
+  font-size: 10.5pt;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+main#contenu {
+  margin: 0 auto;
+  max-width: 210mm;
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  padding: 20mm 20mm 22mm;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+header.cartouche {
+  border-bottom: 2px solid var(--marine);
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.5rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+header.cartouche .institution {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--marine);
+}
+header.cartouche .meta {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--encre-douce);
+}
+h1, h2, h3, h4 {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  line-height: 1.25;
+  margin: 1.8em 0 0.55em;
+  font-weight: 700;
+  color: var(--marine);
+  break-after: avoid;
+}
+h1 {
+  font-size: 1.75rem;
+  margin-top: 0.2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--marine);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.28rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--trait);
+}
+h3 { font-size: 1.08rem; color: #1e3a5f; }
+h4 {
+  font-size: 0.94rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--encre-douce);
+}
+p {
+  margin: 0 0 0.8rem;
+  text-align: justify;
+  hyphens: auto;
+}
+li {
+  margin: 0.25rem 0;
+  text-align: left;
+}
+a { color: var(--marine); text-decoration: underline; text-underline-offset: 0.16em; }
+a:hover { text-decoration-thickness: 2px; }
+code {
+  font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-fond);
+  border: 1px solid var(--trait-fin);
+  padding: 0.06em 0.3em;
+  border-radius: 0;
+}
+pre {
+  background: var(--code-fond);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin: 1rem 0 1.2rem;
+}
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 1.2rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  background: #f8fafc;
+  border-radius: 0;
+}
+blockquote p { margin: 0.3rem 0; text-align: left; }
+/* Style LaTeX booktabs */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15rem 0 1.35rem;
+  font-size: 0.91rem;
+  border-top: 2px solid var(--marine);
+  border-bottom: 2px solid var(--marine);
+}
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  color: var(--marine);
+  padding-bottom: 0.35rem;
+}
+th, td {
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--trait-fin);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  background: var(--marine-clair);
+  color: var(--marine);
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--marine);
+}
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: 0; }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2rem auto;
+  border: 1px solid var(--trait);
+  border-radius: 0;
+  padding: 4px;
+  background: #ffffff;
+}
+hr { border: 0; border-top: 1px solid var(--trait); margin: 2rem 0; }
+ul, ol { padding-left: 1.4rem; margin: 0.5rem 0 0.9rem; }
+.toc {
+  background: #f8fafc;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  padding: 0.9rem 1.2rem;
+  margin: 1rem 0 1.6rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.9rem;
+}
+.toc::before {
+  content: "SOMMAIRE";
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--marine);
+  margin-bottom: 0.45rem;
+}
+.toc > ul { list-style: none; padding-left: 0; margin: 0; }
+.toc ul ul { padding-left: 1.1rem; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+footer.doc {
+  margin-top: 3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--marine);
+  color: var(--encre-douce);
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.8rem;
+}
+footer.doc p { text-align: left; margin: 0; }
+@media print {
+  @page { size: A4; margin: 18mm 18mm; }
+  body { padding: 0; background: #ffffff; font-size: 10pt; }
+  main#contenu { max-width: none; border: 0; padding: 0; box-shadow: none; }
+  h1, h2, h3 { break-after: avoid; }
+  table, pre, img, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.82em; color: #475569; }
+  .toc { break-after: page; }
+}
+</style>
+</head>
+<body>
+<main id="contenu">
+<header class="cartouche">
+  <div class="institution">Université Côte d’Azur · IUT de Nice — BUT Informatique (SAÉ 302)</div>
+  <div class="meta">Projet MiniShop · Johan Polsinelli &amp; Chahd Gouiaa · Référence : <code>docs/29-audit-specification-systeme.md</code></div>
+</header>
+<nav class="toc" aria-label="Sommaire"><div class="toc">
+<ul>
+<li><a href="#1-methode-et-controles-realises">1. Méthode et contrôles réalisés</a></li>
+<li><a href="#2-pointage-des-penalites-officielles">2. Pointage des pénalités officielles</a></li>
+<li><a href="#3-constats-qualitatifs">3. Constats qualitatifs</a><ul>
+<li><a href="#31-tracabilite-desormais-verifiable">3.1 Traçabilité désormais vérifiable</a></li>
+<li><a href="#32-uml-couverture-suffisante-lisibilite-a-controler">3.2 UML : couverture suffisante, lisibilité à contrôler</a></li>
+<li><a href="#33-regles-metier-origine-corrigee">3.3 Règles métier : origine corrigée</a></li>
+<li><a href="#34-contraintes-pas-de-sur-attribution">3.4 Contraintes : pas de sur-attribution</a></li>
+</ul>
+</li>
+<li><a href="#4-actions-restantes-avant-remise">4. Actions restantes avant remise</a></li>
+<li><a href="#5-verdict-de-remise">5. Verdict de remise</a></li>
+</ul>
+</div>
+</nav>
+<h1 id="audit-du-document-de-specification-du-systeme-bareme-i-20-points">Audit du document de spécification du système — barème i (20 points)<a class="headerlink" href="#audit-du-document-de-specification-du-systeme-bareme-i-20-points" title="Permanent link"></a></h1>
+<p><strong>Date de l’audit :</strong> 27 décembre 2026
+<strong>Périmètre examiné :</strong> <code>docs/01-cahier-des-charges-MiniShop.md</code>, diagrammes versionnés, arborescence applicative et rubriques associées.
+<strong>Référentiel contrôlé :</strong> <a href="sujetSAE.pdf"><code>docs/sujetSAE.pdf</code></a>, 9 pages, SHA-256 <code>73fa78d71640227956d9215c947feab41b62879f47881152abb219773fa6bc2a</code>. La matrice détaillée des exigences figure dans <a href="30-matrice-tracabilite-sujet-officiel.html"><code>docs/30-matrice-tracabilite-sujet-officiel.md</code></a>.</p>
+<blockquote>
+<p><strong>Conclusion prudente :</strong> au regard des cinq pénalités du bloc i) des p. 8–9 du sujet officiel, aucune absence documentaire n’est constatée : UML, sécurité, règles métier, contraintes techniques et analyse d’architecture sont tous présents. Ce constat de présence ne constitue ni une note de 20/20 ni une validation pédagogique ; l’enseignant apprécie la justesse, la qualité et le fonctionnement effectif.</p>
+</blockquote>
+<h2 id="1-methode-et-controles-realises">1. Méthode et contrôles réalisés<a class="headerlink" href="#1-methode-et-controles-realises" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Contrôle</th>
+<th>Résultat</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan officiel en neuf parties (p. 1)</td>
+<td><code>docs/01</code> comporte §1 à §9 : présentation, objectifs, acteurs, fonctionnalités, UML, règles, contraintes, sécurité et architecture.</td>
+<td>Les chapitres §10–§17 sont des compléments MiniShop, non des parties imposées supplémentaires.</td>
+</tr>
+<tr>
+<td>Acteurs, fonctionnalités et UC minimum (p. 1–3)</td>
+<td>Trois acteurs, fonctionnalités par rôle, 14 UC et trois descriptions textuelles hors exemple de commande sont documentés.</td>
+<td>La qualité de chaque diagramme et la conformité des parcours au code demandent une revue pédagogique et/ou une recette.</td>
+</tr>
+<tr>
+<td>Règles métier (p. 2)</td>
+<td><code>RB-01</code> à <code>RB-11</code> correspondent aux onze lignes du sujet ; <code>RB-12</code> à <code>RB-21</code> sont explicitement des extensions.</td>
+<td>Le sujet ne donne pas la liste des statuts après « états : » ; les six statuts MiniShop sont un arbitrage.</td>
+</tr>
+<tr>
+<td>Sécurité (p. 4–5)</td>
+<td><code>SEC-01</code> à <code>SEC-14</code> couvrent PDO préparé, mots de passe, XSS, session et IDOR, avec des compléments MiniShop (CSRF, CSP, etc.).</td>
+<td>La présence documentaire et les contrôles statiques ne certifient pas la sécurité d’une production.</td>
+</tr>
+<tr>
+<td>UML (p. 3–4)</td>
+<td>Cas d’utilisation, classes, quatre séquences demandées et une séquence complémentaire sont insérés et expliqués.</td>
+<td>MCD/MLD sont des modèles de données complémentaires, non artificiellement comptés comme UML.</td>
+</tr>
+<tr>
+<td>Architecture (p. 5)</td>
+<td><code>docs/01</code> §9 et <code>architecture_mvc.png</code> présentent les couches MVC, le cycle de requête et leurs responsabilités.</td>
+<td>La lisibilité doit être vérifiée dans le PDF imprimé.</td>
+</tr>
+<tr>
+<td>Contraintes et livrables (p. 6–9)</td>
+<td>Le CDC relie SQL, procédures, triggers, MVC, GitLab, tests, README et soutenance aux sources du dépôt.</td>
+<td>Les contributions GitLab, le mail de composition et la soutenance sont des faits externes au checkout.</td>
+</tr>
+<tr>
+<td>Intégrité des diagrammes</td>
+<td>Les 14 PNG publiés ont une signature non nulle et une source PlantUML correspondante.</td>
+<td>Java, PlantUML et Graphviz sont absents de cet environnement : aucune régénération n’est revendiquée ici.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-pointage-des-penalites-officielles">2. Pointage des pénalités officielles<a class="headerlink" href="#2-pointage-des-penalites-officielles" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Pénalité du sujet (p. 8–9)</th>
+<th>Éléments contrôlés</th>
+<th>Verdict documentaire</th>
+<th>Réserve</th>
+<th style="text-align: right;">Retrait constatable par cet audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manque un diagramme UML (<code>−1</code>)</td>
+<td>§5 comprend 3 vues de cas d’utilisation, un diagramme de classes, les 4 séquences demandées et une séquence complémentaire, activité, états et architecture.</td>
+<td><strong>Couvert</strong></td>
+<td>Quatre sources C4 sans PNG sont des compléments non appelés, pas des diagrammes requis manquants.</td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+<tr>
+<td>Manque des solutions de sécurité (<code>−2</code>)</td>
+<td>§8 traite explicitement SQLi, mots de passe, XSS, sessions et IDOR comme demandé ; CSRF, privilèges, en-têtes et journalisation complètent la réponse.</td>
+<td><strong>Couvert</strong></td>
+<td>MFA et limiteur de débit restent hors périmètre ; ils ne doivent pas être présentés comme livrés.</td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+<tr>
+<td>Manque de règle métier (<code>−2</code>)</td>
+<td>§6.1 reprend les onze contraintes de p. 2 sous <code>RB-01..11</code> et sépare dix règles ajoutées <code>RB-12..21</code>.</td>
+<td><strong>Couvert</strong></td>
+<td><code>RB-11</code> liste des états choisis par MiniShop car le PDF ne les énumère pas.</td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+<tr>
+<td>Manque de contrainte technique (<code>−2</code>)</td>
+<td>§7 distingue les obligations vérifiées dans le PDF (PDO, procédures, triggers, MVC, GitLab, tests, script SQL, soutenance) des choix de versions et d’outillage.</td>
+<td><strong>Couvert</strong></td>
+<td>La conformité d’exécution et le dépôt GitLab IUT restent à contrôler dans leur environnement réel.</td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+<tr>
+<td>Manque d’analyse d’architecture (<code>−2</code>)</td>
+<td>§9 décrit les responsabilités présentation/métier/données/base, le routage, les sessions et l’arborescence, avec diagramme MVC.</td>
+<td><strong>Couvert</strong></td>
+<td>Le diagramme est dense ; contrôle visuel A4 recommandé.</td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-constats-qualitatifs">3. Constats qualitatifs<a class="headerlink" href="#3-constats-qualitatifs" title="Permanent link"></a></h2>
+<h3 id="31-tracabilite-desormais-verifiable">3.1 Traçabilité désormais vérifiable<a class="headerlink" href="#31-tracabilite-desormais-verifiable" title="Permanent link"></a></h3>
+<p>La réserve ancienne « PDF absent » est levée : le document source est versionné avec son empreinte et chaque famille d’exigences est reliée à une page dans <code>docs/30</code>. La p. 8 confirme en particulier la soutenance de <strong>15 minutes</strong>, et les p. 8–9 confirment les pénalités du présent audit.</p>
+<p>La terminologie a été corrigée : <strong>SAÉ</strong> signifie « Situation d’Apprentissage et d’Évaluation ». Les exemples de session sont maintenant distingués du code réel : le PDF illustre <code>$_SESSION['user_id']</code>, tandis que MiniShop emploie <code>client_id</code> et <code>admin_id</code> avec <code>Auth::exigeClient()</code>, <code>Auth::exigeAdmin()</code> et <code>Auth::exigeSuper()</code>.</p>
+<h3 id="32-uml-couverture-suffisante-lisibilite-a-controler">3.2 UML : couverture suffisante, lisibilité à contrôler<a class="headerlink" href="#32-uml-couverture-suffisante-lisibilite-a-controler" title="Permanent link"></a></h3>
+<p>Les éléments explicitement demandés sont présents : acteurs et UC, classes avec attributs/méthodes/cardinalités justifiées, puis séquences d’authentification, recherche, ajout panier et commande. L’activité, les états, la cinquième séquence et les sources C4 sont des compléments ; ils ne sont pas nécessaires au décompte minimum.</p>
+<p><code>docs/diagrams/src/</code> contient 18 sources alors que 14 PNG sont publiés. Les quatre C4 non rendus (<code>c4_contexte</code>, <code>c4_conteneurs</code>, <code>c4_composants</code>, <code>c4_code</code>) doivent soit être rendus et appelés, soit rester clairement présentés comme des travaux complémentaires. Le script de rendu n’a pas été rejoué dans cet environnement faute de Java/PlantUML/Graphviz.</p>
+<h3 id="33-regles-metier-origine-corrigee">3.3 Règles métier : origine corrigée<a class="headerlink" href="#33-regles-metier-origine-corrigee" title="Permanent link"></a></h3>
+<p>La correspondance avait auparavant décalé la neuvième règle. Elle est rectifiée : <strong><code>RB-09</code> est « un client peut passer plusieurs commandes »</strong>, et l’immutabilité des commandes validées devient l’extension <strong><code>RB-21</code></strong>. Ainsi, <code>RB-01..RB-11</code> suit l’ordre exact de la p. 2 ; les règles supplémentaires ne sont plus attribuées à l’enseignant.</p>
+<h3 id="34-contraintes-pas-de-sur-attribution">3.4 Contraintes : pas de sur-attribution<a class="headerlink" href="#34-contraintes-pas-de-sur-attribution" title="Permanent link"></a></h3>
+<p>Le sujet demande PHP/MySQL/PDO, MVC, procédures, triggers, GitLab, un document de tests/validation, un script SQL et une soutenance. Il ne fixe pas PHP 8.2, les versions de MariaDB/MySQL, l’absence de framework/ORM, GitHub Actions, les règles de merge ou de branches. Ces éléments restent documentés comme décisions MiniShop, ce qui permet de les défendre sans les présenter comme des obligations de l’énoncé.</p>
+<h2 id="4-actions-restantes-avant-remise">4. Actions restantes avant remise<a class="headerlink" href="#4-actions-restantes-avant-remise" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Priorité</th>
+<th>Action</th>
+<th>Critère de sortie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1</strong></td>
+<td>Régénérer les diagrammes PlantUML sur une machine équipée et vérifier leur lisibilité dans le PDF.</td>
+<td>Les rendus appelés sont à jour et lisibles ; les sources C4 sont rendues/appelées ou maintenues hors du rendu annoncé.</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>Vérifier sur le dépôt GitLab IUT l’historique de contribution, l’accès enseignant et le README d’installation.</td>
+<td>Les exigences externes des p. 8–9 disposent de preuves adaptées.</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>Répéter la soutenance avec le support de 15 minutes.</td>
+<td>Durée et démonstration ne sont plus seulement préparées sur le papier.</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>Conserver les limites sécurité/production dans la section hors périmètre.</td>
+<td>Les extensions et perspectives ne sont jamais confondues avec les protections livrées ou imposées.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-verdict-de-remise">5. Verdict de remise<a class="headerlink" href="#5-verdict-de-remise" title="Permanent link"></a></h2>
+<pre><code class="language-text">Pénalités constatées par cet audit documentaire : 0 point
+Note attribuable par cet audit : aucune — décision réservée à l’enseignant
+Source vérifiée : docs/sujetSAE.pdf, p. 1–9
+</code></pre>
+<p>La condition documentaire de traçabilité est satisfaite. Restent des contrôles de rendu, de contribution GitLab et de soutenance qui ne peuvent pas être déduits du seul contenu versionné.</p>
+<footer class="doc">
+  <p>Université Côte d’Azur · BUT2 Informatique · SAÉ 302 — MiniShop · Source : <code>docs/29-audit-specification-systeme.md</code> · 0 figure(s) intégrée(s).</p>
+</footer>
+</main>
+</body>
+</html>

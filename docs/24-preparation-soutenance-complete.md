@@ -9,12 +9,13 @@
 
 ### 1.1 Structure de l’évaluation (sujet officiel SAÉ 302)
 
-| Bloc | Attentes principales du jury | Preuves à montrer |
+| Bloc officiel (p. 8–9) | Attentes explicitement indiquées | Preuves MiniShop à montrer |
 |---|---|---|
-| **i. Cahier des charges & conception** | Problème initial, acteurs (`Visiteur`, `Client`, `Administrateur`), 14 UC minimum, 11 règles métier (`RB-01`…`RB-11` + extensions), sécurité (`SEC-01`…`SEC-14`), architecture MVC | `docs/01-cahier-des-charges-MiniShop.md`, diagrammes UML (`docs/diagrams/`) |
-| **ii. Modélisation BD & SQL** | MCD (cardinalités justifiées), MLD en 3FN (dénormalisations contrôlées justifiées), scripts reproductibles, **≥ 5 procédures stockées** et **≥ 5 triggers**, requêtes d’analyse | `docs/04-conception-bd-et-sql.md`, `sql/01`…`04`, terminal `mysql` |
-| **iii. Application Web & sécurité** | MVC PHP natif (`declare(strict_types=1)`), PDO préparé (`ATTR_EMULATE_PREPARES => false`), `password_hash`/`password_verify`, protection CSRF, contrôle IDOR, séparation front/back-office, accessibilité/responsive | Code `app/`, démo navigateur en direct, `tests/security/controles.sh` (`11/11`) |
-| **iv. Tests, GitLab & soutenance (15 min)** | Stratégie & exécution des tests (unitaires, intégration SQL, E2E, concurrence, perf), dépôt **GitLab IUT** propre (commits des deux membres, README complet, accès `Reporter` de l’enseignant), clarté de la démo et réponses aux questions | GitLab IUT (`git shortlog -sne`), `docs/pv-recette.md`, `tests/perf/dernieres_mesures.txt` |
+| **i. Document spécification du système — 20 pts** | Les neuf parties, UML, sécurité, règles métier, contraintes techniques et architecture ; pénalités associées. | `docs/01-cahier-des-charges-MiniShop.md`, diagrammes UML, `docs/29` et `docs/30`. |
+| **ii. Analyse et conception BD — 20 pts** | MCD/cardinalités, MLD, normalisation, script avec données, **≥ 5 procédures** et **≥ 5 triggers**. | `docs/04-conception-bd-et-sql.md`, `sql/01`…`04`. |
+| **iii. Application Web et les deux documents — 30 pts** | MVC, PHP/MySQL/PDO, fonctionnalités/rôles, sécurité SQLi, procédures, triggers, authentification/session et document de tests/validation. | Code `app/`, démo navigateur, `docs/02`, tests et scripts. Les détails CSRF, accessibilité et responsive sont des compléments MiniShop. |
+| **iv. Soutenance + questions — 10 pts** | Présentation de **15 minutes** et questions. | `docs/03`, `docs/12`, chronomètre et démonstration. |
+| **v. Contribution GitLab — 10 pts, individuelle** | Contribution régulière et `README.md` expliquant l’installation et l’utilisation. | Dépôt GitLab IUT, `git shortlog -sne`, `README.md`. |
 
 ### 1.2 Points de vigilance critiques (pénalités du sujet à éviter absolument)
 
@@ -53,7 +54,7 @@
 ### Diapositive 2 — *Le besoin et les acteurs* (0:30 – 1:15 · Binôme 1)
 > « Le besoin de départ consiste à remplacer un suivi manuel par une boutique en ligne fiable : catalogue de matériel informatique, panier persistant en session, suivi de commande et back-office.  
 > Comme l’illustre le diagramme de cas d’utilisation à droite, le périmètre couvre **14 cas d’utilisation** pour **3 acteurs** : Visiteur, Client et Administrateur.  
-> Nous respectons strictement les contraintes imposées — **PHP 8.2+ orienté objet** et **MySQL/MariaDB via PDO** — avec une **traçabilité native** des stocks et des statuts. L’objectif est de livrer une application maintenable, testable et défendable devant le jury, pas une maquette jetable. »
+> Le sujet demande une application **PHP/MySQL/PDO** ; nous avons choisi PHP 8.2+ orienté objet et une compatibilité MySQL/MariaDB, avec une traçabilité native des stocks et des statuts. L’objectif est de livrer une application maintenable, testable et défendable devant le jury, pas une maquette jetable. »
 
 ### Diapositive 3 — *Périmètre livré dans le code* (1:15 – 1:50 · Binôme 1)
 > « Le périmètre livré se découpe en quatre blocs fonctionnels :
@@ -227,7 +228,7 @@ Si le jury compare mot à mot `sujetSAE.pdf` avec le dépôt, voici les **6 poin
 | Statut initial de commande | État interne `BROUILLON` puis confirmation → `EN_PREPARATION` | Permet de respecter `RB-04` (aucune commande validée sans ligne) ; un `BROUILLON` est refusé côté admin (`COMMANDE_NON_TRAITABLE`). |
 | Rôle administrateur unique dans le sujet | Deux rôles : `SUPER` et `GESTIONNAIRE` | Principe du **moindre privilège** (OWASP ASVS / ANSSI) : seul `SUPER` crée/bloque des admins ou modifie les paramètres globaux. |
 | Dénormalisation vs 3FN stricte | `produit.prix_ttc`, `commande.montant_total`, `ligne_commande.total_ligne` | Recommandation métier e-commerce : un changement de prix catalogue ou de TVA ne doit **jamais** modifier rétroactivement une facture passée ; ces colonnes sont verrouillées par triggers. |
-| Formulaire de contact & paiement | Stockage local dans `var/log/contact.jsonl`, paiement/livraison simulés | Respect strict du périmètre pédagogique (`sujetSAE.pdf` : « paiement factice, sans vraie transaction bancaire »), documenté dans `README.md` et `/mentions-legales`. |
+| Formulaire de contact & paiement | Stockage local dans `var/log/contact.jsonl`, paiement/livraison simulés | Choix de périmètre MiniShop : le sujet officiel ne prescrit pas de transaction bancaire ni de paiement factice. La limite est documentée dans `README.md` et `/mentions-legales`. |
 
 ---
 

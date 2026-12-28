@@ -1,7 +1,7 @@
 # Annexe 17.1 — Catalogue détaillé des 14 cas d'utilisation minimum
 
 Complément du §5.1 du cahier des charges. Les trois cas détaillés par **description textuelle**
-(exigence du sujet) sont UC-07, UC-02 et UC-14, développés au §5.1.5 du CDC ; les 11 autres sont
+(exigence du sujet, hors exemple « Passer une commande ») sont UC-02, UC-09 et UC-12, développés au §5.1.5 du CDC ; les 11 autres sont
 formalisés ici en fiche pour que la couverture des 14 cas demandés soit vérifiable ligne à ligne.
 
 ## UC-01 — Consulter le catalogue
@@ -162,7 +162,7 @@ formalisés ici en fiche pour que la couverture des 14 cas demandés soit vérif
 | Scénarios d'exception | E1 annulation simultanée côté admin → transaction sérialisée par `FOR UPDATE`, le second appel ne double pas la restitution. |
 | Postconditions | commande annulée, stock juste, historique complet |
 | Effets sur le système | statut `ANNULEE`, lignes purgées, stock restauré exactement une fois |
-| Règles métier appliquées | `RB-09`, `RB-11`, `RB-18` |
+| Règles métier appliquées | `RB-21`, `RB-11`, `RB-18` |
 | Exigences couvertes | `EF-CLI-10` |
 | Tests de recette | F-21, T-21 |
 
@@ -180,7 +180,7 @@ formalisés ici en fiche pour que la couverture des 14 cas demandés soit vérif
 | Scénarios d'exception | E1 tentative de `DELETE` direct → `PRODUIT_REFERENCE_INTERDIT_DE_SUPPRIMER` (trigger) ; E2 catégorie inexistante → refus. |
 | Postconditions | catalogue à jour sans perte d'historique |
 | Effets sur le système | création ou modification de `PRODUIT`, date de modification, cohérence TTC |
-| Règles métier appliquées | `RB-02`, `RB-03`, `RB-07`, `RB-09`, `RB-14`, `RB-16`, `RB-17` |
+| Règles métier appliquées | `RB-02`, `RB-03`, `RB-07`, `RB-21`, `RB-14`, `RB-16`, `RB-17` |
 | Exigences couvertes | `EF-ADM-01/02` |
 | Tests de recette | F-22, F-23, T-15, T-20 |
 
@@ -252,7 +252,7 @@ formalisés ici en fiche pour que la couverture des 14 cas demandés soit vérif
 | Scénarios d'exception | E1 commande supprimée entre-temps → `COMMANDE_INTROUVABLE` + rafraîchissement ; E2 `UPDATE` manuel en base → refusé ou tracé quand même par les triggers. |
 | Postconditions | cycle de vie maîtrisé et auditable |
 | Effets sur le système | `statut`, `commentaire`, `date_modification`, une ligne dans `ORDER_STATUS_HISTORY` |
-| Règles métier appliquées | `RB-09`, `RB-10`, `RB-11`, `RB-13`, `RB-15` |
+| Règles métier appliquées | `RB-21`, `RB-10`, `RB-11`, `RB-13`, `RB-15` |
 | Exigences couvertes | `EF-ADM-07` |
 | Tests de recette | F-29, T-10, T-12, T-13, T-22 |
 

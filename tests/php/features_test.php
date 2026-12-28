@@ -438,13 +438,13 @@ echo "\nJ. UC-10 — gestion des produits (EF-ADM-01/02, RB-02/03/07/09/16/17/19
     $repo->deleteProduct($id);
     $check('produit jamais commandé : suppression RÉELLE', $store->find('produit', $id) === null);
 
-    // produit déjà commandé : la suppression devient un masquage (RB-09/14/17)
+    // produit déjà commandé : la suppression devient un masquage (RB-21/14/17)
     $cmd = CommandeRepository::for($store)->createOrderFromBasket(cid($store, 'alice@example.com'), 'X', [
         ['id_produit' => pid($store, 'PC-PORT-001'), 'quantite' => 1],
     ], true);
     $repo->deleteProduct(pid($store, 'PC-PORT-001'));
     $produitCommande = $store->find('produit', pid($store, 'PC-PORT-001'));
-    $check('produit déjà commandé : MASQUÉ, pas supprimé (RB-09/14/17)', $produitCommande !== null && (int) $produitCommande['visible'] === 0);
+    $check('produit déjà commandé : MASQUÉ, pas supprimé (RB-21/14/17)', $produitCommande !== null && (int) $produitCommande['visible'] === 0);
     $check('le prix payé reste lisible dans la commande (RB-06)', (float) CommandeRepository::for($store)->lignes((int) $cmd['id_commande'])[0]['prix_unitaire'] === 838.80); // 699 × 1,2
 }
 

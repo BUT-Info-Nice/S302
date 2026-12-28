@@ -4,7 +4,7 @@
 -- Cree un brouillon VIDE (pas de sp_add_order_line) puis le DELETE
 -- directement : trg_commande_delete ne doit pas s'y opposer
 -- (RB-04 n'interdit que la purge d'une commande qui CONTIENT des lignes,
--- et RB-09 n'interdit la suppression que des commandes dont le statut
+-- et RB-21 n'interdit la suppression que des commandes dont le statut
 -- n'est ni BROUILLON ni EN_PREPARATION).
 -- On verifie que le DELETE reussit et que la commande a disparu.
 -- =====================================================================

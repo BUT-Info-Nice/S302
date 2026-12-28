@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-/** @var array<string,mixed> $commande @var array<string,mixed>|null $client @var list<array<string,mixed>> $lignes @var list<array<string,mixed>> $historique @var list<string> $transitions (EF-ADM-08, RB-09/11) */
+/** @var array<string,mixed> $commande @var array<string,mixed>|null $client @var list<array<string,mixed>> $lignes @var list<array<string,mixed>> $historique @var list<string> $transitions (EF-ADM-08, RB-21/11) */
 ?>
 <h1>Commande <?= e($commande['numero']) ?></h1>
 

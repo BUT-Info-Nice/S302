@@ -30,7 +30,7 @@ Enfin, nous exprimons notre gratitude aux membres du jury qui consacrent leur te
 
 ## Résumé
 
-Ce rapport présente l’étude complète, la conception, la sécurisation, l’implémentation et la validation expérimentale de **MiniShop**, une plateforme Web de commerce électronique dotée d’un back-office d’administration, réalisée dans le cadre de la SAÉ 302 du BUT Informatique à l’IUT de Nice Côte d’Azur. Répondant aux spécifications du cahier des charges officiel[^1], le projet mobilise conjointement les onze compétences fondamentales attendues : modélisation Merise et UML 2.5, SQL avancé sous MySQL/MariaDB, développement PHP 8.2+ orienté objet sans framework, accès aux données par PDO, interactions progressives en JavaScript natif, gestion durcie des sessions, sécurité applicative selon l’OWASP et l’ANSSI, procédures stockées, déclencheurs SQL et validation expérimentale multi-niveaux.
+Ce rapport présente l’étude complète, la conception, la sécurisation, l’implémentation et la validation expérimentale de **MiniShop**, une plateforme Web de commerce électronique dotée d’un back-office d’administration, réalisée dans le cadre de la SAÉ 302 du BUT Informatique à l’IUT de Nice Côte d’Azur. Le sujet officiel demande notamment la modélisation, SQL/MySQL, PHP, POO, PDO, JavaScript, authentification/sessions, sécurité Web, procédures, déclencheurs et tests[^1]. MiniShop y répond avec une implémentation PHP 8.2+ orientée objet, sans framework, des interactions JavaScript natives et des mesures complémentaires OWASP/ANSSI : ces versions, bibliothèques absentes et référentiels de sécurité sont des décisions du projet, non des prescriptions supplémentaires du sujet.
 
 La problématique d’ingénierie consiste à garantir l’intégrité stricte des stocks, l’immutabilité tarifaire des commandes passées et la résistance aux vulnérabilités Web courantes sans recourir à un framework industriel tiers, tout en offrant une portabilité vers un moteur de persistance secondaire JSON via le contrat `StoreInterface`. La base relationnelle implémente **9 tables normalisées en 3FN** (incluant deux dénormalisations comptables volontaires et verrouillées par déclencheurs), **3 vues SQL**, **1 fonction** (`fn_param`), **18 procédures stockées** (minimum imposé : `5`) et **16 déclencheurs** (minimum imposé : `5`).
 
@@ -413,7 +413,7 @@ Les spécifications fonctionnelles se matérialisent dans les parcours ci-dessou
 
 Les diagrammes UML et Merise ne sont pas décoratifs : ils servent à lever les ambiguïtés avant la réalisation. Le diagramme de cas d’utilisation fixe la frontière des services rendus, le diagramme de classes et le MCD portent les concepts métier et leurs cardinalités, tandis que les diagrammes de séquence précisent les échanges sensibles (authentification, recherche, panier et commande). Ils sont regroupés et commentés au **chapitre 2**, puis la traduction relationnelle est établie au **chapitre 3** afin de ne pas mélanger l’analyse du besoin et le détail d’implémentation.
 
-### 1.3 Règles métier officielles (`RB-01` à `RB-11`) et extensions (`RB-12` à `RB-20`)
+### 1.3 Règles métier officielles (`RB-01` à `RB-11`) et extensions (`RB-12` à `RB-21`)
 
 Les **11 contraintes spécifiques du métier** inscrites au sujet officiel (p. 2) sont toutes formalisées, appliquées à deux niveaux (PHP + SGBD selon `ENF-19`) et associées à des scénarios de test dédiés :
 
@@ -427,10 +427,10 @@ Les **11 contraintes spécifiques du métier** inscrites au sujet officiel (p. 2
 | **RB-06** | Le prix enregistré dans `LIGNE_COMMANDE` correspond au prix au moment de l’achat. | `trg_ligne_prix_snapshot` (`BEFORE INSERT`) + `trg_ligne_immutable` (`BEFORE UPDATE`) | `T-11`, `T-23`, `F-17` |
 | **RB-07** | Un produit appartient à une seule catégorie. | `produit.id_categorie NOT NULL` + FK `ON DELETE RESTRICT` | `T-14` |
 | **RB-08** | Une catégorie peut contenir zéro ou plusieurs produits. | Cardinalité `(0,N)` côté `CATEGORIE` (catégorie vide autorisée) | `F-01` |
-| **RB-09** | Un client peut passer plusieurs commandes (historique préservé). | `commande.id_client` FK `RESTRICT`, suppression produit déjà vendu bloquée (`visible = 0`) | `T-15`, `T-20` |
+| **RB-09** | Un client peut passer plusieurs commandes. | `commande.id_client` FK `RESTRICT` ; plusieurs commandes peuvent référencer le même client. | `T-17`, `F-19` |
 | **RB-10** | Une commande appartient à un seul client. | `commande.id_client NOT NULL` + contrôle d’appartenance `sp_confirm_order` / `CommandeController` | `T-17`, `T-18` |
-| **RB-11** | Une commande suit une machine à états contrainte : `BROUILLON`, `EN_PREPARATION`, `EXPEDIEE`, `LIVREE`, `ANNULEE`, `ANNULEE_APRES_EXPEDITION`. | Matrice de transitions dans `trg_commande_transition_statut` + journal `order_status_history` | `T-12`, `T-13`, `T-22` |
-| **RB-12…20** | *Extensions :* hachage bcrypt 8 car. min. (`RB-12`), séparation `SUPER`/`GESTIONNAIRE` (`RB-13`), immutabilité `montant_total` (`RB-15`), calcul auto `prix_ttc` (`RB-16`), refus produits masqués (`RB-17`/`RB-19`), anti-survente (`RB-18`), frais de port `4,90 EUR` / gratuit `>= 80 EUR` (`RB-20`). | Triggers blocs B/D, `sp_compute_shipping`, `fn_param`, `PanierSession` | `T-05`, `T-08`, `T-10`, `T-28`, `T-29` |
+| **RB-11** | Une commande peut avoir des états. Le sujet s’arrête après les deux-points : MiniShop choisit `BROUILLON`, `EN_PREPARATION`, `PAYEE`, `EXPEDIEE`, `LIVREE`, `ANNULEE` et les trace dans une machine à états. | Matrice de transitions dans `trg_commande_transition_statut` + journal `order_status_history` | `T-12`, `T-13`, `T-22` |
+| **RB-12…21** | *Extensions MiniShop :* hachage bcrypt 8 car. min. (`RB-12`), séparation `SUPER`/`GESTIONNAIRE` (`RB-13`), intégrité référentielle (`RB-14`), immutabilité des montants (`RB-15`) et des commandes validées (`RB-21`), calcul auto `prix_ttc` (`RB-16`), masquage des produits (`RB-17`/`RB-19`), anti-survente (`RB-18`), frais de port (`RB-20`). | Triggers blocs B/D, `sp_compute_shipping`, `fn_param`, `PanierSession` | `T-05`, `T-08`, `T-10`, `T-28`, `T-29` |
 
 *Tableau 3 — Réponse détaillée aux 11 contraintes métier officielles et aux règles complémentaires.*
 
@@ -440,7 +440,7 @@ Un jury universitaire ou d’école d’ingénieurs attend que les choix technol
 
 #### 1.4.1 Contraintes techniques et comparatif des architectures PHP
 
-Les douze contraintes techniques du cahier des charges (`CT-01` à `CT-12`) imposent notamment PHP `8.2+` sans framework tiers (`CT-01`), PDO exclusif (`CT-02`), MySQL `8.0.16+` / MariaDB `10.6+` (`CT-03`), HTML5/CSS3/JS natif sans dépendance CDN (`CT-04`), routage propre sous `public/` (`CT-05`), séparation stricte front-office / back-office (`CT-06`) et traçabilité complète GitLab (`CT-07` à `CT-12`). Les Tableaux 4 et 5 synthétisent les arbitrages réalisés au sein même de l’écosystème PHP.
+Les douze identifiants techniques MiniShop (`CT-01` à `CT-12`) structurent la réponse au sujet. Celui-ci impose explicitement PHP/MySQL/PDO, MVC, procédures, déclencheurs, sécurité, GitLab, un document de tests, un script SQL et une soutenance (p. 5–9)[^1]. Les seuils de versions PHP/MySQL/MariaDB, l’absence de framework ou de CDN, le routage sous `public/` et la séparation détaillée front-office/back-office sont des arbitrages MiniShop, pas des contraintes textuellement prescrites. Les Tableaux 4 et 5 expliquent ces arbitrages.
 
 | Critère d’évaluation | PHP 8.2+ natif (`declare(strict_types=1)`) — *Choix retenu* | Framework lourd (Symfony 7 / Laravel 11) | Micro-framework (Slim) |
 |---|---|---|---|
@@ -498,9 +498,9 @@ Le choix du moteur de base de données constitue le cœur de la fiabilité d’u
 *Tableau 7 — Benchmark multicritères des moteurs de bases de données pour un projet e-commerce.*
 
 **Enseignements clés de ce benchmark SGBD :**
-1. **Rejet du NoSQL (MongoDB) :** dans un contexte e-commerce à forte intégrité comptable (`RB-01` à `RB-20`), l’absence de clés étrangères natives et de normalisation 3FN oblige à réimplémenter manuellement côté PHP les contrôles de cohérence, exactement à l’opposé de la défense en profondeur exigée.
+1. **Rejet du NoSQL (MongoDB) :** dans un contexte e-commerce à forte intégrité comptable (`RB-01` à `RB-21`), l’absence de clés étrangères natives et de normalisation 3FN oblige à réimplémenter manuellement côté PHP les contrôles de cohérence, exactement à l’opposé de la défense en profondeur exigée.
 2. **Rejet de SQLite en production :** bien que rapide en lecture mono-utilisateur, son verrouillage au niveau du fichier entier provoquerait des conflits d’écriture lors de commandes concurrentes, et l’absence de procédures stockées rend impossible le respect de la compétence 9 du sujet.
-3. **Arbitrage MySQL / MariaDB vs PostgreSQL :** PostgreSQL constitue techniquement une alternative remarquable (notamment pour ses DDL transactionnels et ses index partiels). Toutefois, le couple **MySQL 8.0 / MariaDB** s’impose ici en raison de la contrainte explicite `CT-03` du sujet, de son intégration immédiate dans les piles LAMP académiques (*LineServ*) et de son support natif des procédures stockées SQL/PSM appelées via `pdo_mysql`.
+3. **Arbitrage MySQL / MariaDB vs PostgreSQL :** PostgreSQL constitue techniquement une alternative remarquable (notamment pour ses DDL transactionnels et ses index partiels). Toutefois, MiniShop retient **MySQL 8.0 / MariaDB** car le sujet demande une application PHP/MySQL/PDO, ainsi que des procédures et des triggers[^1]. Le choix des versions, l’intégration aux piles LAMP académiques (*LineServ*) et l’appel SQL/PSM via `pdo_mysql` sont des considérations propres au projet.
 
 #### 1.4.4 Pourquoi choisir MariaDB (compatibilité MySQL 8.0) pour MiniShop ?
 
@@ -521,7 +521,7 @@ En résumé, **MariaDB** apporte la **compatibilité protocolaire et SQL avec My
 
 Une architecture professionnelle ne choisit pas « une base unique pour tout faire », mais confronte les **sept grandes familles de bases de données** afin d’affecter à chaque besoin de MiniShop (cœur transactionnel, cache/files d’attente, analytique, télémétrie, recommandation et recherche sémantique) le moteur adapté sous le capot (`Tableau 9` et `Tableau 10`) :
 
-1. **Relationnelle / SQL (MariaDB, MySQL, PostgreSQL, Oracle, SQL Server) :** stocke des données tabulaires **ligne par ligne** (client, nom, e-mail, adresse regroupés) avec **relations normalisées par clés étrangères** sans duplication, **index B-Tree** (accès direct aux commandes d’un client) et **transactions ACID** (`ROLLBACK` complet en cas d’erreur). Incontournable pour les flux financiers (`RB-01` à `RB-20`), au prix d’un *sharding* horizontal difficile.
+1. **Relationnelle / SQL (MariaDB, MySQL, PostgreSQL, Oracle, SQL Server) :** stocke des données tabulaires **ligne par ligne** (client, nom, e-mail, adresse regroupés) avec **relations normalisées par clés étrangères** sans duplication, **index B-Tree** (accès direct aux commandes d’un client) et **transactions ACID** (`ROLLBACK` complet en cas d’erreur). Incontournable pour les flux financiers (`RB-01` à `RB-21`), au prix d’un *sharding* horizontal difficile.
 2. **Colonnes / Columnar (Cassandra, HBase, ClickHouse, BigQuery, Redshift) :** pivote le stockage à `90°` **colonne par colonne**. Pour agréger (`AVG`, `SUM`) sur `1 To`, le moteur ne lit que la colonne demandée, applique une compression par répétition (*RLE*, ex. `pays = 'FR'`) et distribue le calcul sur `N` serveurs — mais reste inadaptée aux transactions unitaires ligne par ligne.
 3. **Document (MongoDB, CouchDB, DocumentDB et le pilote local JsonStore) :** stocke des objets JSON/BSON imbriqués (`client` + `commandes[]`). Souple en prototypage, lecture en un bloc et *scaling* horizontal simple sans jointures. **Risque critique :** sans clés étrangères natives, un bug applicatif corrompt silencieusement les liens (ex. deux clients pointant la même commande), d’où l’exclusion de `JsonStore` en production (§ `4.1.2`) et de MongoDB pour les commandes/stocks.
 4. **Clé-Valeur en RAM (Redis, Memcached) :** associe clé et valeur directement en **mémoire vive** (latence sub-milliseconde, capacité coûteuse et limitée). Sert de **cache devant MariaDB**, de **store de sessions (MINISHOPSESS)** et de **file d’attente asynchrone (Queue)** (PDF, SMTP, webhooks) plutôt que de source de vérité durable.
@@ -545,7 +545,7 @@ Une architecture professionnelle ne choisit pas « une base unique pour tout fai
 
 | Besoin réel dans MiniShop | Famille retenue (et outil) | Pourquoi ce choix sur le code de MiniShop (`V1` → `V2`/`V3`) |
 |---|---|---|
-| **Commandes, stocks, clients, 3FN** | **Relationnelle (MariaDB 11.8 InnoDB)** | Garantit `RB-01`–`RB-20`, `FOR UPDATE` (`0` survente) et triggers `sql/03` |
+| **Commandes, stocks, clients, 3FN** | **Relationnelle (MariaDB 11.8 InnoDB)** | Garantit `RB-01`–`RB-21`, `FOR UPDATE` (`0` survente) et triggers `sql/03` |
 | **Sessions, cache catalogue & files async** | **Clé-Valeur (Redis V2, § 4.1.4–4.1.5)** | Supprime `flock()` sur disque, cache `v_catalogue`, file PDF/SMTP |
 | **Métriques `p95`, CPU, workers FPM, InnoDB** | **TSDB (Prometheus + Grafana V2, § 6.1)** | Suit l’SLO `ENF-01` et la saturation de charge avec rétention compacte |
 | **Recherche sémantique (`GET /recherche`)** | **Vectorielle (Qdrant / pgvector V3, § 6.4)** | Complète `FULLTEXT ft_produit_recherche` pour synonymes/intentions |
@@ -600,7 +600,7 @@ Au-delà des services à rendre, l’analyse retient des qualités de service qu
 | **Conformité juridique** | Informer clairement sur les prix, conditions et données personnelles ; ne pas mettre en production les fonctions simulées. | Pages légales, politique de conservation et audit RGPD/e-commerce au § `5.2`. |
 | **Licence et portabilité** | Éviter les dépendances opaques et toute ressource d’exécution externe ; identifier les composants réutilisés. | PHP/HTML/CSS/JS natifs, aucune dépendance CDN ; police sous SIL OFL 1.1 et icônes sous ISC documentées au § `4.2`. |
 
-Les contraintes techniques imposées par le commanditaire — PHP `8.2+` sans framework, accès exclusif via PDO, MySQL `8.0.16+` ou MariaDB `10.6+`, HTML5/CSS3/JavaScript natifs, séparation front-office/back-office et traçabilité Git — sont détaillées au § `1.4`. Les exigences fonctionnelles, non fonctionnelles et réglementaires restent ainsi reliées à des identifiants vérifiables, plutôt que présentées comme des intentions générales.
+Les exigences techniques explicites du sujet — application PHP/MySQL/PDO, MVC, sécurité, procédures, déclencheurs, GitLab, tests et script SQL — sont distinguées des choix MiniShop au § `1.4` et dans `docs/30-matrice-tracabilite-sujet-officiel.md`. PHP `8.2+` sans framework, les versions de SGBD, HTML/CSS/JavaScript natifs et la séparation détaillée front-office/back-office sont des décisions de conception documentées. Les exigences fonctionnelles, non fonctionnelles et réglementaires restent ainsi reliées à des identifiants vérifiables, plutôt que présentées comme des intentions générales.
 
 ### 1.6 Organisation du travail, découpage WBS et gouvernance qualité
 
@@ -608,7 +608,7 @@ La planification a été structurée par une *Work Breakdown Structure* (`docs/0
 
 | Lot WBS | Périmètre technique principal | Livrables de sortie vérifiés |
 |---|---|---|
-| **Lot 1 — Cadrage & Modélisation** | Analyse CDC, règles `RB-01..20`, `CT-01..12`, UML 2.5, Merise | `docs/01`, `14` diagrammes `docs/diagrams/*.png` |
+| **Lot 1 — Cadrage & Modélisation** | Analyse CDC, règles `RB-01..21`, `CT-01..12`, UML 2.5, Merise | `docs/01`, `14` diagrammes `docs/diagrams/*.png` |
 | **Lot 2 — Base de données SQL** | DDL 3FN, `18` procédures, `1` fonction, `16` triggers, jeu de démo | `sql/01..04`, `docs/04`, `29/29` tests SQL |
 | **Lot 3 — Cœur MVC & Double persistance** | Routeur blanc, `15` contrôleurs, `StoreInterface`, sécurité OWASP | `app/`, `public/`, `11/11` `controles.sh` |
 | **Lot 4 — Front/Back-office & Ergonomie** | Direction artistique `DA.md`, WCAG 2.1 AA, sans JS (`ENF-07`), i18n/UTC | `app/View/`, `public/css/`, `public/js/` |
@@ -839,7 +839,7 @@ Conformément à la partie 3.A.i du sujet (p. 6), le Modèle Conceptuel des Donn
 
 | Association | Entités & Cardinalités | Justification métier et structurelle | Traduction DDL |
 |---|---|---|---|
-| `PASSER` | `CLIENT` `(0,N)` — `COMMANDE` `(1,1)` | Un client inscrit peut n’avoir encore passé aucune commande ou en passer plusieurs ; toute commande appartient à un unique client (`RB-09`, `RB-10`). | `id_client NOT NULL`, `FK ON DELETE RESTRICT` |
+| `PASSER` | `CLIENT` `(0,N)` — `COMMANDE` `(1,1)` | Un client inscrit peut n’avoir encore passé aucune commande ou en passer plusieurs (`RB-09`) ; toute commande appartient à un unique client (`RB-10`). | `id_client NOT NULL`, `FK ON DELETE RESTRICT` |
 | `COMPORTER` | `COMMANDE` `(1,N)` — `LIGNE_COMMANDE` `(1,1)` | Une ligne n’a de sens qu’au sein d’une commande ; toute commande validée porte au moins une ligne (`RB-04`). | `id_commande NOT NULL`, `FK ON DELETE CASCADE` (brouillons) |
 | `ETRE VENDU DANS` | `PRODUIT` `(0,N)` — `LIGNE_COMMANDE` `(1,1)` | Un article neuf peut ne pas encore être vendu ; chaque ligne de commande référence obligatoirement un unique produit. | `id_produit NOT NULL`, `FK ON DELETE RESTRICT` |
 | `CLASSER` | `CATEGORIE` `(0,N)` — `PRODUIT` `(1,1)` | Une catégorie peut initialement être vide (`RB-08`) ; chaque produit est classé dans une seule catégorie (`RB-07`). | `id_categorie NOT NULL`, `FK ON DELETE RESTRICT` |
@@ -900,7 +900,7 @@ Le sujet officiel (p. 6, section 3.A.iii) exige explicitement de traiter cinq po
 |---|---|---|---|
 | **PK** `id_client`, `id_admin`, `id_categorie`, `id_produit`, `id_commande`, `id_ligne` | Entiers auto-incrémentés (clés de substitution) + `UK` sur `email`, `reference`, `slug`, `numero` | Des candidats naturels (`email`, `slug`) peuvent être corrigés ; des entiers courts optimisent jointures et index InnoDB tout en garantissant l’unicité métier via `UNIQUE KEY`. | Évite de devoir propager un changement d’e-mail sur toutes les clés étrangères de `COMMANDE`. |
 | **FK** `produit.id_categorie` | `NOT NULL`, `ON DELETE RESTRICT`, `ON UPDATE CASCADE` | Tout produit appartient à une catégorie existante (`RB-07`) et une catégorie occupée ne peut être supprimée (`RB-14`). | Empêche les produits orphelins ou l’effacement d’un rayon non vide. |
-| **FK** `commande.id_client` | `NOT NULL`, `ON DELETE RESTRICT` | Toute commande est rattachée à un client (`RB-10`) et son historique doit survivre (`RB-09`). | Empêche la perte d’historique lors de la suppression d’un compte. |
+| **FK** `commande.id_client` | `NOT NULL`, `ON DELETE RESTRICT` | Toute commande est rattachée à un client (`RB-10`) et son historique doit survivre (`RB-21`). | Empêche la perte d’historique lors de la suppression d’un compte. |
 | **FK** `ligne_commande.id_commande` | `NOT NULL`, `ON DELETE CASCADE` | Identification faible : la ligne disparaît si un brouillon vide est purgé (`T-24`), tandis que `trg_commande_delete` interdit la suppression d’une commande validée. | Permet la purge propre des brouillons sans orphelins. |
 | **FK** `ligne_commande.id_produit` | `NOT NULL`, `ON DELETE RESTRICT` | Empêche la suppression physique d’un produit déjà commandé (`RB-14`, `T-15`) ; `sp_delete_product` bascule alors `visible = 0`. | Préserve la cohérence des factures historiques. |
 | **FK** `order_status_history.order_id` | `NOT NULL`, `ON DELETE CASCADE` | L’audit suit la commande (jamais supprimable après validation). | Cohérence de la piste d’audit. |
@@ -2083,7 +2083,7 @@ Conformément à l’article 5 du RGPD (limitation de conservation), à l’arti
 
 | Catégorie de données | Durée proposée | Outil CLI dédié (`scripts/`) | Règles de sûreté, verrous et limites connues |
 |---|---|---|---|
-| **Comptes clients inactifs sans commande** | **24 mois** après dernière action | `purger_comptes.php` / `db_init.php --nettoyage comptes` | Exclut automatiquement tout compte lié à une commande (`RB-09`) ; applique une marge de sûreté de 2 jours ; informer la personne avant suppression selon procédure validée. |
+| **Comptes clients inactifs sans commande** | **24 mois** après dernière action | `purger_comptes.php` / `db_init.php --nettoyage comptes` | Exclut automatiquement tout compte lié à une commande (`RB-21`) ; applique une marge de sûreté de 2 jours ; informer la personne avant suppression selon procédure validée. |
 | **Commandes & Comptes avec commandes** | Base active durant relation puis **archive intermédiaire** (10 ans max si pièce comptable `L. 123-22`) | *Non automatisé dans la maquette* | **Volontairement bloqué :** le trigger `trg_commande_delete` interdit de supprimer une commande validée et `trg_ligne_restore_stock` restituerait le stock. Nécessite une future procédure d’anonymisation transactionnelle dédiée respectant les gels contentieux. |
 | **Messages Contact (`var/log/contact.jsonl`)** | **12 mois** après `date` | `db_init.php --nettoyage contact` | Rotation atomique sous `flock` + `chmod 0600` (extension POSIX requise) ; les dates invalides ou futures sont conservées ; arrêt sûr si ligne `> 1 Mio`. |
 | **Journaux JSON (`var/journal/db.jsonl`)** | **6 mois** glissants après `at` | `db_init.php --nettoyage journaux` | Ne couvre pas les journaux serveur Apache/OS ni les copies hébergeur ; nécessite arrêt préalable des anciens travailleurs sans verrou. |
@@ -2130,7 +2130,7 @@ Le dépôt comporte un `README.md` complet (présentation, architecture, install
 
 | Bloc du barème officiel (p. 8–9) | Points | Pénalités listées par le sujet | Vérification de conformité MiniShop |
 |---|---:|---|---|
-| **i. Document spécification du système** | **20** | Diagramme UML manquant (`-1`), sécurité manquante (`-2`), règle métier manquante (`-2`), contrainte technique manquante (`-2`), architecture manquante (`-2`) | **Conforme :** `14` diagrammes UML (`docs/diagrams/`), `5` réponses sécurité + `SEC-01..14`, `RB-01..20`, `CT-01..12`, architecture MVC 3 couches (`docs/01` & Chap. 1–2). |
+| **i. Document spécification du système** | **20** | Diagramme UML manquant (`-1`), sécurité manquante (`-2`), règle métier manquante (`-2`), contrainte technique manquante (`-2`), architecture manquante (`-2`) | **Couverture documentaire :** diagrammes demandés et compléments (`docs/diagrams/`), cinq thèmes de sécurité officiels + `SEC-01..14`, `RB-01..21` (dont `RB-01..11` issus du sujet), `CT-01..12`, architecture MVC 3 couches. L’évaluation reste réservée à l’enseignant. |
 | **ii. Document d’analyse et conception de BD** | **20** | Procédure stockée manquante (`-1`, max `-5`), déclencheur manquant (`-1`, max `-5`), script SQL manquant (`-3`), MCD : entité manquante (`-2`), mauvaise cardinalité (`-1`) | **Conforme :** `9` entités et cardinalités justifiées, MLD 3FN, `sql/01..04` avec données, **18 procédures + 1 fonction** (`>= 5`), **16 triggers** (`>= 5`) + réponse pédagogique complète (`docs/04` & Chap. 3). |
 | **iii. Application Web + 2 documents** | **30** | Non MVC (`-5`), mauvaise requête SQLi (`-2`), procédure manquante (`-1`), trigger manquant (`-1`), fonctionnalité manquante (`-3`), rôle manquant (`-5`), doc tests manquant (`-3`), auth/session manquante (`-3`) | **Conforme :** MVC strict (`15` contrôleurs), PDO préparé (`11/11` sécurité), toutes fonctionnalités Visiteur/Client/Admin, auth + sessions strictes, `docs/02` + `pv-recette.md` (`60/60`, `29/29`, `105/105`, `8/8`). |
 | **iv. Soutenance + questions (15 min)** | **10** | Trame, timing et réponses aux questions du jury | **Prêt :** diaporama `12` slides, démo chronométrée 4 min, terminal SQL préparé, 20 Q/R (`docs/03` & `docs/24`). |
@@ -2774,7 +2774,7 @@ Les appels de notes présents dans le corps du rapport renvoient aux notices ci-
 
 **POLSINELLI, Johan ; GOUIAA, Chahd.** *Corpus documentaire interne MiniShop* : *Architecture logicielle* (`ARCHITECTURE.md`), *Cahier des charges* (`docs/01`), *Document de tests et validation* (`docs/02`), *Support de soutenance* (`docs/03`), *Conception BD et SQL* (`docs/04`), *Note cybersécurité* (`docs/07`), *Stratégie de tests* (`docs/11`), *Information juridique e-commerce* (`docs/12`), *Politique de conservation* (`docs/18`), *Audit UML* (`docs/23`), *Direction artistique* (`docs/DA.md`), *Procès-verbal de recette* (`docs/pv-recette.md`) et *Mesures de performance* (`tests/perf/dernieres_mesures.txt`). Nice : Université Côte d’Azur, 2026.
 
-[^1]: NGUYEN, Thanh-Phuong. *Sujet officiel SAÉ 302 — MiniShop : cahier des charges, spécifications du système, conception BD/SQL, application PHP/PDO et barème*. Nice : IUT Nice Côte d’Azur, Université Côte d’Azur, 2026, p. 1–8.
+[^1]: NGUYEN, Thanh-Phuong. *Sujet officiel SAÉ 302 — MiniShop : cahier des charges, spécifications du système, conception BD/SQL, application PHP/PDO et barème*. Nice : IUT Nice Côte d’Azur, Université Côte d’Azur, 2026, p. 1–9. Exemplaire versionné : [`docs/sujetSAE.pdf`](sujetSAE.pdf), SHA-256 `73fa78d71640227956d9215c947feab41b62879f47881152abb219773fa6bc2a`. La matrice de correspondance est `docs/30-matrice-tracabilite-sujet-officiel.md`.
 [^2]: OWASP Foundation, « OWASP Application Security Verification Standard », site d’une fondation de sécurité applicative, https://owasp.org/www-project-application-security-verification-standard/, consulté le 27 décembre 2026.
 [^3]: Agence nationale de la sécurité des systèmes d’information, « Recommandations pour la sécurisation des sites Web », site institutionnel, https://cyber.gouv.fr/publications/recommandations-pour-la-securisation-des-sites-web, consulté le 27 décembre 2026.
 [^4]: Object Management Group, « OMG Unified Modeling Language, version 2.5.1 », site d’un organisme de normalisation, https://www.omg.org/spec/UML/2.5.1/, consulté le 27 décembre 2026.
@@ -2848,7 +2848,7 @@ Les appels de notes présents dans le corps du rapport renvoient aux notices ci-
 | 3 | `sp_update_client` | Mise à jour profil client avec re-contrôle unicité e-mail | `RB-01`, `F-10` |
 | 4 | `sp_search_products` | Recherche + filtres + tri liste blanche + pagination (2 jeux de résultats) | `RB-19`, `SEC-01`, `T-25` |
 | 5 | `sp_save_product` | Création/édition produit avec recalcul TTC | `RB-02/07/14/16`, `F-22` |
-| 6 | `sp_delete_product` | Suppression physique si jamais vendu, sinon masquage `visible = 0` | `RB-09/14/17`, `T-15`, `T-20` |
+| 6 | `sp_delete_product` | Suppression physique si jamais vendu, sinon masquage `visible = 0` | `RB-21/14/17`, `T-15`, `T-20` |
 | 7 | `sp_adjust_stock` | Mouvement `SET`/`DELTA` verrouillé (`FOR UPDATE`) + audit `stock_movement_history` | `RB-03`, `T-19` |
 | 8 | `sp_save_category` | Création / renommage de catégorie | `RB-08`, `F-25` |
 | 9 | `sp_delete_category` | Suppression refusée si catégorie occupée | `RB-14`, `T-14` |
@@ -2869,7 +2869,7 @@ Les appels de notes présents dans le corps du rapport renvoient aux notices ci-
 | `TRG-A1` | `trg_ligne_controle_insert` | `BEFORE INSERT ON ligne_commande` | Vérifie produit existant et `stock >= quantite` (`RB-17`, `RB-18`) | `T-08` |
 | `TRG-A2` | `trg_ligne_decrement_stock` | `AFTER INSERT ON ligne_commande` | Décrémente le stock sans passage négatif (`Trigger 1 — Stock`) | `T-21` |
 | `TRG-A3` | `trg_ligne_restore_stock` | `AFTER DELETE ON ligne_commande` | Restitue le stock à l’annulation ou purge de brouillon | `T-21`, `T-24` |
-| `TRG-B1` | `trg_ligne_immutable` | `BEFORE UPDATE ON ligne_commande` | Interdit toute réécriture de prix/quantité (`RB-06`, `RB-09`) | `T-11` |
+| `TRG-B1` | `trg_ligne_immutable` | `BEFORE UPDATE ON ligne_commande` | Interdit toute réécriture de prix/quantité (`RB-06`, `RB-21`) | `T-11` |
 | `TRG-B2` | `trg_ligne_prix_snapshot` | `BEFORE INSERT ON ligne_commande` | Force le snapshot `prix_unitaire` et `total_ligne` depuis la base | `T-23` |
 | `TRG-B3` | `trg_produit_ttc` | `BEFORE INSERT ON produit` | Calcule `prix_ttc` depuis `prix_ht` et `tva` (`RB-16`) | `Annexe E` |
 | `TRG-B4` | `trg_produit_ttc_update` | `BEFORE UPDATE ON produit` | Recalcule `prix_ttc` sans toucher aux anciennes commandes | `T-23` |
@@ -3061,14 +3061,14 @@ La première lecture recommandée pour une nouvelle personne chargée de mainten
 
 ## Quatrième de couverture
 
-### Résumé en français
+### Résumé
 
-MiniShop est une application Web de commerce électronique réalisée pour la SAÉ 302 du BUT Informatique. Le projet associe un catalogue public, un espace client, un panier et un back-office, construits en PHP MVC avec MySQL/MariaDB et PDO. La base relationnelle protège la cohérence des commandes grâce aux procédures stockées, aux déclencheurs et aux contrôles applicatifs. Les validations consignées couvrent SQL, HTTP, concurrence et navigateur Chromium dans Docker Compose. La maquette reste volontairement pédagogique : paiement, livraison et courriel sont simulés. Le rapport documente les choix, les limites, l’utilisation locale, les annexes techniques et les pistes de maintenance.
+MiniShop est une application Web de commerce électronique qui permet de consulter un catalogue, rechercher et filtrer des produits, gérer un panier, créer des commandes et administrer les stocks, les catégories, les comptes et les paramètres. L’application repose sur une architecture MVC écrite en PHP orienté objet, avec JavaScript natif pour les interactions côté navigateur. Les données sont stockées dans MySQL ou MariaDB et accessibles avec PDO. Des procédures stockées, déclencheurs SQL, transactions et contrôles applicatifs garantissent la cohérence des commandes et des stocks. La sécurité intègre l’authentification, les rôles, les requêtes préparées, la protection CSRF et l’échappement des sorties.
 
-**Mots-clés :** commerce électronique, PHP, MVC, SQL, MariaDB, procédures stockées, déclencheurs, cybersécurité, tests, maintenance.
+**Mots-clés :** commerce électronique, PHP, MVC, MySQL/MariaDB, SQL, cybersécurité applicative, transactions.
 
-### Abstract in English
+### Abstract
 
-MiniShop is an educational e-commerce application developed for the BUT Computer Science SAÉ 302. It combines a public catalogue, a customer area, a shopping cart and an administration back office, built with PHP MVC, MySQL/MariaDB and PDO. Its relational database protects order consistency through stored procedures, triggers and application checks. Recorded validation covers SQL, HTTP, concurrency and Chromium browser journeys run with Docker Compose. The prototype deliberately remains educational: payment, delivery and email are simulated. This report documents the design choices, limitations, local usage, technical appendices and maintenance paths needed to understand and evolve the application responsibly.
+MiniShop is an e-commerce web application that lets users browse a catalogue, search and filter products, manage a shopping cart, place orders, and administer stock, categories, accounts, and settings. It uses an MVC architecture written in object-oriented PHP, with native JavaScript for browser-side interactions and responsive interface behaviour. Data is stored in MySQL or MariaDB and accessed through PDO. Stored procedures, SQL triggers, transactions, and application-level checks preserve the consistency of orders, prices, and stock levels. Security relies on authentication, role-based access control, prepared statements, CSRF protection, controlled sessions, and output escaping. The application also provides traceability for stock movements and order status changes.
 
-**Keywords:** e-commerce, PHP, MVC, SQL, MariaDB, stored procedures, triggers, cybersecurity, testing, maintenance.
+**Keywords:** e-commerce, PHP, MVC, MySQL/MariaDB, SQL, application security, transactions.

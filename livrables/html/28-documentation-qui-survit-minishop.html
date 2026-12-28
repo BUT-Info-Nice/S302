@@ -311,6 +311,12 @@ footer.doc p { text-align: left; margin: 0; }
 <td><strong>Actif et exécuté localement :</strong> produit chaque PDF en quelques secondes sans dépendance réseau.</td>
 </tr>
 <tr>
+<td><strong>Rapport universitaire typographié</strong></td>
+<td><code>scripts/generer_rapport_weasyprint.py</code> (<code>markdown</code> + <code>WeasyPrint</code>)</td>
+<td>Transforme <code>docs/27-rapport-universitaire-projet-minishop.md</code> en couverture, sommaire, tables des figures et des tableaux, et PDF A4 paginé ; conserve les liens internes, renvois cliquables et images du rapport. Les deux index conduisent à leur figure ou tableau.</td>
+<td><strong>Actif localement :</strong> requiert les bibliothèques système Pango/Cairo/GDK-Pixbuf en plus du venv Python ; PDF et prévisualisation HTML versionnés sous <code>livrables/</code>.</td>
+</tr>
+<tr>
 <td><strong>Contrôles anti-dérive (CI)</strong></td>
 <td><code>scripts/verifier_fiches_uc.py</code>, <code>scripts/verifier_doc_code.py</code>, <code>ruff.toml</code> (<code>select = ["D"]</code>), <code>tests/python/test_audit_structurel.py</code>, <code>tests/python/test_doc_code.py</code>, <code>tests/security/controles.sh</code></td>
 <td>Vérifie que 100 % des fichiers suivis sont inventoriés, que chaque script Python respecte PEP 257 / Google (<code>ruff</code>) et passe <code>doctest</code>, et que 100 % des méthodes publiques PHP portent un PHPDoc.</td>

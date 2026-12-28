@@ -44,7 +44,7 @@ Chaque ligne ci-dessous est un rejet **attendu** observé sur la base réelle :
 | RB-05 | ligne avec quantité 0 | `ck_ligne_quantite` |
 | RB-06/09 | `UPDATE` d'une ligne (prix, quantité) | `RB06_PRIX_ET_QUANTITE_NON_MODIFIABLE` |
 | RB-06 | prix envoyé 999,99 à l'insertion | écrasé par le snapshot : 154,80 |
-| RB-09 | `DELETE` d'une commande validée | `RB09_COMMANDE_VALIDATEE_INTERDITE_DE_SUPPRIMER` |
+| RB-21 | `DELETE` d'une commande validée | `RB21_COMMANDE_VALIDATEE_INTERDITE_DE_SUPPRIMER` |
 | RB-11 | `BROUILLON→EXPEDIEE`, `PAYEE→LIVREE`, sortie de `LIVREE` | `RB11_TRANSITION_STATUT_INTERDITE` (×3) |
 | RB-11 | transition légale `EXPEDIEE→LIVREE` | ✅ acceptée |
 | RB-14 | suppression d'une catégorie occupée / d'un produit vendu | `CATEGORIE_NON_VIDE` / `PRODUIT_REFERENCE_INTERDIT_DE_SUPPRIMER` |

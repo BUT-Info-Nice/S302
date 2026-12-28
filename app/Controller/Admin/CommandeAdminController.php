@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * MiniShop — consultation et pilotage des commandes (UC-13/14, EF-ADM-06/07/08,
- * RB-09/11) : liste filtrable, détail + piste d'audit, transitions contrôlées.
+ * RB-21/11) : liste filtrable, détail + piste d'audit, transitions contrôlées.
  */
 
 namespace App\Controller\Admin;

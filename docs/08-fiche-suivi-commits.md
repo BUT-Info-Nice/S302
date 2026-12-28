@@ -94,7 +94,7 @@ git add docs/01-cahier-des-charges-MiniShop.md \
 git commit -F- <<'MESSAGE'
 docs(cadrage): cahier des charges MiniShop et cas d'utilisation
 
-Spécification fonctionnelle complète : périmètre boutique (catalogue, panier, commandes), espace client, back-office, exigences fonctionnelles EF-* et non fonctionnelles ENF-*, règles de gestion RB-01…RB-20, contraintes CT-01…CT-10, RACI et critères de notation.
+Spécification fonctionnelle complète : périmètre boutique (catalogue, panier, commandes), espace client, back-office, exigences fonctionnelles EF-* et non fonctionnelles ENF-*, règles de gestion RB-01…RB-21, contraintes CT-01…CT-12, RACI et critères de notation.
 
 Diagrammes de cas d'utilisation : vue globale, détail commande, scénarios commande (acteurs client, admin, système).
 MESSAGE

@@ -511,7 +511,9 @@ def render_html(source: str, base_href: str) -> str:
     if back_cover_heading is not None:
         back_cover_marker = back_cover_heading.group(0)
         body_html, back_cover_html = body_html.split(back_cover_marker, maxsplit=1)
-        back_cover_html = f'<section class="back-cover">{back_cover_marker}{back_cover_html}</section>'
+        # Le h2 est un repère Markdown pour isoler la quatrième de couverture ;
+        # il ne doit pas apparaître devant le résumé imprimé.
+        back_cover_html = f'<section class="back-cover">{back_cover_html}</section>'
     else:
         back_cover_html = ""
     toc_html = make_report_toc(parser.toc_tokens)

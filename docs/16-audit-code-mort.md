@@ -160,6 +160,8 @@ Tailles en octets historiques mesurées lors du premier audit (`870dda5`) ; les 
 | `public/img/illustration-achat.jpg` | 63157 | — | Illustration de la page d’accueil. Références : `app/View/home/index.php`, `docs/10-todo-corrections.md`, `docs/DA.md`…. |
 | `public/img/logo-mark.svg` | 442 | — | Variante compacte d’identité ; références dans la DA et les tests, pas d’inclusion trouvée dans les vues. docs/DA.md et tests/php/css_contract.php ; pas de lien trouvé dans app/ ou public/. |
 | `public/img/logo.svg` | 752 | — | Variante horizontale d’identité ; références dans la DA et les tests, pas d’inclusion trouvée dans les vues. docs/DA.md et tests/php/css_contract.php ; pas de lien trouvé dans app/ ou public/. |
+| `public/img/logo-iut-nice-cote-azur.png` | 29622 | — | Logo officiel IUT Nice Côte d’Azur utilisé dans la couverture du rapport généré et les livrables institutionnels. |
+| `public/img/logo-universite-cote-azur.png` | 15548 | — | Logo officiel Université Côte d’Azur utilisé dans la couverture du rapport généré et les livrables institutionnels. |
 | `public/img/produits/aura.jpg` | 38875 | — | Visuel réutilisé pour la famille casques dans les produits de démonstration. Références : `app/Model/Data/Seed.php`, `data/minishop/produit.json`, `docs/annexes/annexe-sql.md`…. |
 | `public/img/produits/band.jpg` | 20959 | — | Visuel réutilisé pour la famille bracelets connectés dans les produits de démonstration. Références : `app/Model/Data/Seed.php`, `data/minishop/produit.json`, `docs/annexes/annexe-sql.md`…. |
 | `public/img/produits/boom.jpg` | 32234 | — | Visuel réutilisé pour la famille enceintes dans les produits de démonstration. Références : `app/Model/Data/Seed.php`, `data/minishop/produit.json`, `docs/annexes/annexe-sql.md`…. |

@@ -1,12 +1,12 @@
 -- =====================================================================
--- T-20 | RB-09 | produit deja commande : bascule visible=0 (pas de suppression)
+-- T-20 | RB-21 | produit deja commande : bascule visible=0 (pas de suppression)
 -- Attendu : OK
 -- Le test construit son propre cas (commande + ligne TST-900), puis appelle
 -- sp_delete_product : la procedure ne doit PAS supprimer la ligne (RB-14
 -- l'interdit de toute facon) et doit passer visible=0 a la place.
 -- Précédent fautif : le test visait PC-PORT-001 en supposant qu'il figurait
 -- dans CMD2026-000001. Il n'y figure pas : la procedure supprimait donc
--- reellement le produit, ce qui (a) ne testait pas RB-09 et (b) retirait un
+-- reellement le produit, ce qui (a) ne testait pas RB-21 et (b) retirait un
 -- produit du jeu de demonstration pour tous les tests suivants.
 -- =====================================================================
 CALL sp_create_order(

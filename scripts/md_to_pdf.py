@@ -1842,7 +1842,10 @@ def convertir(
                 code = []
                 dans_code = False
             else:
-                langage_code = brute[3:].strip().split(maxsplit=1)[0].lstrip(".") or "text"
+                indication = brute[3:].strip().split(maxsplit=1)
+                # Les blocs Markdown sans langage (``` seul) sont valides :
+                # les rendre comme texte plutôt que provoquer un IndexError.
+                langage_code = indication[0].lstrip(".") if indication else "text"
                 dans_code = True
             index += 1
             continue
@@ -1903,8 +1906,13 @@ def convertir(
                 pdf.preparer_premiere_page_posttexte()
                 pdf.add_page()
             elif titre_normalise == "quatrième de couverture" and pdf.page_quatrieme_couverture is None:
+                # Ce titre sert de repère de structure dans le Markdown ; la quatrième
+                # affiche directement le résumé, sans imprimer ce libellé interne.
                 pdf.preparer_quatrieme_couverture()
                 pdf.add_page()
+                index += 1
+                numero = 0
+                continue
             if niveau_titre == 2:
                 cle_titre = normaliser_titre(texte_titre)
                 dans_sommaire = cle_titre == "sommaire"

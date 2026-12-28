@@ -577,7 +577,7 @@ SELECT p.*, c.nom AS categorie
 #### Q-ADM-04 — Supprimer (ou masquer) un produit
 | Champ | Valeur |
 |---|---|
-| **Id** | EF-ADM-02, RB-09/14 |
+| **Id** | EF-ADM-02, RB-21/14 |
 | **Écran** | `POST /admin/produits/{id}/suppression` |
 | **Question** | Supprimer un produit s'il n'a jamais été commandé (DELETE physique), sinon le basculer en `visible = 0`. La procédure `sp_delete_product` gère les deux cas. |
 | **Type** | **`CALL sp_delete_product(:id)`** — ne jamais faire de `DELETE FROM produit` direct (le trigger `trg_produit_delete` l'interdirait si le produit est référencé) |
@@ -708,7 +708,7 @@ SELECT o.*, cl.nom, cl.prenom, cl.email, cl.telephone,
 #### Q-ADM-13 — Modifier le statut d'une commande
 | Champ | Valeur |
 |---|---|
-| **Id** | EF-ADM-07, RB-09/11 |
+| **Id** | EF-ADM-07, RB-21/11 |
 | **Écran** | `POST /admin/commandes/{id}/statut` |
 | **Question** | Passer une commande à un nouveau statut avec commentaire (commentaire obligatoire quand le statut cible est `ANNULEE`). |
 | **Type** | **`CALL sp_update_order_status(:cid, :new_status, :admin_id, 'ADMIN', :commentaire)`** — la procédure + le trigger `trg_commande_transition_statut` vérifient la matrice RB-11 et lèvent `RB11_TRANSITION_STATUT_INTERDITE` si la transition est interdite |

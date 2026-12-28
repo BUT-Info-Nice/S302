@@ -309,7 +309,7 @@ jouer('T-19', ['regle' => 'RB-03', 'attendu' => 'OK (divergence D-08 : exception
     passe('mouvement légal accepté (5 → 7)', (int) $store->find('produit', idTst($store))['stock'] === 7);
 }]);
 
-jouer('T-20', ['regle' => 'RB-09', 'attendu' => 'OK', 'travail' => static function (StoreInterface $store): void {
+jouer('T-20', ['regle' => 'RB-21', 'attendu' => 'OK', 'travail' => static function (StoreInterface $store): void {
     // produit déjà commandé : bascule visible=0, la ligne survit
     commandeAvec($store, 'alice@example.com', ['TST-900' => 1]);
     (new ProduitRepository($store))->deleteProduct(idTst($store));

@@ -272,8 +272,8 @@ footer.doc p { text-align: left; margin: 0; }
 <td>SAE — BUT Informatique / Licence 3, Université Côte d'Azur</td>
 </tr>
 <tr>
-<td><strong>Référente</strong></td>
-<td>Thanh-Phuong Nguyen — <code>thanh-phuong.nguyen@univ-cotedazur.fr</code></td>
+<td><strong>Référent</strong></td>
+<td>Mr Thanh-Phuong Nguyen — <code>thanh-phuong.nguyen@univ-cotedazur.fr</code></td>
 </tr>
 <tr>
 <td><strong>Barème visé</strong></td>
@@ -314,7 +314,7 @@ footer.doc p { text-align: left; margin: 0; }
 </thead>
 <tbody>
 <tr>
-<td><code>RB-01…RB-20</code></td>
+<td><code>RB-01…RB-21</code></td>
 <td>règles métier</td>
 <td><code>docs/01</code> §6</td>
 </tr>
@@ -493,7 +493,7 @@ footer.doc p { text-align: left; margin: 0; }
 <tr>
 <td>CLIENT — <code>PASSER</code> — COMMANDE</td>
 <td>CLIENT <code>(1,1)</code> · COMMANDE <code>(0,N)</code></td>
-<td>« un client peut passer plusieurs commandes », et une commande a un auteur (RB-10)</td>
+<td>« un client peut passer plusieurs commandes » (<code>RB-09</code>) et une commande a un auteur (<code>RB-10</code>)</td>
 <td><code>commande.id_client</code> NOT NULL + FK <code>RESTRICT</code> (un client avec commandes ne se supprime pas)</td>
 <td><code>T-17</code></td>
 </tr>
@@ -741,7 +741,7 @@ visibles dans l'application dès la première page du back-office.</p>
 <td>FK <code>commande.id_client</code></td>
 <td><code>NOT NULL</code>, <code>RESTRICT</code></td>
 <td>RB-10 + conservation de l'historique</td>
-<td><code>CASCADE</code> effacerait les commandes à la suppression d'un compte : interdit par RB-09</td>
+<td><code>CASCADE</code> effacerait les commandes à la suppression d'un compte : interdit par RB-21</td>
 </tr>
 <tr>
 <td>FK <code>ligne_commande.id_commande</code></td>
@@ -753,7 +753,7 @@ visibles dans l'application dès la première page du back-office.</p>
 <td>FK <code>ligne_commande.id_produit</code></td>
 <td><code>NOT NULL</code>, <code>RESTRICT</code> (des deux côtés)</td>
 <td><code>RB-14</code> : un produit vendu reste référencé, sinon le <code>prix_unitaire</code> figé n'a plus de sens</td>
-<td><code>CASCADE</code> supprimerait des lignes de commandes validées (<code>RB-09</code>)</td>
+<td><code>CASCADE</code> supprimerait des lignes de commandes validées (<code>RB-21</code>)</td>
 </tr>
 <tr>
 <td>FK <code>order_status_history.order_id</code></td>
@@ -985,7 +985,7 @@ CREATE TABLE ligne_commande (
 <td>6</td>
 <td><code>sp_delete_product</code></td>
 <td><code>IN id</code></td>
-<td>suppression physique si aucune commande, sinon masquage (<code>RB-09/14/17</code>)</td>
+<td>suppression physique si aucune commande, sinon masquage (<code>RB-21/14/17</code>)</td>
 <td>UC-10</td>
 <td><code>T-15</code>, <code>T-20</code></td>
 </tr>
@@ -1253,7 +1253,7 @@ troisième est <strong>renommée en français pour être cohérente avec le rest
 <td><code>TRG-B1</code></td>
 <td><code>trg_ligne_immutable</code></td>
 <td><code>BEFORE UPDATE ON ligne_commande</code></td>
-<td><code>RB-09</code>, <code>RB-06</code></td>
+<td><code>RB-21</code>, <code>RB-06</code></td>
 <td>refus <code>RB06_PRIX_ET_QUANTITE_NON_MODIFIABLE</code> sur toute réécriture</td>
 <td><code>T-11</code></td>
 </tr>
@@ -1293,7 +1293,7 @@ troisième est <strong>renommée en français pour être cohérente avec le rest
 <td><code>TRG-B6</code></td>
 <td><code>trg_produit_delete</code></td>
 <td><code>BEFORE DELETE ON produit</code></td>
-<td><code>RB-14</code>, <code>RB-09</code></td>
+<td><code>RB-14</code>, <code>RB-21</code></td>
 <td>interdit la suppression d'un produit référencé</td>
 <td><code>T-15</code></td>
 </tr>
@@ -1333,7 +1333,7 @@ troisième est <strong>renommée en français pour être cohérente avec le rest
 <td><code>TRG-D3</code></td>
 <td><code>trg_commande_delete</code></td>
 <td><code>BEFORE DELETE ON commande</code></td>
-<td><code>RB-09</code>, <code>RB-04</code></td>
+<td><code>RB-21</code>, <code>RB-04</code></td>
 <td>purge interdite après validation et tant qu'il reste des lignes</td>
 <td><code>T-24</code></td>
 </tr>
