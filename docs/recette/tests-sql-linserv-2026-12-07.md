@@ -35,7 +35,7 @@
 | T-17 | RB-10 | commande rattachee a un client inexistant (trigger + FK) | ERREUR:RB10_COMMANDE_SANS_CLIENT | ✅ PASS | ERREUR:RB10_COMMANDE_SANS_CLIENT |
 | T-18 | SEC-08 | sp_confirm_order refuse l'acces a la commande d'un autre client | ERREUR:ACCES_NON_AUTORISE | ✅ PASS | ERREUR:ACCES_NON_AUTORISE |
 | T-19 | RB-03 | sp_adjust_stock refuse le passage en negatif (OUT) | OK | ✅ PASS | OK |
-| T-20 | RB-09 | produit deja commande : bascule visible=0 (pas de suppression) | OK | ✅ PASS | OK |
+| T-20 | RB-21 | produit deja commande : bascule visible=0 (pas de suppression) | OK | ✅ PASS | OK |
 | T-21 | RB-18 | annulation : stock restaure ligne par ligne | OK | ✅ PASS | OK |
 | T-22 | RB-11 | historique des statuts ecrit automatiquement par le trigger | OK | ✅ PASS | OK |
 | T-23 | RB-06 | le prix de la ligne survit a une hausse tarifaire ulterieure | OK | ✅ PASS | OK |

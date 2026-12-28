@@ -16,7 +16,11 @@
 #            <out>/minishop-soutenance.pptx   diaporama 16:9
 #            livrables/          copie versionnée des trois formats + index
 #
-# Dépendances Python : markdown, fpdf2, python-docx, python-pptx.
+# Le rapport 27 est une exception volontaire : HTML et PDF passent par
+# scripts/generer_rapport.py afin que le sommaire et les tables de figures et
+# tableaux soient toujours régénérés depuis les titres et légendes réels.
+#
+# Dépendances Python : markdown, fpdf2, Pygments, python-docx, python-pptx.
 # Aucun accès réseau n'est nécessaire. Chaque convertisseur est appelé
 # document par document : un échec isolé n'annule pas les autres rendus.
 # =====================================================================
@@ -55,15 +59,14 @@ manquants=""
 import importlib, sys
 formats = set(sys.argv[1].split())
 corresp = {
-    "html": ("markdown", "markdown"),
-    "pdf": ("fpdf", "fpdf2"),
-    "docx": ("docx", "python-docx"),
-    "slides": ("pptx", "python-pptx"),
+    "html": (("markdown", "markdown"),),
+    "pdf": (("fpdf", "fpdf2"), ("pygments", "Pygments")),
+    "docx": (("docx", "python-docx"),),
+    "slides": (("pptx", "python-pptx"),),
 }
 absents = []
 for fmt in formats:
-    if fmt in corresp:
-        module, paquet = corresp[fmt]
+    for module, paquet in corresp.get(fmt, ()):
         try:
             importlib.import_module(module)
         except ImportError:
@@ -131,6 +134,39 @@ traiter() {
     fi
 }
 
+rapport_special_fait=0
+traiter_rapport_universitaire() {
+    local format="$1" destination="$2" etiquette="$3"
+    local nom_rapport="27-rapport-universitaire-projet-minishop"
+    local apercu="$SORTIE/html/${nom_rapport}.html"
+    local pdf="$SORTIE/pdf/${nom_rapport}.pdf"
+
+    # La commande dédiée effectue les deux passages de pagination, calcule les
+    # trois index et écrit l'aperçu HTML comme le PDF dans le répertoire demandé.
+    # Elle n'est exécutée qu'une fois même quand l'appel global demande les deux
+    # formats, et respecte donc aussi l'option --no-livrables.
+    if [ "$rapport_special_fait" -eq 0 ]; then
+        if "$PYTHON_BIN" scripts/generer_rapport.py --engine auto \
+            --html-output "$apercu" --pdf-output "$pdf" >"$SORTIE/.rapport" 2>"$SORTIE/.erreur"; then
+            rapport_special_fait=1
+        else
+            rouge "  ✘ rapport universitaire : $(tail -n 2 "$SORTIE/.erreur" | tr '\n' ' ')"
+            nombre_erreurs=$((nombre_erreurs + 1))
+            return
+        fi
+    fi
+
+    if [ ! -f "$destination" ]; then
+        rouge "  ✘ ${etiquette} : rendu spécialisé absent ($destination)"
+        nombre_erreurs=$((nombre_erreurs + 1))
+        return
+    fi
+    local taille
+    taille=$(($(wc -c <"$destination") / 1024))
+    LIGNES+=("  ✓ ${etiquette} — $(basename "$destination") (${taille} Ko, index automatiques)")
+    nombre_documents=$((nombre_documents + 1))
+}
+
 bleu "== MiniShop — assemblage documentaire =="
 echo "   sources   : ${#SOURCES[@]} documents Markdown"
 echo "   formats   : $FORMATS"
@@ -141,8 +177,20 @@ for source in "${SOURCES[@]}"; do
     nom="$(basename "${source%.md}")"
     for format in $FORMATS; do
         case "$format" in
-            html)   traiter html "$source" "$SORTIE/html/$nom.html" "HTML" ;;
-            pdf)    traiter pdf  "$source" "$SORTIE/pdf/$nom.pdf"   "PDF" ;;
+            html)
+                if [ "$source" = "docs/27-rapport-universitaire-projet-minishop.md" ]; then
+                    traiter_rapport_universitaire html "$SORTIE/html/$nom.html" "HTML"
+                else
+                    traiter html "$source" "$SORTIE/html/$nom.html" "HTML"
+                fi
+                ;;
+            pdf)
+                if [ "$source" = "docs/27-rapport-universitaire-projet-minishop.md" ]; then
+                    traiter_rapport_universitaire pdf "$SORTIE/pdf/$nom.pdf" "PDF"
+                else
+                    traiter pdf "$source" "$SORTIE/pdf/$nom.pdf" "PDF"
+                fi
+                ;;
             docx)   traiter docx "$source" "$SORTIE/docx/$nom.docx" "DOCX" ;;
             slides) ;;
         esac
@@ -199,7 +247,7 @@ if [ "$COPIER" -eq 1 ]; then
         echo "bash scripts/build-docs.sh --only pdf   # un seul format"
         echo '```'
         echo
-        echo "Dépendances : \`markdown\`, \`fpdf2\`, \`python-docx\`, \`python-pptx\` (\`pip install -r requirements-docs.txt\`)."
+        echo "Dépendances : \`markdown\`, \`fpdf2\`, \`Pygments\`, \`python-docx\`, \`python-pptx\` (\`pip install -r requirements-docs.txt\`)."
     } > "$LIVRABLES/README.md"
 fi
 

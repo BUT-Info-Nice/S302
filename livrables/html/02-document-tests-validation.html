@@ -431,7 +431,7 @@ Complément du §15 du cahier des charges et compagnon des <strong>fiches de rec
 </tr>
 <tr>
 <td>T-20</td>
-<td>RB-09</td>
+<td>RB-21</td>
 <td>produit déjà commandé : <code>sp_delete_product</code> bascule <code>visible = 0</code> sans suppression — exécution attendue</td>
 <td>scénario documenté ; pas de résultat courant</td>
 </tr>
@@ -705,7 +705,7 @@ Complément du §15 du cahier des charges et compagnon des <strong>fiches de rec
 <td>commande <code>EN_PREPARATION</code> (<code>SAC-008</code> × 2)</td>
 <td>1) <code>GET /mes-commandes/{id}/annulation/confirmation</code> (sans effet au rechargement) ; 2) <code>POST /mes-commandes/{id}/annulation</code></td>
 <td>statut <code>ANNULEE</code>, <strong>lignes d'origine conservées en historique</strong>, <code>Total avant annulation</code> affiché, total et port soldés à <code>0,00 €</code>, stock recrédité <strong>exactement une fois</strong>, trace <code>CLIENT</code> ajoutée</td>
-<td>RB-09, RB-11, RB-18</td>
+<td>RB-21, RB-11, RB-18</td>
 <td>automatisé (<code>annulation_historique_test</code>, <code>ui-e2e-annulation</code>, <code>T-21</code>)</td>
 </tr>
 <tr>
@@ -723,7 +723,7 @@ Complément du §15 du cahier des charges et compagnon des <strong>fiches de rec
 <td>produit référencé dans ≥ 1 commande</td>
 <td><code>GET /admin/produits/{id}/suppression/confirmation</code> puis <code>POST /admin/produits/{id}/suppression</code></td>
 <td>passage à <code>visible = 0</code> sans suppression physique ; disparition du catalogue public, commandes historiques intactes</td>
-<td>RB-09, RB-14, RB-17</td>
+<td>RB-21, RB-14, RB-17</td>
 <td>automatisé (<code>actions_destructrices_test</code>, <code>wasm-e2e</code>, <code>T-20</code>)</td>
 </tr>
 <tr>
@@ -777,7 +777,7 @@ Complément du §15 du cahier des charges et compagnon des <strong>fiches de rec
 <td>commande <code>EXPEDIEE</code></td>
 <td><code>POST /admin/commandes/{id}/statut</code> avec <code>statut=BROUILLON</code></td>
 <td>refus humain en français (aucun code <code>RB11_…</code>), statut et historique inchangés ; l'interface ne propose que <code>LIVREE</code> ou <code>ANNULEE</code></td>
-<td>RB-11, RB-09</td>
+<td>RB-11, RB-21</td>
 <td>automatisé (<code>TriggersTest</code>, <code>wasm-e2e</code>, <code>T-12</code>, <code>T-13</code>)</td>
 </tr>
 <tr>
@@ -1071,7 +1071,7 @@ Complément du §15 du cahier des charges et compagnon des <strong>fiches de rec
 <td>Règles vérifiées</td>
 <td>RB-04, RB-06, RB-11, RB-15, RB-18</td>
 <td>RB-04, RB-18, ENF-16</td>
-<td>RB-09, RB-11, RB-18</td>
+<td>RB-21, RB-11, RB-18</td>
 </tr>
 <tr>
 <td>Statut</td>

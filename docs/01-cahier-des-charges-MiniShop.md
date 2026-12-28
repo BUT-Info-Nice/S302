@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Projet** | MiniShop (SAE — Service d'Activités Étudiantes) |
+| **Projet** | MiniShop (SAÉ — Situation d’Apprentissage et d’Évaluation) |
 | **Commanditaire / maître d'ouvrage** | Département Informatique — IUT / Université Côte d'Azur |
 | **Référent pédagogique** | Mr Thanh-Phuong Nguyen (`thanh-phuong.nguyen@univ-cotedazur.fr`) |
 | **Maîtrise d'œuvre** | Le sujet prévoit 3 étudiants et tolère 2 ; le README du checkout nomme 2 membres, sans attribuer de rôles RACI |
@@ -50,7 +50,7 @@ Un cahier des charges décrit **le besoin (le *quoi*)**, pas la solution (le *co
 Ce projet est double : il est à la fois un CDC « client » (MiniShop doit fonctionner) et un CDC « pédagogique » (le dossier doit rendre vérifiables les 11 compétences visées par le référentiel). Ce document spécifie une cible ; il ne certifie ni maîtrise individuelle ni validation pédagogique. La rédaction suit donc deux règles :
 
 1. **toute exigence est testable** : chaque `EF-*`/`ENF-*`/`RB-*`/`SEC-*` est rattachée à un moyen de vérification concret (requête SQL, commande shell, cas de test PHPUnit, requête HTTP) ;
-2. **la partie solution n'apparaît que là où le sujet l'exige explicitement** : le sujet demande PHP, PDO et MySQL (§7, §8, §12) ; ces choix sont **contractuels**. Le checkout sélectionne désormais SQL/MySQL/PDO par défaut ; le mode JSON reste une option explicite. Les appels aux procédures sont repérés dans les repositories, mais ce constat statique n'est pas une validation d'exécution (§7.2 et §16.4).
+2. **la partie solution distingue obligation et décision** : le sujet demande une application PHP/MySQL/PDO, des procédures, des triggers et une architecture MVC (p. 5 et p. 7–8 de `docs/sujetSAE.pdf`). Les versions, le typage strict, l’absence de framework et le mode JSON optionnel sont des décisions MiniShop. Les appels aux procédures sont repérés dans les repositories, mais ce constat statique n'est pas une validation d'exécution (§7.2 et §16.4).
 
 | Qualité d'un bon CDC | Comment elle est garantie ici |
 |---|---|
@@ -146,19 +146,19 @@ Mentions obligatoires du cadre pédagogique : code rendu sous licence de l'étab
 | Équipe de réalisation (le sujet prévoit 3 étudiants et tolère 2 ; le README du checkout nomme 2 membres) | conception, développement, tests, soutenance | périmètre clair, estimation de charge par rôle, outillage | §3.3, §13, §14 |
 | Jury de soutenance | évaluation | démonstration des 11 compétences en 15 min | §17.11 |
 
-### 1.7 Pointage documentaire des exigences du sujet (source PDF non suivie dans le dépôt)
+### 1.7 Traçabilité des exigences du sujet officiel
 
-Le tableau distingue l’exigence du sujet, le livrable présent et l’état d’implémentation constaté dans le checkout au 23/10/2026. « Automatisé » décrit un contrôle défini dans les sources, pas une réussite de CI ; aucune validation pédagogique ni recette humaine n’est inférée. Le PDF source `sujetSAE.pdf` n’est pas suivi dans ce checkout.
+Le sujet officiel transmis par l’enseignant est conservé dans [`docs/sujetSAE.pdf`](sujetSAE.pdf) (9 pages, SHA-256 `73fa78d71640227956d9215c947feab41b62879f47881152abb219773fa6bc2a`). La matrice détaillée, avec pages, citations courtes et distinction entre obligations, arbitrages et extensions, est disponible dans [`docs/30-matrice-tracabilite-sujet-officiel.md`](30-matrice-tracabilite-sujet-officiel.md). Le tableau distingue son exigence, le livrable présent et l’état d’implémentation constaté dans le checkout. « Automatisé » décrit un contrôle défini dans les sources, pas une réussite de CI ; aucune validation pédagogique ni recette humaine n’est inférée.
 
 | Ce que demande le sujet | Où c'est traité | Preuve | État |
 |---|---|---|---|
 | Les **9 rubriques** du document de spécification (1 Présentation … 9 Architecture) | §1 → §9 dans le même ordre | sommaire du présent document | **documenté** |
 | **3 acteurs** minimum (`Visiteur`, `Client`, `Administrateur`) et leurs 3×n fonctionnalités | §3, §4.1 (16 fonctionnalités client, 11 visiteur, 9 admin, aucune retirée) | matrice §4.1 ↔ tests | **documenté** |
 | Diagramme de cas d'utilisation, **14 cas** minimum | §5.1 (global + 2 zooms), annexe 17.1 : 14 fiches | `docs/diagrams/cas_utilisation_*.png` (3 rendus) | **documenté + rendu** |
-| **3 cas détaillés textuellement** (préconditions, scénario nominal, alternatifs) | §5.1.5.1 (UC-07, celui de l'exemple), §5.1.5.2 (UC-02), §5.1.5.3 (UC-14) | les **11 pas** de l'exemple repris pas à pas + les **5** scénarios alternatifs cités | **documenté** |
+| **3 cas détaillés textuellement**, distincts de l’exemple « Passer une commande » (p. 3–4) | §5.1.5.1 (UC-02), §5.1.5.2 (UC-09), §5.1.5.3 (UC-12) | acteur principal, préconditions, scénario nominal et scénarios alternatifs pour chacun | **documenté** |
 | Diagramme de classes : classes, attributs, méthodes, associations, **cardinalités**, **choix justifiés** | §5.2 + tableau de justification ligne à ligne | `diagramme_classes.png` + §12.8 (7 arbitrages justifiés) | **documenté + rendu** |
 | **≥ 4 diagrammes de séquences** | §5.3 : quatre séquences prévues pour les cas imposés et une séquence bonus de consultation du catalogue ; les diagrammes d’activités et d’états sont d’autres types | 5 sources `seq_*.puml` et 5 rendus correspondant aux cinq séquences listées en §5.3 | **minimum documentaire couvert ; aucune sixième séquence revendiquée** |
-| **20 règles métier** : 11 identifiées comme venant du sujet et 9 compléments | §6.1 : `RB-01`…`RB-11` / `RB-12`…`RB-20` ; la liste des états de RB-11 est un arbitrage documenté | `T-01`…`T-29` sont des identifiants de scénarios, pas 29 règles ni une preuve d’exécution | **classification documentée ; PDF source à joindre pour vérification indépendante** |
+| **11 contraintes métier du sujet** et 10 règles complémentaires | §6.1 : `RB-01`…`RB-11` reprennent les 11 lignes de la p. 2 ; `RB-12`…`RB-21` sont des compléments. La liste d’états de `RB-11` est un arbitrage explicite, car le sujet s’arrête après « états : ». | `T-01`…`T-29` sont des identifiants de scénarios, pas 29 règles ni une preuve d’exécution. | **traçabilité vérifiée sur `docs/sujetSAE.pdf`, p. 2** |
 | **MCD** avec entités, associations, cardinalités justifiées | §12.1 | `mcd_minishop.png` (9 entités) | **documenté + rendu** |
 | **MLD**, exemples du sujet (`CLIENT(id_client PK, nom, prenom, email, password, date_creation)`) | §12.2 | même table, `password` → `mot_de_passe_hash` (le sujet interdit le mot de passe en clair) | **documenté** |
 | **Normalisation** : dépendances fonctionnelles, 1FN/2FN/3FN, clés primaires **et** étrangères justifiées, redondances | §12.3.1 → §12.3.5 | 4 requêtes de preuve définies en §12.3.5 ; résultat à rattacher à un run daté | **méthode documentée ; non rejouée dans cette révision** |
@@ -170,7 +170,7 @@ Le tableau distingue l’exigence du sujet, le livrable présent et l’état d�
 | Architecture **3 couches MVC** | §9 + §4.5 | `architecture_mvc.png` | **documenté + rendu** |
 | Application PHP/MySQL/PDO **MVC**, GitLab et document de tests/validation | SQL est le pilote par défaut et JSON reste une option explicite ; le scan statique repère un appel repository pour chacune des 18 procédures, sans prouver l’exécution PDO ni le parcours HTTP complet | `README.md`, `StorageDriver.php`, repositories, `sql/` et `docs/02` | **raccordement statique présent ; aucun parcours complet MySQL/PDO ni conformité globale revendiquée** |
 | Soutenance **15 min** | §17.11 + `docs/03-support-soutenance.md` (déroulé minute par minute) | minutage affiché | **documenté** |
-| Barème 20/20/30/10/10 **et ses pénalités** | §16 : pointage documentaire des pénalités et limites de preuve | §16.1 à §16.3 ; le PDF source n'est pas suivi dans ce checkout | **pointage documentaire présent ; aucune validation pédagogique ou revue étudiante attestée** |
+| Barème 20/20/30/10/10 **et ses pénalités** | §16 : pointage documentaire des pénalités et limites de preuve | `docs/sujetSAE.pdf`, p. 8–9 ; §16.1 à §16.3 | **pointage documentaire présent ; aucune validation pédagogique ou revue étudiante attestée** |
 | Composition du groupe conformément au sujet (3 personnes prévues, 2 tolérées), courriel `Composition SAE` et **URL GitLab partagée** avec l'enseignant | §14.2, annexe 17.7 (§GitLab) | README : deux membres nommés ; `docs/19` rapporte l'attestation de courriel et d'accès, non vérifiée indépendamment | **état externe rapporté, non vérifié par le dépôt ; aucune validation pédagogique inférée** |
 
 ---
@@ -202,7 +202,7 @@ Le tableau distingue l’exigence du sujet, le livrable présent et l’état d�
 |---|---|---|
 | Temps de réponse des pages catalogue (une page = 12 produits, volumétrie de test jusqu'à 200 produits / 1 000 commandes) | < 500 ms p95 | `ab -n 200 -c 4` ou `curl -w '%{time_total}'` en local, consigné dans `docs/02-document-tests-validation.md` (§3.3, mesures `tests/perf/mesurer.sh`) |
 | Nombre de requêtes SQL par page | ≤ 5 (dont 1 `CALL`) | cible de mesure ; préciser le mode SQL, l’environnement et le run avant toute conclusion |
-| Règles métier recensées | 20 identifiants documentés : 11 classés par convention comme issus du sujet + 9 compléments | §6.1 ; ni couverture effective 20/20 ni conformité d’exécution ne sont établies par le comptage |
+| Règles métier recensées | 21 identifiants documentés : 11 exigences vérifiées dans le sujet officiel + 10 compléments MiniShop | §6.1 ; ni couverture effective 20/20 ni conformité d’exécution ne sont établies par le comptage |
 | Requêtes non préparées | 0 | deux `grep` bloquants en CI : recherche d'une interpolation et d'une concaténation dans `query(` / `exec(` (§15.3, contrôles 1 et 1b) |
 | Mots de passe stockés en clair | 0 | `SELECT COUNT(*) FROM client WHERE CHAR_LENGTH(mot_de_passe_hash) < 60;` → 0 |
 | Cas d'utilisation spécifiés | 14 identifiants dans §5.1 et l'annexe 17.1 | couverture documentaire ; les résultats de recette sont suivis séparément dans `docs/13-suivi-recette-uc.csv` |
@@ -243,7 +243,7 @@ Ces jalons décrivent le calendrier de référence. Ils n'attestent ni réalisat
 | Voir sa commande | n/a | ✅ (la sienne) | ✅ | RB-08 + SEC-08 (contrôle d'appartenance) |
 | Voir la commande d'un autre | ❌ | ❌ | ✅ (mais tracé dans l'historique) | SEC-08, `ENF-12` |
 | Modifier un prix / un stock | ❌ | ❌ | ✅ | RB-02, RB-03, RB-18 |
-| Supprimer une commande | ❌ | ❌ | ❌ (interdit après validation) | RB-09 : on annule, on ne détruit pas |
+| Supprimer une commande | ❌ | ❌ | ❌ (interdit après validation) | RB-21 : on annule, on ne détruit pas |
 | Annuler une commande | ❌ | ✅ tant que non expédiée | ✅ | RB-11 |
 | Modifier son propre mot de passe | n/a | ✅ | ✅ | RB-12 |
 | Créer/bloquer un compte administrateur | ❌ | ❌ | ✅ si rôle `SUPER` | RB-13 |
@@ -315,12 +315,12 @@ Chaque `EF-*` est reliée ci-dessous à son cas d’utilisation, écran, règles
 | ID | Exigence fonctionnelle | Sujet | UC | Route / écran | Règles | Test |
 |---|---|---|---|---|---|---|
 | `EF-ADM-01` | Ajouter / modifier un produit (tous champs, prix HT, TVA, stock initial, catégorie, visibilité) | « Ajouter/modifier un produit » | UC-10 | `POST /admin/produit/nouveau`, `/admin/produit/{id}/modification` | RB-02, RB-07, RB-14, RB-16 | F-22, F-23 |
-| `EF-ADM-02` | Supprimer un produit — ou le masquer si déjà commandé | « supprimer un produit » | UC-10 | `POST /admin/produits/{id}/suppression` | RB-14, RB-09 | T-15, T-20 |
+| `EF-ADM-02` | Supprimer un produit — ou le masquer si déjà commandé | « supprimer un produit » | UC-10 | `POST /admin/produits/{id}/suppression` | RB-14, RB-21 | T-15, T-20 |
 | `EF-ADM-03` | Ajouter / modifier / supprimer une catégorie | « gérer une catégorie » | UC-11 | `/admin/categories` | RB-07, RB-08, RB-14 | F-25 |
 | `EF-ADM-04` | Modifier le stock (entrée, sortie, valeur d'inventaire) avec motif | « Modifier le stock » | UC-12 | `POST /admin/stocks` | RB-03, RB-17, RB-18 | F-26, T-19 |
 | `EF-ADM-05` | Consulter les ruptures et les seuils d'alerte, trier par criticité | stocks | UC-12 | `GET /admin/stocks?etat=alerte` | `ENF-13` | F-27 |
 | `EF-ADM-06` | Consulter les commandes (liste filtrable : statut, client, période, montant) | « Consulter les commandes » | UC-13 | `GET /admin/commandes` | RB-10, RB-15 | F-28 |
-| `EF-ADM-07` | Modifier le statut d'une commande (transition contrôlée, commentaire obligatoire pour une annulation) | « Modifier le statut » | UC-14 | `POST /admin/commandes/{id}/statut` | RB-11, RB-09 | F-29 |
+| `EF-ADM-07` | Modifier le statut d'une commande (transition contrôlée, commentaire obligatoire pour une annulation) | « Modifier le statut » | UC-14 | `POST /admin/commandes/{id}/statut` | RB-11, RB-21 | F-29 |
 | `EF-ADM-08` | Consulter la piste d'audit des statuts d'une commande | historique/audit | UC-13 | `GET /admin/commandes/{id}` | RB-11 | F-30 |
 | `EF-ADM-09` | Indicateurs du jour : CA par statut, top 5 produits, ruptures | pilotage (cohérent avec §2.1) | UC-13 | `GET /admin` | — | F-31 |
 | `EF-ADM-10` | Gérer les comptes administrateurs (rôle `SUPER` uniquement) | RB-13 | — | `/admin/equipe` | RB-12, RB-13 | F-32 |
@@ -393,7 +393,7 @@ Résumé : l’annexe 17.3 contient `ENF-01`…`ENF-22` (18 critères principaux
 
 #### 4.5.1 Ce que le back-office ne fait **pas** (bornes explicites)
 
-- aucune modification du **prix déjà facturé** d'une ligne (`RB-09`, `T-11`) ;
+- aucune modification du **prix déjà facturé** d'une ligne (`RB-21`, `T-11`) ;
 - aucune **suppression** de commande validée, ni de client ayant commandé (`FK … ON DELETE RESTRICT`) ;
 - aucune **saisie** du `montant_total` d'une commande (`RB-15`) : le champ n'existe pas dans le formulaire ;
 - aucun accès aux **comptes clients** (mot de passe, création, suppression) : c'est le client qui gère son compte (`RB-13`) ;
@@ -465,113 +465,62 @@ Les 14 cas exigés par le sujet sont repris à l'identique, et chacun est rattac
 | UC-11 | Gérer les catégories | Administrateur | MySQL (`sp_save_category`, `sp_delete_category`) | idem | `EF-ADM-03` | RB-07, RB-08, RB-14 | F-25, T-14 |
 | UC-12 | Gérer les stocks | Administrateur | MySQL (`sp_adjust_stock`) | idem | `EF-ADM-04/05` | RB-03, RB-17, RB-18 | F-26, F-27, T-19 |
 | UC-13 | Gérer les commandes (back-office) | Administrateur | MySQL | idem | `EF-ADM-06/08/09` | RB-10, RB-15 | F-28, F-30, F-31 |
-| UC-14 | Modifier le statut d'une commande | Administrateur | MySQL (`sp_update_order_status`, `trg_history_statut`) | commande existante, transition valide | `EF-ADM-07` | RB-11, RB-09 | F-29, T-12, T-13 |
+| UC-14 | Modifier le statut d'une commande | Administrateur | MySQL (`sp_update_order_status`, `trg_history_statut`) | commande existante, transition valide | `EF-ADM-07` | RB-11, RB-21 | F-29, T-12, T-13 |
 
 #### 5.1.5 Trois cas d'utilisation détaillés par description textuelle
 
-Le sujet demande d'en détailler **trois** (et non les 14). Choix justifié : un cas du parcours d'achat critique (UC-07, celui de l'exemple du sujet), un cas de lecture intensif où se joue l'injection SQL (UC-02), un cas du back-office où se jouent le déclencheur d'audit et la machine à états (UC-14). Les trois mettent en scène une procédure stockée et/ou un déclencheur, ce qui n'est pas le cas de la majorité des autres.
+La p. 3 du sujet officiel demande de choisir trois cas d’utilisation **autres que l’exemple « Passer une commande »** et d’indiquer l’acteur principal, les préconditions, le scénario nominal et les scénarios alternatifs. Les trois choix ci-dessous couvrent un parcours public, un parcours client et un parcours d’administration. Le cas `UC-07` reste documenté dans le catalogue complet de l’annexe 17.1, mais n’est pas compté parmi les trois descriptions demandées.
 
-##### 5.1.5.1 UC-07 — Passer une commande
+##### 5.1.5.1 UC-02 — Rechercher et filtrer un produit
 
-- **Acteur principal :** Client. **Acteurs secondaires :** SGBD MySQL (procédure `sp_create_order_from_basket`, triggers de stock et d'audit), JavaScript côté client (confort uniquement).
-- **Description :** le client transforme son panier en une commande enregistrée, horodatée, numérotée, dont les lignes figent le prix payé et dont le stock est immédiatement réservé.
-- **Préconditions :**
-  1. le client est authentifié (`$_SESSION['user_id']` non vide) ;
-  2. le panier contient au moins un produit (`RB-04`) ;
-  3. les produits disposent d'un stock suffisant (`RB-18`) ;
-  4. le jeton CSRF de la requête est valide (`SEC-06`) ;
-  5. le client a une adresse de livraison (ou la saisit pendant le cas).
-- **Scénario nominal :** *les 11 pas de l'exemple du sujet sont couverts pas à pas ; les ajouts (visibilité,
-  jeton CSRF, frais de livraison, verrou de stock) sont marqués **[+]** — ils n'en remplacent aucun.*
-  1. le client consulte son panier ;
-  2. le système affiche les produits et les quantités **[+** sous-total, TVA, total — valeurs **calculées côté
-     serveur**, jamais recopiées d'un champ de formulaire**]** ;
-  3. le client valide son panier (bouton « Passer la commande ») ;
-  4. le système vérifie l'existence et la visibilité de chaque produit, puis les stocks ;
-  5. le client sélectionne ou renseigne son adresse de livraison, puis confirme ;
-  6. le système appelle `sp_create_order_from_basket(id_client, adresse, lignes_json, payée)` : insertion de la commande `BROUILLON`, numérotation `CMD2026-NNNNNN` ;
-  7. pour chaque ligne, le système pose un verrou de stock (`SELECT … FOR UPDATE`), insère la ligne, et le **trigger** `trg_ligne_prix_snapshot` fige le prix unitaire (`RB-06`), puis `trg_ligne_decrement_stock` décrémente le stock (`RB-18`) ;
-  8. le système calcule les **frais de livraison** (`sp_compute_shipping` : 4,90 EUR standard, offerts à partir
-     de 80,00 EUR de marchandises — règle lue dans `parametre`) puis le `montant_total = SUM(total_ligne) +
-     frais_port` (`RB-15`, `RB-20`) ; le récapitulatif affiché **avant** la confirmation porte déjà ce total
-     (obligation d'information précontractuelle, §8.9) ;
-  9. le système passe le statut à `EN_PREPARATION` (ou `PAYEE` dans la variante paiement simulé), et `trg_history_statut` écrit la ligne d'audit ;
-  10. le système **valide la transaction**, vide le panier de session ;
-  11. le système affiche le numéro de commande, le récapitulatif et un lien vers le détail.
-- **Scénarios alternatifs :**
-  - **A1 — Stock insuffisant** (étape 4/7) : le trigger émet `SIGNAL '45000' STOCK_INSUFFISANT` ; la procédure fait `ROLLBACK` ; **aucune** commande n'est créée, **aucun** stock n'est modifié ; le message « Il reste N exemplaire(s) de « Casque sans fil Aura » » s'affiche, le panier est conservé pour ajustement.
-  - **A2 — Produit supprimé entre l'ajout au panier et la validation** : `PRODUIT_SUPPRIME_DU_CATALOGUE`, rollback, la ligne est retirée du panier et signalée.
-  - **A3 — Panier vide** : la validation est refusée avant tout appel à la base (`RB-04`) ; message et retour au catalogue.
-  - **A4 — Client non authentifié** : redirection vers `/connexion?return=/commande/valider`, panier conservé en
-    session, reprise automatique après connexion (`SEC-05`).
-  - **A5 — Erreur lors de la création de la commande** (le cinquième scénario du sujet) : la cible prévoit que toute levée de signal en
-    cours de transaction (`SIGNAL` d'un déclencheur, contrainte `CHECK`/`UNIQUE`, incident serveur en milieu de
-    parcours) déclenche le `ROLLBACK` de `sp_create_order_from_basket`, sans donnée partielle. Les scénarios `T-29`
-    (code renvoyé, identifiant remis à `NULL`, absence de commande, stock intact, aucune trace) et `T-21`
-    (restitution du stock ligne par ligne) ont été validés en intégration SQL sur VM Debian 13 le 17/11/2026
-    (`f9b614f`, `docs/pv-recette.md`, `29/29`), les scénarios manuels CSV restant `NON JOUÉ`. Exigence `ENF-16`, arbitrage `V7`/`V3`.
-  - **A6 — Franchise de port atteinte en cours de route** (étape 8) : tant que la commande est `BROUILLON`, le port
-    est **recalculé** à chaque ajout ou retrait de ligne (`sp_compute_shipping`) ; à la validation il est **figé**
-    (`RB-20`), comme le prix unitaire (`RB-06`), et toute réécriture manuelle est refusée par le trigger.
-  - **A7 — Adresse de livraison absente** : l'étape 5 devient obligatoire, les données déjà saisies sont conservées
-    (aucun rechargement destructif) ; un refus n'efface jamais le panier.
-- **Scénarios d'exception :**
-  - **E1 — Erreur lors de la création de la commande** (panne, deadlock, contrainte inattendue) : `ROLLBACK` du `PDO`, transaction annulée dans la procédure, journal `application.log` avec trace (sans donnée sensible), message « Votre commande n'a pas pu être enregistrée, aucun débit de stock n'a été effectué. Réessayez. » ; vérification SQL : `SELECT COUNT(*) FROM commande WHERE date_commande > NOW() - INTERVAL 1 MINUTE AND statut = 'BROUILLON'` → 0.
-  - **E2 — Double clic / rejeu** : le second `POST` porte le même jeton CSRF consommé/invalide → refus `403` (API JSON) ou redirection `302` vers `/`, ou `COMMANDE_DEJA_VALIDÉE` si le brouillon existe déjà (`RB-04` et `T-16` évitent la double commande).
-  - **E3 — Concurrent qui prend la dernière unité** : le verrou de ligne sérialise les deux transactions ; l'une aboutit, l'autre reçoit `STOCK_INSUFFISANT` (test de charge §2.3).
-- **Postconditions :** commande **existante** et consultable uniquement par son propriétaire et l'administration ; lignes immuables ; stock diminué de la quantité commandée ; une ligne par changement de statut dans `order_status_history`.
-- **Règles métier appliquées :** `RB-04`, `RB-05`, `RB-06`, `RB-10`, `RB-11`, `RB-15`, `RB-16`, `RB-18`.
-- **Écrans :** `/panier`, `/commande/valider`, `/mes-commandes/{id}`.
-- **Données en entrée / en sortie :** entrée `{id_client (session), adresse_livraison, [{id_produit, quantite}], jeton}` ; sortie `{id_commande, numero, montant_total, statut, [{produit, quantite, prix_unitaire}], stock restant}`.
-
-##### 5.1.5.2 UC-02 — Rechercher un produit
-
-- **Acteur principal :** Visiteur (le Client et l'Administrateur héritent du cas). **Secondaire :** SGBD (procédure `sp_search_products`).
-- **Description :** trouver des produits à partir d'un texte libre et d'un jeu de filtres, avec tri et pagination, sans exposer les produits masqués.
-- **Préconditions :** aucune authentification requise ; la base contient des produits.
+- **Acteur principal :** Visiteur.
+- **Acteur secondaire :** SGBD MySQL/MariaDB, par `sp_search_products`.
+- **Préconditions :** le catalogue contient des produits visibles ; aucune authentification n’est requise.
 - **Scénario nominal :**
-  1. le visiteur saisit « casq » dans le champ de recherche et valide ;
-  2. le contrôleur normalise l'entrée (trim, max 120 caractères, `htmlspecialchars` à l'affichage) et construit un objet de requête **validé** ;
-  3. le système appelle `sp_search_products(mot_cle, categorie NULL, prix NULL, NULL, en_stock NULL, tri 'nom', page 1, 12 par page, admin 0)` ;
-  4. la procédure construit sa requête dynamique en liant **toutes** les valeurs par marqueurs `?` (`EXECUTE … USING`), le `LIKE` étant formé par `CONCAT("%", ?, "%")` **en SQL**, jamais en PHP ;
-  5. la procédure renvoie deux jeux de résultats : la page demandée et le compteur `total_trouves` ;
-  6. le système affiche les 12 (ou moins) produits avec prix TTC, état de stock, catégorie et pagination « 1 / N » ;
-  7. le visiteur ajoute un filtre de prix ou une catégorie : les filtres sont cumulés et reportés dans l'URL (partageables).
+  1. le visiteur saisit un mot-clé et, s’il le souhaite, choisit une catégorie, une borne de prix, une disponibilité ou un tri ;
+  2. le contrôleur valide les paramètres (longueur du texte, nombres, liste blanche de tri et pagination) ;
+  3. `ProduitRepository` appelle `sp_search_products` au moyen de paramètres PDO liés ;
+  4. le SGBD renvoie la page de produits visibles et le total de résultats ;
+  5. la vue affiche les résultats échappés, les filtres conservés dans l’URL et la pagination.
 - **Scénarios alternatifs :**
-  - **A1 — Aucun résultat** : message « Aucun produit ne correspond à « casq » » + 3 suggestions de catégories ; aucune erreur, aucune stack trace.
-  - **A2 — Tri demandé non reconnu** (`?tri=prix;DROP`) : le tri retombe sur `nom` (liste blanche de 5 valeurs), l'entrée est journalisée (`SEC-13`) mais la requête aboutit.
-  - **A3 — Filtres incohérents** (`prix_min > prix_max`) : demande d'ajustement, filtres conservés.
-  - **A4 — Recherche vide** : équivalent à la consultation du catalogue (`UC-01`).
-  - **A5 — Page hors bornes** : page vide + lien vers la première page (pas d'erreur 500).
-- **Scénarios d'exception :** **E1 — base indisponible** : page de service dégradée, code 503, aucune information technique affichée ; **E2 — requête trop lente** : limite applicative (page bornée à 60 lignes) rend le cas impossible par construction.
-- **Postconditions :** aucune ; le cas ne modifie aucune donnée (idempotent, `GET`).
-- **Règles :** `RB-19` (visibilité), `SEC-01/SEC-02` (injection), `ENF-04` (pagination), `ENF-05` (état des filtres dans l'URL).
-- **Écrans :** `/recherche`, `/catalogue`.
+  - aucun produit ne correspond : un état vide guidé est affiché, sans erreur technique ;
+  - le tri reçu ne figure pas dans la liste blanche : le serveur revient au tri `nom` ;
+  - la page demandée est hors bornes : le résultat est vide et propose un retour à la première page ;
+  - les bornes de prix sont incohérentes : le serveur refuse ou normalise le filtre, sans construire de SQL libre.
 
-##### 5.1.5.3 UC-14 — Modifier le statut d'une commande (back-office)
+##### 5.1.5.2 UC-09 — Annuler une commande côté client
 
-- **Acteur principal :** Administrateur. **Secondaire :** SGBD (procédure `sp_update_order_status`, trigger `trg_history_statut`, trigger `trg_commande_transition_statut`).
-- **Description :** faire avancer une commande dans son cycle de vie (`BROUILLON → EN_PREPARATION → PAYEE → EXPEDIEE → LIVREE`, ou `ANNULEE` depuis les états autorisés) en conservant la trace de chaque transition.
-- **Préconditions :** session administrateur valide et rôle `GESTIONNAIRE` ou `SUPER` (`RB-13`) ; la commande existe ; la transition demandée figure dans la matrice `RB-11` ; une annulation exige un commentaire non vide.
+- **Acteur principal :** Client authentifié.
+- **Acteurs secondaires :** SGBD MySQL/MariaDB, `sp_cancel_order`, `trg_ligne_restore_stock` et `trg_history_statut`.
+- **Préconditions :** une session client est active (`$_SESSION['client_id']`), la commande appartient au client (`RB-10`) et son statut est annulable avant expédition.
 - **Scénario nominal :**
-  1. l'administrateur filtre la liste des commandes sur le statut `EN_PREPARATION` ;
-  2. le système affiche les commandes, avec le bouton « Passer à EXPÉDIÉE » (et **seulement** les transitions autorisées, calculées depuis la matrice) ;
-  3. l'administrateur choisit la commande, renseigne le numéro de suivi dans le commentaire et valide ;
-  4. le système appelle `sp_update_order_status(id_commande, 'EXPEDIEE', commentaire, id_admin, 'ADMIN')` ;
-  5. la procédure pose un verrou (`SELECT … FOR UPDATE`), vérifie le statut courant et la matrice, écrit `UPDATE commande SET statut = 'EXPEDIEE'` ;
-  6. le trigger `trg_commande_transition_statut` re-vérifie la transition (défense en profondeur : un `UPDATE` écrit à la main est aussi bloqué) ;
-  7. le trigger `trg_history_statut` insère automatiquement `EN_PREPARATION → EXPEDIEE` dans `order_status_history` ;
-  8. le système affiche le nouveau statut, l'horodatage et la chronologie complète.
+  1. le client ouvre une de ses commandes et demande l’annulation ;
+  2. le système affiche une confirmation en deux étapes, protégée par un jeton CSRF ;
+  3. le client confirme l’action ;
+  4. `CommandeController::annuler()` vérifie le CSRF et appelle `CommandeRepository::cancelOrder()` ;
+  5. `sp_cancel_order` verrouille la commande, vérifie l’appartenance et le statut, passe la commande à `ANNULEE`, conserve son historique et restitue le stock dans la même transaction ;
+  6. `trg_history_statut` trace la transition, puis le client revient à son historique avec un message de confirmation.
 - **Scénarios alternatifs :**
-  - **A1 — Transition interdite** (par ex. `LIVREE → EN_PREPARATION`) : résultat attendu `RB11_TRANSITION_STATUT_INTERDITE`, statut inchangé et message explicite ; les scénarios `T-12/T-13` sont prévus pour vérifier qu'aucune nouvelle ligne n'est ajoutée à `order_status_history`, sans résultat de rejeu revendiqué ici.
-  - **A2 — Statut déjà à jour** : `STATUT_DEJA_A_JOUR`, aucune écriture, aucun doublon d'historique.
-  - **A3 — Commande en `BROUILLON`** (jamais validée par le client) : refus `COMMANDE_NON_TRAITABLE` ; l'administration n'intervient pas sur un panier en cours.
-  - **A4 — Annulation** : passage en `ANNULEE` autorisé depuis `EN_PREPARATION`/`PAYEE` ; le retrait des lignes n'a pas lieu (historique conservé), mais la restitution du stock est déclenchée si l'annulation s'accompagne d'une purge du brouillon (`sp_cancel_order`).
-  - **A5 — Concurrence** : deux administrateurs modifient la même commande ; le verrou de ligne sérialise, le second voit `STATUT_DEJA_A_JOUR` ou la transition devenue invalide.
-- **Scénarios d'exception :** **E1 — commande supprimée entre-temps** : `COMMANDE_INTROUVABLE`, rafraîchissement de la liste ; **E2 — écriture manuelle en base** (mysql/Workbench) : la transition est **aussi** refusée par le trigger, et si elle est autorisée elle est **quand même** tracée — la piste d'audit ne dépend pas de l'application.
-- **Postconditions :** statut cohérent avec la matrice ; une ligne d'audit par changement réel ; `date_modification` rafraîchie ; aucune donnée financière modifiée (le `montant_total` reste la somme des lignes, `RB-15`).
-- **Règles :** `RB-11`, `RB-09`, `RB-10`, `RB-13`, `RB-15`.
-- **Écrans :** `/admin/commandes`, `/admin/commandes/{id}`.
+  - la commande appartient à un autre client : réponse `404` neutre, sans divulgation de son existence (`SEC-08`) ;
+  - la commande est déjà expédiée ou livrée : la transition est refusée sans toucher au stock ;
+  - deux annulations concurrentes surviennent : le verrou sérialise les demandes et le stock n’est restitué qu’une seule fois.
+
+##### 5.1.5.3 UC-12 — Ajuster manuellement le stock d’un produit
+
+- **Acteur principal :** Administrateur (`GESTIONNAIRE` ou `SUPER`).
+- **Acteurs secondaires :** SGBD MySQL/MariaDB, `sp_adjust_stock`, `trg_produit_regles` et `v_etat_stock`.
+- **Préconditions :** une session administrateur est active (`Auth::exigeAdmin()`) et le produit existe.
+- **Scénario nominal :**
+  1. l’administrateur consulte `/admin/stocks` ;
+  2. il choisit un produit, le mode `DELTA` ou `SET`, une quantité entière et un motif obligatoire ;
+  3. il valide le formulaire protégé par CSRF ;
+  4. `StockAdminController` appelle `sp_adjust_stock` ;
+  5. la procédure verrouille le produit, calcule le nouveau stock, refuse toute valeur négative (`RB-03`) et écrit le mouvement d’audit dans la même transaction ;
+  6. l’interface affiche le stock mis à jour et le message de confirmation.
+- **Scénarios alternatifs :**
+  - le mouvement conduirait à un stock négatif : la procédure refuse l’opération et ne crée aucun mouvement ;
+  - le motif est absent : le contrôleur rejette la demande ;
+  - un client tente la route d’administration : le routeur refuse l’accès avant le traitement.
 
 ### 5.2 Diagramme de classes
 
@@ -592,7 +541,7 @@ Le sujet demande d'identifier les classes, d'en définir attributs et méthodes,
 
 | Association | Cardinalité | Pourquoi, et traduction SQL |
 |---|---|---|
-| `Client` → `Commande` | `1,1 — 0,*` | « un client peut passer plusieurs commandes », « une commande appartient à un seul client » (`RB-10`) → `commande.id_client` NOT NULL + FK `RESTRICT` (on ne supprime pas un client qui a commandé) |
+| `Client` → `Commande` | `1,1 — 0,*` | « un client peut passer plusieurs commandes » (`RB-09`) et « une commande appartient à un seul client » (`RB-10`) → `commande.id_client` NOT NULL + FK `RESTRICT` (on ne supprime pas un client qui a commandé) |
 | `Categorie` → `Produit` | `1,1 — 0,*` | « un produit appartient à une seule catégorie » (`RB-07`, FK NOT NULL), « une catégorie peut contenir plusieurs produits » (`RB-08`, une catégorie vide est légale) |
 | `Commande` → `LigneCommande` | `1,1 — 1,*` | `RB-04` (au moins une ligne à la validation) → FK `CASCADE` : la ligne ne survit pas à sa commande |
 | `Produit` → `LigneCommande` | `1,1 — 0,*` | un produit apparaît dans 0..N lignes ; FK `RESTRICT` → `RB-14` et test T-15 |
@@ -647,7 +596,7 @@ La matrice des transitions de ce diagramme est **la** spécification décrite ic
 
 ### 6.1 Méthode : une règle = une énoncé, une traduction formelle, des points de contrôle, un test
 
-Le tableau §1.7 identifie les onze règles du sujet comme `RB-01`…`RB-11` ; la liste des états de `RB-11` reste un arbitrage documenté, car le PDF laisse la phrase inachevée. `RB-12`…`RB-20` sont neuf règles complémentaires. Le PDF source n’étant pas suivi dans ce checkout, cette répartition reprend l’identification explicite du CDC §1.7 et n’est pas présentée comme une nouvelle vérification indépendante du PDF.
+Les onze contraintes métier de la p. 2 du sujet officiel sont reprises, dans leur ordre, sous les identifiants `RB-01` à `RB-11`. La liste des états de `RB-11` reste un arbitrage documenté, car le PDF se termine après « Une commande peut avoir les états : ». `RB-12` à `RB-21` sont dix règles complémentaires de conception ; elles ne sont pas présentées comme des exigences imposées par le sujet.
 
 | ID | Règle (énoncé) | Traduction formelle | Niveau d'application (défense en profondeur) | Traduction SQL / code | Test |
 |---|---|---|---|---|---|
@@ -659,7 +608,7 @@ Le tableau §1.7 identifie les onze règles du sujet comme `RB-01`…`RB-11` ; l
 | `RB-06` | Le prix enregistré dans `LIGNE_COMMANDE` est le **prix au moment de l'achat** | `l.prix_unitaire = PRODUIT.prix_ttc(T_achat)` | trigger (source de vérité), non modifiable ensuite | `trg_ligne_prix_snapshot` (BEFORE INSERT) + `trg_ligne_immutable` (BEFORE UPDATE) | `T-11`, `T-23` |
 | `RB-07` | Un produit appartient à **une seule** catégorie | `∀ p ∃! c : p.id_categorie = c.id` | selecteur unique + FK `NOT NULL` | `id_categorie INT UNSIGNED NOT NULL` + FK `RESTRICT` | F-22, revue MLD |
 | `RB-08` | Une catégorie peut contenir **plusieurs** produits | `∀ c : \|PRODUIT(c)\| ∈ 0..N` | modèle + SQL | aucune contrainte d'occupation ; catégorie vide autorisée et affichée | F-25 |
-| `RB-09` | Une commande ne se **réécrit** pas : lignes, produit, quantités et prix sont définitifs ; elle ne se supprime pas après validation | `UPDATE`/`DELETE` sur lignes et commandes validées ⇒ refus | triggers | `trg_ligne_immutable`, `trg_commande_delete` | `T-11`, `T-24`, F-29 |
+| `RB-09` | Un client peut passer **plusieurs** commandes | `∀ c ∈ CLIENT : \|COMMANDE(c)\| ∈ 0..N` | modèle + FK | `commande.id_client` référence `client.id_client` ; plusieurs lignes `commande` peuvent porter le même `id_client` | `T-17`, F-19 |
 | `RB-10` | Une commande appartient à **un seul client** | `o.id_client` NOT NULL et existant | modèle + FK + trigger | `fk_commande_client … ON DELETE RESTRICT` + `trg_commande_controle_insert` | `T-17` |
 | `RB-11` | Une commande peut avoir les états `BROUILLON`, `EN_PREPARATION`, `PAYEE`, `EXPEDIEE`, `LIVREE`, `ANNULEE`, avec transitions **uniques et tracées** *(le sujet laisse la liste des états **incomplète** — la ligne « Une commande peut avoir les états : » se termine par un deux-points dans le PDF : la liste ci-contre est donc un **arbitrage documenté**, §12.8 V5, et non une reprise du texte)* | machine à états §5.3.7 | contrôleur (liste des transitions) + `sp_update_order_status` + **trigger** + **ENUM** | `statut ENUM(…)` + `trg_commande_transition_statut` + `trg_history_statut`/`trg_history_creation` | `T-12`, `T-13`, `T-22`, F-29 |
 | `RB-12` | *(complément)* Aucun mot de passe n'est stocké en clair ; la vérification est faite par `password_verify()` | `len(hash) ≥ 60 AND hash LIKE '$2y$%'` | modèle + procédure + contrôle d'installation | `sp_create_account` refuse une valeur de moins de 60 caractères (`HASH_MOT_DE_PASSE_INVALIDE`) ; requête de recette `ENF-11` | `T-05`, F-00 |
@@ -671,16 +620,17 @@ Le tableau §1.7 identifie les onze règles du sujet comme `RB-01`…`RB-11` ; l
 | `RB-18` | *(complément)* La quantité **réservée** ne peut excéder le stock disponible : `stock ≥ Σ quantités` (par commande et globalement à l'instant de la commande) | `∀ p : p.stock ≥ Σ l.quantite` sur les commandes non annulées | `sp_add_order_line` + triggers + verrou de ligne (`FOR UPDATE`) | `trg_ligne_controle_insert`, `trg_ligne_decrement_stock`, `trg_ligne_restore_stock` | `T-08`, `T-09`, `T-21`, test de charge |
 | `RB-19` | *(complément)* Seuls les produits `visible = 1` sont exposés au front-office (recherche, catalogue, fiche) | `SELECT … WHERE visible = 1` côté client | `sp_search_products(p_admin = 0)` + contrôleur | paramètre `p_admin` de la procédure ; vue `v_catalogue` | `T-25`, F-23 |
 | `RB-20` | *(complément, origine légale)* Les **frais de livraison** sont une donnée de la commande : calculés **avant** la validation (obligation d'affichage), **figés** à la validation comme le prix (`RB-06`), jamais saisissables, **annulés** avec la commande | `o.frais_port ≥ 0` et `o.montant_total = Σ l.total_ligne + o.frais_port`, à tout instant | `sp_compute_shipping` (règle lue dans `parametre`) + **trigger** + **CHECK** | `frais_port DECIMAL(10,2) NOT NULL DEFAULT 0` + `ck_commande_port (frais_port >= 0)` + `trg_commande_transition_statut` (`RB15_MONTANT_CALCULE_INTERDIT` sur toute rupture de la formule) | `T-28`, F-33 |
+| `RB-21` | *(complément)* Une commande validée ne se **réécrit** pas : ses lignes, produits, quantités et prix sont définitifs ; elle ne se supprime pas après validation. | `UPDATE`/`DELETE` sur lignes et commandes validées ⇒ refus | triggers | `trg_ligne_immutable`, `trg_commande_delete` | `T-11`, `T-24`, F-29 |
 
-> **Neuf règles complémentaires : `RB-12` à `RB-20`.** Les onze règles identifiées par le CDC comme venant du sujet sont `RB-01` à `RB-11`. Cette convention produit un total contrôlable de 20 règles = 11 identifiées comme sujet + 9 ajouts. Le PDF d’origine doit être joint au dossier de rendu si une vérification indépendante de cette classification est requise.
+> **Dix règles complémentaires : `RB-12` à `RB-21`.** Les onze règles provenant du sujet officiel sont `RB-01` à `RB-11` (p. 2 de `docs/sujetSAE.pdf`). Le référentiel compte donc 21 règles identifiées : 11 exigences du sujet et 10 compléments de conception.
 
 ### 6.2 Décompte et traçabilité des règles (conception, pas résultat d’exécution)
 
 | Groupe documentaire | Identifiants | Nombre | Qualification et limite |
 |---|---|---:|---|
-| Règles classées par le CDC comme provenant du sujet | `RB-01`…`RB-11` | 11 | Classement documentaire repris du CDC ; le PDF source n’est pas suivi dans ce dépôt et cette origine n’est pas vérifiée indépendamment ici. La liste des états de `RB-11` contient en outre un arbitrage signalé en §6.1. |
-| Compléments de projet | `RB-12`…`RB-20` | 9 | Règles ajoutées au modèle documentaire, dont certaines découlent des choix de conception ou du périmètre légal décrit. |
-| **Total des identifiants listés** | `RB-01`…`RB-20` | **20** | Le total porte sur les identifiants, pas sur le nombre de règles effectivement exécutées ou satisfaites. |
+| Contraintes métier du sujet officiel | `RB-01`…`RB-11` | 11 | Correspondance vérifiée sur la p. 2 de `docs/sujetSAE.pdf`. La liste des états de `RB-11` n’est pas fournie par le sujet et demeure un arbitrage signalé en §6.1. |
+| Compléments de projet | `RB-12`…`RB-21` | 10 | Règles ajoutées au modèle documentaire, dont certaines découlent des choix de conception ou du périmètre légal décrit. |
+| **Total des identifiants listés** | `RB-01`…`RB-21` | **21** | Le total porte sur les identifiants, pas sur le nombre de règles effectivement exécutées ou satisfaites. |
 
 Pour la traçabilité, le tableau §6.1 associe chaque identifiant à un mécanisme visé et à une référence de scénario. `T-*` désigne des cas SQL, `F-*` des cas fonctionnels et `S-*` des scénarios offensifs ; ces identifiants ne sont pas des comptes rendus d’exécution. Les détails SQL sont dans `docs/02` §2 et `docs/annexes/annexe-sql.md`, les scénarios fonctionnels dans `docs/02` §3 et les fiches UC en annexe 17.1 / `docs/13-*`. SQL est le pilote par défaut ; un scan statique relève des appels repository pour les 18 procédures, sans preuve de leur exécution PDO/MySQL. La limite de preuve est précisée en §7.2 et §16.4.
 
@@ -694,22 +644,24 @@ Pour la traçabilité, le tableau §6.1 associe chaque identifiant à un mécani
 
 ## 7. Contraintes techniques
 
-### 7.1 Contraintes imposées par le sujet (non négociables)
+### 7.1 Exigences techniques du sujet et décisions MiniShop
 
-| ID | Contrainte | Détail / justification | Moyen de vérification |
+Le PDF demande de détailler les contraintes techniques (p. 5), puis exige certains éléments précis aux p. 6–9. Les identifiants `CT-*` sont une grille de traçabilité MiniShop : ils ne transforment pas tous les choix de version, de framework ou d’outillage en obligations de l’enseignant. La correspondance complète est dans [`docs/30-matrice-tracabilite-sujet-officiel.md`](30-matrice-tracabilite-sujet-officiel.md).
+
+| ID | Exigence ou décision | Origine correcte | Moyen de vérification |
 |---|---|---|---|
-| `CT-01` | **PHP** (8.1+) en développement orienté objet | aucune structure procédurale mixte ; `declare(strict_types=1)` en tête de chaque fichier | `find app -name '*.php' -exec head -3 {} \; \| grep -c strict_types` = nb fichiers |
-| `CT-02` | **MySQL** comme SGBD applicatif, accès par **PDO** | Exigence du sujet : le parcours applicatif doit utiliser MySQL/PDO. État courant (`17/11/2026`) : SQL est le pilote par défaut (JSON reste une option explicite via `STORAGE_DRIVER=json`). Les repositories appellent les 18 procédures et l’intégration PDO/MariaDB (`sql_integration.php` `29/29`, `http_sql_e2e.php` `105/105`, `concurrence_http.php` `8/8`) a été validée sur VM Debian 13 (`f9b614f`, `docs/pv-recette.md`), distinctement de LineServ. | `app/Model/Data/StorageDriver.php`, README, repositories et `docs/pv-recette.md` |
-| `CT-03` | **SQL écrit aussi dans la base** : 5 procédures stockées minimum | **18 procédures définies** (§12.5) ; le scan statique des repositories repère un point d’appel pour chacune, sans constituer une preuve d’exécution | sources SQL, repositories et requête de comptage à vérifier sur une instance SQL isolée |
-| `CT-04` | **5 déclencheurs minimum** | **16 livrés** (§12.6), dont ceux imposés (stock, historique) | `SELECT COUNT(DISTINCT TRIGGER_NAME) FROM information_schema.TRIGGERS …` |
-| `CT-05` | **Architecture MVC 3 couches** | §9 ; aucune SQL dans les vues, aucun HTML dans les contrôleurs | revue + `grep` (§15.3) |
-| `CT-06` | **JavaScript côté client** | ES2022 natif, sans framework, sur le panier / filtres / validations | §4.5.3, test F-13 |
-| `CT-07` | **Authentification + sessions** PHP | `session_*` durcis, `$_SESSION['user_id']`, régénération d'ID | §8.4, tests S-05/S-06 |
-| `CT-08` | **Sécurité des applications Web** (exigences du sujet et compléments documentés) | §8, fiches `SEC-01…SEC-14` et matrice des menaces | scénarios offensifs définis `S-01…S-10` ; 11 contrôles statiques, dont S-11 pour SEC-14 ; les sorties ne certifient pas la sécurité générale |
-| `CT-09` | **Travail sur GitLab**, participation de chaque développeur comptée, historique conservé | §14 : branches, MR et commits ; CI GitHub Actions distincte | `git shortlog -sne`, `README.md` |
-| `CT-10` | **Document de tests et de validation** | §15 + annexe 17.8 | harnais rejouable |
-| `CT-11` | **Livrer le script SQL de création de la base** (avec insertion de données) | `sql/01_minishop_schema.sql` + `02` (procédures) + `03` (triggers) + `04` (démonstration) | `scripts/load_db.sh` |
-| `CT-12` | Soutenance de 15 min + questions | §17.11 | plan de soutenance |
+| `CT-01` | Développement PHP orienté objet, `declare(strict_types=1)` | Le sujet cite le développement PHP et la POO parmi les compétences mobilisées (p. 1). Le typage strict et la version PHP sont des décisions MiniShop. | `find app -name '*.php' -exec head -3 {} \; \| grep -c strict_types` = nb fichiers |
+| `CT-02` | MySQL et accès PDO préparé | Application PHP/MySQL/PDO (p. 8) et sécurité `PDO::prepare()` / `PDO::execute()` (p. 5). SQL est le pilote MiniShop ; JSON reste une option interne. | `app/Model/Data/StorageDriver.php`, README, repositories et `docs/pv-recette.md` |
+| `CT-03` | Au moins 5 procédures stockées | Obligation explicite (p. 7). MiniShop en documente 18. | sources SQL, repositories et requête de comptage à vérifier sur une instance SQL isolée |
+| `CT-04` | Au moins 5 déclencheurs, dont stock et historique | Obligation explicite (p. 7–8). MiniShop en documente 16. | `SELECT COUNT(DISTINCT TRIGGER_NAME) FROM information_schema.TRIGGERS …` |
+| `CT-05` | Architecture MVC à 3 couches | Obligation explicite (p. 5 et p. 8). | §9, revue + `grep` (§15.3) |
+| `CT-06` | JavaScript côté client natif pour les interactions retenues | Le sujet cite la programmation côté client JavaScript (p. 1). Le choix « natif, sans framework » est MiniShop. | §4.5.3, test F-13 |
+| `CT-07` | Authentification et sessions pour les pages privées | Le sujet demande l’authentification/sessions (p. 1, p. 5, p. 9). Les noms de clés de session sont MiniShop : `client_id` ou `admin_id`, pas une reprise littérale de `user_id`. | §8.4, tests S-05/S-06 |
+| `CT-08` | Sécurité applicative documentée | Obligations explicites SQLi, mots de passe, XSS, session et autorisation (p. 4–5). CSRF, CSP et en-têtes sont des compléments MiniShop. | §8, fiches `SEC-01…SEC-14` et matrice des menaces |
+| `CT-09` | Travail et traçabilité GitLab | Obligation explicite : contribution régulière, historique et accès enseignant (p. 8–9). Les conventions MR/branches sont MiniShop. | `git shortlog -sne`, `README.md` |
+| `CT-10` | Document de tests et de validation | Obligation explicite (p. 8–9). | §15 + annexe 17.8, harnais rejouable |
+| `CT-11` | Script SQL avec insertion de données | Obligation explicite (p. 6), avec pénalité si absent (p. 8). | `sql/01_minishop_schema.sql` à `sql/04_minishop_demo.sql`, `scripts/load_db.sh` |
+| `CT-12` | Soutenance de 15 minutes et questions | Obligation explicite (p. 8–9). | §17.11, `docs/03-support-soutenance.md` |
 
 ### 7.2 Choix d’environnement visés (distincts de l’état livré)
 
@@ -844,27 +796,22 @@ if (password_needs_rehash($row['mot_de_passe_hash'], PASSWORD_BCRYPT, ['cost' =>
 ```
 
 ```php
-// app/Security/Auth.php — le seul endroit qui ouvre/ferme une session
-session_name('MINISHOPSESS');
-session_set_cookie_params([
-    'lifetime' => 0, 'path' => '/', 'domain' => '',
-    'secure' => !APP_DEV, 'httponly' => true, 'samesite' => 'Lax',
-]);
-session_start();
-function exige_client(): int {
-    if (empty($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'client') {
-        $_SESSION['after'] = $_SERVER['REQUEST_URI'];
-        header('Location: /connexion', true, 303); exit;
-    }
-    return (int) $_SESSION['user_id'];
-}
-function ouvre_session_client(int $id): void {
-    session_regenerate_id(true);                       // anti-fixation (SEC-05)
-    $_SESSION = ['user_id' => $id, 'role' => 'client', 'ip' => client_ip(), 'created' => time()];
-}
+// app/Security/Auth.php — API réellement utilisée par MiniShop
+Auth::demarrer();
+
+// après password_verify() dans le contrôleur de connexion :
+Auth::connecterClient($idClient);     // régénère l’identifiant et écrit client_id
+
+// garde des pages client :
+$client = Auth::exigeClient();        // lit $_SESSION['client_id']
+
+// côté back-office :
+$admin = Auth::exigeAdmin();          // lit $_SESSION['admin_id']
+$super = Auth::exigeSuper();          // contrôle en plus le rôle SUPER
 ```
 
-> *Précision d’implémentation (`app/Security/Auth.php`, `RB-13`)* : pour garantir qu’une session client ne puisse jamais être confondue avec une session back-office, le code réel sépare explicitement `$_SESSION['client_id']` (côté boutique) et `$_SESSION['admin_id']` (côté administration), au lieu d’une clé générique unique `user_id`.
+> *Correspondance avec le sujet* : la p. 5 emploie la clé générique `$_SESSION['user_id']` comme exemple du contrôle de session. MiniShop réalise ce contrôle avec deux clés séparées, `$_SESSION['client_id']` et `$_SESSION['admin_id']`, afin de ne pas confondre les espaces client et administration. Les méthodes réelles sont `Auth::exigeClient()`, `Auth::exigeAdmin()` et `Auth::exigeSuper()` ; elles remplacent les pseudo-fonctions génériques utilisées dans les premières versions documentaires.
+
 
 Politique appliquée aux créations et changements de mot de passe : **8 caractères minimum** côté serveur et dans les formulaires. Le dépôt ne contient pas de liste des 10 000 mots de passe courants ni de contrôle documenté contre cette liste ; aucune règle de composition « lettre + chiffre » n’est annoncée. Le limiteur de tentatives après échecs n’est pas implémenté et n’est pas revendiqué. Les mesures effectivement présentes sont le hachage avec `password_hash()`, la vérification par `password_verify()`, les sessions durcies, `HttpOnly`, `SameSite=Lax`, `Secure` en production et la protection CSRF sur les méthodes mutatives. La durée d’inactivité et la durée maximale ne sont pas revendiquées tant qu’elles ne sont pas contrôlées à chaque requête. La déconnexion détruit la session et le panier ; les données sensibles ne doivent pas figurer dans les URL.
 
@@ -876,7 +823,7 @@ Politique appliquée aux créations et changements de mot de passe : **8 caract�
 
 Dispositif en **trois couches** (le sujet parle d'une modification d'URL ; une seule couche ne suffit pas à le prouver) :
 
-1. **route** : `exige_client()` avant tout rendu de la page privée ;
+1. **route** : `Auth::exigeClient()` avant tout rendu de la page privée ;
 2. **requête** : le `id_client` utilisé est **toujours** celui de la session, jamais celui du navigateur, et la sélection est filtrée :
 ```php
 $stmt = $this->pdo->prepare(
@@ -894,7 +841,7 @@ IF p_id_client IS NOT NULL AND v_id_client <> p_id_client THEN
 END IF;
 ```
 
-Le message renvoyé est un **404** (et non un 403) : une réponse « interdit » confirmerait à l'attaquant que la commande 25 existe, ce qui est déjà une fuite (`ENF-12`). Le contrôle est appliqué **aussi** au panier persistant, à la facture/au suivi et à l'annulation. Côté back-office, `exige_role_admin()` est distinct (`RB-13`) et l'accès admin aux commandes est journalisé (`SEC-13`).
+Le message renvoyé est un **404** (et non un 403) : une réponse « interdit » confirmerait à l'attaquant que la commande 25 existe, ce qui est déjà une fuite (`ENF-12`). Le contrôle est appliqué **aussi** au panier persistant, à la facture/au suivi et à l'annulation. Côté back-office, `Auth::exigeAdmin()` est distinct (`RB-13`) et l'accès admin aux commandes est journalisé (`SEC-13`).
 
 **Tests :** `S-03` (le client 2 itère `?id=1..500` : 404 sur toutes les commandes d'autrui, et `CALL sp_confirm_order(c25, 2)` → `ACCES_NON_AUTORISE`), vérification par log d'absence d'écriture.
 
@@ -941,13 +888,13 @@ conséquence sur MiniShop et le test qui le vérifie.
 | **Directive 2011/83/UE**, art. 5 §1 (c) et (e) ; art. 5 §6 ; art. 13 §1-2 | Avant la conclusion du contrat : prix **total TTC** *et* « tous les frais supplémentaires de transport, de livraison ou d'affranchissement » ; à défaut d'information, **le consommateur ne les supporte pas** ; en cas de rétractation, remboursement de « tous les paiements reçus, **y compris les frais de livraison** » (sauf choix d'un mode plus coûteux que le standard proposé) | `ENF-14` (affichage du port **avant** validation), `RB-20` (port = donnée de la commande), `EF-CLI-10` (annulation = restitution du stock **et** du port) | `T-28` (port calculé avant validation, soldé à la validation), `F-33` |
 | **Code de la consommation**, art. **L221-5 4°** (information précontractuelle), **L221-4**, **L242-2** (double clic + mention « commande avec obligation de paiement »), **L112-1** (prix affiché = prix TTC **et conditions de vente**, dont le coût des prestations complémentaires) | Le prix affiché doit être TTC et le port soit inclus, soit indiqué en sus **avant** la validation ; le bouton de commande doit lever toute ambiguïté sur l'obligation de payer | `EF-CLI-06` (récapitulatif calculé **côté serveur**), `EF-VIS-08` (page CGV/mentions), libellé imposé du bouton `Valider et payer` | `F-15`, `F-16`, revue de maquette |
 | **Code de la consommation**, art. **L221-18** à **L221-24** | Rétractation **14 jours** à compter de la réception ; à défaut d'information : délai porté à **12 mois** (L221-20) ; frais de renvoi à la charge du consommateur **sauf** omission d'en informer (L221-23) ; `R221-1` impose le formulaire type | `EF-CLI-10` + `RB-11` : annulation libre avant expédition, **refusée après** (`COMMANDE_NON_ANNULABLE`) ; mention du délai et du formulaire dans les CGV livrées | `F-21`, `T-21`, `F-24` |
-| **RGPD** art. 5 §1 (c) et (e) (minimisation, limitation de la conservation) ; **référentiel CNIL « gestion commerciale »** ; art. **L123-22 du code de commerce** ; art. **L213-1 du code de la consommation** | Données du client : base active pendant la relation, puis **3 ans** après le dernier contact pour la prospection ; **factures et bons de commande conservés 10 ans** (comptabilité) ; **10 ans** pour un contrat électronique ≥ 120 € ; **les données bancaires ne sont pas stockées** (et, si emprise de paiement, 13 mois maximum, numéro tronqué, jamais le cryptogramme) | `EV-04` (politique de conservation de la maquette, 24 mois selon `docs/18`), `SEC-14` (aucune donnée de paiement dans l’application ou le schéma), `RB-09` (on n'efface pas une commande : elle est la pièce comptable) | revue du MLD (§12.2 : aucune colonne de paiement), `T-24`/`T-15` (suppressions refusées) |
+| **RGPD** art. 5 §1 (c) et (e) (minimisation, limitation de la conservation) ; **référentiel CNIL « gestion commerciale »** ; art. **L123-22 du code de commerce** ; art. **L213-1 du code de la consommation** | Données du client : base active pendant la relation, puis **3 ans** après le dernier contact pour la prospection ; **factures et bons de commande conservés 10 ans** (comptabilité) ; **10 ans** pour un contrat électronique ≥ 120 € ; **les données bancaires ne sont pas stockées** (et, si emprise de paiement, 13 mois maximum, numéro tronqué, jamais le cryptogramme) | `EV-04` (politique de conservation de la maquette, 24 mois selon `docs/18`), `SEC-14` (aucune donnée de paiement dans l’application ou le schéma), `RB-21` (on n'efface pas une commande : elle est la pièce comptable) | revue du MLD (§12.2 : aucune colonne de paiement), `T-24`/`T-15` (suppressions refusées) |
 | **LCEN** art. 6 I 3 (mention d'identité de l'éditeur, hébergeur) ; **CNIL** — journaux de connexion : **6 mois à 1 an** | Pages mentions légales et **journalisation bornée** (les journaux applicatifs ne sont pas conservés sans limite) | `EF-GEN-05`, `SEC-13` (rétention des journaux ramenée à **12 mois maximum**, alignée sur la doctrine CNIL, et non plus 30 jours seulement) | `F-24`, revue `var/log` |
 | **OWASP ASVS** V4.1.3 (moindre privilège), V1.4.4 (**mécanisme d'autorisation unique**), V4.3.1 (**MFA sur les interfaces d'administration**) ; **ANSSI** — guide d'administration sécurisée des SI (R27/R29/R36/R39 : comptes d'administration dédiés, moindre privilège, journalisation des actions d'administration, MFA pour les actions d'administration) | Deux rôles dans le back-office (**SUPER** et **GESTIONNAIRE**) plutôt qu'un seul compte « dieu » : c'est la justification de `RB-13` et de l'écran `EF-ADM-10` ; **la MFA est explicitement hors périmètre** (documentée comme écart, §8.11) | `SEC-10` (rôles et garde d'accès unique), `RB-13`, `EF-ADM-10` | §3.2, §8.7, `F-32` |
 
-> Le sujet ne demande pas d'étude juridique : il demande un **cahier des charges vérifiable**. Un prix affiché
+> Le sujet ne demande pas d'étude juridique ; il demande de détailler les règles métier et les contraintes techniques. Un prix affiché
 > sans le port, ou une suppression de commande qui détruirait une pièce comptable de dix ans, seraient des
-> **non-conformités légales** avant d'être des choix de conception — d'où `RB-09`, `RB-20`, `EV-04` et `ENF-14`.
+> **non-conformités légales** avant d'être des choix de conception — d'où `RB-21`, `RB-20`, `EV-04` et `ENF-14`.
 
 ### 8.10 Écarts assumés face à ce cadre (à dire au jury plutôt que de les cacher)
 
@@ -955,7 +902,7 @@ conséquence sur MiniShop et le test qui le vérifie.
 |---|---|---|
 | Pas de **MFA** sur le back-office (ASVS 4.3.1, ANSSI R36) | dépendance externe (TOTP/SMS), hors du temps du projet et hors des 11 compétences | 1 table `mfa_secret`, 1 écran d'enrôlement, 1 garde dans `Auth` |
 | Pas de **remboursement** matériel (rétractation → annulation seulement) | aucun paiement réel n'est encaissé (§11.2) | un moyen de paiement, puis `sp_refund_order` et une ligne de statut dédiée |
-| Pas d'**anonymisation à la demande** (RGPD art. 17) | `RB-09` interdit de détruire la commande ; l'anonymisation du client (nom/email en `ANON-x@nominal.local`) reste possible mais n'est pas spécifiée | 1 procédure `sp_anonymize_client` + la liste des tables à toucher, en évolution tracée (§16.3) |
+| Pas d'**anonymisation à la demande** (RGPD art. 17) | `RB-21` interdit de détruire la commande ; l'anonymisation du client (nom/email en `ANON-x@nominal.local`) reste possible mais n'est pas spécifiée | 1 procédure `sp_anonymize_client` + la liste des tables à toucher, en évolution tracée (§16.3) |
 | Pas de **registre des traitements** / DPA | maquette pédagogique, aucune donnée réelle (§1.5) | hors projet par nature |
 
 ### 8.11 Ce qui est volontairement **hors** du périmètre de sécurité (et pourquoi c'est assumé)
@@ -987,7 +934,7 @@ Cycle d'une requête (extrait de `seq_*.png`, §5.3) :
 
 ```
 navigateur → public/index.php (front controller)
-           → Router::dispatch() → garde d'accès (Auth::exige_client() / exige_role_admin())
+           → Router::dispatch() → garde d’accès (`Auth::exigeClient()` / `Auth::exigeAdmin()`)
            → Controller (mets à jour / consulte) → Repository → PDO [prepare/execute | CALL sp_*]
                                                             → MySQL : tables + triggers
            ← objets du modèle ← PDOStatement
@@ -1064,7 +1011,7 @@ Procédure de sauvegarde/restauration spécifiée mais non exécutée ni chronom
 
 Cette section est la synthèse lisible du **document de conception de base de données** demandé au point 3) du sujet ; les détails complets (MCD/MLD, normalisation, script, procédures, triggers, argumentation pédagogique) sont au **§12**, qui reprend plan par plan le document attendu, et sont livrés en **document autonome** `docs/04-conception-bd-et-sql.md` (livrable n°3, 20 points).
 
-**Repères de conception et validation VM (17/11/2026) :** inventaire vérifié des sources SQL : 9 tables SQL (8 entités métier et `stock_movement_history`, table technique d’audit du stock), 3 vues, 1 fonction (`fn_param`), 18 procédures et 16 déclencheurs ; 20 règles numérotées (11 classées par le CDC comme venant du sujet + 9 compléments), 29 scénarios SQL `T-01`…`T-29`. À la coupure historique du 23/10/2026, la mention du 27/10 dans `rapport_tests_sql.md` restait hors preuve ; depuis, la campagne sur VM Debian 13 du 17/11/2026 (`f9b614f`, `docs/pv-recette.md`) a validé `T-01`…`T-29` (`29/29`) et les parcours HTTP SQL (`105/105`) sur bases isolées. La normalisation est argumentée au §12.3.
+**Repères de conception et validation VM (17/11/2026) :** inventaire vérifié des sources SQL : 9 tables SQL (8 entités métier et `stock_movement_history`, table technique d’audit du stock), 3 vues, 1 fonction (`fn_param`), 18 procédures et 16 déclencheurs ; 21 règles numérotées (11 exigences vérifiées dans le sujet officiel + 10 compléments MiniShop), 29 scénarios SQL `T-01`…`T-29`. À la coupure historique du 23/10/2026, la mention du 27/10 dans `rapport_tests_sql.md` restait hors preuve ; depuis, la campagne sur VM Debian 13 du 17/11/2026 (`f9b614f`, `docs/pv-recette.md`) a validé `T-01`…`T-29` (`29/29`) et les parcours HTTP SQL (`105/105`) sur bases isolées. La normalisation est argumentée au §12.3.
 
 ---
 
@@ -1123,13 +1070,13 @@ Cette section est la synthèse lisible du **document de conception de base de do
 | `PARAMETRE` | paramètres métier sans redéploiement (`frais_port`, `franchise_port`, `tva_defaut`, `conservation_compte`) | `cle` | valeur, unité, commentaire (`comment`), date de modification |
 | `STOCK_MOVEMENT_HISTORY` | snapshot d'audit des ajustements manuels de stock (survit à la suppression du produit) | `id_mouvement` | produit (id, référence, nom), mode (`SET`/`DELTA`), quantité, stocks avant/après, motif, auteur, rôle, horodatage |
 
-Associations : `PASSER` (CLIENT↔COMMANDE), `COMPORTER` (COMMANDE↔LIGNE_COMMANDE), `ETRE VENDU DANS` (PRODUIT↔LIGNE_COMMANDE), `CLASSER` (CATEGORIE↔PRODUIT), `ETRE TRACÉE DANS` (COMMANDE↔ORDER_STATUS_HISTORY), `AUDITER` (PRODUIT↔STOCK_MOVEMENT_HISTORY sans FK), `PARAMETRER` (PARAMETRE↔PRODUIT/COMMANDE).
+Associations métier : `PASSER` (CLIENT↔COMMANDE), `COMPORTER` (COMMANDE↔LIGNE_COMMANDE), `ETRE VENDU DANS` (PRODUIT↔LIGNE_COMMANDE), `CLASSER` (CATEGORIE↔PRODUIT), `ETRE TRACÉE DANS` (COMMANDE↔ORDER_STATUS_HISTORY) et `AUDITER` (PRODUIT↔STOCK_MOVEMENT_HISTORY, snapshot sans FK). Les traits pointillés de `PARAMETRE` vers `PRODUIT` (`tva_defaut`) et `COMMANDE` (`frais_port`, `franchise_port`) expriment seulement une dépendance de configuration lue par les procédures : ils ne représentent ni une association métier ni une clé étrangère.
 
 #### 12.1.3 Cardinalités, avec justification ligne à ligne
 
 | Association | Cardinalité retenue | Justification | Conséquence en MLD / DDL | Test |
 |---|---|---|---|---|
-| CLIENT — `PASSER` — COMMANDE | CLIENT `(1,1)` · COMMANDE `(0,N)` | « un client peut passer plusieurs commandes », et une commande a un auteur (RB-10) | `commande.id_client` NOT NULL + FK `RESTRICT` (un client avec commandes ne se supprime pas) | `T-17` |
+| CLIENT — `PASSER` — COMMANDE | CLIENT `(1,1)` · COMMANDE `(0,N)` | « un client peut passer plusieurs commandes » (`RB-09`) et une commande a un auteur (`RB-10`) | `commande.id_client` NOT NULL + FK `RESTRICT` (un client avec commandes ne se supprime pas) | `T-17` |
 | COMMANDE — `COMPORTER` — LIGNE_COMMANDE | COMMANDE `(1,1)` · LIGNE `(1,N)` | une ligne n'a de sens que portée par une commande (identification faible) et une commande valide a ≥ 1 ligne (RB-04) | association convertie en table avec FK `ON DELETE CASCADE` | `T-16`, `T-24` |
 | PRODUIT — `ETRE VENDU DANS` — LIGNE_COMMANDE | PRODUIT `(1,1)` · LIGNE `(0,N)` | le produit référencé par une ligne est obligatoire (sinon `RB-06` devient inexplicable) | FK `RESTRICT` + trigger de protection | `T-15` |
 | CATEGORIE — `CLASSER` — PRODUIT | CATEGORIE `(1,1)` · PRODUIT `(0,N)` | RB-07 (un produit, une seule catégorie) et RB-08 (une catégorie peut être vide) | `id_categorie` NOT NULL, FK `RESTRICT` | `T-14` |
@@ -1227,9 +1174,9 @@ Le sujet demande explicitement les quatre points suivants ; ils sont traités s�
 | PK `id_client`, `id_admin`, `id_categorie`, `id_produit`, `id_commande` | entiers auto-incrémentés (substituts) | les candidats naturels (email, référence, slug, numéro de commande) peuvent, en théorie, changer ou être réattribués ; un identifiant stable et court rend les index et les jointures performants | une PK naturelle `email` imposerait de réécrire toutes les FK à chaque correction de saisie |
 | UK `email` (client, admin), `reference`, `slug`, `numero` | contraintes **unicité** séparées de la PK | elles portent les règles métier (`RB-01`, `RB-14`) et restent vérifiables même avec une PK de substitution | sans elles, `RB-01` ne tiendrait que dans le PHP (contournable) |
 | FK `produit.id_categorie` | `NOT NULL`, `ON DELETE RESTRICT`, `ON UPDATE CASCADE` | RB-07 + impossibilité d'orphelins ; le `CASCADE` sur l'update n'est pas dangereux (un id de catégorie ne change pas en pratique) | `SET NULL` rendrait `NOT NULL` impossible ; un `DELETE CASCADE` détruirait le catalogue |
-| FK `commande.id_client` | `NOT NULL`, `RESTRICT` | RB-10 + conservation de l'historique | `CASCADE` effacerait les commandes à la suppression d'un compte : interdit par RB-09 |
+| FK `commande.id_client` | `NOT NULL`, `RESTRICT` | RB-10 + conservation de l'historique | `CASCADE` effacerait les commandes à la suppression d'un compte : interdit par RB-21 |
 | FK `ligne_commande.id_commande` | `NOT NULL`, `ON DELETE CASCADE` | la ligne est **dans** la commande (identification faible) : elle disparaît avec elle, et le trigger `trg_ligne_restore_stock` restitue le stock | `RESTRICT` empêcherait toute purge d'un brouillon (test T-24) |
-| FK `ligne_commande.id_produit` | `NOT NULL`, `RESTRICT` (des deux côtés) | `RB-14` : un produit vendu reste référencé, sinon le `prix_unitaire` figé n'a plus de sens | `CASCADE` supprimerait des lignes de commandes validées (`RB-09`) |
+| FK `ligne_commande.id_produit` | `NOT NULL`, `RESTRICT` (des deux côtés) | `RB-14` : un produit vendu reste référencé, sinon le `prix_unitaire` figé n'a plus de sens | `CASCADE` supprimerait des lignes de commandes validées (`RB-21`) |
 | FK `order_status_history.order_id` | `CASCADE` | l'audit suit sa commande (une commande supprimable = brouillon vide) | audit orphelin, ou purge de commande impossible |
 | index | `FULLTEXT(nom, description)`, `idx_produit_categorie`, `idx_produit_visible(visible, stock)`, `idx_commande_client`, `idx_commande_statut`, `idx_ligne_commande` | alignés sur les requêtes réelles (`WHERE visible = 1 AND stock > 0 ORDER BY …`, « mes commandes », « commandes par statut ») : justifiés par le plan d'exécution, pas par superstition | recherche en `LIKE %…%` sur 1 000 produits : acceptable mais `ENF-01` non garanti |
 
@@ -1334,7 +1281,7 @@ Contrôles de cohérence livrés avec le script (dans `load_db.sh`) : comptage d
 | 3 | `sp_update_client` | `IN id, …, OUT code` | modification du compte, email ré-contrôlé | UC-05 | F-10 |
 | 4 | `sp_search_products` | `IN mot_cle, id_categorie, prix_min, prix_max, en_stock, tri, page, par_page, admin, OUT — (2 jeux de résultats)` | recherche + filtres + tri + pagination, en requête préparée interne paramétrée (`SEC-01/02`, `RB-19`) | UC-01/02 | `T-25` |
 | 5 | `sp_save_product` | `IN id NULL\|valeur, champs…, OUT id, OUT code` | création **et** modification d'un produit ; prix TTC recalculé ; `RB-02/07/14/16` | UC-10 | F-22 |
-| 6 | `sp_delete_product` | `IN id` | suppression physique si aucune commande, sinon masquage (`RB-09/14/17`) | UC-10 | `T-15`, `T-20` |
+| 6 | `sp_delete_product` | `IN id` | suppression physique si aucune commande, sinon masquage (`RB-21/14/17`) | UC-10 | `T-15`, `T-20` |
 | 7 | `sp_adjust_stock` | `IN id, mode(SET\|DELTA), qte, motif, OUT stock, OUT code` | mouvement de stock avec refus de négatif (`RB-03`) | UC-12 | `T-19` |
 | 8 | `sp_save_category` | `IN id, nom, slug, description, OUT id, OUT code` | création / renommage de catégorie | UC-11 | F-25 |
 | 9 | `sp_delete_category` | `IN id` | refus si catégorie occupée (`RB-14`), sinon suppression | UC-11 | `T-14` |
@@ -1412,17 +1359,17 @@ troisième est **renommée en français pour être cohérente avec le reste du m
 | `TRG-A1` | `trg_ligne_controle_insert` | `BEFORE INSERT ON ligne_commande` | `RB-17`, `RB-18` | vérifie produit existant et `stock ≥ quantité`, sinon `SIGNAL 'STOCK_INSUFFISANT'` | `T-08` |
 | `TRG-A2` | `trg_ligne_decrement_stock` | `AFTER INSERT ON ligne_commande` | `RB-18`, `RB-03` | `stock = GREATEST(stock - qte, 0)` — jamais de négatif | `T-21`, F-17 |
 | `TRG-A3` | `trg_ligne_restore_stock` | `AFTER DELETE ON ligne_commande` | `RB-18` | restitution des unités (annulation, retrait, purge) | `T-21`, `T-24` |
-| `TRG-B1` | `trg_ligne_immutable` | `BEFORE UPDATE ON ligne_commande` | `RB-09`, `RB-06` | refus `RB06_PRIX_ET_QUANTITE_NON_MODIFIABLE` sur toute réécriture | `T-11` |
+| `TRG-B1` | `trg_ligne_immutable` | `BEFORE UPDATE ON ligne_commande` | `RB-21`, `RB-06` | refus `RB06_PRIX_ET_QUANTITE_NON_MODIFIABLE` sur toute réécriture | `T-11` |
 | `TRG-B2` | `trg_ligne_prix_snapshot` | `BEFORE INSERT ON ligne_commande` | `RB-06` | force `prix_unitaire = prix_ttc courant` et `total_ligne` ; **ignore le prix envoyé par le client** | `T-23` |
 | `TRG-B3` | `trg_produit_ttc` | `BEFORE INSERT ON produit` | `RB-16` | calcule `prix_ttc` | §12.3.5 |
 | `TRG-B4` | `trg_produit_ttc_update` | `BEFORE UPDATE ON produit` | `RB-16`, `RB-06` | recalcule `prix_ttc` **sans toucher** aux lignes existantes | `T-23` |
 | `TRG-B5` | `trg_produit_regles` | `BEFORE UPDATE ON produit` | `RB-03` | refuse `stock < 0` avec message métier | `T-03` |
-| `TRG-B6` | `trg_produit_delete` | `BEFORE DELETE ON produit` | `RB-14`, `RB-09` | interdit la suppression d'un produit référencé | `T-15` |
+| `TRG-B6` | `trg_produit_delete` | `BEFORE DELETE ON produit` | `RB-14`, `RB-21` | interdit la suppression d'un produit référencé | `T-15` |
 | `TRG-C1` | `trg_categorie_slug` | `BEFORE INSERT ON categorie` | ergonomique | génère le slug si absent | F-25 |
 | `TRG-C2` | `trg_categorie_delete` | `BEFORE DELETE ON categorie` | `RB-14` | interdit la suppression d'une catégorie occupée | `T-14` |
 | `TRG-D1` | `trg_commande_transition_statut` | `BEFORE UPDATE ON commande` | `RB-10`, `RB-11`, `RB-15` | matrice de transitions + refus d'un montant non égal à la somme + client réel | `T-10`, `T-12`, `T-13` |
 | `TRG-D2` | `trg_commande_controle_insert` | `BEFORE INSERT ON commande` | `RB-04`, `RB-10`, `RB-15` | client réel, montant forcé à 0, statut initial | `T-17` |
-| `TRG-D3` | `trg_commande_delete` | `BEFORE DELETE ON commande` | `RB-09`, `RB-04` | purge interdite après validation et tant qu'il reste des lignes | `T-24` |
+| `TRG-D3` | `trg_commande_delete` | `BEFORE DELETE ON commande` | `RB-21`, `RB-04` | purge interdite après validation et tant qu'il reste des lignes | `T-24` |
 | `TRG-D4` | `trg_history_statut` | `AFTER UPDATE ON commande` | `RB-11` | **exigence « Trigger 2 — Historique »** : écrit `ORDER_STATUS_HISTORY` automatiquement | `T-22` |
 | `TRG-D5` | `trg_history_creation` | `AFTER INSERT ON commande` | `RB-11` | première trace `NULL → BROUILLON` | `T-22` |
 
@@ -1681,7 +1628,7 @@ Ce tableau repère les livrables ou contrôles documentés associés aux pénali
 |---|---|---|---|
 | Diagramme UML manquant (−1) | type requis absent | diagrammes de cas d’utilisation (3 vues), classes, **5 séquences**, activité, états et architecture ; 14 PNG en comptant MCD/MLD | sources `.puml` et rendus présents ; le §5.3 compte quatre séquences prévues + un bonus, pas six ; la présence des fichiers ne prouve pas une évaluation pédagogique |
 | Solutions de sécurité manquantes (−2) | mesures seulement théoriques | `SEC-01`…`SEC-14`, matrice §8.8, 10 scénarios offensifs `S-01`…`S-10` et contrôles statiques distincts | `S-11`/`SEC-14` est le contrôle statique ciblé sur les identifiants usuels de données de carte ; il ne lit ni runtime ni trafic et ne constitue pas une recette offensive |
-| Règle métier manquante (−2) | exigences métier du sujet omises | 20 identifiants : `RB-01`…`RB-11` identifiées comme les règles du sujet et `RB-12`…`RB-20` comme 9 compléments | `T-01`…`T-29` sont des scénarios, pas 29 règles ; la source PDF n’est pas dans le dépôt, la classification est documentée mais doit rester vérifiable sur le sujet fourni |
+| Règle métier manquante (−2) | exigences métier du sujet omises | 21 identifiants : `RB-01`…`RB-11` correspondent aux 11 contraintes de la p. 2 ; `RB-12`…`RB-21` sont 10 compléments MiniShop | `T-01`…`T-29` sont des scénarios, pas 29 règles ; source vérifiable : `docs/sujetSAE.pdf`, p. 2 |
 | Contrainte technique manquante (−2) | §7 incomplet | contraintes `CT-01`…`CT-12`, choix d’environnement et limites d’état indiquées | `CT-02/CT-03` décrivent SQL par défaut et les appels repository statiques ; l’exécution PDO/MySQL reste à prouver, sans traiter le défaut SQL comme un écart |
 | Analyse d’architecture manquante (−2) | MVC et séparation des couches insuffisamment décrits | §9, diagramme d’architecture, arborescence et limites de stockage | documentation présente ; contrôle d’implémentation à rattacher à un run/une revue datés |
 | Procédure stockée manquante — conception BD (−1, max −5) | moins de 5 procédures dans le modèle SQL | 18 procédures + 1 fonction décrites dans §12.5 et les sources SQL | les fichiers et nombres peuvent être inspectés ; le chargement SQL doit être prouvé par un run isolé daté |
@@ -1722,7 +1669,7 @@ Toute demande nouvelle (fonctionnalité, règle, écran) est traitée en 4 quest
 | Annexe | Contenu | Fichier dans le dépôt |
 |---|---|---|
 | 17.1 | Catalogue détaillé des 14 cas d'utilisation | `docs/annexes/annexe-cas-usage.md` |
-| 17.2 | Trois cas détaillés par description textuelle (UC-07, UC-02, UC-14) | §5.1.5 (dans le corps du document) |
+| 17.2 | Trois cas détaillés par description textuelle hors exemple « Passer une commande » (UC-02, UC-09, UC-12) | §5.1.5 (dans le corps du document) |
 | 17.3 | Exigences non fonctionnelles `ENF-01…ENF-22` | `docs/annexes/annexe-enf.md` |
 | 17.4 | Script SQL de création (DDL + données) et procédure d'installation | `sql/01_minishop_schema.sql` (source de vérité) + extrait historique expurgé, non exhaustif, en `docs/annexes/annexe-sql.md` §A |
 | 17.5 | Procédures stockées (18 + 1 fonction) | `sql/02_minishop_procedures.sql` (source de vérité) + extrait historique expurgé en `docs/annexes/annexe-sql.md` §B ; l’annexe peut omettre les ajouts récents |

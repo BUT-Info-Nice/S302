@@ -171,7 +171,7 @@ Dans le graphe de référence, les tâches de cette section attendent leurs dép
 | `D2-L3-01` | Diagrammes de cas d'utilisation (vue globale + 2 zooms) | B | 0 | ✅* `OK*` | — | — |
 | `D2-L3-02` | Descriptions textuelles des 3 UC imposés + fiches des 11 autres | B | 0 | ✅* `OK*` | — | — |
 | `D2-L3-03` | Diagramme de classes + justifications | B | 0 | ✅* `OK*` | — | — |
-| `D2-L3-04` | 20 identifiants : 11 classés comme issus du sujet + 9 compléments ; PDF source non versionné | C | 0 | ✅* `OK*` | — | — |
+| `D2-L3-04` | 21 identifiants : 11 règles vérifiées dans le sujet (p. 2) + 10 compléments ; PDF versionné | C | 0 | ✅* `OK*` | — | — |
 | `D2-L3-05` | 5 séquences présentes : 4 imposées + 1 bonus ; pas de sixième | C | 0 | ✅* `OK*` | — | — |
 | `D2-L3-06` | Sources .puml, docs/diagrams/render.sh et job PlantUML présents | B | 0 | ✅* `OK*` `ASYNC` | — | P1 |
 

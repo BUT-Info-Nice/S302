@@ -82,6 +82,105 @@ Pages utiles :
 
 Le serveur PHP intégré est réservé au développement local. Ne pas l’exposer directement à Internet.
 
+### Démarrage conteneurisé — Docker ou Podman
+
+Le dépôt fournit une configuration OCI unique, compatible avec **Docker Compose v2** et **Podman Compose** : [`Dockerfile`](Dockerfile) construit Apache/PHP 8.3 et [`compose.yaml`](compose.yaml) démarre l’application et MariaDB 10.11. Aucun fichier séparé par moteur ni machine virtuelle n’est nécessaire.
+
+```bash
+# Docker
+# docker compose up --build
+
+# Podman (avec un fournisseur Compose installé)
+# podman compose up --build
+```
+
+Le site est alors disponible uniquement sur [http://localhost:8080/](http://localhost:8080/). Le conteneur MariaDB n’expose aucun port sur l’hôte ; les scripts `sql/01` à `sql/04` sont chargés dans l’ordre lors de la **première** création du volume `db_data`. Les données SQL et les journaux applicatifs restent dans des volumes nommés entre les redémarrages.
+
+La configuration est prévue pour un usage local isolé. Les valeurs par défaut de base sont volontairement des valeurs de démonstration et ne doivent jamais être utilisées dans un environnement partagé ou exposé. Elles peuvent être remplacées avant le lancement :
+
+```bash
+MINISHOP_HTTP_PORT=8081 \
+MINISHOP_DB_PASSWORD='un-secret-local-different' \
+MINISHOP_DB_ROOT_PASSWORD='un-autre-secret-local' \
+docker compose up --build
+```
+
+Avec Podman, remplacer simplement `docker compose` par `podman compose`. Si les identifiants ou les scripts SQL changent, repartir d’une base locale neuve est nécessaire, car MariaDB n’exécute ses scripts d’initialisation que pour un volume vide :
+
+```bash
+# Attention : efface uniquement les volumes locaux MiniShop de Compose.
+docker compose down -v
+docker compose up --build
+```
+
+Pour Podman, utiliser les mêmes sous-commandes (`podman compose down -v`, puis `podman compose up --build`). Consulter les journaux avec `docker compose logs -f app db` ou `podman compose logs -f app db`. Cette configuration est destinée au développement et à la démonstration locale ; elle ne remplace pas la procédure d’hébergement et de recette LineServ.
+
+### Tests navigateur Playwright
+
+Les parcours navigateur couvrent les trois acteurs du CDC : visiteur (catalogue, filtres, recherche, fiche, panier anonyme et accès), client (compte, commande, historique, contrôle d'appartenance et annulation) et administrateur (produits, catégories, stocks, commandes, indicateurs et équipe). Les spécifications sont dans [`tests/playwright/`](tests/playwright/) et utilisent **Playwright**, avec **Pino** pour les journaux structurés et **Yargs** pour les arguments du lanceur : aucune réimplémentation locale de ces deux briques.
+
+En local, après `npm ci` et l'installation du navigateur Chromium (`npx playwright install chromium`), lancer :
+
+```bash
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:8080 npm run test:playwright
+```
+
+Le profil Compose `tests` utilise une image dédiée qui contient déjà les navigateurs, puis teste l'application depuis le réseau interne, sans exposer MariaDB :
+
+```bash
+# Docker : démarre les dépendances puis joue toute la campagne Playwright.
+docker compose --profile tests run --rm playwright --all
+
+# Podman : même manifeste Compose et même argument.
+podman compose --profile tests run --rm playwright --all
+```
+
+`--all` est l'argument explicite de la campagne complète Playwright. Les options `--url`, `--project`, `--workers`, `--headed` et `--debug` sont documentées par `npm run test:playwright -- --help`. Compose force le navigateur à joindre directement l'alias DNS interne qualifié `app.minishop.test`, sans utiliser un éventuel proxy de la machine. Les traces, vidéos, captures et rapport HTML produits en échec sont conservés localement dans `test-results/` et `playwright-report/`, deux répertoires ignorés par Git. Les tests créent uniquement des données synthétiques suffixées et utilisent la base locale de Compose ; ils ne doivent jamais être exécutés sur LineServ ou une base de démonstration partagée. Pour rejouer un environnement local vierge après une campagne, utiliser `docker compose down -v` puis `docker compose up --build`.
+
+### Captures pleine page pour le manuel utilisateur
+
+La campagne [`scripts/screenshots.mjs`](scripts/screenshots.mjs) parcourt automatiquement les écrans visiteur, client connecté et administrateur. Chaque image est prise avec Playwright/Chromium en **pleine page** (`fullPage: true`) ; le script se connecte aux comptes de démonstration, découvre le produit et les commandes de démonstration, puis contrôle le débordement horizontal à chaque largeur. Il génère également une galerie HTML et un rapport Markdown de sélection.
+
+Aucune installation de Node.js, Playwright ou Chromium n'est nécessaire sur le PC : l'image OCI dédiée les contient déjà. Depuis la racine du dépôt, une seule commande prépare l'image si besoin, démarre `db` et `app`, attend l'état sain de l'application, puis exécute la campagne :
+
+```bash
+# Docker
+docker compose --profile captures run --rm --build captures
+
+# Podman Compose
+podman compose --profile captures run --rm --build captures
+```
+
+Le bind mount `./captures:/work/captures` conserve immédiatement les livrables sur le PC hôte, même lorsque le conteneur éphémère est supprimé par `--rm` :
+
+```text
+captures/
+├── accueil/0320.png, ...               PNG pleine page, par écran et largeur
+├── compte/1440.png, ...                écrans après connexion client
+├── admin-produits/1440.png, ...        écrans du back-office
+├── index.html                          galerie navigable de toutes les images
+└── rapport.md                          inventaire, verdicts et audit responsive
+```
+
+Ouvrir `captures/index.html` directement dans un navigateur pour examiner les vignettes et leur version pleine taille ; `captures/rapport.md` indique les éventuels débordements et les éléments concernés. Les cinq largeurs par défaut sont 320, 390, 768, 1024 et 1440 px. Les PNG à 1440 px sont généralement les plus adaptés au manuel sur ordinateur ; les variantes mobiles servent à illustrer la navigation responsive. Lors d’une relance, un PNG non vide déjà présent est réutilisé : la campagne reprend ainsi à la première capture manquante et évite de naviguer sur les pages déjà complètes. La galerie et le rapport sont toujours régénérés ; ils indiquent les images réutilisées, dont l’audit responsive n’est pas rejoué. Ajouter `--force` pour reprendre toutes les captures à zéro. Le dossier `captures/` est ignoré par Git : il contient des fichiers volumineux mais entièrement régénérables, pas un livrable source à versionner.
+
+Pour une campagne exhaustive sur les huit largeurs, une sélection ciblée, ou les versions PDF des pages imprimables, transmettre les options du script. Les arguments placés après `captures` remplacent la commande Compose par défaut ; conserver donc `--no-strict` pour produire la galerie et le rapport tout en signalant les débordements dans le rapport, sans arrêter la campagne :
+
+```bash
+# Les huit largeurs de référence (320 à 1440 px).
+docker compose --profile captures run --rm --build captures --no-strict --all-widths
+
+# Sélection courte pour un premier jeu de figures de manuel, en 1440 px.
+docker compose --profile captures run --rm --build captures --no-strict \
+  --only accueil,catalogue,produit,connexion,compte,mes-commandes,admin-tableau-de-bord,admin-produits \
+  --widths 1440
+
+# Ajouter les PDF d'impression des CGV et mentions légales.
+podman compose --profile captures run --rm --build captures --no-strict --pdf
+```
+
+Toutes les options (`--only`, `--widths`, `--all-widths`, `--pdf`, `--no-js`, `--check`, `--force`, `--timeout`) sont décrites par `node scripts/screenshots.mjs --help`. La campagne est réservée à l'environnement Compose local et à ses données de démonstration ; elle ne doit pas viser LineServ ou une instance partagée.
+
 ### Comptes de démonstration
 
 Les comptes du seed sont réservés aux environnements locaux isolés. Les adresses, mots de passe et hashes ne sont pas reproduits dans la documentation ni dans les supports. Pour une recette LineServ, utiliser uniquement un compte de test autorisé, avec les accès transmis séparément par canal privé ; ne pas réutiliser les comptes du seed sur une instance de production ou accessible au public.
@@ -153,6 +252,7 @@ Un scénario ne doit être marqué comme joué qu’après son exécution réell
 | [Audit des schémas UML](docs/23-audit-uml-diagrammes.md) | Fidélité des 14 diagrammes UML face au code |
 | [Préparation de la soutenance](docs/24-preparation-soutenance-complete.md) | Plan minuté, démo en direct, justifications et 20 Q/R jury |
 | [Stratégie de tests](docs/11-strategie-tests.md) | Périmètre et limites des tests automatisés |
+| [Rapport universitaire MiniShop](docs/27-rapport-universitaire-projet-minishop.md) | Mémoire SAÉ 302 ; PDF/HTML A4 typographiés par WeasyPrint |
 | [Étude de design](docs/DA.md) | Analyse concurrentielle et direction visuelle |
 | [Sécurité](docs/07-note-cybersecurite.md) | Mesures mises en place et limites connues |
 | [Informations juridiques](docs/12-information-juridique.md) | Cadre légal de la maquette pédagogique |
@@ -164,6 +264,32 @@ Un scénario ne doit être marqué comme joué qu’après son exécution réell
 | [Documentation vivante & C4](docs/28-documentation-qui-survit-minishop.md) | Gouvernance Diátaxis, 4 niveaux C4 (`docs/diagrams/src/c4_*.puml`) et génération PDF |
 | [Référence API PHP](livrables/reference/php/index.html) | Documentation HTML générée depuis les PHPDoc de `app/` et `public/index.php` |
 | [Référence API Python (`pdoc`)](livrables/reference/python/index.html) | Documentation HTML générée depuis les docstrings Google de `scripts/` (`ruff.toml`, `doctest`) |
+
+### Régénérer le rapport universitaire et ses index automatiques
+
+Le rapport SAÉ 302 ne contient aucune liste de navigation tenue à la main. À chaque exécution, le générateur relit les titres, les légendes `Figure N` et les légendes `Tableau N` du Markdown, puis reconstruit le **sommaire**, la **table des figures** et la **table des tableaux** avec leurs pages et liens internes. Ajouter, déplacer ou retirer un titre, une figure ou un tableau ne demande donc aucune retouche manuelle de ces trois index.
+
+Installer une fois les dépendances documentaires, puis utiliser la commande unique suivante :
+
+```bash
+python3 -m pip install -r requirements-docs.txt
+python3 scripts/generer_rapport.py
+```
+
+Le générateur écrit toujours l’aperçu `livrables/html/27-rapport-universitaire-projet-minishop.html`, puis produit `livrables/pdf/27-rapport-universitaire-projet-minishop.pdf`. Il préfère **WeasyPrint** quand Pango/Cairo/GDK-Pixbuf sont disponibles et bascule automatiquement vers **FPDF2** sur un poste qui ne fournit pas ces bibliothèques natives. Les deux moteurs relisent les mêmes marqueurs `sommaire-automatique` et `reperes-automatiques` ; aucune pagination n’est stockée dans le Markdown.
+
+Options utiles :
+
+```bash
+# vérifier uniquement l’aperçu et les index HTML
+python3 scripts/generer_rapport.py --html-only
+
+# imposer le rendu autonome FPDF2
+python3 scripts/generer_rapport.py --engine fpdf
+
+# imposer WeasyPrint (échoue explicitement si les bibliothèques natives manquent)
+python3 scripts/generer_rapport.py --engine weasyprint
+```
 
 ## Organisation du dépôt
 

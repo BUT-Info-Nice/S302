@@ -1,0 +1,146 @@
+# Compose Specification compatible avec :
+#   docker compose up --build
+#   podman compose up --build
+#
+# Usage exclusivement local/de démonstration. La base n'est volontairement pas
+# publiée sur l'hôte : seul le service PHP/Apache est accessible sur localhost.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: minishop-app:local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # Écoute uniquement sur la machine locale. Pour une démo sur un réseau,
+      # changer cette liaison consciemment et ne jamais exposer la base SQL.
+      - "127.0.0.1:${MINISHOP_HTTP_PORT:-8080}:80"
+    environment:
+      APP_ENV: "dev"
+      APP_DEBUG: "1"
+      STORAGE_DRIVER: "sql"
+      DB_HOST: "db"
+      DB_PORT: "3306"
+      # sql/01_minishop_schema.sql crée explicitement cette base : ne pas la
+      # rendre paramétrable ici sans adapter ce script d'initialisation.
+      DB_NAME: "minishop"
+      DB_USER: "${MINISHOP_DB_USER:-minishop}"
+      DB_PASSWORD: "${MINISHOP_DB_PASSWORD:-minishop-local-only-change-me}"
+      DB_SOCKET: ""
+    volumes:
+      - app_logs:/var/www/html/var/log
+    # Chromium ne joint pas de façon fiable les hôtes Docker à une seule
+    # étiquette (ex. « app ») sur tous les moteurs. Cet alias DNS qualifié
+    # reste interne au réseau Compose et est utilisé par Playwright.
+    networks:
+      default:
+        aliases:
+          - app.minishop.test
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          php -r 'exit(@file_get_contents("http://127.0.0.1/") === false ? 1 : 0);'
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  db:
+    # MariaDB est compatible avec la contrainte MySQL/PDO du projet et avec
+    # les procédures et déclencheurs des scripts SQL fournis.
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: "minishop"
+      MARIADB_USER: "${MINISHOP_DB_USER:-minishop}"
+      MARIADB_PASSWORD: "${MINISHOP_DB_PASSWORD:-minishop-local-only-change-me}"
+      MARIADB_ROOT_PASSWORD: "${MINISHOP_DB_ROOT_PASSWORD:-root-local-only-change-me}"
+    volumes:
+      - db_data:/var/lib/mysql
+      # Les scripts sont joués uniquement lors de la création d'un volume SQL
+      # vide, dans l'ordre schéma -> procédures -> triggers -> données démo.
+      - ./sql/01_minishop_schema.sql:/docker-entrypoint-initdb.d/01_minishop_schema.sql:ro
+      - ./sql/02_minishop_procedures.sql:/docker-entrypoint-initdb.d/02_minishop_procedures.sql:ro
+      - ./sql/03_minishop_triggers.sql:/docker-entrypoint-initdb.d/03_minishop_triggers.sql:ro
+      - ./sql/04_minishop_demo.sql:/docker-entrypoint-initdb.d/04_minishop_demo.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  playwright:
+    # Profil explicite : ce conteneur ne démarre jamais avec la boutique.
+    # `docker compose --profile tests run --rm playwright --all` lance toutes
+    # les spécifications navigateur contre le service app déjà isolé du web.
+    profiles: ["tests"]
+    build:
+      context: .
+      dockerfile: docker/playwright.Dockerfile
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      APP_URL: "http://app.minishop.test"
+      PLAYWRIGHT_BASE_URL: "http://app.minishop.test"
+      PLAYWRIGHT_WORKERS: "1"
+      TEST_LOG_LEVEL: "info"
+      # Un navigateur ne doit jamais envoyer l'alias DNS interne Compose
+      # « app.minishop.test » à un proxy défini par l'environnement ou l'image.
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      ALL_PROXY: ""
+      http_proxy: ""
+      https_proxy: ""
+      all_proxy: ""
+      NO_PROXY: "app,app.minishop.test,localhost,127.0.0.1,::1"
+      no_proxy: "app,app.minishop.test,localhost,127.0.0.1,::1"
+    volumes:
+      # Les artefacts sont conservés côté hôte même avec « run --rm ».
+      - ./playwright-report:/work/playwright-report
+      - ./test-results:/tmp/minishop-playwright-results
+    command: ["--all"]
+
+  captures:
+    # Campagne de captures destinée au manuel d'utilisation. Elle réemploie
+    # l'image Playwright : Chromium est donc déjà présent dans le conteneur.
+    # `docker compose --profile captures run --rm --build captures` démarre aussi
+    # app/db si nécessaire, attend l'état healthy de l'application, puis écrit
+    # directement les PNG, la galerie et le rapport dans ./captures sur l'hôte.
+    profiles: ["captures"]
+    build:
+      context: .
+      dockerfile: docker/playwright.Dockerfile
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      MINISHOP_URL: "http://app.minishop.test"
+      # Même protection que la recette navigateur : l'alias interne Compose ne
+      # doit jamais être transmis à un proxy configuré sur l'ordinateur hôte.
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      ALL_PROXY: ""
+      http_proxy: ""
+      https_proxy: ""
+      all_proxy: ""
+      NO_PROXY: "app,app.minishop.test,localhost,127.0.0.1,::1"
+      no_proxy: "app,app.minishop.test,localhost,127.0.0.1,::1"
+    volumes:
+      # Bind mount : les livrables restent sur le PC après `run --rm`.
+      - ./captures:/work/captures
+    entrypoint: ["node", "scripts/screenshots.mjs"]
+    # La galerie et le rapport sont produits même si l'audit détecte un
+    # débordement. Celui-ci reste consigné dans rapport.md pour sélection.
+    command: ["--no-strict"]
+
+volumes:
+  # Données SQL et journaux persistent entre `up` et `down`.
+  # `compose down -v` les efface : commande réservée à une remise à zéro locale.
+  db_data:
+  app_logs:

@@ -279,31 +279,36 @@ Ce document complète <a href="03-support-soutenance.html"><code>03-support-sout
 <table>
 <thead>
 <tr>
-<th>Bloc</th>
-<th>Attentes principales du jury</th>
-<th>Preuves à montrer</th>
+<th>Bloc officiel (p. 8–9)</th>
+<th>Attentes explicitement indiquées</th>
+<th>Preuves MiniShop à montrer</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>i. Cahier des charges &amp; conception</strong></td>
-<td>Problème initial, acteurs (<code>Visiteur</code>, <code>Client</code>, <code>Administrateur</code>), 14 UC minimum, 11 règles métier (<code>RB-01</code>…<code>RB-11</code> + extensions), sécurité (<code>SEC-01</code>…<code>SEC-14</code>), architecture MVC</td>
-<td><code>docs/01-cahier-des-charges-MiniShop.md</code>, diagrammes UML (<code>docs/diagrams/</code>)</td>
+<td><strong>i. Document spécification du système — 20 pts</strong></td>
+<td>Les neuf parties, UML, sécurité, règles métier, contraintes techniques et architecture ; pénalités associées.</td>
+<td><code>docs/01-cahier-des-charges-MiniShop.md</code>, diagrammes UML, <code>docs/29</code> et <code>docs/30</code>.</td>
 </tr>
 <tr>
-<td><strong>ii. Modélisation BD &amp; SQL</strong></td>
-<td>MCD (cardinalités justifiées), MLD en 3FN (dénormalisations contrôlées justifiées), scripts reproductibles, <strong>≥ 5 procédures stockées</strong> et <strong>≥ 5 triggers</strong>, requêtes d’analyse</td>
-<td><code>docs/04-conception-bd-et-sql.md</code>, <code>sql/01</code>…<code>04</code>, terminal <code>mysql</code></td>
+<td><strong>ii. Analyse et conception BD — 20 pts</strong></td>
+<td>MCD/cardinalités, MLD, normalisation, script avec données, <strong>≥ 5 procédures</strong> et <strong>≥ 5 triggers</strong>.</td>
+<td><code>docs/04-conception-bd-et-sql.md</code>, <code>sql/01</code>…<code>04</code>.</td>
 </tr>
 <tr>
-<td><strong>iii. Application Web &amp; sécurité</strong></td>
-<td>MVC PHP natif (<code>declare(strict_types=1)</code>), PDO préparé (<code>ATTR_EMULATE_PREPARES =&gt; false</code>), <code>password_hash</code>/<code>password_verify</code>, protection CSRF, contrôle IDOR, séparation front/back-office, accessibilité/responsive</td>
-<td>Code <code>app/</code>, démo navigateur en direct, <code>tests/security/controles.sh</code> (<code>11/11</code>)</td>
+<td><strong>iii. Application Web et les deux documents — 30 pts</strong></td>
+<td>MVC, PHP/MySQL/PDO, fonctionnalités/rôles, sécurité SQLi, procédures, triggers, authentification/session et document de tests/validation.</td>
+<td>Code <code>app/</code>, démo navigateur, <code>docs/02</code>, tests et scripts. Les détails CSRF, accessibilité et responsive sont des compléments MiniShop.</td>
 </tr>
 <tr>
-<td><strong>iv. Tests, GitLab &amp; soutenance (15 min)</strong></td>
-<td>Stratégie &amp; exécution des tests (unitaires, intégration SQL, E2E, concurrence, perf), dépôt <strong>GitLab IUT</strong> propre (commits des deux membres, README complet, accès <code>Reporter</code> de l’enseignant), clarté de la démo et réponses aux questions</td>
-<td>GitLab IUT (<code>git shortlog -sne</code>), <code>docs/pv-recette.md</code>, <code>tests/perf/dernieres_mesures.txt</code></td>
+<td><strong>iv. Soutenance + questions — 10 pts</strong></td>
+<td>Présentation de <strong>15 minutes</strong> et questions.</td>
+<td><code>docs/03</code>, <code>docs/12</code>, chronomètre et démonstration.</td>
+</tr>
+<tr>
+<td><strong>v. Contribution GitLab — 10 pts, individuelle</strong></td>
+<td>Contribution régulière et <code>README.md</code> expliquant l’installation et l’utilisation.</td>
+<td>Dépôt GitLab IUT, <code>git shortlog -sne</code>, <code>README.md</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -402,7 +407,7 @@ Quatre repères structurent le projet : un <strong>code source PHP strict</stron
 <blockquote>
 <p>« Le besoin de départ consiste à remplacer un suivi manuel par une boutique en ligne fiable : catalogue de matériel informatique, panier persistant en session, suivi de commande et back-office.<br />
 Comme l’illustre le diagramme de cas d’utilisation à droite, le périmètre couvre <strong>14 cas d’utilisation</strong> pour <strong>3 acteurs</strong> : Visiteur, Client et Administrateur.<br />
-Nous respectons strictement les contraintes imposées — <strong>PHP 8.2+ orienté objet</strong> et <strong>MySQL/MariaDB via PDO</strong> — avec une <strong>traçabilité native</strong> des stocks et des statuts. L’objectif est de livrer une application maintenable, testable et défendable devant le jury, pas une maquette jetable. »</p>
+Le sujet demande une application <strong>PHP/MySQL/PDO</strong> ; nous avons choisi PHP 8.2+ orienté objet et une compatibilité MySQL/MariaDB, avec une traçabilité native des stocks et des statuts. L’objectif est de livrer une application maintenable, testable et défendable devant le jury, pas une maquette jetable. »</p>
 </blockquote>
 <h3 id="diapositive-3-perimetre-livre-dans-le-code-115-150-binome-1">Diapositive 3 — <em>Périmètre livré dans le code</em> (1:15 – 1:50 · Binôme 1)<a class="headerlink" href="#diapositive-3-perimetre-livre-dans-le-code-115-150-binome-1" title="Permanent link"></a></h3>
 <blockquote>
@@ -690,7 +695,7 @@ CALL sp_revenue_report('2026-01-01 00:00:00', '2026-12-31 23:59:59');
 <tr>
 <td>Formulaire de contact &amp; paiement</td>
 <td>Stockage local dans <code>var/log/contact.jsonl</code>, paiement/livraison simulés</td>
-<td>Respect strict du périmètre pédagogique (<code>sujetSAE.pdf</code> : « paiement factice, sans vraie transaction bancaire »), documenté dans <code>README.md</code> et <code>/mentions-legales</code>.</td>
+<td>Choix de périmètre MiniShop : le sujet officiel ne prescrit pas de transaction bancaire ni de paiement factice. La limite est documentée dans <code>README.md</code> et <code>/mentions-legales</code>.</td>
 </tr>
 </tbody>
 </table>

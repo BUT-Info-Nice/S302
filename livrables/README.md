@@ -47,6 +47,11 @@ Les mêmes fichiers existent dans `dist/` (répertoire généré, hors Git, cf. 
 - **26-transition-exploitation-maintenance-build-to-run** — [HTML](html/26-transition-exploitation-maintenance-build-to-run.html) · [PDF](pdf/26-transition-exploitation-maintenance-build-to-run.pdf) · [Word](docx/26-transition-exploitation-maintenance-build-to-run.docx)
 - **27-rapport-universitaire-projet-minishop** — [HTML](html/27-rapport-universitaire-projet-minishop.html) · [PDF](pdf/27-rapport-universitaire-projet-minishop.pdf) · [Word](docx/27-rapport-universitaire-projet-minishop.docx)
 - **28-documentation-qui-survit-minishop** — [HTML](html/28-documentation-qui-survit-minishop.html) · [PDF](pdf/28-documentation-qui-survit-minishop.pdf) · [Word](docx/28-documentation-qui-survit-minishop.docx)
+- **29-audit-specification-systeme** — [HTML](html/29-audit-specification-systeme.html) · [PDF](pdf/29-audit-specification-systeme.pdf) · [Word](docx/29-audit-specification-systeme.docx)
+- **30-matrice-tracabilite-sujet-officiel** — [HTML](html/30-matrice-tracabilite-sujet-officiel.html) · [PDF](pdf/30-matrice-tracabilite-sujet-officiel.pdf) · [Word](docx/30-matrice-tracabilite-sujet-officiel.docx)
+- **31-audit-conception-bd** — [HTML](html/31-audit-conception-bd.html) · [PDF](pdf/31-audit-conception-bd.pdf) · [Word](docx/31-audit-conception-bd.docx)
+- **32-document-specification-systeme-remise** — [HTML](html/32-document-specification-systeme-remise.html) · [PDF](pdf/32-document-specification-systeme-remise.pdf) · [Word](docx/32-document-specification-systeme-remise.docx)
+- **33-document-conception-bd-remise** — [HTML](html/33-document-conception-bd-remise.html) · [PDF](pdf/33-document-conception-bd-remise.pdf) · [Word](docx/33-document-conception-bd-remise.docx)
 - **CHANGELOG** — [HTML](html/CHANGELOG.html) · [PDF](pdf/CHANGELOG.pdf) · [Word](docx/CHANGELOG.docx)
 - **DA** — [HTML](html/DA.html) · [PDF](pdf/DA.pdf) · [Word](docx/DA.docx)
 - **README** — [HTML](html/README.html) · [PDF](pdf/README.pdf) · [Word](docx/README.docx)
@@ -72,4 +77,4 @@ bash scripts/build-docs.sh              # tout (HTML + PDF + DOCX + diaporama)
 bash scripts/build-docs.sh --only pdf   # un seul format
 ```
 
-Dépendances : `markdown`, `fpdf2`, `python-docx`, `python-pptx` (`pip install -r requirements-docs.txt`).
+Dépendances : `markdown`, `fpdf2`, `Pygments`, `python-docx`, `python-pptx` (`pip install -r requirements-docs.txt`).

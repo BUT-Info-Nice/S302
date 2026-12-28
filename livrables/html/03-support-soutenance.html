@@ -338,7 +338,7 @@ footer.doc p { text-align: left; margin: 0; }
 <tr>
 <td>Pourquoi <code>total_ligne</code> et pas <code>prix × quantité</code> à la demande ?</td>
 <td>Pour la même raison : le prix payé ne doit plus jamais bouger ; le trigger le recalcule à l'insertion et l'immutabilité l'interdit après</td>
-<td>RB-06, RB-09, T-11</td>
+<td>RB-06, RB-21, T-11</td>
 </tr>
 <tr>
 <td>Pourquoi deux tables CLIENT et ADMINISTRATEUR et pas une table UTILISATEUR avec un rôle ?</td>
@@ -419,7 +419,7 @@ footer.doc p { text-align: left; margin: 0; }
 <tbody>
 <tr>
 <td><strong>Les frais de port sont dans le périmètre</strong></td>
-<td>« Le CDC décrit <code>RB-20</code> comme une règle visant l’affichage du port avant validation. »</td>
+<td>« <code>RB-20</code> est une extension MiniShop : le port est calculé avant validation et figé avec la commande. »</td>
 <td>Montrer <code>T-28</code> (validé dans <code>29/29</code> SQL sur VM, <code>docs/pv-recette.md</code>) et les paramètres configurables côté admin.</td>
 </tr>
 <tr>

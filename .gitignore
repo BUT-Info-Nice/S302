@@ -35,6 +35,12 @@ build/coverage/
 node_modules/
 __pycache__/
 *.pyc
+playwright-report/
+test-results/
+# Campagne Playwright du manuel : PNG pleine page, galerie et rapport générés
+# dans un bind mount Compose. Ces livrables se récupèrent sur le PC, mais ne
+# sont pas versionnés car ils sont régénérables et volumineux.
+captures/
 dist/
 docs/diagrams/*.svg.tmp
 docs/diagrams/*.tmp

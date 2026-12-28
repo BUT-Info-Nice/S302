@@ -51,7 +51,7 @@ final class BusinessError extends \RuntimeException
         'RB04_COMMANDE_DOIT_CONTENIR_AU_MOINS_UNE_LIGNE' => 'La commande doit contenir au moins une ligne.',
         'RB05_QUANTITE_DOIT_ETRE_SUPERIEURE_A_ZERO'    => 'La quantité doit être supérieure à zéro.',
         'RB06_PRIX_ET_QUANTITE_NON_MODIFIABLE'         => 'Une ligne de commande est définitive : prix et quantité non modifiables.',
-        'RB09_COMMANDE_VALIDATEE_INTERDITE_DE_SUPPRIMER' => 'Une commande validée ne se supprime pas.',
+        'RB21_COMMANDE_VALIDATEE_INTERDITE_DE_SUPPRIMER' => 'Une commande validée ne se supprime pas.',
         'RB10_COMMANDE_SANS_CLIENT'                    => 'La commande doit appartenir à un client existant.',
         'RB11_TRANSITION_STATUT_INTERDITE'             => 'Transition de statut interdite.',
         'RB15_MONTANT_CALCULE_INTERDIT'                => 'Le montant total est calculé par le moteur, jamais saisi.',

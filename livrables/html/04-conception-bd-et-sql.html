@@ -269,7 +269,7 @@ footer.doc p { text-align: left; margin: 0; }
 </tr>
 <tr>
 <td><strong>Cadre</strong></td>
-<td>SAE — BUT Informatique / Licence 3, Université Côte d'Azur</td>
+<td>SAÉ — Situation d’Apprentissage et d’Évaluation · BUT Informatique / Licence 3, Université Côte d'Azur</td>
 </tr>
 <tr>
 <td><strong>Référent</strong></td>
@@ -314,7 +314,7 @@ footer.doc p { text-align: left; margin: 0; }
 </thead>
 <tbody>
 <tr>
-<td><code>RB-01…RB-20</code></td>
+<td><code>RB-01…RB-21</code></td>
 <td>règles métier</td>
 <td><code>docs/01</code> §6</td>
 </tr>
@@ -477,7 +477,7 @@ footer.doc p { text-align: left; margin: 0; }
 </tr>
 </tbody>
 </table>
-<p>Associations : <code>PASSER</code> (CLIENT↔COMMANDE), <code>COMPORTER</code> (COMMANDE↔LIGNE_COMMANDE), <code>ETRE VENDU DANS</code> (PRODUIT↔LIGNE_COMMANDE), <code>CLASSER</code> (CATEGORIE↔PRODUIT), <code>ETRE TRACÉE DANS</code> (COMMANDE↔ORDER_STATUS_HISTORY), <code>AUDITER</code> (PRODUIT↔STOCK_MOVEMENT_HISTORY sans FK), <code>PARAMETRER</code> (PARAMETRE↔PRODUIT/COMMANDE).</p>
+<p>Associations métier : <code>PASSER</code> (CLIENT↔COMMANDE), <code>COMPORTER</code> (COMMANDE↔LIGNE_COMMANDE), <code>ETRE VENDU DANS</code> (PRODUIT↔LIGNE_COMMANDE), <code>CLASSER</code> (CATEGORIE↔PRODUIT), <code>ETRE TRACÉE DANS</code> (COMMANDE↔ORDER_STATUS_HISTORY) et <code>AUDITER</code> (PRODUIT↔STOCK_MOVEMENT_HISTORY, snapshot sans FK). Les traits pointillés de <code>PARAMETRE</code> vers <code>PRODUIT</code> (<code>tva_defaut</code>) et <code>COMMANDE</code> (<code>frais_port</code>, <code>franchise_port</code>) expriment seulement une dépendance de configuration lue par les procédures : ils ne représentent ni une association métier ni une clé étrangère.</p>
 <h4 id="1213-cardinalites-avec-justification-ligne-a-ligne">12.1.3 Cardinalités, avec justification ligne à ligne<a class="headerlink" href="#1213-cardinalites-avec-justification-ligne-a-ligne" title="Permanent link"></a></h4>
 <table>
 <thead>
@@ -493,7 +493,7 @@ footer.doc p { text-align: left; margin: 0; }
 <tr>
 <td>CLIENT — <code>PASSER</code> — COMMANDE</td>
 <td>CLIENT <code>(1,1)</code> · COMMANDE <code>(0,N)</code></td>
-<td>« un client peut passer plusieurs commandes », et une commande a un auteur (RB-10)</td>
+<td>« un client peut passer plusieurs commandes » (<code>RB-09</code>) et une commande a un auteur (<code>RB-10</code>)</td>
 <td><code>commande.id_client</code> NOT NULL + FK <code>RESTRICT</code> (un client avec commandes ne se supprime pas)</td>
 <td><code>T-17</code></td>
 </tr>
@@ -741,7 +741,7 @@ visibles dans l'application dès la première page du back-office.</p>
 <td>FK <code>commande.id_client</code></td>
 <td><code>NOT NULL</code>, <code>RESTRICT</code></td>
 <td>RB-10 + conservation de l'historique</td>
-<td><code>CASCADE</code> effacerait les commandes à la suppression d'un compte : interdit par RB-09</td>
+<td><code>CASCADE</code> effacerait les commandes à la suppression d'un compte : interdit par RB-21</td>
 </tr>
 <tr>
 <td>FK <code>ligne_commande.id_commande</code></td>
@@ -753,7 +753,7 @@ visibles dans l'application dès la première page du back-office.</p>
 <td>FK <code>ligne_commande.id_produit</code></td>
 <td><code>NOT NULL</code>, <code>RESTRICT</code> (des deux côtés)</td>
 <td><code>RB-14</code> : un produit vendu reste référencé, sinon le <code>prix_unitaire</code> figé n'a plus de sens</td>
-<td><code>CASCADE</code> supprimerait des lignes de commandes validées (<code>RB-09</code>)</td>
+<td><code>CASCADE</code> supprimerait des lignes de commandes validées (<code>RB-21</code>)</td>
 </tr>
 <tr>
 <td>FK <code>order_status_history.order_id</code></td>
@@ -985,7 +985,7 @@ CREATE TABLE ligne_commande (
 <td>6</td>
 <td><code>sp_delete_product</code></td>
 <td><code>IN id</code></td>
-<td>suppression physique si aucune commande, sinon masquage (<code>RB-09/14/17</code>)</td>
+<td>suppression physique si aucune commande, sinon masquage (<code>RB-21/14/17</code>)</td>
 <td>UC-10</td>
 <td><code>T-15</code>, <code>T-20</code></td>
 </tr>
@@ -1253,7 +1253,7 @@ troisième est <strong>renommée en français pour être cohérente avec le rest
 <td><code>TRG-B1</code></td>
 <td><code>trg_ligne_immutable</code></td>
 <td><code>BEFORE UPDATE ON ligne_commande</code></td>
-<td><code>RB-09</code>, <code>RB-06</code></td>
+<td><code>RB-21</code>, <code>RB-06</code></td>
 <td>refus <code>RB06_PRIX_ET_QUANTITE_NON_MODIFIABLE</code> sur toute réécriture</td>
 <td><code>T-11</code></td>
 </tr>
@@ -1293,7 +1293,7 @@ troisième est <strong>renommée en français pour être cohérente avec le rest
 <td><code>TRG-B6</code></td>
 <td><code>trg_produit_delete</code></td>
 <td><code>BEFORE DELETE ON produit</code></td>
-<td><code>RB-14</code>, <code>RB-09</code></td>
+<td><code>RB-14</code>, <code>RB-21</code></td>
 <td>interdit la suppression d'un produit référencé</td>
 <td><code>T-15</code></td>
 </tr>
@@ -1333,7 +1333,7 @@ troisième est <strong>renommée en français pour être cohérente avec le rest
 <td><code>TRG-D3</code></td>
 <td><code>trg_commande_delete</code></td>
 <td><code>BEFORE DELETE ON commande</code></td>
-<td><code>RB-09</code>, <code>RB-04</code></td>
+<td><code>RB-21</code>, <code>RB-04</code></td>
 <td>purge interdite après validation et tant qu'il reste des lignes</td>
 <td><code>T-24</code></td>
 </tr>
@@ -1448,7 +1448,7 @@ Le tableau relie chaque fichier aux parties du présent document qui l'analysent
 <td><a href="../sql/02_minishop_procedures.sql"><code>sql/02_minishop_procedures.sql</code></a></td>
 <td>directive <code>DELIMITER</code> + 1 fonction (<code>fn_param</code>) + 18 procédures stockées</td>
 <td>B.1 · B.2 · B.3</td>
-<td style="text-align: right;">1040</td>
+<td style="text-align: right;">1044</td>
 </tr>
 <tr>
 <td><a href="../sql/03_minishop_triggers.sql"><code>sql/03_minishop_triggers.sql</code></a></td>
@@ -1460,7 +1460,7 @@ Le tableau relie chaque fichier aux parties du présent document qui l'analysent
 <td><a href="../sql/04_minishop_demo.sql"><code>sql/04_minishop_demo.sql</code></a></td>
 <td>4 commandes de démonstration créées <strong>par <code>CALL</code> des procédures</strong> (déclencheurs réellement exécutés)</td>
 <td>A.5</td>
-<td style="text-align: right;">46</td>
+<td style="text-align: right;">48</td>
 </tr>
 <tr>
 <td><a href="../tests/sql/fixture.sql"><code>tests/sql/fixture.sql</code></a></td>
@@ -1496,13 +1496,13 @@ Le tableau relie chaque fichier aux parties du présent document qui l'analysent
 <td><a href="../.github/workflows/ci.yml"><code>.github/workflows/ci.yml</code></a></td>
 <td>workflow CI GitHub Actions du dépôt ; il ne prouve pas un pipeline GitLab IUT</td>
 <td>CDC §14.2</td>
-<td style="text-align: right;">873</td>
+<td style="text-align: right;">987</td>
 </tr>
 <tr>
 <td><a href="../.gitignore"><code>.gitignore</code></a></td>
 <td>secrets hors dépôt (<code>app/Config/env.php</code>), artefacts régénérables</td>
 <td>CDC §14.1 règle 7</td>
-<td style="text-align: right;">64</td>
+<td style="text-align: right;">70</td>
 </tr>
 </tbody>
 </table>

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Université Côte d'Azur — SAÉ 302 MiniShop : Matrice de traçabilité — sujet officiel SAÉ 302 / MiniShop">
+<title>Matrice de traçabilité — sujet officiel SAÉ 302 / MiniShop — MiniShop (SAÉ 302)</title>
+<style>
+:root {
+  --encre: #0f172a;
+  --encre-douce: #475569;
+  --marine: #0f294a;
+  --marine-clair: #f1f5f9;
+  --fond-bureau: #e2e8f0;
+  --papier: #ffffff;
+  --trait: #cbd5e1;
+  --trait-fin: #e2e8f0;
+  --code-fond: #f8fafc;
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 2rem 1rem 3.5rem;
+  background: var(--fond-bureau);
+  color: var(--encre);
+  font-family: Georgia, "DejaVu Serif", "Liberation Serif", "Times New Roman", serif;
+  font-size: 10.5pt;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+main#contenu {
+  margin: 0 auto;
+  max-width: 210mm;
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  padding: 20mm 20mm 22mm;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+header.cartouche {
+  border-bottom: 2px solid var(--marine);
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.5rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+header.cartouche .institution {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--marine);
+}
+header.cartouche .meta {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--encre-douce);
+}
+h1, h2, h3, h4 {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  line-height: 1.25;
+  margin: 1.8em 0 0.55em;
+  font-weight: 700;
+  color: var(--marine);
+  break-after: avoid;
+}
+h1 {
+  font-size: 1.75rem;
+  margin-top: 0.2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--marine);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.28rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--trait);
+}
+h3 { font-size: 1.08rem; color: #1e3a5f; }
+h4 {
+  font-size: 0.94rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--encre-douce);
+}
+p {
+  margin: 0 0 0.8rem;
+  text-align: justify;
+  hyphens: auto;
+}
+li {
+  margin: 0.25rem 0;
+  text-align: left;
+}
+a { color: var(--marine); text-decoration: underline; text-underline-offset: 0.16em; }
+a:hover { text-decoration-thickness: 2px; }
+code {
+  font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-fond);
+  border: 1px solid var(--trait-fin);
+  padding: 0.06em 0.3em;
+  border-radius: 0;
+}
+pre {
+  background: var(--code-fond);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin: 1rem 0 1.2rem;
+}
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 1.2rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  background: #f8fafc;
+  border-radius: 0;
+}
+blockquote p { margin: 0.3rem 0; text-align: left; }
+/* Style LaTeX booktabs */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15rem 0 1.35rem;
+  font-size: 0.91rem;
+  border-top: 2px solid var(--marine);
+  border-bottom: 2px solid var(--marine);
+}
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  color: var(--marine);
+  padding-bottom: 0.35rem;
+}
+th, td {
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--trait-fin);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  background: var(--marine-clair);
+  color: var(--marine);
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--marine);
+}
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: 0; }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2rem auto;
+  border: 1px solid var(--trait);
+  border-radius: 0;
+  padding: 4px;
+  background: #ffffff;
+}
+hr { border: 0; border-top: 1px solid var(--trait); margin: 2rem 0; }
+ul, ol { padding-left: 1.4rem; margin: 0.5rem 0 0.9rem; }
+.toc {
+  background: #f8fafc;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  padding: 0.9rem 1.2rem;
+  margin: 1rem 0 1.6rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.9rem;
+}
+.toc::before {
+  content: "SOMMAIRE";
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--marine);
+  margin-bottom: 0.45rem;
+}
+.toc > ul { list-style: none; padding-left: 0; margin: 0; }
+.toc ul ul { padding-left: 1.1rem; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+footer.doc {
+  margin-top: 3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--marine);
+  color: var(--encre-douce);
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.8rem;
+}
+footer.doc p { text-align: left; margin: 0; }
+@media print {
+  @page { size: A4; margin: 18mm 18mm; }
+  body { padding: 0; background: #ffffff; font-size: 10pt; }
+  main#contenu { max-width: none; border: 0; padding: 0; box-shadow: none; }
+  h1, h2, h3 { break-after: avoid; }
+  table, pre, img, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.82em; color: #475569; }
+  .toc { break-after: page; }
+}
+</style>
+</head>
+<body>
+<main id="contenu">
+<header class="cartouche">
+  <div class="institution">Université Côte d’Azur · IUT de Nice — BUT Informatique (SAÉ 302)</div>
+  <div class="meta">Projet MiniShop · Johan Polsinelli &amp; Chahd Gouiaa · Référence : <code>docs/30-matrice-tracabilite-sujet-officiel.md</code></div>
+</header>
+<nav class="toc" aria-label="Sommaire"><div class="toc">
+<ul>
+<li><a href="#1-source-et-methode">1. Source et méthode</a></li>
+<li><a href="#2-exigences-explicites-et-reponse-minishop">2. Exigences explicites et réponse MiniShop</a></li>
+<li><a href="#3-regles-metier-correspondance-exacte">3. Règles métier : correspondance exacte</a></li>
+<li><a href="#4-arbitrages-et-extensions-minishop-a-ne-pas-attribuer-au-sujet">4. Arbitrages et extensions MiniShop à ne pas attribuer au sujet</a></li>
+<li><a href="#5-utilisation-dans-les-autres-documents">5. Utilisation dans les autres documents</a></li>
+</ul>
+</div>
+</nav>
+<h1 id="matrice-de-tracabilite-sujet-officiel-sae-302-minishop">Matrice de traçabilité — sujet officiel SAÉ 302 / MiniShop<a class="headerlink" href="#matrice-de-tracabilite-sujet-officiel-sae-302-minishop" title="Permanent link"></a></h1>
+<h2 id="1-source-et-methode">1. Source et méthode<a class="headerlink" href="#1-source-et-methode" title="Permanent link"></a></h2>
+<p>La source de référence est le PDF transmis par l’enseignant et versionné dans ce dépôt : <a href="sujetSAE.pdf"><code>docs/sujetSAE.pdf</code></a>, 9 pages, SHA-256 <code>73fa78d71640227956d9215c947feab41b62879f47881152abb219773fa6bc2a</code>.</p>
+<p>Cette matrice distingue trois niveaux :</p>
+<ul>
+<li><strong>obligation du sujet</strong> : élément explicitement demandé dans le PDF ;</li>
+<li><strong>réponse MiniShop</strong> : document, code ou artefact qui y répond ;</li>
+<li><strong>décision / extension</strong> : choix propre à MiniShop, utile au projet mais non attribué au sujet lorsque le PDF ne le prescrit pas.</li>
+</ul>
+<p>Une référence vers un test ou un code atteste d’une trace dans le dépôt ; elle ne remplace ni une évaluation pédagogique ni, à elle seule, une preuve d’exécution datée.</p>
+<h2 id="2-exigences-explicites-et-reponse-minishop">2. Exigences explicites et réponse MiniShop<a class="headerlink" href="#2-exigences-explicites-et-reponse-minishop" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Exigence officielle, page et citation courte</th>
+<th>Réponse MiniShop vérifiable</th>
+<th>Statut documentaire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Document de spécification en 9 parties</strong> : « Présentation du projet » à « Architecture du système » (p. 1)</td>
+<td><a href="01-cahier-des-charges-MiniShop.html"><code>docs/01-cahier-des-charges-MiniShop.md</code></a>, §1 à §9, dans le même ordre</td>
+<td>Couvert</td>
+</tr>
+<tr>
+<td><strong>Trois acteurs</strong> : Visiteur, Client, Administrateur (p. 1)</td>
+<td><code>docs/01</code>, §3 ; diagrammes de cas d’utilisation et matrice §4.1</td>
+<td>Couvert</td>
+</tr>
+<tr>
+<td>Fonctionnalités Visiteur, Client et Administrateur (p. 2)</td>
+<td><code>docs/01</code>, §4.1 à §4.5, puis UC-01 à UC-14</td>
+<td>Couvert</td>
+</tr>
+<tr>
+<td><strong>14 cas d’utilisation minimum</strong>, de « Consulter le catalogue » à « Modifier le statut d’une commande » (p. 3)</td>
+<td><code>docs/01</code>, §5.1.4 ; catalogue en <a href="annexe-cas-usage.html"><code>docs/annexes/annexe-cas-usage.md</code></a></td>
+<td>Couvert</td>
+</tr>
+<tr>
+<td>Choisir <strong>3 cas textuels hors de l’exemple</strong> « Passer une commande » (p. 3)</td>
+<td><code>docs/01</code>, §5.1.5 : UC-02, UC-09 et UC-12 ; acteur, préconditions, scénario nominal et alternatives</td>
+<td>Couvert</td>
+</tr>
+<tr>
+<td>Exemple détaillé « Passer une commande » : 11 étapes et alternatives (p. 3–4)</td>
+<td>UC-07 dans <code>docs/annexes/annexe-cas-usage.md</code> ; séquence et activité dans <code>docs/01</code>, §5.3</td>
+<td>Couvert comme exemple de référence ; il n’est pas compté parmi les trois cas textuels</td>
+</tr>
+<tr>
+<td>Diagramme de classes : classes, attributs, méthodes, associations, cardinalités et justification (p. 4)</td>
+<td><code>docs/01</code>, §5.2 ; <code>docs/diagrams/diagramme_classes.png</code></td>
+<td>Couvert</td>
+</tr>
+<tr>
+<td>Au moins <strong>4 diagrammes de séquences</strong> : authentification, recherche, ajout panier, commande ; procédures et triggers « si possible » (p. 4)</td>
+<td><code>docs/01</code>, §5.3 : quatre séquences demandées, plus une séquence catalogue complémentaire</td>
+<td>Couvert ; la 5e séquence est une extension</td>
+</tr>
+<tr>
+<td>Sécurité : <code>PDO::prepare()</code> / <code>execute()</code> sans concaténation, <code>password_hash()</code> / <code>password_verify()</code>, <code>htmlspecialchars()</code>, session privée et prévention de l’IDOR (p. 4–5)</td>
+<td><code>docs/01</code>, §8 ; <a href="07-note-cybersecurite.html"><code>docs/07-note-cybersecurite.md</code></a> ; contrôles <code>tests/security/controles.sh</code></td>
+<td>Couvert documentairement</td>
+</tr>
+<tr>
+<td>Architecture <strong>MVC 3 couches</strong> adaptée au système (p. 5)</td>
+<td><code>docs/01</code>, §9 ; <code>docs/diagrams/architecture_mvc.png</code> ; <a href="ARCHITECTURE.html"><code>ARCHITECTURE.md</code></a></td>
+<td>Couvert</td>
+</tr>
+<tr>
+<td>MCD, MLD, dépendances fonctionnelles, 1FN/2FN/3FN, clés et redondances ; script SQL avec données (p. 6)</td>
+<td><a href="04-conception-bd-et-sql.html"><code>docs/04-conception-bd-et-sql.md</code></a>, parties A.1 à A.4 ; <code>sql/01_minishop_schema.sql</code> et <code>sql/04_minishop_demo.sql</code></td>
+<td>Couvert</td>
+</tr>
+<tr>
+<td>Au moins <strong>5 procédures stockées</strong> et discussion centralisation, sécurité, transactions, réutilisabilité, accès (p. 7)</td>
+<td><code>docs/04</code>, partie B ; <code>sql/02_minishop_procedures.sql</code></td>
+<td>Couvert : 18 procédures documentées</td>
+</tr>
+<tr>
+<td>Au moins <strong>5 triggers</strong>, dont stock et historique <code>ORDER_STATUS_HISTORY</code> (p. 7–8)</td>
+<td><code>docs/04</code>, partie C ; <code>sql/03_minishop_triggers.sql</code></td>
+<td>Couvert : 16 triggers documentés</td>
+</tr>
+<tr>
+<td>Application PHP/MySQL/PDO, MVC, procédures/triggers, GitLab, document de tests et validation (p. 8)</td>
+<td><code>app/</code>, <code>public/</code>, <code>sql/</code>, <a href="02-document-tests-validation.html"><code>docs/02-document-tests-validation.md</code></a>, §14 de <code>docs/01</code> et <a href="README.html"><code>README.md</code></a></td>
+<td>Couvert dans le dépôt ; la contribution GitLab individuelle reste externe au checkout</td>
+</tr>
+<tr>
+<td>Présentation de <strong>15 minutes</strong> (p. 8)</td>
+<td><a href="03-support-soutenance.html"><code>docs/03-support-soutenance.md</code></a>, <a href="12-diaporama-soutenance.html"><code>docs/12-diaporama-soutenance.md</code></a></td>
+<td>Support préparé ; la soutenance réelle reste à réaliser</td>
+</tr>
+<tr>
+<td>Groupe de 3, avec 1 ou 2 groupes de 2 si nécessaire ; mail « Composition SAE », URL et accès GitLab (p. 8)</td>
+<td><code>docs/01</code>, §14 ; <a href="19-audit-cahier-des-charges-todolist.html"><code>docs/19-audit-cahier-des-charges-todolist.md</code></a></td>
+<td>Obligation vérifiée dans la source ; preuves d’envoi et d’accès à conserver hors du dépôt si nécessaire</td>
+</tr>
+<tr>
+<td>Barème et pénalités i) à v), README d’installation et contribution GitLab régulière (p. 8–9)</td>
+<td><code>docs/01</code>, §16 ; <a href="29-audit-specification-systeme.html"><code>docs/29-audit-specification-systeme.md</code></a> ; <code>README.md</code></td>
+<td>Couvert documentairement ; la note relève de l’enseignant</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-regles-metier-correspondance-exacte">3. Règles métier : correspondance exacte<a class="headerlink" href="#3-regles-metier-correspondance-exacte" title="Permanent link"></a></h2>
+<p>Les onze lignes numérotées de la p. 2 sont reprises dans <code>docs/01</code>, §6.1 sous <code>RB-01</code> à <code>RB-11</code> :</p>
+<table>
+<thead>
+<tr>
+<th>Sujet p. 2</th>
+<th>Identifiant MiniShop</th>
+<th>Précision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e-mail client unique</td>
+<td><code>RB-01</code></td>
+<td>obligation du sujet</td>
+</tr>
+<tr>
+<td>prix produit strictement positif</td>
+<td><code>RB-02</code></td>
+<td>obligation du sujet</td>
+</tr>
+<tr>
+<td>stock jamais négatif</td>
+<td><code>RB-03</code></td>
+<td>obligation du sujet</td>
+</tr>
+<tr>
+<td>commande avec au moins une ligne</td>
+<td><code>RB-04</code></td>
+<td>obligation du sujet</td>
+</tr>
+<tr>
+<td>quantité commandée supérieure à zéro</td>
+<td><code>RB-05</code></td>
+<td>obligation du sujet</td>
+</tr>
+<tr>
+<td>prix de ligne au moment de l’achat</td>
+<td><code>RB-06</code></td>
+<td>obligation du sujet</td>
+</tr>
+<tr>
+<td>produit dans une seule catégorie</td>
+<td><code>RB-07</code></td>
+<td>obligation du sujet</td>
+</tr>
+<tr>
+<td>catégorie avec plusieurs produits</td>
+<td><code>RB-08</code></td>
+<td>obligation du sujet</td>
+</tr>
+<tr>
+<td>client avec plusieurs commandes</td>
+<td><code>RB-09</code></td>
+<td>obligation du sujet</td>
+</tr>
+<tr>
+<td>commande appartenant à un seul client</td>
+<td><code>RB-10</code></td>
+<td>obligation du sujet</td>
+</tr>
+<tr>
+<td>commande pouvant avoir des états</td>
+<td><code>RB-11</code></td>
+<td>obligation du sujet ; le PDF ne fournit pas la liste après les deux-points</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-arbitrages-et-extensions-minishop-a-ne-pas-attribuer-au-sujet">4. Arbitrages et extensions MiniShop à ne pas attribuer au sujet<a class="headerlink" href="#4-arbitrages-et-extensions-minishop-a-ne-pas-attribuer-au-sujet" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Élément MiniShop</th>
+<th>Qualification correcte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>États <code>BROUILLON</code>, <code>EN_PREPARATION</code>, <code>PAYEE</code>, <code>EXPEDIEE</code>, <code>LIVREE</code>, <code>ANNULEE</code> et leurs transitions</td>
+<td>Arbitrage MiniShop pour compléter <code>RB-11</code> ; la liste n’est pas donnée dans le PDF</td>
+</tr>
+<tr>
+<td><code>RB-12</code> à <code>RB-21</code> : règles de hachage, rôles séparés, intégrité renforcée, port, immutabilité, etc.</td>
+<td>Extensions de conception MiniShop ; elles complètent les 11 règles imposées</td>
+</tr>
+<tr>
+<td>PHP 8.2+, versions MySQL/MariaDB, absence de framework/ORM, CDN, routage, CI GitHub, branches/MR et règles de squash</td>
+<td>Choix techniques et de gouvernance MiniShop. Le PDF demande PHP/MySQL/PDO, MVC, GitLab et la sécurité, mais ne prescrit pas ces détails de version ou d’outillage</td>
+</tr>
+<tr>
+<td>CSRF, CSP, en-têtes HTTP, MFA, limitation de débit, conservation RGPD, paiement réel/simulé</td>
+<td>Mesures, limites ou perspectives MiniShop ; non énumérées par le sujet</td>
+</tr>
+<tr>
+<td>Cinquième diagramme de séquence, diagrammes d’activité, d’états, MCD/MLD rendus et sources C4</td>
+<td>Compléments de qualité ; le minimum explicite est constitué des types et des quatre séquences listés p. 4</td>
+</tr>
+<tr>
+<td>Séparation <code>GESTIONNAIRE</code> / <code>SUPER</code>, ajustement de stock avec motif, frais de port</td>
+<td>Extensions fonctionnelles MiniShop</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-utilisation-dans-les-autres-documents">5. Utilisation dans les autres documents<a class="headerlink" href="#5-utilisation-dans-les-autres-documents" title="Permanent link"></a></h2>
+<ul>
+<li><code>docs/01</code> porte la spécification cible et renvoie ici pour l’origine des obligations ;</li>
+<li><code>docs/04</code> traite le document BD/SQL demandé aux p. 6–8 ;</li>
+<li><code>docs/29</code> applique les pénalités i) des p. 8–9 sans attribuer une note ;</li>
+<li>le rapport <code>docs/27</code> cite le PDF par note de bas de page et sépare les exigences du sujet des décisions MiniShop.</li>
+</ul>
+<footer class="doc">
+  <p>Université Côte d’Azur · BUT2 Informatique · SAÉ 302 — MiniShop · Source : <code>docs/30-matrice-tracabilite-sujet-officiel.md</code> · 0 figure(s) intégrée(s).</p>
+</footer>
+</main>
+</body>
+</html>

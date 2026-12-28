@@ -676,7 +676,7 @@ jobs:
 
   responsive-chromium:
     name: Responsive Chromium réel
-    # Playwright 1.56 prend en charge 24.04 ; ubuntu-latest migre vers 26.04.
+    # Playwright 1.66 est exécuté sur Ubuntu 24.04, image compatible avec Chromium.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -720,6 +720,84 @@ jobs:
         with:
           name: responsive-chromium
           path: ${{ runner.temp }}/captures-responsive
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # -----------------------------------------------------------------
+  # Parcours réels dans Chromium : l'application PHP, MariaDB et le
+  # navigateur dialoguent réellement. Les données créées par les scénarios
+  # Playwright sont cantonnées au service MariaDB jetable du job.
+  # -----------------------------------------------------------------
+  playwright-journeys:
+    name: Playwright — parcours visiteur, client et administrateur
+    runs-on: ubuntu-24.04
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: '1'
+          MARIADB_ROOT_HOST: '%'
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    env:
+      APP_ENV: dev
+      APP_DEBUG: '1'
+      STORAGE_DRIVER: sql
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_NAME: minishop
+      DB_USER: root
+      DB_PASSWORD: ''
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:8094
+      PLAYWRIGHT_OUTPUT_DIR: ${{ runner.temp }}/playwright-results
+      PLAYWRIGHT_HTML_REPORT_DIR: ${{ runner.temp }}/playwright-report
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, intl, pdo_mysql
+          coverage: none
+          tools: none
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Installer les dépendances Node verrouillées
+        run: npm ci --ignore-scripts
+      - name: Initialiser la base MariaDB jetable
+        run: php scripts/db_init.php --yes
+      - name: Démarrer MiniShop avec le front controller de développement
+        shell: bash
+        run: |
+          php -S 127.0.0.1:8094 -t public scripts/dev-router.php > "$RUNNER_TEMP/playwright-app.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/playwright-app.pid"
+      - name: Attendre le serveur HTTP
+        run: curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8094/
+      - name: Installer Chromium et ses dépendances système
+        run: npx playwright install --with-deps chromium
+      - name: Jouer tous les parcours Playwright
+        run: npm run test:playwright
+      - name: Arrêter le serveur PHP
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/playwright-app.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/playwright-app.pid")" || true
+          fi
+      - name: Conserver les traces et le rapport Playwright
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-journeys
+          path: |
+            ${{ runner.temp }}/playwright-results
+            ${{ runner.temp }}/playwright-report
+            ${{ runner.temp }}/playwright-app.log
           if-no-files-found: ignore
           retention-days: 7
 

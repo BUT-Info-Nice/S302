@@ -51,7 +51,7 @@ spécification, sa base conçue et normalisée (3FN), son application à tester 
 
 > Critère de succès global : **zéro pénalité** sur les 5 lignes du barème (i 20 pts · ii 20 pts · iii 30 pts · iv 10 pts · v 10 pts),
 > ce qui suppose : 3 types de diagrammes UML présents, sécurité traitée (SQLi, mots de passe, XSS, sessions, autorisation),
-> 20 identifiants de règles métier décrits (11 classés par convention comme issus du sujet + 9 compléments), script SQL reproductible, ≥ 5 procédures, ≥ 5 déclencheurs, application MVC et README ; ces éléments sont des critères à vérifier, pas un état validé.
+> 21 identifiants de règles métier décrits (11 vérifiés dans le sujet officiel, p. 2, + 10 compléments MiniShop), script SQL reproductible, ≥ 5 procédures, ≥ 5 déclencheurs, application MVC et README ; ces éléments sont des critères à vérifier, pas un état validé.
 > document de tests et dépôt GitLab avec contribution régulière.
 
 ---
@@ -175,9 +175,9 @@ La ligne de sous-total de chaque lot redonne la charge du lot : la somme **remon
 | ID | Tâche de travail | Rôle(s) de planification | h estimées | Définition de fini | Dépend de |
 |---|---|---|---:|---|---|
 | `D2-L3-01` | Diagrammes de cas d'utilisation : vue globale (3 acteurs, 14 UC) + 2 zooms (commandes, catalogue) | B | 6 | PNG + sources .puml versionnés, rendus par render.sh | L2 |
-| `D2-L3-02` | Descriptions textuelles des 3 UC imposés (UC-07, UC-02, UC-14) + fiches des 11 autres | B | 4 | annexe 17.1 complète (les 14 cas) | 01 |
+| `D2-L3-02` | Descriptions textuelles des 3 UC demandés hors exemple de commande (UC-02, UC-09, UC-12) + fiches des 11 autres | B | 4 | annexe 17.1 complète (les 14 cas) | 01 |
 | `D2-L3-03` | Diagramme de classes (domaine, contrôle, repositories) + justification des choix et cardinalités | B | 6 | 8 classes du domaine + cardinalités argumentées | 01 |
-| `D2-L3-04` | Formaliser RB-01…RB-20 et distinguer 11 règles du sujet / 9 compléments | C | 4 | 20 identifiants, provenance et tests référencés ; classification du CDC, non validation pédagogique | L2 |
+| `D2-L3-04` | Formaliser RB-01…RB-21 et distinguer 11 règles du sujet / 10 compléments | C | 4 | 21 identifiants, provenance vérifiée p. 2 et tests référencés ; non validation pédagogique | L2 |
 | `D2-L3-05` | Documenter les 5 séquences présentes (4 cas imposés + 1 bonus catalogue), pas de sixième | C | 6 | cinq sources/rendus concordent ; les appels repository aux procédures sont repérés statiquement, sans preuve d’exécution PDO/MySQL | 03–04 |
 | `D2-L3-06` | Diagramme d'activité, diagramme d'états, architecture et rendus/sources UML | C | 2 | 12 diagrammes UML rendus ; 14 PNG en comptant les rendus MCD/MLD | 05 |
 | | **Sous-total L3** | | **28** | répartition : B 16 h · C 12 h | |

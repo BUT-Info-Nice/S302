@@ -140,7 +140,7 @@ final class Triggers
                 if ((int) $new['quantite'] !== (int) $old['quantite']
                     || (int) $new['id_produit'] !== (int) $old['id_produit']
                     || (float) $new['prix_unitaire'] !== (float) $old['prix_unitaire']) {
-                    throw new BusinessError('RB06_PRIX_ET_QUANTITE_NON_MODIFIABLE'); // RB-09 + RB-06
+                    throw new BusinessError('RB06_PRIX_ET_QUANTITE_NON_MODIFIABLE'); // RB-21 + RB-06
                 }
 
                 return $new;
@@ -249,7 +249,7 @@ final class Triggers
             // trg_commande_delete (TRG-D3)
             'commande.beforeDelete' => static function (StoreInterface $store, ?array $old, ?array $new): void {
                 if (!in_array($old['statut'], ['BROUILLON', 'EN_PREPARATION'], true)) {
-                    throw new BusinessError('RB09_COMMANDE_VALIDATEE_INTERDITE_DE_SUPPRIMER'); // RB-09
+                    throw new BusinessError('RB21_COMMANDE_VALIDATEE_INTERDITE_DE_SUPPRIMER'); // RB-21
                 }
                 if ($store->exists('ligne_commande', [['id_commande', '=', (int) $old['id_commande']]])) {
                     throw new BusinessError('RB04_COMMANDE_DOIT_CONTENIR_AU_MOINS_UNE_LIGNE');

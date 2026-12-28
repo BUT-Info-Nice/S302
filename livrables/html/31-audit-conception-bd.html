@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Université Côte d'Azur — SAÉ 302 MiniShop : Audit du document d’analyse et de conception de base de données — barème ii (20 points)">
+<title>Audit du document d’analyse et de conception de base de données — barème ii (20 points) — MiniShop (SAÉ 302)</title>
+<style>
+:root {
+  --encre: #0f172a;
+  --encre-douce: #475569;
+  --marine: #0f294a;
+  --marine-clair: #f1f5f9;
+  --fond-bureau: #e2e8f0;
+  --papier: #ffffff;
+  --trait: #cbd5e1;
+  --trait-fin: #e2e8f0;
+  --code-fond: #f8fafc;
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 2rem 1rem 3.5rem;
+  background: var(--fond-bureau);
+  color: var(--encre);
+  font-family: Georgia, "DejaVu Serif", "Liberation Serif", "Times New Roman", serif;
+  font-size: 10.5pt;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+main#contenu {
+  margin: 0 auto;
+  max-width: 210mm;
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  padding: 20mm 20mm 22mm;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+header.cartouche {
+  border-bottom: 2px solid var(--marine);
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.5rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+header.cartouche .institution {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--marine);
+}
+header.cartouche .meta {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--encre-douce);
+}
+h1, h2, h3, h4 {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  line-height: 1.25;
+  margin: 1.8em 0 0.55em;
+  font-weight: 700;
+  color: var(--marine);
+  break-after: avoid;
+}
+h1 {
+  font-size: 1.75rem;
+  margin-top: 0.2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--marine);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.28rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--trait);
+}
+h3 { font-size: 1.08rem; color: #1e3a5f; }
+h4 {
+  font-size: 0.94rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--encre-douce);
+}
+p {
+  margin: 0 0 0.8rem;
+  text-align: justify;
+  hyphens: auto;
+}
+li {
+  margin: 0.25rem 0;
+  text-align: left;
+}
+a { color: var(--marine); text-decoration: underline; text-underline-offset: 0.16em; }
+a:hover { text-decoration-thickness: 2px; }
+code {
+  font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-fond);
+  border: 1px solid var(--trait-fin);
+  padding: 0.06em 0.3em;
+  border-radius: 0;
+}
+pre {
+  background: var(--code-fond);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin: 1rem 0 1.2rem;
+}
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 1.2rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  background: #f8fafc;
+  border-radius: 0;
+}
+blockquote p { margin: 0.3rem 0; text-align: left; }
+/* Style LaTeX booktabs */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15rem 0 1.35rem;
+  font-size: 0.91rem;
+  border-top: 2px solid var(--marine);
+  border-bottom: 2px solid var(--marine);
+}
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  color: var(--marine);
+  padding-bottom: 0.35rem;
+}
+th, td {
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--trait-fin);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  background: var(--marine-clair);
+  color: var(--marine);
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--marine);
+}
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: 0; }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2rem auto;
+  border: 1px solid var(--trait);
+  border-radius: 0;
+  padding: 4px;
+  background: #ffffff;
+}
+hr { border: 0; border-top: 1px solid var(--trait); margin: 2rem 0; }
+ul, ol { padding-left: 1.4rem; margin: 0.5rem 0 0.9rem; }
+.toc {
+  background: #f8fafc;
+  border: 1px solid var(--trait);
+  border-left: 3px solid var(--marine);
+  border-radius: 0;
+  padding: 0.9rem 1.2rem;
+  margin: 1rem 0 1.6rem;
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.9rem;
+}
+.toc::before {
+  content: "SOMMAIRE";
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--marine);
+  margin-bottom: 0.45rem;
+}
+.toc > ul { list-style: none; padding-left: 0; margin: 0; }
+.toc ul ul { padding-left: 1.1rem; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+footer.doc {
+  margin-top: 3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--marine);
+  color: var(--encre-douce);
+  font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  font-size: 0.8rem;
+}
+footer.doc p { text-align: left; margin: 0; }
+@media print {
+  @page { size: A4; margin: 18mm 18mm; }
+  body { padding: 0; background: #ffffff; font-size: 10pt; }
+  main#contenu { max-width: none; border: 0; padding: 0; box-shadow: none; }
+  h1, h2, h3 { break-after: avoid; }
+  table, pre, img, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.82em; color: #475569; }
+  .toc { break-after: page; }
+}
+</style>
+</head>
+<body>
+<main id="contenu">
+<header class="cartouche">
+  <div class="institution">Université Côte d’Azur · IUT de Nice — BUT Informatique (SAÉ 302)</div>
+  <div class="meta">Projet MiniShop · Johan Polsinelli &amp; Chahd Gouiaa · Référence : <code>docs/31-audit-conception-bd.md</code></div>
+</header>
+<nav class="toc" aria-label="Sommaire"><div class="toc">
+<ul>
+<li><a href="#1-methode-et-exigences-verifiees">1. Méthode et exigences vérifiées</a></li>
+<li><a href="#2-pointage-des-penalites-officielles">2. Pointage des pénalités officielles</a></li>
+<li><a href="#3-verification-detaillee-du-mcd">3. Vérification détaillée du MCD</a><ul>
+<li><a href="#31-couverture-des-entites">3.1 Couverture des entités</a></li>
+<li><a href="#32-cardinalites-et-traduction-relationnelle">3.2 Cardinalités et traduction relationnelle</a></li>
+</ul>
+</li>
+<li><a href="#4-inventaire-des-objets-controles">4. Inventaire des objets contrôlés</a><ul>
+<li><a href="#41-procedures-stockees">4.1 Procédures stockées</a></li>
+<li><a href="#42-declencheurs">4.2 Déclencheurs</a></li>
+</ul>
+</li>
+<li><a href="#5-limites-de-laudit-et-actions-de-remise">5. Limites de l’audit et actions de remise</a></li>
+<li><a href="#6-verdict-de-remise">6. Verdict de remise</a></li>
+</ul>
+</div>
+</nav>
+<h1 id="audit-du-document-danalyse-et-de-conception-de-base-de-donnees-bareme-ii-20-points">Audit du document d’analyse et de conception de base de données — barème ii (20 points)<a class="headerlink" href="#audit-du-document-danalyse-et-de-conception-de-base-de-donnees-bareme-ii-20-points" title="Permanent link"></a></h1>
+<p><strong>Date de l’audit :</strong> 27 décembre 2026</p>
+<p><strong>Périmètre examiné :</strong> <code>docs/04-conception-bd-et-sql.md</code>, <code>sql/01_minishop_schema.sql</code> à <code>sql/04_minishop_demo.sql</code>, <code>scripts/load_db.sh</code>, <code>docs/diagrams/src/mcd_minishop.puml</code>, le MCD publié, le manifeste SQL et les preuves de recette associées.</p>
+<p><strong>Référentiel contrôlé :</strong> <a href="sujetSAE.pdf"><code>docs/sujetSAE.pdf</code></a>, p. 6 à 8, SHA-256 <code>73fa78d71640227956d9215c947feab41b62879f47881152abb219773fa6bc2a</code>.</p>
+<blockquote>
+<p><strong>Conclusion prudente :</strong> aucune des cinq pénalités du bloc ii) n’est constatable dans les sources versionnées : le projet livre un script de création et de données, 18 procédures stockées, 16 déclencheurs, ainsi qu’un MCD qui couvre les neuf tables du schéma et justifie ses cardinalités. Ce constat ne vaut ni note de 20/20 ni validation pédagogique : l’enseignant reste seul juge de la qualité, de l’exécution effective et de la soutenance.</p>
+</blockquote>
+<h2 id="1-methode-et-exigences-verifiees">1. Méthode et exigences vérifiées<a class="headerlink" href="#1-methode-et-exigences-verifiees" title="Permanent link"></a></h2>
+<p>Le sujet demande, en p. 6, un MCD qui « <strong>identifie les entités et associations</strong> » et dont les cardinalités et attributs sont « <strong>déterminés et justifiés</strong> » par les étudiants. Il exige aussi la traduction du MLD en SQL « <strong>avec l’insertion de données</strong> ». En p. 7, il impose au moins <strong>cinq procédures stockées</strong> et au moins <strong>cinq triggers</strong> ; les exemples explicitent la baisse du stock à la création d’une ligne de commande et l’historique automatique des changements de statut. La p. 8 fixe les pénalités contrôlées ci-dessous.</p>
+<p>L’audit croise quatre niveaux de preuve :</p>
+<ol>
+<li>le document de conception et le MCD rendu ;</li>
+<li>les déclarations SQL canoniques (<code>CREATE DATABASE</code>, tables, routines et triggers) ;</li>
+<li>le chargeur reproductible <code>scripts/load_db.sh</code>, qui applique les fichiers <code>01</code> à <code>04</code> dans cet ordre ;</li>
+<li>les scénarios versionnés <code>T-01</code> à <code>T-29</code> et le compte rendu historique de recette SQL.</li>
+</ol>
+<p>L’environnement de cet audit ne fournit ni client MySQL/MariaDB, ni PHP CLI natif. Les résultats d’exécution consignés pour la VM Debian du 17 novembre 2026 sont donc cités comme <strong>preuves historiques</strong> ; ils ne sont pas présentés comme un rejeu du checkout courant. Les constats de cette page sont, eux, statiques et reproductibles à partir des sources versionnées.</p>
+<table>
+<thead>
+<tr>
+<th>Contrôle statique</th>
+<th>Résultat constaté</th>
+<th>Source de vérification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schéma et données</td>
+<td><code>sql/01</code> crée la base <code>minishop</code>, sélectionne la base, définit 9 tables et insère des données initiales.</td>
+<td><code>sql/01_minishop_schema.sql</code> ; partie A.4 de <code>docs/04</code></td>
+</tr>
+<tr>
+<td>Chaîne de génération</td>
+<td>Le chargeur applique <code>01</code> (schéma/données), <code>02</code> (routines), <code>03</code> (triggers), puis <code>04</code> (données de démonstration par appels de procédures).</td>
+<td><code>scripts/load_db.sh</code> ; <code>scripts/load_db.php</code></td>
+</tr>
+<tr>
+<td>Procédures</td>
+<td>18 déclarations <code>CREATE PROCEDURE</code>, plus la fonction <code>fn_param</code> qui ne gonfle pas le minimum demandé.</td>
+<td><code>sql/02_minishop_procedures.sql</code> ; partie B de <code>docs/04</code></td>
+</tr>
+<tr>
+<td>Déclencheurs</td>
+<td>16 déclarations <code>CREATE TRIGGER</code>, dont le contrôle/décrément de stock et l’écriture automatique de l’historique.</td>
+<td><code>sql/03_minishop_triggers.sql</code> ; partie C de <code>docs/04</code></td>
+</tr>
+<tr>
+<td>Modèle conceptuel</td>
+<td>9 entités de <code>sql/01</code> sont présentes dans le MCD, avec les associations et dépendances de configuration expliquées.</td>
+<td><code>docs/diagrams/src/mcd_minishop.puml</code>, <code>docs/diagrams/mcd_minishop.png</code>, A.1 de <code>docs/04</code></td>
+</tr>
+<tr>
+<td>Tests documentés</td>
+<td>Le manifeste couvre les contraintes, stock, commandes, statuts, historique et transaction ; <code>docs/02</code> rapporte historiquement 29/29 scénarios SQL sur VM dédiée.</td>
+<td><code>tests/sql/manifest.txt</code>, <code>tests/sql/rapport_tests_sql.md</code>, <code>docs/02-document-tests-validation.md</code>, <code>docs/pv-recette.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-pointage-des-penalites-officielles">2. Pointage des pénalités officielles<a class="headerlink" href="#2-pointage-des-penalites-officielles" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Pénalité du sujet (p. 8)</th>
+<th>Seuil ou défaut à rechercher</th>
+<th>Éléments contrôlés</th>
+<th>Verdict documentaire et statique</th>
+<th style="text-align: right;">Retrait constatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manque une procédure stockée (<code>−1</code>, maximum <code>−5</code>)</td>
+<td>Au moins 5 procédures (p. 7)</td>
+<td>18 procédures distinctes sont déclarées dans <code>sql/02</code> et inventoriées en B.1 de <code>docs/04</code>.</td>
+<td><strong>Couvert</strong> : déficit <code>max(0, 5 − 18) = 0</code>. Le plafond ne s’applique pas.</td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+<tr>
+<td>Manque un déclencheur (<code>−1</code>, maximum <code>−5</code>)</td>
+<td>Au moins 5 triggers (p. 7–8)</td>
+<td>16 déclencheurs sont déclarés dans <code>sql/03</code>, dont <code>trg_ligne_decrement_stock</code> et <code>trg_history_statut</code>.</td>
+<td><strong>Couvert</strong> : déficit <code>max(0, 5 − 16) = 0</code>. Les deux exemples du sujet sont explicitement couverts.</td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+<tr>
+<td>Manque le script SQL pour générer la base (<code>−3</code>)</td>
+<td>DDL traduisant le MLD avec insertion de données (p. 6)</td>
+<td><code>sql/01</code> est autonome pour créer et peupler le socle ; <code>scripts/load_db.sh</code> fournit le rejeu ordonné des quatre fichiers SQL.</td>
+<td><strong>Couvert</strong> : DDL, contraintes, vues et données initiales sont versionnés ; les routines et la démonstration complètent le script.</td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+<tr>
+<td>MCD : manque une entité (<code>−2</code> par entité)</td>
+<td>Toutes les entités du schéma métier/documenté doivent être représentées.</td>
+<td>Les 9 tables de <code>sql/01</code> correspondent aux 9 entités du MCD (tableau §3.1).</td>
+<td><strong>Couvert</strong> : aucune table du schéma n’est absente du MCD.</td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+<tr>
+<td>MCD : mauvaise cardinalité (<code>−1</code>)</td>
+<td>Les minima/maxima doivent concorder avec les règles et FKs.</td>
+<td>Les cinq associations référentielles et la trace sans FK sont confrontées au DDL, aux règles <code>RB-04</code>, <code>RB-06</code> à <code>RB-11</code> et aux scénarios SQL.</td>
+<td><strong>Couvert</strong>, avec la nuance explicite sur le brouillon et la trace de création (§3.2).</td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-verification-detaillee-du-mcd">3. Vérification détaillée du MCD<a class="headerlink" href="#3-verification-detaillee-du-mcd" title="Permanent link"></a></h2>
+<h3 id="31-couverture-des-entites">3.1 Couverture des entités<a class="headerlink" href="#31-couverture-des-entites" title="Permanent link"></a></h3>
+<p>Le contrôle compare les entités du MCD au <code>CREATE TABLE</code> canonique, et non seulement aux noms cités dans la documentation.</p>
+<table>
+<thead>
+<tr>
+<th>Table du schéma <code>sql/01</code></th>
+<th>Entité dans le MCD</th>
+<th>Rôle et observation d’audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>administrateur</code></td>
+<td><code>ADMINISTRATEUR</code></td>
+<td>Personnel du back-office. L’absence de FK polymorphe vers les pistes d’audit est expliquée : <code>changed_by</code> est interprété avec <code>changed_by_role</code>.</td>
+</tr>
+<tr>
+<td><code>client</code></td>
+<td><code>CLIENT</code></td>
+<td>Client inscrit, auteur obligatoire de toute commande.</td>
+</tr>
+<tr>
+<td><code>categorie</code></td>
+<td><code>CATEGORIE</code></td>
+<td>Classement obligatoire d’un produit ; une catégorie peut être vide.</td>
+</tr>
+<tr>
+<td><code>produit</code></td>
+<td><code>PRODUIT</code></td>
+<td>Article vendu, relié à sa catégorie et aux lignes de commande.</td>
+</tr>
+<tr>
+<td><code>commande</code></td>
+<td><code>COMMANDE</code></td>
+<td>Agrégat d’achat, rattaché à un client et porteur des statuts.</td>
+</tr>
+<tr>
+<td><code>ligne_commande</code></td>
+<td><code>LIGNE_COMMANDE</code></td>
+<td>Détail dépendant d’une commande et d’un produit, avec snapshot de prix.</td>
+</tr>
+<tr>
+<td><code>order_status_history</code></td>
+<td><code>ORDER_STATUS_HISTORY</code></td>
+<td>Historique des états, rattaché à une commande par <code>order_id</code>.</td>
+</tr>
+<tr>
+<td><code>parametre</code></td>
+<td><code>PARAMETRE</code></td>
+<td>Configuration métier lue par les routines (<code>tva_defaut</code>, port, franchise) ; dépendances pointillées, sans FK.</td>
+</tr>
+<tr>
+<td><code>stock_movement_history</code></td>
+<td><code>STOCK_MOVEMENT_HISTORY</code></td>
+<td>Piste d’audit par snapshot ; l’absence volontaire de FK permet de conserver la trace après suppression d’un produit non référencé.</td>
+</tr>
+</tbody>
+</table>
+<p>Le MCD source a été réaligné pendant cet audit avec le rendu publié : les deux dépendances pointillées de <code>PARAMETRE</code> (<code>tva_defaut</code> vers le produit, paramètres de port vers la commande) sont désormais présentes dans <code>mcd_minishop.puml</code>. Elles ne sont pas présentées à tort comme des associations métier ou des clés étrangères. Le libellé du livrable BD emploie également <strong>SAÉ</strong>, pour « Situation d’Apprentissage et d’Évaluation ».</p>
+<h3 id="32-cardinalites-et-traduction-relationnelle">3.2 Cardinalités et traduction relationnelle<a class="headerlink" href="#32-cardinalites-et-traduction-relationnelle" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>Association</th>
+<th>Cardinalité métier lue dans le MCD</th>
+<th>Traduction et preuve</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PASSER</code> : CLIENT — COMMANDE</td>
+<td>Un client peut passer <code>0..N</code> commandes ; une commande appartient à <code>1..1</code> client.</td>
+<td><code>commande.id_client NOT NULL</code>, <code>fk_commande_client</code>, règle <code>RB-09</code>/<code>RB-10</code>, scénario <code>T-17</code>.</td>
+<td>Conforme.</td>
+</tr>
+<tr>
+<td><code>CLASSER</code> : CATEGORIE — PRODUIT</td>
+<td>Une catégorie porte <code>0..N</code> produits ; un produit appartient à <code>1..1</code> catégorie.</td>
+<td><code>produit.id_categorie NOT NULL</code>, <code>fk_produit_categorie</code>, règles <code>RB-07</code>/<code>RB-08</code>, scénario <code>T-14</code>.</td>
+<td>Conforme.</td>
+</tr>
+<tr>
+<td><code>COMPORTER</code> : COMMANDE — LIGNE_COMMANDE</td>
+<td>Une commande <strong>validée</strong> comporte <code>1..N</code> lignes ; une ligne porte <code>1..1</code> commande.</td>
+<td><code>ligne_commande.id_commande NOT NULL</code>, FK <code>CASCADE</code>, <code>sp_confirm_order</code> refuse une commande sans ligne, scénario <code>T-16</code>.</td>
+<td>Conforme. Un brouillon vide est un état technique transitoire nécessaire à la création progressive : il ne contredit pas le minimum métier à la validation.</td>
+</tr>
+<tr>
+<td><code>ETRE VENDU DANS</code> : PRODUIT — LIGNE_COMMANDE</td>
+<td>Un produit peut apparaître dans <code>0..N</code> lignes ; une ligne référence <code>1..1</code> produit.</td>
+<td><code>ligne_commande.id_produit NOT NULL</code>, FK <code>RESTRICT</code>, prix snapshot et scénario <code>T-15</code>.</td>
+<td>Conforme.</td>
+</tr>
+<tr>
+<td><code>ETRE TRACÉE DANS</code> : COMMANDE — ORDER_STATUS_HISTORY</td>
+<td>Le MCD exprime <code>0..N</code> <strong>changements de statut</strong> par commande ; toute trace porte <code>1..1</code> commande.</td>
+<td><code>order_status_history.order_id NOT NULL</code>, FK <code>CASCADE</code>, <code>trg_history_statut</code> et scénario <code>T-22</code>.</td>
+<td>Conforme au niveau métier. <code>trg_history_creation</code> ajoute en plus une ligne d’audit initiale à l’insertion : cette trace technique supplémentaire ne doit pas être décrite comme l’absence de changement de statut.</td>
+</tr>
+<tr>
+<td><code>AUDITER</code> : PRODUIT — STOCK_MOVEMENT_HISTORY</td>
+<td>Dépendance par snapshot, sans FK persistante.</td>
+<td>Champs <code>id_produit</code>, référence et nom recopiés dans la table d’historique ; choix expliqué dans A.1/A.3.</td>
+<td>Conforme au choix d’archivage documenté ; ce n’est pas une relation référentielle à cardinalité FK.</td>
+</tr>
+</tbody>
+</table>
+<p>La notation est lue du point de vue de chaque entité : par exemple, <code>CLIENT (0,N) — COMMANDE (1,1)</code> correspond au rendu PlantUML <code>CLI ||--o{ COM</code>. Les tableaux de <code>docs/04</code> qui présentent l’ordre inverse explicitent la même relation en indiquant, d’abord, le nombre de clients associés à une commande puis le nombre de commandes associées à un client ; l’interprétation métier ci-dessus lève toute ambiguïté pour la soutenance.</p>
+<h2 id="4-inventaire-des-objets-controles">4. Inventaire des objets contrôlés<a class="headerlink" href="#4-inventaire-des-objets-controles" title="Permanent link"></a></h2>
+<h3 id="41-procedures-stockees">4.1 Procédures stockées<a class="headerlink" href="#41-procedures-stockees" title="Permanent link"></a></h3>
+<p>Les 18 procédures suivantes sont présentes dans <code>sql/02_minishop_procedures.sql</code> :</p>
+<p><code>sp_compute_shipping</code>, <code>sp_create_account</code>, <code>sp_get_credentials</code>, <code>sp_update_client</code>, <code>sp_search_products</code>, <code>sp_save_product</code>, <code>sp_delete_product</code>, <code>sp_adjust_stock</code>, <code>sp_save_category</code>, <code>sp_delete_category</code>, <code>sp_create_order</code>, <code>sp_add_order_line</code>, <code>sp_create_order_from_basket</code>, <code>sp_confirm_order</code>, <code>sp_update_order_status</code>, <code>sp_cancel_order</code>, <code>sp_cancel_order_admin</code> et <code>sp_revenue_report</code>.</p>
+<p>Les trois exemples du sujet sont couverts fonctionnellement : création de commande (<code>sp_create_order</code>), ajout de ligne (<code>sp_add_order_line</code>, correspondant à l’exemple <code>sp_add_order_item</code>) et changement de statut (<code>sp_update_order_status</code>). La question pédagogique demandée est traitée dans <code>docs/04</code> B.2 : centralisation, sécurité, transactions, réutilisabilité et contrôle des accès sont distingués des limites de cette décision.</p>
+<h3 id="42-declencheurs">4.2 Déclencheurs<a class="headerlink" href="#42-declencheurs" title="Permanent link"></a></h3>
+<p>Les 16 déclencheurs de <code>sql/03_minishop_triggers.sql</code> sont :</p>
+<p><code>trg_ligne_controle_insert</code>, <code>trg_ligne_decrement_stock</code>, <code>trg_ligne_restore_stock</code>, <code>trg_ligne_immutable</code>, <code>trg_ligne_prix_snapshot</code>, <code>trg_produit_ttc</code>, <code>trg_produit_ttc_update</code>, <code>trg_produit_regles</code>, <code>trg_produit_delete</code>, <code>trg_categorie_slug</code>, <code>trg_categorie_delete</code>, <code>trg_commande_transition_statut</code>, <code>trg_commande_controle_insert</code>, <code>trg_commande_delete</code>, <code>trg_history_statut</code> et <code>trg_history_creation</code>.</p>
+<p>Le mécanisme de stock demandé est couvert par le contrôle puis le décrément à l’ajout d’une ligne, et par la restitution à l’annulation. Le mécanisme d’historique demandé est couvert par <code>trg_history_statut</code>, qui écrit automatiquement dans <code>order_status_history</code> ; <code>trg_history_creation</code> complète la traçabilité de l’état initial.</p>
+<h2 id="5-limites-de-laudit-et-actions-de-remise">5. Limites de l’audit et actions de remise<a class="headerlink" href="#5-limites-de-laudit-et-actions-de-remise" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>État</th>
+<th>Action raisonnable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exécution MariaDB/MySQL du checkout courant</td>
+<td>Non rejouée dans ce sandbox, faute de moteur et de PHP CLI natifs.</td>
+<td>Rejouer <code>./scripts/load_db.sh</code> puis la suite SQL sur la machine de remise si elle est disponible ; conserver la sortie.</td>
+</tr>
+<tr>
+<td>Preuves d’exécution existantes</td>
+<td><code>docs/02</code>, <code>docs/pv-recette.md</code> et <code>tests/sql/rapport_tests_sql.md</code> rapportent une campagne VM Debian du 17/11/2026 (29/29 SQL), mais elle est historique.</td>
+<td>La citer comme antécédent, sans la substituer à un rejeu actuel.</td>
+</tr>
+<tr>
+<td>Diagramme MCD publié</td>
+<td>Le PNG versionné couvre les neuf entités et les dépendances de configuration ; la source PlantUML est désormais alignée sur ces dernières.</td>
+<td>Aucun nouveau diagramme n’est requis. Vérifier visuellement le PDF final sur le poste de remise si le diagramme est redessiné.</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>Le barème est examiné exclusivement par l’enseignant.</td>
+<td>Ne pas annoncer une note ; présenter les sources, les tests et les nuances de cardinalité en soutenance.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-verdict-de-remise">6. Verdict de remise<a class="headerlink" href="#6-verdict-de-remise" title="Permanent link"></a></h2>
+<pre><code class="language-text">Pénalités constatables par cet audit documentaire et statique : 0 point
+Note attribuable par cet audit : aucune — décision réservée à l’enseignant
+Source officielle vérifiée : docs/sujetSAE.pdf, p. 6–8
+</code></pre>
+<p>Le bloc ii) est documenté de manière traçable : le MCD, le MLD, la normalisation, le script SQL avec données, les procédures et les déclencheurs sont distingués, reliés à leurs sources et confrontés au barème officiel. La seule limite non déductible du checkout est l’exécution actuelle sur un SGBD réel.</p>
+<footer class="doc">
+  <p>Université Côte d’Azur · BUT2 Informatique · SAÉ 302 — MiniShop · Source : <code>docs/31-audit-conception-bd.md</code> · 0 figure(s) intégrée(s).</p>
+</footer>
+</main>
+</body>
+</html>
