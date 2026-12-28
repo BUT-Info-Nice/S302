@@ -363,6 +363,8 @@ def trouver_polices() -> str:
 class Document(FPDF):
     """PDF A4 académique avec cartouche initial, en-tête paginé et pied de page."""
 
+    MARGE_BAS_STANDARD = 20.0
+
     def __init__(self, titre_courant: str) -> None:
         """Initialise la géométrie A4, les marges et les polices embarquées.
 
@@ -374,7 +376,8 @@ class Document(FPDF):
         self.premiere_page_corps: int | None = None
         self.premiere_page_posttexte: int | None = None
         self.page_quatrieme_couverture: int | None = None
-        self.set_auto_page_break(auto=True, margin=20)
+        self.notes_par_page: dict[int, list[tuple[str, str]]] = {}
+        self.set_auto_page_break(auto=True, margin=self.MARGE_BAS_STANDARD)
         self.set_margins(20, 20, 20)
 
         dossier = trouver_polices()
@@ -452,10 +455,77 @@ class Document(FPDF):
         self.ln(4.5)
         self.set_text_color(*ENCRE)
 
+    def hauteur_notes(self, notes: list[tuple[str, str]]) -> float:
+        """Estime la zone à réserver sous le texte pour un groupe de notes.
+
+        Les références comportent parfois une URL longue : l'estimation conserve
+        une marge de sécurité afin que la note et le pied institutionnel ne se
+        recouvrent pas lorsque FPDF coupe l'URL sur deux lignes.
+        """
+        hauteur = 2.8
+        for _, contenu in notes:
+            lignes = max(1, (len(enlever_marquage_inline(contenu)) + 119) // 120)
+            hauteur += lignes * 3.05 + 0.65
+        return hauteur
+
+    def reserver_notes_de_bas_de_page(self, appels: list[tuple[str, str]]) -> None:
+        """Réserve le bas de la page active et mémorise ses sources.
+
+        Le texte courant ne continue jamais dans la zone de note. Les références
+        sont ensuite écrites par :meth:`footer`, à la place attendue dans une
+        publication universitaire, et non entre deux paragraphes du corps.
+        """
+        if not appels:
+            return
+        page = self.page_no()
+        existantes = self.notes_par_page.get(page, [])
+        toutes_les_notes = [*existantes, *appels]
+        marge_requise = self.MARGE_BAS_STANDARD + self.hauteur_notes(toutes_les_notes) + 2.0
+        # Un paragraphe courant peut encore prendre quelques lignes. Lorsqu'il
+        # est trop proche de la zone réservée, il repart avec ses notes sur une
+        # page fraîche plutôt que de chevaucher le pied de page.
+        if self.get_y() > self.h - marge_requise - 27.0:
+            self.add_page()
+            page = self.page_no()
+            existantes = []
+            toutes_les_notes = list(appels)
+            marge_requise = self.MARGE_BAS_STANDARD + self.hauteur_notes(toutes_les_notes) + 2.0
+        self.notes_par_page[page] = toutes_les_notes
+        self.set_auto_page_break(auto=True, margin=marge_requise)
+
+    def rendre_notes_de_bas_de_page(self) -> None:
+        """Écrit les notes associées à la page juste au-dessus de son pied."""
+        notes = self.notes_par_page.get(self.page_no(), [])
+        if not notes:
+            return
+        hauteur = self.hauteur_notes(notes)
+        self.set_y(self.h - self.MARGE_BAS_STANDARD - hauteur)
+        self.set_draw_color(*TRAIT)
+        self.set_line_width(0.16)
+        y = self.get_y()
+        self.line(self.l_margin, y, self.w - self.r_margin, y)
+        self.ln(1.6)
+        self.set_font("Sans", "I", 6.7)
+        self.set_text_color(*ENCRE_DOUCE)
+        for position, (identifiant, contenu) in enumerate(notes):
+            note = f"Note {identifiant} — {enlever_marquage_inline(contenu)}"
+            self.multi_cell(
+                0,
+                3.05,
+                nettoyer(note),
+                align="L",
+                new_x=XPos.LMARGIN,
+                new_y=YPos.NEXT,
+            )
+            if position < len(notes) - 1:
+                self.ln(0.65)
+        self.set_text_color(*ENCRE)
+
     def footer(self) -> None:
-        """Trace le pied de page institutionnel hors couvertures."""
+        """Trace les notes sources et le pied institutionnel hors couvertures."""
         if self.est_page_sans_numerotation():
             return
+        self.rendre_notes_de_bas_de_page()
         self.set_y(-14)
         self.set_draw_color(*TRAIT)
         self.set_line_width(0.2)
@@ -465,6 +535,9 @@ class Document(FPDF):
         largeur = self.w - self.l_margin - self.r_margin
         self.cell(largeur * 0.7, 5, "Université Côte d'Azur · BUT Informatique · SAÉ 302 — MiniShop", align="L")
         self.cell(largeur * 0.3, 5, "Dossier technique", align="R")
+        # La marge étendue ne concerne que la page dont les notes viennent
+        # d'être écrites ; les pages suivantes retrouvent leur zone de texte.
+        self.set_auto_page_break(auto=True, margin=self.MARGE_BAS_STANDARD)
 
     def cartouche_initial(self) -> None:
         """Dessine le bandeau institutionnel d'ouverture des documents génériques."""
@@ -1091,51 +1164,13 @@ class Redacteur:
 
         return MOTIF_APPEL_NOTE.sub(remplacer, texte), appels
 
-    def note_de_bas_de_page(self, identifiant: str, contenu: str) -> None:
-        """Rend une source dans un groupe de notes déjà matérialisé.
-
-        Args:
-            identifiant: Numéro ou identifiant affiché dans l'appel de note.
-            contenu: Référence bibliographique ou sitographique complète.
-        """
-        self.pdf.set_font("Sans", "I", 6.7)
-        self.pdf.set_text_color(*ENCRE_DOUCE)
-        note = f"Note {identifiant} — {enlever_marquage_inline(contenu)}"
-        self.pdf.multi_cell(
-            0,
-            3.05,
-            nettoyer(note),
-            align="L",
-            new_x=XPos.LMARGIN,
-            new_y=YPos.NEXT,
-        )
-        self.pdf.set_text_color(*ENCRE)
-
-    def notes_de_bas_de_page(self, appels: list[tuple[str, str]]) -> None:
-        """Rend sous un même filet les sources d'un même bloc de texte.
-
-        Un seul séparateur évite l'effet de « tableau » produit par un filet par
-        note. Les références ne sont pas justifiées : les URL et les noms
-        propres restent alors naturellement espacés et faciles à lire.
+    def preparer_notes_de_bas_de_page(self, appels: list[tuple[str, str]]) -> None:
+        """Réserve au pied de la page la zone des notes appelées par le bloc.
 
         Args:
             appels: Notes, dans l'ordre où elles ont été rencontrées dans le bloc.
         """
-        if not appels:
-            return
-        hauteur_estimee = min(24.0, 3.8 + 5.0 * len(appels))
-        if self.pdf.will_page_break(hauteur_estimee):
-            self.pdf.add_page()
-        y = self.pdf.get_y() + 0.55
-        self.pdf.set_draw_color(*TRAIT)
-        self.pdf.set_line_width(0.16)
-        self.pdf.line(self.pdf.l_margin, y, self.pdf.w - self.pdf.r_margin, y)
-        self.pdf.ln(1.65)
-        for position, (identifiant, contenu) in enumerate(appels):
-            self.note_de_bas_de_page(identifiant, contenu)
-            if position < len(appels) - 1:
-                self.pdf.ln(0.65)
-        self.pdf.ln(1.8)
+        self.pdf.reserver_notes_de_bas_de_page(appels)
 
     def paragraphe(self, texte: str, retrait: float = 0, destination: int | None = None) -> None:
         """Rend un paragraphe justifié à gauche avec retrait optionnel.
@@ -1146,14 +1181,14 @@ class Redacteur:
             destination: Ancre interne positionnée au début du paragraphe.
         """
         texte, appels = self._appels_de_note(texte)
+        if destination is not None and self.pdf.get_y() > self.pdf.h - self.pdf.b_margin - 12:
+            self.pdf.add_page()
+        self.preparer_notes_de_bas_de_page(appels)
         if destination is not None:
-            if self.pdf.get_y() > self.pdf.h - self.pdf.b_margin - 12:
-                self.pdf.add_page()
             self.pdf.set_link(destination, page=self.pdf.page_no(), y=self.pdf.get_y())
         self.pdf.set_x(self.pdf.l_margin + retrait)
         self.ligne_riche(texte, 9.8, 4.9, retrait_continuation=retrait)
-        self.pdf.ln(2.4 if appels else 6.2)
-        self.notes_de_bas_de_page(appels)
+        self.pdf.ln(6.2)
 
     def puce(self, texte: str, niveau: int = 0, lien: int | None = None) -> None:
         """Rend un élément de liste à puces, cliquable lorsqu'il vise une ancre.
@@ -1164,6 +1199,7 @@ class Redacteur:
             lien: Destination PDF interne, utile pour les entrées de sommaire.
         """
         texte, appels = self._appels_de_note(texte)
+        self.preparer_notes_de_bas_de_page(appels)
         retrait = 4 + niveau * RETRAIT_SUSPENDU_LISTE
         x_marqueur = self.pdf.l_margin + retrait
         self.pdf.set_x(x_marqueur)
@@ -1182,7 +1218,6 @@ class Redacteur:
             retrait_continuation=retrait_continuation,
         )
         self.pdf.ln(ESPACEMENT_LISTE)
-        self.notes_de_bas_de_page(appels)
 
     def reperes_automatiques(
         self,
@@ -1294,6 +1329,7 @@ class Redacteur:
             texte: Contenu de l'élément de liste.
         """
         texte, appels = self._appels_de_note(texte)
+        self.preparer_notes_de_bas_de_page(appels)
         retrait = 4.0
         x_marqueur = self.pdf.l_margin + retrait
         self.pdf.set_x(x_marqueur)
@@ -1309,7 +1345,6 @@ class Redacteur:
             retrait_continuation=retrait_continuation,
         )
         self.pdf.ln(ESPACEMENT_LISTE)
-        self.notes_de_bas_de_page(appels)
 
     def _colorer_code(
         self, lignes: list[str], langage: str
