@@ -79,6 +79,10 @@ figure { margin:4mm auto 6mm; text-align:center; break-inside:avoid; }
 figure img { display:block; max-width:100%; max-height:150mm; object-fit:contain; margin:0 auto 2mm; }
 figcaption { color:var(--muted); font-size:8pt; line-height:1.35; }
 blockquote { margin:3mm 0; padding:2mm 4mm; color:var(--muted); border-left:2px solid var(--blue); }
+.footnote-call { margin-left:1pt; font-size:7pt; line-height:0; vertical-align:super; }
+.footnote-call a { color:var(--blue); text-decoration:none; font-weight:700; }
+.footnote { margin:-1.5mm 0 3.5mm; padding:1.8mm 0 0; border-top:.45pt solid var(--line); color:var(--muted); font-size:7.2pt; line-height:1.38; break-inside:avoid; }
+.footnote-back { color:var(--muted); text-decoration:none; font-weight:700; }
 hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 .back-cover { page:backcover; height:297mm; padding:34mm 28mm; display:flex; flex-direction:column; justify-content:center; color:var(--navy); text-align:left; }
 .back-cover h2 { margin:0 0 18mm; font-size:24pt; color:var(--navy); text-align:center; }
@@ -116,7 +120,7 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 <div class="page-break"></div>
 
 <h2 id="resume">Résumé</h2>
-<p>Ce rapport présente l’étude complète, la conception, la sécurisation, l’implémentation et la validation expérimentale de <strong>MiniShop</strong>, une plateforme Web de commerce électronique dotée d’un back-office d’administration, réalisée dans le cadre de la SAÉ 302 du BUT Informatique à l’IUT de Nice Côte d’Azur. Répondant intégralement aux spécifications du cahier des charges officiel, le projet mobilise conjointement les onze compétences fondamentales attendues : modélisation Merise et UML 2.5, SQL avancé sous MySQL/MariaDB, développement PHP 8.2+ orienté objet sans framework, accès aux données par PDO, interactions progressives en JavaScript natif, gestion durcie des sessions, sécurité applicative selon l’OWASP et l’ANSSI, procédures stockées, déclencheurs SQL et validation expérimentale multi-niveaux.</p>
+<p>Ce rapport présente l’étude complète, la conception, la sécurisation, l’implémentation et la validation expérimentale de <strong>MiniShop</strong>, une plateforme Web de commerce électronique dotée d’un back-office d’administration, réalisée dans le cadre de la SAÉ 302 du BUT Informatique à l’IUT de Nice Côte d’Azur. Répondant aux spécifications du cahier des charges officiel<sup class="footnote-call"><a href="#note-1-1" id="appel-note-1-1">[1]</a></sup>, le projet mobilise conjointement les onze compétences fondamentales attendues : modélisation Merise et UML 2.5<sup class="footnote-call"><a href="#note-4-1" id="appel-note-4-1">[4]</a></sup>, SQL avancé sous MySQL/MariaDB<sup class="footnote-call"><a href="#note-7-1" id="appel-note-7-1">[7]</a></sup><sup class="footnote-call"><a href="#note-8-1" id="appel-note-8-1">[8]</a></sup>, développement PHP 8.2+ orienté objet sans framework, accès aux données par PDO<sup class="footnote-call"><a href="#note-6-1" id="appel-note-6-1">[6]</a></sup>, interactions progressives en JavaScript natif, gestion durcie des sessions, sécurité applicative selon l’OWASP et l’ANSSI<sup class="footnote-call"><a href="#note-2-1" id="appel-note-2-1">[2]</a></sup><sup class="footnote-call"><a href="#note-3-1" id="appel-note-3-1">[3]</a></sup>, procédures stockées, déclencheurs SQL et validation expérimentale multi-niveaux.</p><aside class="footnote" id="note-1-1"><a class="footnote-back" href="#appel-note-1-1">Note 1 —</a> NGUYEN, Thanh-Phuong. <em>Sujet officiel SAÉ 302 — MiniShop : cahier des charges, spécifications du système, conception BD/SQL, application PHP/PDO et barème</em>. Nice : IUT Nice Côte d’Azur, Université Côte d’Azur, 2026, p. 1–8.</aside><aside class="footnote" id="note-4-1"><a class="footnote-back" href="#appel-note-4-1">Note 4 —</a> Object Management Group, « OMG Unified Modeling Language, version 2.5.1 », site d’un organisme de normalisation, https://www.omg.org/spec/UML/2.5.1/, consulté le 27 décembre 2026.</aside><aside class="footnote" id="note-7-1"><a class="footnote-back" href="#appel-note-7-1">Note 7 —</a> MariaDB Foundation, « InnoDB Lock Modes », documentation technique officielle, https://mariadb.com/kb/en/innodb-lock-modes/, consulté le 27 décembre 2026.</aside><aside class="footnote" id="note-8-1"><a class="footnote-back" href="#appel-note-8-1">Note 8 —</a> Oracle, « InnoDB Locking Reads », <em>MySQL 8.0 Reference Manual</em>, documentation technique officielle, https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html, consulté le 27 décembre 2026.</aside><aside class="footnote" id="note-6-1"><a class="footnote-back" href="#appel-note-6-1">Note 6 —</a> The PHP Group, « PHP Manual — PDO », documentation technique officielle, https://www.php.net/manual/fr/book.pdo.php, consulté le 27 décembre 2026.</aside><aside class="footnote" id="note-2-1"><a class="footnote-back" href="#appel-note-2-1">Note 2 —</a> OWASP Foundation, « OWASP Application Security Verification Standard », site d’une fondation de sécurité applicative, https://owasp.org/www-project-application-security-verification-standard/, consulté le 27 décembre 2026.</aside><aside class="footnote" id="note-3-1"><a class="footnote-back" href="#appel-note-3-1">Note 3 —</a> Agence nationale de la sécurité des systèmes d’information, « Recommandations pour la sécurisation des sites Web », site institutionnel, https://cyber.gouv.fr/publications/recommandations-pour-la-securisation-des-sites-web, consulté le 27 décembre 2026.</aside>
 <p>La problématique d’ingénierie consiste à garantir l’intégrité stricte des stocks, l’immutabilité tarifaire des commandes passées et la résistance aux vulnérabilités Web courantes sans recourir à un framework industriel tiers, tout en offrant une portabilité vers un moteur de persistance secondaire JSON via le contrat <code>StoreInterface</code>. La base relationnelle implémente <strong>9 tables normalisées en 3FN</strong> (incluant deux dénormalisations comptables volontaires et verrouillées par déclencheurs), <strong>3 vues SQL</strong>, <strong>1 fonction</strong> (<code>fn_param</code>), <strong>18 procédures stockées</strong> (minimum imposé : <code>5</code>) et <strong>16 déclencheurs</strong> (minimum imposé : <code>5</code>).</p>
 <p>Les campagnes automatisées exécutées sur machine virtuelle Debian 13 (PHP <code>8.4.27</code>, MariaDB <code>11.8.6</code>) valident <strong>60/60 étapes</strong> de recette, <strong>29/29 scénarios d’intégration SQL</strong>, <strong>105/105 vérifications HTTP SQL de bout en bout</strong>, <strong>8/8 scénarios de concurrence</strong> sans survente (<code>20</code> acheteurs simultanés pour <code>12</code> unités en stock), <strong>57/57 tests unitaires PHPUnit</strong>, <strong>4/4 scénarios E2E Playwright exécutés sous Chromium en 52,1 s via Docker Compose</strong>, <strong>11/11 contrôles statiques de sécurité</strong> et une latence HTTP au 95e centile de <strong>6,0 ms</strong> sous volumétrie cible (<code>236</code> produits et <code>1 004</code> commandes), très en deçà du seuil de <code>500 ms</code>. L’analyse critique précise enfin de façon transparente les limites du périmètre maquette : simulation du paiement bancaire, journalisation locale des messages de contact sans serveur SMTP, absence de MFA sur le rôle <code>SUPER</code> et <code>200</code> scénarios manuels navigateur restant au statut <code>NON JOUÉ</code>.</p>
 <p><strong>Mots-clés :</strong> génie logiciel, architecture MVC sans framework, base de données relationnelle, normalisation 3FN, procédures stockées, déclencheurs SQL, sécurité OWASP, validation expérimentale.</p>
@@ -377,11 +381,11 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 <p id="table-1"><em>Tableau 1 — Couverture des 11 compétences pédagogiques imposées par le cahier des charges.</em></p>
 <h3 id="ref-1-2">1.2 Analyse des besoins et spécifications fonctionnelles</h3>
 <p>Les besoins fonctionnels sont formulés du point de vue des utilisateurs : le système doit permettre au visiteur de découvrir l’offre, au client de préparer puis suivre ses achats et au personnel autorisé de maintenir le catalogue et de piloter les commandes. Les fonctionnalités sont précisées par des parcours, des préconditions et des critères de réception afin d’éviter une spécification limitée à une simple liste d’écrans.</p>
-<p>Le cahier des charges définit <strong>trois acteurs principaux</strong> (<code>Visiteur</code>, <code>Client</code>, <code>Administrateur</code>), que la conception raffine en dissociant l’acteur <code>Administrateur</code> en deux niveaux de privilèges (<code>GESTIONNAIRE</code> et <code>SUPER</code>) conformément au principe de moindre privilège (OWASP ASVS V4.1.3) :
+<p>Le cahier des charges définit <strong>trois acteurs principaux</strong> (<code>Visiteur</code>, <code>Client</code>, <code>Administrateur</code>), que la conception raffine en dissociant l’acteur <code>Administrateur</code> en deux niveaux de privilèges (<code>GESTIONNAIRE</code> et <code>SUPER</code>) conformément au principe de moindre privilège formulé par l’OWASP ASVS (exigence V4.1.3)<sup class="footnote-call"><a href="#note-2-2" id="appel-note-2-2">[2]</a></sup> :
 - <strong>Le Visiteur</strong> : consulte librement le catalogue, les catégories, la recherche multicritères, les fiches produits, les mentions légales et la page de contact, et constitue un panier temporaire en session.
 - <strong>Le Client authentifié</strong> : gère son compte et son mot de passe, consulte son historique de commandes, transforme son panier en commande validée et peut demander l’annulation avant expédition.
 - <strong>L’Administrateur <code>GESTIONNAIRE</code></strong> : gère au quotidien les produits, les catégories, les mouvements de stock (avec motif obligatoire) et le cycle d’expédition des commandes.
-- <strong>L’Administrateur <code>SUPER</code></strong> : dispose en plus du privilège exclusif d’administrer l’équipe d’administration (<code>/admin/equipe</code>) et les paramètres globaux de la boutique (<code>/admin/parametres</code> : TVA, frais de port, seuil de gratuité, durée de conservation).</p>
+- <strong>L’Administrateur <code>SUPER</code></strong> : dispose en plus du privilège exclusif d’administrer l’équipe d’administration (<code>/admin/equipe</code>) et les paramètres globaux de la boutique (<code>/admin/parametres</code> : TVA, frais de port, seuil de gratuité, durée de conservation).</p><aside class="footnote" id="note-2-2"><a class="footnote-back" href="#appel-note-2-2">Note 2 —</a> OWASP Foundation, « OWASP Application Security Verification Standard », site d’une fondation de sécurité applicative, https://owasp.org/www-project-application-security-verification-standard/, consulté le 27 décembre 2026.</aside>
 <table>
 <thead>
 <tr>
@@ -750,7 +754,7 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 2. <strong>Rejet de SQLite en production :</strong> bien que rapide en lecture mono-utilisateur, son verrouillage au niveau du fichier entier provoquerait des conflits d’écriture lors de commandes concurrentes, et l’absence de procédures stockées rend impossible le respect de la compétence 9 du sujet.
 3. <strong>Arbitrage MySQL / MariaDB vs PostgreSQL :</strong> PostgreSQL constitue techniquement une alternative remarquable (notamment pour ses DDL transactionnels et ses index partiels). Toutefois, le couple <strong>MySQL 8.0 / MariaDB</strong> s’impose ici en raison de la contrainte explicite <code>CT-03</code> du sujet, de son intégration immédiate dans les piles LAMP académiques (<em>LineServ</em>) et de son support natif des procédures stockées SQL/PSM appelées via <code>pdo_mysql</code>.</p>
 <h4 id="ref-1-4-4">1.4.4 Pourquoi choisir MariaDB (compatibilité MySQL 8.0) pour MiniShop ?</h4>
-<p>Bien que le cahier des charges mentionne historiquement « MySQL », l’équipe a conçu et validé MiniShop pour fonctionner de manière identique sur <strong>MySQL 8.0.16+</strong> et <strong>MariaDB 10.6+</strong> (et déployé concrètement sur <strong>MariaDB 11.8.6</strong> dans la VM de recette de recette Debian 13, tout en conservant <strong>MySQL 8.0</strong> dans la chaîne d’intégration continue GitHub Actions). Quatre arguments décisifs expliquent l’utilisation de <strong>MariaDB</strong> :</p>
+<p>Bien que le cahier des charges mentionne historiquement « MySQL », l’équipe a conçu et validé MiniShop pour fonctionner de manière identique sur <strong>MySQL 8.0.16+</strong> et <strong>MariaDB 10.6+</strong> (et déployé concrètement sur <strong>MariaDB 11.8.6</strong> dans la VM de recette Debian 13, tout en conservant <strong>MySQL 8.0</strong> dans la chaîne d’intégration continue GitHub Actions). Les manuels respectifs documentent les lectures verrouillantes InnoDB et les procédures stockées qui justifient les choix transactionnels présentés ici<sup class="footnote-call"><a href="#note-7-2" id="appel-note-7-2">[7]</a></sup><sup class="footnote-call"><a href="#note-8-2" id="appel-note-8-2">[8]</a></sup>. Quatre arguments décisifs expliquent l’utilisation de <strong>MariaDB</strong> :</p><aside class="footnote" id="note-7-2"><a class="footnote-back" href="#appel-note-7-2">Note 7 —</a> MariaDB Foundation, « InnoDB Lock Modes », documentation technique officielle, https://mariadb.com/kb/en/innodb-lock-modes/, consulté le 27 décembre 2026.</aside><aside class="footnote" id="note-8-2"><a class="footnote-back" href="#appel-note-8-2">Note 8 —</a> Oracle, « InnoDB Locking Reads », <em>MySQL 8.0 Reference Manual</em>, documentation technique officielle, https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html, consulté le 27 décembre 2026.</aside>
 <table>
 <thead>
 <tr>
@@ -1492,7 +1496,7 @@ public static function verifier(): void
 
 <h3 id="ref-3-3">3.3 Normalisation complète : dépendances fonctionnelles, 1FN/2FN/3FN, PK/FK et redondances</h3>
 <p>Le sujet officiel (p. 6, section <a href="#ref-3">3</a>.A.iii) exige explicitement de traiter cinq points précis. Ils sont démontrés rigoureusement ci-dessous.</p>
-<h4 id="ref-1">1. Dépendances fonctionnelles identifiées (DF)</h4>
+<h4 id="1-dependances-fonctionnelles-identifiees-df">1. Dépendances fonctionnelles identifiées (DF)</h4>
 <table>
 <thead>
 <tr>
@@ -1550,7 +1554,7 @@ public static function verifier(): void
 </tbody>
 </table>
 <p id="table-16"><em>Tableau 16 — Dépendances fonctionnelles identifiées sur les 9 tables.</em></p>
-<h4 id="ref-2">2. Vérification formelle 1FN, 2FN et 3FN</h4>
+<h4 id="2-verification-formelle-1fn-2fn-et-3fn">2. Vérification formelle 1FN, 2FN et 3FN</h4>
 <table>
 <thead>
 <tr>
@@ -1600,7 +1604,7 @@ public static function verifier(): void
 </tbody>
 </table>
 <p id="table-17"><em>Tableau 17 — Démonstration de normalisation 1FN / 2FN / 3FN.</em></p>
-<h4 id="ref-3">3. &amp; 4. Justification des clés primaires (PK) et clés étrangères (FK)</h4>
+<h4 id="3-4-justification-des-cles-primaires-pk-et-cles-etrangeres-fk">3. &amp; 4. Justification des clés primaires (PK) et clés étrangères (FK)</h4>
 <table>
 <thead>
 <tr>
@@ -1650,7 +1654,7 @@ public static function verifier(): void
 </tbody>
 </table>
 <p id="table-18"><em>Tableau 18 — Justification des clés primaires, uniques et étrangères.</em></p>
-<h4 id="ref-5">5. Redondances identifiées et contrôles de non-contradiction</h4>
+<h4 id="5-redondances-identifiees-et-controles-de-non-contradiction">5. Redondances identifiées et contrôles de non-contradiction</h4>
 <table>
 <thead>
 <tr>
@@ -3341,6 +3345,7 @@ public function cacheAside(string $cle, int $ttlBase, callable $source): mixed
 <li><strong>Typographie et source exacte :</strong> pile système native (<code>system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif</code>) complétée pour le seul glyphe euro (<code>unicode-range: U+20AC</code>) par <code>public/fonts/minishop-euro.woff2</code> (<code>MiniShopEuro</code>), extrait de <strong>Lato Regular</strong> (<code>google/fonts</code>, <code>ofl/lato/Lato-Regular.ttf</code>, blob <code>0f3d0f837d24834b9b5b0a6b735459c56f5e75c3</code>) sous licence <strong>SIL OFL 1.1</strong> (<code>public/fonts/OFL.txt</code>, CSP <code>font-src 'self'</code>). Les prix utilisent <code>font-variant-numeric: tabular-nums</code> (alignement vertical) et l’échelle modulaire <code>1,25</code> (<code>12 / 14 / 16 / 20 / 25 / 31 / 39 px</code>) avec <code>max-width: 68ch</code> sur les textes.</li>
 <li><strong>Grille et responsive :</strong> unité de base <code>8 px</code>, conteneur <code>max-width: 1180px</code>, grille catalogue adaptative <code>1 / 2 / 3</code> colonnes (<code>360 / 640 / 1024 px</code>), tableaux back-office repliés avec attributs <code>data-label</code> sur mobile et feuille dédiée <code>public/css/print.css</code> pour les commandes et CGV.</li>
 </ul>
+<p>La fiche de la police Lato et son renvoi de licence constituent la source externe de l’extrait typographique embarqué dans le projet<sup class="footnote-call"><a href="#note-10-1" id="appel-note-10-1">[10]</a></sup>.</p><aside class="footnote" id="note-10-1"><a class="footnote-back" href="#appel-note-10-1">Note 10 —</a> Google Fonts, « Lato », catalogue typographique en ligne, https://fonts.google.com/specimen/Lato, consulté le 27 décembre 2026.</aside>
 <h4 id="ref-4-2-3">4.2.3 Iconographie (<code>Lucide</code> / <code>ISC</code>), photographie à 2 niveaux, 12 composants, UTC et i18n</h4>
 <ul>
 <li><strong>Iconographie sourcée sans CDN :</strong> tracés SVG <strong>Lucide</strong> (licence <strong>ISC</strong>, <em>Cole Bemis Feather MIT 2013–2022 &amp; Lucide Contributors 2022</em>) inlinés côté serveur dans <code>app/Security/xss.php</code> (<code>icone()</code>, <code>icone_categorie()</code> : <code>laptop</code>, <code>headphones</code>, <code>shopping-bag</code>, <code>watch</code>, repli <code>tag</code>), compatibles avec <code>img-src 'self' data:</code> et vérifiés sans URL externe par <code>css_contract.php</code>.</li>
@@ -3369,9 +3374,10 @@ public function cacheAside(string $cle, int $ttlBase, callable $source): mixed
 </tbody>
 </table>
 <p id="table-50"><em>Tableau 50 — Synthèse des 12 composants UI, règles WCAG 2.1 AA et discipline éditoriale.</em></p>
+<p>Les critères de contraste, de navigation au clavier, de zoom et de réduction des mouvements du <a href="#table-50">Tableau 50</a> sont rapprochés des critères de succès des WCAG 2.1 au niveau AA<sup class="footnote-call"><a href="#note-9-1" id="appel-note-9-1">[9]</a></sup>.</p><aside class="footnote" id="note-9-1"><a class="footnote-back" href="#appel-note-9-1">Note 9 —</a> W3C, « Web Content Accessibility Guidelines (WCAG) 2.1 », recommandation W3C, https://www.w3.org/TR/WCAG21/, consulté le 27 décembre 2026.</aside>
 <p>En complément, la traduction intégrale <strong>FR / EN</strong> (<code>public/js/i18n-en.js</code>, vérifiée sur <code>48</code> vues et <code>45</code> messages métier) et le choix du fuseau horaire (stockage serveur strictement <strong>UTC</strong> via <code>app/Tools/Heure.php</code>, projection navigateur selon <code>localStorage</code> et <code>public/js/tz-lookup.js</code> sans envoi GPS) assurent l’accessibilité linguistique et temporelle (<code>ENF-07</code>).</p>
 <h4 id="ref-4-2-4">4.2.4 Parcours UX anti-désorientation (« ne jamais être perdu ») et conformité aux lois européennes</h4>
-<p>L’ergonomie d’une boutique en ligne ne vise pas uniquement l’esthétique : elle doit garantir que l’utilisateur <strong>sache à tout moment où il se trouve, ce qu’il peut faire ensuite et combien il paiera réellement</strong>, tout en respectant le droit européen de la consommation et du numérique :</p>
+<p>L’ergonomie d’une boutique en ligne ne vise pas uniquement l’esthétique : elle doit garantir que l’utilisateur <strong>sache à tout moment où il se trouve, ce qu’il peut faire ensuite et combien il paiera réellement</strong>, tout en respectant le droit européen de la consommation et du numérique. Les choix de consentement, d’information et de conservation des données sont également rapprochés des obligations expliquées par la CNIL pour le RGPD<sup class="footnote-call"><a href="#note-5-1" id="appel-note-5-1">[5]</a></sup> :</p><aside class="footnote" id="note-5-1"><a class="footnote-back" href="#appel-note-5-1">Note 5 —</a> CNIL, « RGPD : de quoi parle-t-on ? », site d’une autorité administrative indépendante, https://www.cnil.fr/fr/rgpd-de-quoi-parle-t-on, consulté le 27 décembre 2026.</aside>
 <ol>
 <li>
 <p><strong>Architecture anti-désorientation (« ne jamais être perdu ») :</strong>
@@ -3575,7 +3581,7 @@ public function cacheAside(string $cle, int $ttlBase, callable $source): mixed
 <li><strong>Fiabilité du verdict (<code>scripts/wasm_verdict.mjs</code>) :</strong> les <strong>9/9 cas</strong> de contrôle garantissent une interprétation sans ambiguïté des codes de sortie : <strong>255</strong> signale une erreur fatale, <strong>1</strong> un échec, <strong>2</strong> un scénario non joué et <strong>0</strong> un succès.</li>
 </ul>
 <h4 id="ref-4-3-3">4.3.3 Recette navigateur Docker/Playwright exécutée le 27 décembre 2026</h4>
-<p>Une campagne de navigateur réelle a complété les contrôles HTTP, SQL et WebAssembly. Elle est lancée localement depuis le profil Compose <code>tests</code> : le service <code>playwright</code> utilise Chromium dans une image dédiée, rejoint le réseau interne Compose via l’alias DNS qualifié <code>app.minishop.test</code>, et contrôle l’application PHP/Apache ainsi que MariaDB sans exposer la base de données sur l’hôte. Le lanceur <code>scripts/run-playwright.mjs</code> emploie <strong>Yargs</strong> pour les arguments et <strong>Pino</strong> pour les journaux structurés ; il ne réimplémente ni analyseur d’arguments ni journaliseur.</p>
+<p>Une campagne de navigateur réelle a complété les contrôles HTTP, SQL et WebAssembly. Elle est lancée localement depuis le profil Compose <code>tests</code> : le service <code>playwright</code> utilise Chromium dans une image dédiée, rejoint le réseau interne Compose via l’alias DNS qualifié <code>app.minishop.test</code>, et contrôle l’application PHP/Apache ainsi que MariaDB sans exposer la base de données sur l’hôte. Cette organisation reprend le principe d’isolation par services décrit par la documentation Docker Compose<sup class="footnote-call"><a href="#note-11-1" id="appel-note-11-1">[11]</a></sup> et les parcours E2E s’appuient sur l’outillage Playwright<sup class="footnote-call"><a href="#note-12-1" id="appel-note-12-1">[12]</a></sup>. Le lanceur <code>scripts/run-playwright.mjs</code> emploie <strong>Yargs</strong> pour les arguments et <strong>Pino</strong> pour les journaux structurés ; il ne réimplémente ni analyseur d’arguments ni journaliseur.</p><aside class="footnote" id="note-11-1"><a class="footnote-back" href="#appel-note-11-1">Note 11 —</a> Docker Inc., « Docker Compose documentation », documentation technique officielle, https://docs.docker.com/compose/, consulté le 27 décembre 2026.</aside><aside class="footnote" id="note-12-1"><a class="footnote-back" href="#appel-note-12-1">Note 12 —</a> Microsoft, « Playwright documentation », documentation technique officielle, https://playwright.dev/docs/intro, consulté le 27 décembre 2026.</aside>
 <p>La commande de recette est la suivante :</p>
 <pre><code class="language-bash">docker compose --profile tests run --rm --build playwright --all
 </code></pre>
@@ -5436,7 +5442,7 @@ docker compose up --build
 <p>Les résultats de validation donnent une mesure de ce périmètre. La campagne VM consignée réunit <code>60/60</code> étapes, <code>29/29</code> scénarios SQL, <code>105/105</code> vérifications HTTP SQL et <code>8/8</code> scénarios de concurrence ; la mesure HTTP atteint un <code>p95</code> de <code>6,0 ms</code> sur le jeu de volumétrie indiqué. La campagne navigateur Docker/Playwright complète ces résultats par <code>4/4</code> parcours Chromium. Ces chiffres ne valent toutefois que pour les environnements, les données et les scénarios décrits dans le rapport : ils ne remplacent ni une recette humaine, ni un audit de production, ni une validation par un commanditaire.</p>
 <h3 id="apports-techniques-et-methodologiques-du-projet">Apports techniques et méthodologiques du projet</h3>
 <p>L’apport technique le plus concret réside dans le passage d’une règle métier formulée en langage naturel à une garantie vérifiable. Une consigne telle que « ne pas vendre plus que le stock disponible » est devenue une chaîne complète : contrôle de saisie, procédure transactionnelle, verrou en base, déclencheur de cohérence, scénario de concurrence et lecture de l’historique. De même, l’immutabilité du prix n’est pas seulement annoncée : les valeurs facturées sont figées dans les lignes de commande et les modifications ultérieures du catalogue ne réécrivent pas les achats passés. Cette articulation entre modèle, code et preuve constitue un acquis plus précis que la simple familiarité avec PHP ou SQL.</p>
-<p>Le projet a aussi permis de relier les décisions de conception aux contraintes de sécurité et d’exploitation. PDO préparé, hachage <code>bcrypt</code>, régénération de session, jetons CSRF, contrôles d’accès par rôle, échappement HTML et en-têtes HTTP ne sont pas des ajouts indépendants : ils interviennent sur des routes, des données et des actions mutatives déterminées. La production du manuel illustré, des scripts Compose et des campagnes Playwright a enfin montré que la testabilité et la documentation doivent être prévues dans l’architecture, plutôt qu’ajoutées à la fin du développement.</p>
+<p>Le projet a aussi permis de relier les décisions de conception aux contraintes de sécurité et d’exploitation. PDO préparé, hachage <code>bcrypt</code>, régénération de session, jetons CSRF, contrôles d’accès par rôle, échappement HTML et en-têtes HTTP ne sont pas des ajouts indépendants : ils interviennent sur des routes, des données et des actions mutatives déterminées, conformément aux recommandations de vérification OWASP et de l’ANSSI<sup class="footnote-call"><a href="#note-2-3" id="appel-note-2-3">[2]</a></sup><sup class="footnote-call"><a href="#note-3-2" id="appel-note-3-2">[3]</a></sup>. La production du manuel illustré, des scripts Compose et des campagnes Playwright a enfin montré que la testabilité et la documentation doivent être prévues dans l’architecture, plutôt qu’ajoutées à la fin du développement.</p><aside class="footnote" id="note-2-3"><a class="footnote-back" href="#appel-note-2-3">Note 2 —</a> OWASP Foundation, « OWASP Application Security Verification Standard », site d’une fondation de sécurité applicative, https://owasp.org/www-project-application-security-verification-standard/, consulté le 27 décembre 2026.</aside><aside class="footnote" id="note-3-2"><a class="footnote-back" href="#appel-note-3-2">Note 3 —</a> Agence nationale de la sécurité des systèmes d’information, « Recommandations pour la sécurisation des sites Web », site institutionnel, https://cyber.gouv.fr/publications/recommandations-pour-la-securisation-des-sites-web, consulté le 27 décembre 2026.</aside>
 <p>Sur le plan méthodologique, la WBS a rendu visible la dépendance entre conception des données, règles transactionnelles, interface et validation. Les documents versionnés, les conventions de revue et les générateurs de livrables ont facilité la reproductibilité et la relecture. Le bilan d’activité met néanmoins en évidence une faiblesse précise : le planning prévisionnel est détaillé, mais le temps réellement consommé et les écarts de jalons ne sont pas suffisamment consignés. Une prochaine équipe devrait tenir, à chaque semaine, un suivi court des tâches terminées, des blocages, du temps passé, des décisions et des risques. Cette mesure permettrait de comparer le prévu au réalisé sans reconstituer l’histoire du projet après coup.</p>
 <h3 id="perspectives-devolution-priorisees">Perspectives d’évolution priorisées</h3>
 <p>Avant toute ouverture commerciale, la priorité est de terminer ce qui manque au cycle de confiance de l’utilisateur : intégration d’un prestataire de paiement en environnement <em>sandbox</em>, notifications transactionnelles par SMTP authentifié, preuve durable de confirmation et gestion explicite des retours. Ces évolutions doivent être accompagnées de webhooks signés, de clés stockées hors du dépôt et de tests d’idempotence afin qu’un même événement de paiement ne crée jamais deux commandes ou deux changements de statut.</p>
@@ -5445,31 +5451,104 @@ docker compose up --build
 <div class="page-break"></div>
 
 <h2 id="bibliographie-et-sitographie">Bibliographie et sitographie</h2>
-<p>Les références ci-dessous distinguent les documents académiques et les ressources en ligne consultées pour la conception. Sauf indication contraire, les ressources Web ont été consultées le <strong>27 décembre 2026</strong>. Elles complètent les sources versionnées dans le dépôt ; elles ne remplacent pas les preuves de recette présentées dans le rapport.</p>
-<h3 id="textes-de-reference-academique-et-cahier-des-charges">Textes de référence académique et cahier des charges</h3>
-<ul>
-<li><strong>[1] NGUYEN T.-P.</strong> <em>Sujet officiel SAÉ 302 — MiniShop : Cahier des charges, Spécifications du système, Conception BD/SQL, Application PHP/PDO et Barème</em>, IUT de Nice Côte d’Azur, Université Côte d’Azur, 2026.</li>
-<li><strong>[2] AFNOR.</strong> <em>Normes NF Z 41-006 (Présentation des thèses et documents assimilés) et NF Z 44-005 (Références bibliographiques)</em>, Paris : Association Française de Normalisation.</li>
-</ul>
-<h3 id="securite-applicative-modelisation-et-protection-des-donnees">Sécurité applicative, modélisation et protection des données</h3>
-<ul>
-<li><strong>[3] OWASP Foundation.</strong> <em>OWASP Top 10:2021 — The Ten Most Critical Web Application Security Risks</em> et <em>Application Security Verification Standard (ASVS) v4.0.3</em>. Disponible sur : <code>https://owasp.org/</code>.</li>
-<li><strong>[4] ANSSI.</strong> <em>Recommandations pour la sécurisation des sites Web</em> et <em>Guide d’hygiène informatique</em>. Paris : SGDSN. Disponible sur : <code>https://cyber.gouv.fr/</code>.</li>
-<li><strong>[5] Object Management Group (OMG).</strong> <em>OMG Unified Modeling Language (UML), Version 2.5.1</em>. 2017. Disponible sur : <code>https://www.omg.org/spec/UML/</code>.</li>
-<li><strong>[6] CNIL &amp; Légifrance.</strong> <em>Référentiel activités commerciales</em>, <em>Lignes directrices cookies et traceurs</em>, <em>Code de la consommation</em> (<code>L. 221-21</code>, <code>D. 221-5</code>, <code>R. 221-1</code>, <code>D. 211-2</code>) et <em>Code de commerce</em> (<code>L. 123-22</code>), 2024–2026. Disponibles sur : <code>https://www.cnil.fr/</code> et <code>https://www.legifrance.gouv.fr/</code>.</li>
-</ul>
-<h3 id="documentation-technique-des-technologies-employees-et-sources-de-scaling">Documentation technique des technologies employées et sources de scaling</h3>
-<ul>
-<li><strong>[7] The PHP Group.</strong> <em>PHP Manual — PDO, Password Hashing (<code>password_hash</code>), Session Security (<code>session.save_handler</code>), PHP-FPM (<code>pm.max_children</code>) &amp; OPcache Preloading</em>. Disponible sur : <code>https://www.php.net/manual/fr/</code>.</li>
-<li><strong>[8] MariaDB Foundation &amp; Oracle Corp.</strong> <em>MariaDB 10.6+ / MySQL 8.0 Reference Manual — InnoDB Buffer Pool, <code>max_connections</code>, Locking Reads (<code>SELECT ... FOR UPDATE</code>), Replication, Stored Routines and Triggers</em>. Disponible sur : <code>https://mariadb.com/kb/</code> et <code>https://dev.mysql.com/doc/</code>.</li>
-<li><strong>[9] Apache Software Foundation, NGINX &amp; Redis Ltd.</strong> <em>Apache HTTP Server <code>mpm_event</code> Documentation</em> (<code>https://httpd.apache.org/docs/</code>), <em>NGINX HTTP Load Balancing</em> (<code>https://nginx.org/en/docs/</code>) et <em>Redis Official Documentation — Session Store &amp; Caching</em> (<code>https://redis.io/docs/</code>).</li>
-<li><strong>[10] Union européenne, Mozilla Foundation (MDN) &amp; W3C.</strong> <em>Directives 2011/83/UE (consommateurs), (UE) 2023/2673 (rétractation en ligne), (UE) 2019/882 (European Accessibility Act)</em>, <em>Règlement (UE) 2022/2065 (DSA)</em>, <em>Norme EN 301 549</em> et <em>WCAG 2.1 AA</em> (<code>https://eur-lex.europa.eu/</code> et <code>https://www.w3.org/TR/WCAG21/</code>).</li>
-</ul>
-<h3 id="ressources-graphiques-licences-et-corpus-documentaire-interne">Ressources graphiques, licences et corpus documentaire interne</h3>
-<ul>
-<li><strong>[11]</strong> Lucide Contributors &amp; Cole Bemis (Feather). <em>Lucide Icons</em> (licence <strong>ISC</strong>, SVG inline dans <code>app/Security/xss.php</code>) ; Google Fonts / Łukasz Dziedzic, <em>Lato Regular</em> (licence <strong>SIL OFL 1.1</strong>, glyphe <code>U+20AC</code> <code>public/fonts/minishop-euro.woff2</code>, <code>public/fonts/OFL.txt</code>).</li>
-<li><strong>[12]</strong> Polsinelli J., Gouiaa C., <em>Corpus documentaire interne MiniShop</em> : <em>Architecture logicielle</em> (<code>ARCHITECTURE.md</code>), <em>Cahier des charges</em> (<code>docs/01</code>), <em>Document de tests et validation</em> (<code>docs/02</code>), <em>Support de soutenance</em> (<code>docs/03</code>), <em>Conception BD et SQL</em> (<code>docs/04</code>), <em>Note cybersécurité</em> (<code>docs/07</code>), <em>Stratégie de tests</em> (<code>docs/11</code>), <em>Information juridique e-commerce</em> (<code>docs/12</code>), <em>Politique de conservation</em> (<code>docs/18</code>), <em>Audit UML</em> (<code>docs/23</code>), <em>Direction artistique</em> (<code>docs/DA.md</code>), <em>Procès-verbal de recette</em> (<code>docs/pv-recette.md</code>) et <em>Mesures de performance</em> (<code>tests/perf/dernieres_mesures.txt</code>), Université Côte d’Azur, 2026.</li>
-</ul>
+<p>Les appels de notes présents dans le corps du rapport renvoient aux notices ci-dessous. La <strong>bibliographie</strong> rassemble les documents académiques et normatifs ; la <strong>sitographie</strong> décrit séparément chaque page Web consultée. Les ressources en ligne ont été consultées le <strong>27 décembre 2026</strong>, sauf indication contraire. Les documents internes versionnés dans le dépôt restent distingués des sources externes : ils constituent les preuves du projet, pas une publication tierce.</p>
+<h3 id="bibliographie">Bibliographie</h3>
+<ol>
+<li><strong>NGUYEN, Thanh-Phuong.</strong> <em>Sujet officiel SAÉ 302 — MiniShop : cahier des charges, spécifications du système, conception BD/SQL, application PHP/PDO et barème</em>. Nice : IUT Nice Côte d’Azur, Université Côte d’Azur, 2026, p. 1–8.</li>
+</ol>
+<h3 id="sitographie">Sitographie</h3>
+<table>
+<thead>
+<tr>
+<th>Repère</th>
+<th>Adresse</th>
+<th>Type de site</th>
+<th>Sujet de la page consultée</th>
+<th>Date de consultation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[2]</td>
+<td><a href="https://owasp.org/www-project-application-security-verification-standard/">https://owasp.org/www-project-application-security-verification-standard/</a></td>
+<td>Site d’une fondation de sécurité applicative</td>
+<td><em>OWASP Application Security Verification Standard</em> : exigences d’authentification, de contrôle d’accès et de protection des données.</td>
+<td>27 décembre 2026</td>
+</tr>
+<tr>
+<td>[3]</td>
+<td><a href="https://cyber.gouv.fr/publications/recommandations-pour-la-securisation-des-sites-web">https://cyber.gouv.fr/publications/recommandations-pour-la-securisation-des-sites-web</a></td>
+<td>Site institutionnel français</td>
+<td>Recommandations ANSSI pour la sécurisation des sites Web.</td>
+<td>27 décembre 2026</td>
+</tr>
+<tr>
+<td>[4]</td>
+<td><a href="https://www.omg.org/spec/UML/2.5.1/">https://www.omg.org/spec/UML/2.5.1/</a></td>
+<td>Site d’un organisme de normalisation</td>
+<td>Spécification UML 2.5.1 et documents associés.</td>
+<td>27 décembre 2026</td>
+</tr>
+<tr>
+<td>[5]</td>
+<td><a href="https://www.cnil.fr/fr/rgpd-de-quoi-parle-t-on">https://www.cnil.fr/fr/rgpd-de-quoi-parle-t-on</a></td>
+<td>Site d’une autorité administrative indépendante</td>
+<td>Présentation du RGPD et des obligations principales de protection des données.</td>
+<td>27 décembre 2026</td>
+</tr>
+<tr>
+<td>[6]</td>
+<td><a href="https://www.php.net/manual/fr/book.pdo.php">https://www.php.net/manual/fr/book.pdo.php</a></td>
+<td>Documentation technique officielle</td>
+<td>API PDO : connexion, requêtes préparées et traitement des erreurs PHP.</td>
+<td>27 décembre 2026</td>
+</tr>
+<tr>
+<td>[7]</td>
+<td><a href="https://mariadb.com/kb/en/innodb-lock-modes/">https://mariadb.com/kb/en/innodb-lock-modes/</a></td>
+<td>Documentation technique officielle</td>
+<td>Modes de verrouillage InnoDB utilisés lors des lectures et écritures concurrentes.</td>
+<td>27 décembre 2026</td>
+</tr>
+<tr>
+<td>[8]</td>
+<td><a href="https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html">https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html</a></td>
+<td>Documentation technique officielle</td>
+<td>Lectures verrouillantes MySQL 8.0, dont <code>SELECT ... FOR UPDATE</code>.</td>
+<td>27 décembre 2026</td>
+</tr>
+<tr>
+<td>[9]</td>
+<td><a href="https://www.w3.org/TR/WCAG21/">https://www.w3.org/TR/WCAG21/</a></td>
+<td>Recommandation W3C</td>
+<td>WCAG 2.1 : critères de succès du niveau AA pour l’accessibilité Web.</td>
+<td>27 décembre 2026</td>
+</tr>
+<tr>
+<td>[10]</td>
+<td><a href="https://fonts.google.com/specimen/Lato">https://fonts.google.com/specimen/Lato</a></td>
+<td>Catalogue typographique en ligne</td>
+<td>Police Lato et renvoi vers les informations de licence SIL Open Font License.</td>
+<td>27 décembre 2026</td>
+</tr>
+<tr>
+<td>[11]</td>
+<td><a href="https://docs.docker.com/compose/">https://docs.docker.com/compose/</a></td>
+<td>Documentation technique officielle</td>
+<td>Docker Compose : définition et exécution d’applications multi-conteneurs.</td>
+<td>27 décembre 2026</td>
+</tr>
+<tr>
+<td>[12]</td>
+<td><a href="https://playwright.dev/docs/intro">https://playwright.dev/docs/intro</a></td>
+<td>Documentation technique officielle</td>
+<td>Playwright : installation et principes des tests de bout en bout multi-navigateurs.</td>
+<td>27 décembre 2026</td>
+</tr>
+</tbody>
+</table>
+<h3 id="corpus-documentaire-interne-minishop">Corpus documentaire interne MiniShop</h3>
+<p><strong>POLSINELLI, Johan ; GOUIAA, Chahd.</strong> <em>Corpus documentaire interne MiniShop</em> : <em>Architecture logicielle</em> (<code>ARCHITECTURE.md</code>), <em>Cahier des charges</em> (<code>docs/01</code>), <em>Document de tests et validation</em> (<code>docs/02</code>), <em>Support de soutenance</em> (<code>docs/03</code>), <em>Conception BD et SQL</em> (<code>docs/04</code>), <em>Note cybersécurité</em> (<code>docs/07</code>), <em>Stratégie de tests</em> (<code>docs/11</code>), <em>Information juridique e-commerce</em> (<code>docs/12</code>), <em>Politique de conservation</em> (<code>docs/18</code>), <em>Audit UML</em> (<code>docs/23</code>), <em>Direction artistique</em> (<code>docs/DA.md</code>), <em>Procès-verbal de recette</em> (<code>docs/pv-recette.md</code>) et <em>Mesures de performance</em> (<code>tests/perf/dernieres_mesures.txt</code>). Nice : Université Côte d’Azur, 2026.</p>
 <div class="page-break"></div>
 
 <h2 id="annexes-techniques">Annexes techniques</h2>

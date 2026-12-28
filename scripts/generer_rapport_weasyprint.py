@@ -39,6 +39,8 @@ MARKDOWN_EXTENSION_CONFIGS: Final = {
 FRONT_MATTER_TO_REPLACE: Final = {"Sommaire", "Table des figures", "Table des tableaux"}
 TABLE_CAPTION: Final = re.compile(r"^\*Tableau\s+(\d+)\s+[—-]")
 FIGURE_CAPTION: Final = re.compile(r"^\*Figure\s+(\d+)\s+[—-]")
+FOOTNOTE_CALL: Final = re.compile(r"\[\^([A-Za-z0-9_-]+)\]")
+FOOTNOTE_DEFINITION: Final = re.compile(r"^\s*\[\^([A-Za-z0-9_-]+)\]:\s*(.+?)\s*$")
 
 
 def anchor_for_number(number: str) -> str:
@@ -106,7 +108,10 @@ def heading_with_anchor(line: str) -> str:
     chapter = re.match(r"^Chapitre\s+(\d+)\b", title, flags=re.IGNORECASE)
     if chapter:
         return f"{marks} {title} {{#{anchor_for_number(chapter.group(1))}}}"
-    number = re.match(r"^(\d+(?:\.\d+)*)\b", title)
+    # Les sous-sections structurantes commencent par au moins deux niveaux
+    # (``1.2`` ou ``1.2.3``). Les titres de listes numérotées placés en h4
+    # (``1. Dépendances…``) ne doivent pas réutiliser l’ancre du chapitre 1.
+    number = re.match(r"^(\d+\.\d+(?:\.\d+)*)\b", title)
     if number:
         return f"{marks} {title} {{#{anchor_for_number(number.group(1))}}}"
     appendix = re.match(r"^Annexe\s+([A-H])\b", title, re.IGNORECASE)
@@ -173,9 +178,17 @@ def anchor_tables_in_html(body_html: str) -> str:
     )
 
 
-def extract_report_body(source: str) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]]]:
-    """Prépare le corps du rapport et collecte ses figures et tableaux."""
-    lines = source.splitlines()
+def extract_report_body(source: str) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]], dict[str, str]]:
+    """Prépare le corps du rapport et collecte figures, tableaux et notes."""
+    notes: dict[str, str] = {}
+    lignes_sans_definitions: list[str] = []
+    for line in source.splitlines():
+        definition = FOOTNOTE_DEFINITION.match(line)
+        if definition:
+            notes[definition.group(1)] = definition.group(2)
+        else:
+            lignes_sans_definitions.append(line)
+    lines = lignes_sans_definitions
     start = next((index for index, line in enumerate(lines) if line.strip() == "## Remerciements"), 0)
     end = next((index for index in range(start, len(lines)) if lines[index].strip() == "## Fin du rapport"), len(lines))
     body_lines = lines[start:end]
@@ -208,7 +221,73 @@ def extract_report_body(source: str) -> tuple[str, list[tuple[str, str]], list[t
 
     tables = collect_table_entries(transformed)
     transformed, figures = process_figures(transformed)
-    return "\n".join(transformed), figures, tables
+    return "\n".join(transformed), figures, tables, notes
+
+
+def inline_markdown_to_html(texte: str) -> str:
+    """Convertit le marquage inline autorisé dans une note en HTML sûr.
+
+    Les notes sont stockées dans le Markdown source, mais ne doivent pas laisser
+    apparaître leurs astérisques ou leurs accents graves dans la version HTML.
+    L’échappement est réalisé avant le remplacement des balises contrôlées.
+    """
+    contenu = html.escape(texte)
+    contenu = re.sub(r"`([^`]+)`", r"<code>\1</code>", contenu)
+    contenu = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", contenu)
+    return re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", contenu)
+
+
+def render_footnotes(notes: dict[str, str], appels: list[tuple[str, str, str]]) -> str:
+    """Construit les notes rendues juste après le paragraphe de leur appel."""
+    rendered: list[str] = []
+    for identifiant, identifiant_appel, identifiant_note in appels:
+        reference = notes[identifiant]
+        rendered.append(
+            f'<aside class="footnote" id="{identifiant_note}">'
+            f'<a class="footnote-back" href="#{identifiant_appel}">'
+            f'Note {html.escape(identifiant)} —</a> {inline_markdown_to_html(reference)}</aside>'
+        )
+    return "".join(rendered)
+
+
+def insert_footnotes(body_html: str, notes: dict[str, str]) -> str:
+    """Transforme les appels Markdown et insère chaque source après son paragraphe.
+
+    Chaque occurrence reçoit des identifiants HTML distincts : une même source
+    peut ainsi être appelée dans plusieurs passages sans doublon d’``id`` ni
+    retour ambigu lorsque le lecteur active le lien de la note.
+    """
+    occurrences: dict[str, int] = {}
+
+    def transform_paragraph(match: re.Match[str]) -> str:
+        """Insère les renvois dans un paragraphe ou un élément de liste."""
+        paragraph = match.group(0)
+        appels: list[tuple[str, str, str]] = []
+
+        def replace_call(call: re.Match[str]) -> str:
+            identifiant = call.group(1)
+            if identifiant not in notes:
+                return call.group(0)
+            occurrences[identifiant] = occurrences.get(identifiant, 0) + 1
+            occurrence = occurrences[identifiant]
+            suffixe = f"{identifiant}-{occurrence}"
+            identifiant_appel = f"appel-note-{suffixe}"
+            identifiant_note = f"note-{suffixe}"
+            appels.append((identifiant, identifiant_appel, identifiant_note))
+            return (
+                f'<sup class="footnote-call"><a href="#{identifiant_note}" '
+                f'id="{identifiant_appel}">[{html.escape(identifiant)}]</a></sup>'
+            )
+
+        paragraph = FOOTNOTE_CALL.sub(replace_call, paragraph)
+        return paragraph + render_footnotes(notes, appels)
+
+    return re.sub(
+        r"<(?P<bloc>p|li)(?:\s[^>]*)?>.*?</(?P=bloc)>",
+        transform_paragraph,
+        body_html,
+        flags=re.DOTALL,
+    )
 
 
 def make_figure_list(entries: list[tuple[str, str]]) -> str:
@@ -374,6 +453,10 @@ figure { margin:4mm auto 6mm; text-align:center; break-inside:avoid; }
 figure img { display:block; max-width:100%; max-height:150mm; object-fit:contain; margin:0 auto 2mm; }
 figcaption { color:var(--muted); font-size:8pt; line-height:1.35; }
 blockquote { margin:3mm 0; padding:2mm 4mm; color:var(--muted); border-left:2px solid var(--blue); }
+.footnote-call { margin-left:1pt; font-size:7pt; line-height:0; vertical-align:super; }
+.footnote-call a { color:var(--blue); text-decoration:none; font-weight:700; }
+.footnote { margin:-1.5mm 0 3.5mm; padding:1.8mm 0 0; border-top:.45pt solid var(--line); color:var(--muted); font-size:7.2pt; line-height:1.38; break-inside:avoid; }
+.footnote-back { color:var(--muted); text-decoration:none; font-weight:700; }
 hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 .back-cover { page:backcover; height:297mm; padding:34mm 28mm; display:flex; flex-direction:column; justify-content:center; color:var(--navy); text-align:left; }
 .back-cover h2 { margin:0 0 18mm; font-size:24pt; color:var(--navy); text-align:center; }
@@ -384,12 +467,13 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 
 def render_html(source: str, base_href: str) -> str:
     """Rend le Markdown complet avec navigations internes et listes cliquables."""
-    markdown_text, figures, tables = extract_report_body(source)
+    markdown_text, figures, tables, notes = extract_report_body(source)
     parser = markdown.Markdown(
         extensions=MARKDOWN_EXTENSIONS,
         extension_configs=MARKDOWN_EXTENSION_CONFIGS,
     )
     body_html = anchor_tables_in_html(parser.convert(markdown_text))
+    body_html = insert_footnotes(body_html, notes)
     back_cover_heading = re.search(r"<h2(?:\s+[^>]*)?>Quatrième de couverture</h2>", body_html)
     if back_cover_heading is not None:
         back_cover_marker = back_cover_heading.group(0)

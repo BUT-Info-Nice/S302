@@ -588,6 +588,39 @@ REFERENCES_INTERNES = re.compile(
     r"|\b(?:figure|tableau)\s+\d+[a-z]?\b|§\s*\d+(?:\.\d+)+|\bannexe\s+[a-z]\b",
     flags=re.IGNORECASE,
 )
+MOTIF_APPEL_NOTE = re.compile(r"\[\^([A-Za-z0-9_-]+)\]")
+MOTIF_DEFINITION_NOTE = re.compile(r"^\s*\[\^([A-Za-z0-9_-]+)\]:\s*(.+?)\s*$")
+
+
+def extraire_notes_de_bas_de_page(lignes: list[str]) -> tuple[list[str], dict[str, str]]:
+    """Sépare les définitions de notes de bas de page du corps Markdown.
+
+    La syntaxe compacte ``[^1]`` et ``[^1]: source`` conserve les appels au
+    plus près de l'affirmation documentée. Les définitions sont retirées du
+    flux normal afin que le moteur PDF les rende, en petit corps, sous le
+    paragraphe qui les appelle plutôt que dans la bibliographie.
+
+    Args:
+        lignes: Lignes Markdown complètes du document source.
+
+    Returns:
+        Les lignes sans définitions et le dictionnaire ``identifiant -> note``.
+
+    Raises:
+        ValueError: Si un même identifiant reçoit deux définitions différentes.
+    """
+    corps: list[str] = []
+    notes: dict[str, str] = {}
+    for ligne in lignes:
+        trouve = MOTIF_DEFINITION_NOTE.match(ligne)
+        if trouve is None:
+            corps.append(ligne)
+            continue
+        identifiant, contenu = trouve.groups()
+        if identifiant in notes and notes[identifiant] != contenu:
+            raise ValueError(f"Note de bas de page dupliquée : {identifiant}")
+        notes[identifiant] = contenu
+    return corps, notes
 
 
 def segments(texte: str) -> list[tuple[str, str]]:
@@ -767,17 +800,25 @@ def entrees_reperes_automatiques(
 class Redacteur:
     """Moteur de mise en page des blocs Markdown vers un objet Document FPDF."""
 
-    def __init__(self, pdf: Document, source: Path, ancres: dict[str, int]) -> None:
-        """Associe le document PDF, la source Markdown et ses destinations.
+    def __init__(
+        self,
+        pdf: Document,
+        source: Path,
+        ancres: dict[str, int],
+        notes_de_bas_de_page: dict[str, str] | None = None,
+    ) -> None:
+        """Associe le moteur de rédaction à la source, ses ancres et ses notes.
 
         Args:
             pdf: Instance ``Document`` dans laquelle écrire.
             source: Chemin du fichier source servant de référence aux images.
             ancres: Destinations internes préallouées pour la navigation.
+            notes_de_bas_de_page: Définitions appelées par la syntaxe ``[^n]``.
         """
         self.pdf = pdf
         self.source = source
         self.ancres = ancres
+        self.notes_de_bas_de_page = notes_de_bas_de_page or {}
 
     def _police(self, genre: str, taille: float) -> None:
         if genre == "code":
@@ -1010,6 +1051,55 @@ class Redacteur:
             self.pdf.ln(1.4)
         self.pdf.set_text_color(*ENCRE)
 
+    def _appels_de_note(self, texte: str) -> tuple[str, list[tuple[str, str]]]:
+        """Remplace les appels Markdown par des renvois PDF et retrouve leur texte.
+
+        Args:
+            texte: Paragraphe pouvant contenir des appels ``[^n]``.
+
+        Returns:
+            Le texte affichable et les notes, dans leur ordre d'apparition.
+        """
+        appels: list[tuple[str, str]] = []
+        deja_vus: set[str] = set()
+
+        def remplacer(trouve: re.Match[str]) -> str:
+            identifiant = trouve.group(1)
+            contenu = self.notes_de_bas_de_page.get(identifiant)
+            if contenu is not None and identifiant not in deja_vus:
+                appels.append((identifiant, contenu))
+                deja_vus.add(identifiant)
+            return f"[{identifiant}]"
+
+        return MOTIF_APPEL_NOTE.sub(remplacer, texte), appels
+
+    def note_de_bas_de_page(self, identifiant: str, contenu: str) -> None:
+        """Rend une note source en petit corps sous le paragraphe qui l'appelle.
+
+        Une note est placée immédiatement après son appel afin de rester sur la
+        même page que l'affirmation référencée, même lorsqu'un paragraphe arrive
+        près d'un saut de page. Son format distinct la sépare du texte courant
+        tout en gardant l'adresse ou l'ouvrage visible au moment de la lecture.
+
+        Args:
+            identifiant: Numéro ou identifiant affiché dans l'appel de note.
+            contenu: Référence bibliographique ou sitographique complète.
+        """
+        hauteur_estimee = 10.0
+        if self.pdf.will_page_break(hauteur_estimee):
+            self.pdf.add_page()
+        y = self.pdf.get_y() + 0.7
+        self.pdf.set_draw_color(*TRAIT)
+        self.pdf.set_line_width(0.16)
+        self.pdf.line(self.pdf.l_margin, y, self.pdf.w - self.pdf.r_margin, y)
+        self.pdf.ln(2.0)
+        self.pdf.set_font("Sans", "I", 7.1)
+        self.pdf.set_text_color(*ENCRE_DOUCE)
+        note = f"Note {identifiant} — {enlever_marquage_inline(contenu)}"
+        self.pdf.multi_cell(0, 3.35, nettoyer(note), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+        self.pdf.set_text_color(*ENCRE)
+        self.pdf.ln(1.6)
+
     def paragraphe(self, texte: str, retrait: float = 0, destination: int | None = None) -> None:
         """Rend un paragraphe justifié à gauche avec retrait optionnel.
 
@@ -1018,13 +1108,18 @@ class Redacteur:
             retrait: Décalage horizontal en millimètres depuis la marge gauche.
             destination: Ancre interne positionnée au début du paragraphe.
         """
+        texte, appels = self._appels_de_note(texte)
         if destination is not None:
             if self.pdf.get_y() > self.pdf.h - self.pdf.b_margin - 12:
                 self.pdf.add_page()
             self.pdf.set_link(destination, page=self.pdf.page_no(), y=self.pdf.get_y())
         self.pdf.set_x(self.pdf.l_margin + retrait)
         self.ligne_riche(texte, 9.8, 4.9, retrait_continuation=retrait)
-        self.pdf.ln(6.2)
+        self.pdf.ln(2.4 if appels else 6.2)
+        for identifiant, contenu in appels:
+            self.note_de_bas_de_page(identifiant, contenu)
+        if appels:
+            self.pdf.ln(2.2)
 
     def puce(self, texte: str, niveau: int = 0, lien: int | None = None) -> None:
         """Rend un élément de liste à puces, cliquable lorsqu'il vise une ancre.
@@ -1034,6 +1129,7 @@ class Redacteur:
             niveau: Profondeur d'imbrication (0 ou 1).
             lien: Destination PDF interne, utile pour les entrées de sommaire.
         """
+        texte, appels = self._appels_de_note(texte)
         retrait = 4 + niveau * RETRAIT_SUSPENDU_LISTE
         x_marqueur = self.pdf.l_margin + retrait
         self.pdf.set_x(x_marqueur)
@@ -1052,6 +1148,8 @@ class Redacteur:
             retrait_continuation=retrait_continuation,
         )
         self.pdf.ln(ESPACEMENT_LISTE)
+        for identifiant, contenu in appels:
+            self.note_de_bas_de_page(identifiant, contenu)
 
     def reperes_automatiques(
         self,
@@ -1162,6 +1260,7 @@ class Redacteur:
             numero: Numéro d'ordre affiché.
             texte: Contenu de l'élément de liste.
         """
+        texte, appels = self._appels_de_note(texte)
         retrait = 4.0
         x_marqueur = self.pdf.l_margin + retrait
         self.pdf.set_x(x_marqueur)
@@ -1177,6 +1276,8 @@ class Redacteur:
             retrait_continuation=retrait_continuation,
         )
         self.pdf.ln(ESPACEMENT_LISTE)
+        for identifiant, contenu in appels:
+            self.note_de_bas_de_page(identifiant, contenu)
 
     def _colorer_code(
         self, lignes: list[str], langage: str
@@ -1562,7 +1663,7 @@ def convertir(
     markdown = source.read_text(encoding="utf-8")
     premier_titre = re.search(r"^#\s+(.+)$", markdown, flags=re.M)
     titre_document = titre or (premier_titre.group(1).strip() if premier_titre else source.stem)
-    lignes = markdown.splitlines()
+    lignes, notes_de_bas_de_page = extraire_notes_de_bas_de_page(markdown.splitlines())
     pdf = Document(titre_document)
     pdf.add_page()
     est_rapport_minishop = source.name == "27-rapport-universitaire-projet-minishop.md"
@@ -1584,7 +1685,7 @@ def convertir(
     entrees_tableaux = (
         entrees_reperes_automatiques(lignes, ancres, "Tableau") if navigation_automatique else []
     )
-    redacteur = Redacteur(pdf, source, ancres)
+    redacteur = Redacteur(pdf, source, ancres, notes_de_bas_de_page)
 
     index = 0
     if est_rapport_minishop:

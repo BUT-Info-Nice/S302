@@ -11,10 +11,12 @@ ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
+from generer_rapport_weasyprint import insert_footnotes, render_html  # noqa: E402
 from md_to_pdf import (  # noqa: E402
     construire_ancres,
     entrees_reperes_automatiques,
     entrees_sommaire_automatique,
+    extraire_notes_de_bas_de_page,
     navigation_automatique_active,
 )
 
@@ -69,6 +71,35 @@ class NavigationRapportTest(unittest.TestCase):
         numeros = [re.match(r"Tableau (\d+[a-z]?)", entree[0]).group(1) for entree in entrees]
         self.assertEqual(len(numeros), len(set(numeros)))
         self.assertEqual(numeros[-3:], ["83", "84", "85"])
+
+    def test_definitions_de_notes_sont_retirees_du_flux_et_toutes_appelees(self) -> None:
+        """Les appels source restent près du texte, sans définitions imprimées à la fin."""
+        corps, notes = extraire_notes_de_bas_de_page(self.lignes)
+        appels = set(re.findall(r"\[\^([A-Za-z0-9_-]+)\]", "\n".join(corps)))
+        self.assertEqual(appels, set(notes))
+        self.assertEqual(set(notes), {str(index) for index in range(1, 13)})
+        self.assertNotIn("[^1]:", "\n".join(corps))
+
+    def test_html_rend_des_notes_cliquables_a_l_occurrence_exacte(self) -> None:
+        """Chaque note HTML possède un aller-retour interne et un identifiant unique."""
+        rendu = render_html(SOURCE.read_text(encoding="utf-8"), "../../")
+        identifiants = re.findall(r'\sid="([^"]+)"', rendu)
+        self.assertEqual(len(identifiants), len(set(identifiants)))
+        self.assertIn('href="#note-1-1" id="appel-note-1-1">[1]</a>', rendu)
+        self.assertIn('id="note-1-1"', rendu)
+        self.assertIn("<em>Sujet officiel SAÉ 302", rendu)
+        self.assertNotRegex(rendu, r"\[\^[A-Za-z0-9_-]+\]")
+        self.assertNotIn("[^1]:", rendu)
+
+    def test_html_rend_aussi_une_note_placee_dans_une_liste(self) -> None:
+        """Les notes restent exploitables si une ressource est citée dans une liste."""
+        rendu = insert_footnotes(
+            "<ul><li>Élément documenté[^source].</li></ul>",
+            {"source": "Auteur, *source de référence*."},
+        )
+        self.assertIn('href="#note-source-1" id="appel-note-source-1">[source]</a>', rendu)
+        self.assertIn('<aside class="footnote" id="note-source-1">', rendu)
+        self.assertIn("<em>source de référence</em>", rendu)
 
 
 if __name__ == "__main__":
