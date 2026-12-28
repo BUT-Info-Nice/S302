@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Projet** | MiniShop — site e-commerce avec back-office |
-| **Cadre** | SAE — BUT Informatique / Licence 3, Université Côte d'Azur |
+| **Cadre** | SAÉ — Situation d’Apprentissage et d’Évaluation · BUT Informatique / Licence 3, Université Côte d'Azur |
 | **Référent** | Mr Thanh-Phuong Nguyen — `thanh-phuong.nguyen@univ-cotedazur.fr` |
 | **Barème visé** | 20 points — pénalités couvertes : script SQL manquant (−3), procédure stockée manquante (−1, max −5), déclencheur manquant (−1, max −5), entité MCD manquante (−2), mauvaise cardinalité (−1) |
 | **Plan imposé par le sujet** | **A)** Analyse de BD : i) MCD · ii) MLD · iii) Normalisation · iv) Script SQL — **B)** Procédures stockées (≥ 5) + question pédagogique — **C)** Triggers (≥ 5) |
@@ -69,7 +69,7 @@
 | `PARAMETRE` | paramètres métier sans redéploiement (`frais_port`, `franchise_port`, `tva_defaut`, `conservation_compte`) | `cle` | valeur, unité, commentaire (`comment`), date de modification |
 | `STOCK_MOVEMENT_HISTORY` | snapshot d'audit des ajustements manuels de stock (survit à la suppression du produit) | `id_mouvement` | produit (id, référence, nom), mode (`SET`/`DELTA`), quantité, stocks avant/après, motif, auteur, rôle, horodatage |
 
-Associations : `PASSER` (CLIENT↔COMMANDE), `COMPORTER` (COMMANDE↔LIGNE_COMMANDE), `ETRE VENDU DANS` (PRODUIT↔LIGNE_COMMANDE), `CLASSER` (CATEGORIE↔PRODUIT), `ETRE TRACÉE DANS` (COMMANDE↔ORDER_STATUS_HISTORY), `AUDITER` (PRODUIT↔STOCK_MOVEMENT_HISTORY sans FK), `PARAMETRER` (PARAMETRE↔PRODUIT/COMMANDE).
+Associations métier : `PASSER` (CLIENT↔COMMANDE), `COMPORTER` (COMMANDE↔LIGNE_COMMANDE), `ETRE VENDU DANS` (PRODUIT↔LIGNE_COMMANDE), `CLASSER` (CATEGORIE↔PRODUIT), `ETRE TRACÉE DANS` (COMMANDE↔ORDER_STATUS_HISTORY) et `AUDITER` (PRODUIT↔STOCK_MOVEMENT_HISTORY, snapshot sans FK). Les traits pointillés de `PARAMETRE` vers `PRODUIT` (`tva_defaut`) et `COMMANDE` (`frais_port`, `franchise_port`) expriment seulement une dépendance de configuration lue par les procédures : ils ne représentent ni une association métier ni une clé étrangère.
 
 #### 12.1.3 Cardinalités, avec justification ligne à ligne
 
@@ -434,16 +434,16 @@ Le tableau relie chaque fichier aux parties du présent document qui l'analysent
 | Fichier | Contenu | Rattaché à | Lignes |
 |---|---|---|---:|
 | [`sql/01_minishop_schema.sql`](../sql/01_minishop_schema.sql) | DDL : 9 tables SQL (8 entités métier et `stock_movement_history`, table technique d’audit du stock), 3 vues, index FULLTEXT + jeu de données de référence (4 catégories, 36 produits, 3 clients, 1 admin, hashes `password_hash()`, table `parametre`) | A.1 · A.2 · A.4 · A.5 | 371 |
-| [`sql/02_minishop_procedures.sql`](../sql/02_minishop_procedures.sql) | directive `DELIMITER` + 1 fonction (`fn_param`) + 18 procédures stockées | B.1 · B.2 · B.3 | 1040 |
+| [`sql/02_minishop_procedures.sql`](../sql/02_minishop_procedures.sql) | directive `DELIMITER` + 1 fonction (`fn_param`) + 18 procédures stockées | B.1 · B.2 · B.3 | 1044 |
 | [`sql/03_minishop_triggers.sql`](../sql/03_minishop_triggers.sql) | directive `DELIMITER` + 16 déclencheurs (blocs A stock, B prix/immuabilité, C catégories, D commandes/historique) | C.1 · C.2 · C.3 | 315 |
-| [`sql/04_minishop_demo.sql`](../sql/04_minishop_demo.sql) | 4 commandes de démonstration créées **par `CALL` des procédures** (déclencheurs réellement exécutés) | A.5 | 46 |
+| [`sql/04_minishop_demo.sql`](../sql/04_minishop_demo.sql) | 4 commandes de démonstration créées **par `CALL` des procédures** (déclencheurs réellement exécutés) | A.5 | 48 |
 | [`tests/sql/fixture.sql`](../tests/sql/fixture.sql) | jeu de données des tests (état de référence mémorisé dans `stock_initial`) | C.3 · doc 02 | 108 |
 | [`tests/sql/manifest.txt`](../tests/sql/manifest.txt) | manifeste des 29 scénarios SQL (résultat attendu par scénario ; pas une preuve de rejeu) | C.3 · doc 02 | 38 |
 | [`tests/perf/mesurer.sh`](../tests/perf/mesurer.sh) | protocole de mesure p95 HTTP (`ENF-01`) | doc 02 §5 | 86 |
 | [`tests/perf/mesurer_sql.sh`](../tests/perf/mesurer_sql.sh) | mesure côté base : plans d'exécution, p95, coût d'une écriture métier | A.3 · doc 02 §5 | 131 |
 | [`scripts/gen_volumes.sh`](../scripts/gen_volumes.sh) | générateur de volumétrie (200 produits / 1 000 commandes via les procédures) | doc 02 §5 | 25 |
-| [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | workflow CI GitHub Actions du dépôt ; il ne prouve pas un pipeline GitLab IUT | CDC §14.2 | 873 |
-| [`.gitignore`](../.gitignore) | secrets hors dépôt (`app/Config/env.php`), artefacts régénérables | CDC §14.1 règle 7 | 64 |
+| [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | workflow CI GitHub Actions du dépôt ; il ne prouve pas un pipeline GitLab IUT | CDC §14.2 | 987 |
+| [`.gitignore`](../.gitignore) | secrets hors dépôt (`app/Config/env.php`), artefacts régénérables | CDC §14.1 règle 7 | 70 |
 
 **Rejeu complet** (le 01 crée la base et fait `USE` ; 02 et 03 contiennent la directive `DELIMITER` ;
 03 et 04 supposent les objets des étapes précédentes) :

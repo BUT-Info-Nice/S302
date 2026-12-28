@@ -948,3 +948,7 @@ captures/validation/0390.png,Captures du manuel utilisateur,"Présence, non-vide
 captures/validation/0768.png,Captures du manuel utilisateur,"Présence, non-vide ; capture Playwright pleine page de démonstration"
 captures/validation/1024.png,Captures du manuel utilisateur,"Présence, non-vide ; capture Playwright pleine page de démonstration"
 captures/validation/1440.png,Captures du manuel utilisateur,"Présence, non-vide ; capture Playwright pleine page de démonstration"
+docs/31-audit-conception-bd.md,Documentation,Présence et non-vide ; audit de conformité du document de conception BD selon le barème ii
+livrables/docx/31-audit-conception-bd.docx,Livrables générés,Présence et non-vide uniquement
+livrables/html/31-audit-conception-bd.html,Livrables générés,Présence et non-vide uniquement
+livrables/pdf/31-audit-conception-bd.pdf,Livrables générés,Présence et non-vide uniquement

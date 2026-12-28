@@ -1070,7 +1070,7 @@ Cette section est la synthèse lisible du **document de conception de base de do
 | `PARAMETRE` | paramètres métier sans redéploiement (`frais_port`, `franchise_port`, `tva_defaut`, `conservation_compte`) | `cle` | valeur, unité, commentaire (`comment`), date de modification |
 | `STOCK_MOVEMENT_HISTORY` | snapshot d'audit des ajustements manuels de stock (survit à la suppression du produit) | `id_mouvement` | produit (id, référence, nom), mode (`SET`/`DELTA`), quantité, stocks avant/après, motif, auteur, rôle, horodatage |
 
-Associations : `PASSER` (CLIENT↔COMMANDE), `COMPORTER` (COMMANDE↔LIGNE_COMMANDE), `ETRE VENDU DANS` (PRODUIT↔LIGNE_COMMANDE), `CLASSER` (CATEGORIE↔PRODUIT), `ETRE TRACÉE DANS` (COMMANDE↔ORDER_STATUS_HISTORY), `AUDITER` (PRODUIT↔STOCK_MOVEMENT_HISTORY sans FK), `PARAMETRER` (PARAMETRE↔PRODUIT/COMMANDE).
+Associations métier : `PASSER` (CLIENT↔COMMANDE), `COMPORTER` (COMMANDE↔LIGNE_COMMANDE), `ETRE VENDU DANS` (PRODUIT↔LIGNE_COMMANDE), `CLASSER` (CATEGORIE↔PRODUIT), `ETRE TRACÉE DANS` (COMMANDE↔ORDER_STATUS_HISTORY) et `AUDITER` (PRODUIT↔STOCK_MOVEMENT_HISTORY, snapshot sans FK). Les traits pointillés de `PARAMETRE` vers `PRODUIT` (`tva_defaut`) et `COMMANDE` (`frais_port`, `franchise_port`) expriment seulement une dépendance de configuration lue par les procédures : ils ne représentent ni une association métier ni une clé étrangère.
 
 #### 12.1.3 Cardinalités, avec justification ligne à ligne
 

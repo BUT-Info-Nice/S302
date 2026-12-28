@@ -136,6 +136,8 @@ COM ||--|{ LIG : "COMPORTER (1,1 — 1,N · RB-04)"
 PRO ||--o{ LIG : "ETRE VENDU DANS (1,1 — 0,N · RB-06)"
 COM ||--o{ HIS : "ETRE TRACEE DANS (1,1 — 0,N · RB-11)"
 PRO ..o{ SMH : "AUDITER (snapshot sans FK)"
+PAR .. PRO : "tva_defaut"
+PAR .. COM : "frais_port / franchise_port"
 
 note right of ADM
   Aucune FK vers COMMANDE ou PRODUIT :
