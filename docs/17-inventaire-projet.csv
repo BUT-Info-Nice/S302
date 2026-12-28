@@ -540,9 +540,7 @@ public/img/illustration-achat.jpg,Ressources et point d’entrée publics,Prése
 public/img/logo-iut-nice-cote-azur.png,Ressources publiques,Présence et non-vide uniquement
 public/img/logo-universite-cote-azur.png,Ressources publiques,Présence et non-vide uniquement
 public/img/k87.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
-public/img/logo-iut-nice-cote-azur.png,Ressources publiques,Présence et non-vide uniquement
 public/img/logo-mark.svg,Ressources et point d’entrée publics,"Présence, non-vide, structure XML SVG"
-public/img/logo-universite-cote-azur.png,Ressources publiques,Présence et non-vide uniquement
 public/img/logo.svg,Ressources et point d’entrée publics,"Présence, non-vide, structure XML SVG"
 public/img/power20.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
 public/img/procast.svg,Ressources publiques,"Présence, non-vide ; XML par contrôle séparé"
@@ -788,20 +786,6 @@ uploads/test_global_v3.png,Copies SQL et captures,Présence et non-vide uniqueme
 uploads/test_global_v4.png,Copies SQL et captures,Présence et non-vide uniquement
 uploads/test_global_v5.png,Copies SQL et captures,Présence et non-vide uniquement
 uploads/test_global_v6_1720.png,Copies SQL et captures,Présence et non-vide uniquement
-.dockerignore,Configuration et fichiers racine,"Présence, non-vide ; exclusions du contexte de build Docker/Podman"
-Dockerfile,Configuration et fichiers racine,"Présence, non-vide ; recette OCI Docker/Podman"
-compose.yaml,Configuration et fichiers racine,"Présence, non-vide ; manifeste Compose Docker/Podman"
-docker/apache-vhost.conf,Configuration des conteneurs,"Présence, non-vide ; DocumentRoot Apache limité à public/"
-docker/entrypoint.sh,Configuration des conteneurs,"Présence, non-vide ; syntaxe shell si Bash disponible"
-docs/recette/tests-sql-linserv-2026-12-07.md,Documentation,Présence et non-vide uniquement
-docker/playwright.Dockerfile,Configuration des conteneurs,"Présence, non-vide ; image Playwright dédiée"
-playwright.config.mjs,Configuration et fichiers racine,"Présence, non-vide ; configuration des parcours navigateur"
-scripts/run-playwright.mjs,Outils et intégration continue,"Présence, non-vide ; lanceur Playwright avec Pino et Yargs"
-tests/playwright/admin.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours back-office Playwright"
-tests/playwright/client.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours client Playwright"
-tests/playwright/support.mjs,Tests navigateur,"Présence, non-vide ; fixtures et données synthétiques Playwright"
-tests/playwright/visitor.spec.mjs,Tests navigateur,"Présence, non-vide ; parcours visiteur Playwright"
-scripts/generer_rapport_weasyprint.py,Scripts et outillage,"Présence, non-vide, syntaxe Python ; rendu WeasyPrint du rapport SAÉ 302"
 captures/accueil/0320.png,Captures du manuel utilisateur,"Présence, non-vide ; capture Playwright pleine page de démonstration"
 captures/accueil/0390.png,Captures du manuel utilisateur,"Présence, non-vide ; capture Playwright pleine page de démonstration"
 captures/accueil/0768.png,Captures du manuel utilisateur,"Présence, non-vide ; capture Playwright pleine page de démonstration"
@@ -964,25 +948,3 @@ captures/validation/0390.png,Captures du manuel utilisateur,"Présence, non-vide
 captures/validation/0768.png,Captures du manuel utilisateur,"Présence, non-vide ; capture Playwright pleine page de démonstration"
 captures/validation/1024.png,Captures du manuel utilisateur,"Présence, non-vide ; capture Playwright pleine page de démonstration"
 captures/validation/1440.png,Captures du manuel utilisateur,"Présence, non-vide ; capture Playwright pleine page de démonstration"
-docs/images/manuel/accueil.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/admin-categories.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/admin-commandes.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/admin-connexion.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/admin-equipe.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/admin-parametres.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/admin-produit-nouveau.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/admin-produits.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/admin-stocks.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/admin-tableau-de-bord.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/catalogue-filtre.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/commande-client.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/commandes-client.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/compte.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/connexion.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/contact.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/inscription.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/panier.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/produit.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-docs/images/manuel/validation.png,Illustrations du manuel utilisateur,"Présence, non-vide ; extrait recadré d’une capture Playwright pour le rapport PDF"
-scripts/generer_rapport.py,Scripts et outillage,"Présence, non-vide, syntaxe Python ; régénération du rapport et des index automatiques"
-tests/python/test_rapport_navigation.py,Tests Python,"Présence, non-vide, syntaxe Python ; contrôle des index automatiques du rapport"
