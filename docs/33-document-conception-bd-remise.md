@@ -26,7 +26,7 @@ La conception ci-dessous répond aux éléments A, B et C demandés par le sujet
 
 Conformément à la partie 3.A.i du sujet (p. 6), le Modèle Conceptuel des Données modélise 9 entités (`CLIENT`, `ADMINISTRATEUR`, `CATEGORIE`, `PRODUIT`, `COMMANDE`, `LIGNE_COMMANDE`, `ORDER_STATUS_HISTORY`, `PARAMETRE` et `STOCK_MOVEMENT_HISTORY`) et justifie chaque cardinalité ligne à ligne.
 
-![Modèle Conceptuel des Données MiniShop à 9 entités](diagrams/mcd_minishop.png)
+![Modèle Conceptuel des Données MiniShop à 9 entités](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479878/mcd_minishop.png)
 
 *Figure 9 — Modèle Conceptuel des Données (MCD) complet à 9 entités.*
 
@@ -47,7 +47,7 @@ Refus explicites de conception à défendre devant le jury :
 
 ### 1.2 Modèle Logique des Données (MLD) et vues relationnelles
 
-![Modèle Logique des Données MiniShop](diagrams/mld_minishop.png)
+![Modèle Logique des Données MiniShop](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479879/mld_minishop.png)
 
 *Figure 10 — Modèle Logique des Données (MLD) issu de la dérivation du MCD.*
 
@@ -229,7 +229,7 @@ Les repères suivants expliquent la séquence de protection :
 
 Cette combinaison évite qu’une concurrence ne transforme silencieusement une rupture en stock nul et conserve la règle même si une écriture SQL contourne un contrôleur PHP.
 
-![Automate des états et transitions d’une commande](diagrams/etats_commande.png)
+![Automate des états et transitions d’une commande](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479874/etats_commande.png)
 
 *Figure 11 — Automate à 6 états du cycle de vie d’une commande contrôlé par `trg_commande_transition_statut`.*
 

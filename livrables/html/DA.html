@@ -272,8 +272,7 @@ footer.doc p { text-align: left; margin: 0; }
 Il précède l'implémentation (<code>public/css/app.css</code>) et la <strong>valide</strong> : chaque décision ci-dessous
 correspond à un token ou un composant du code, et au test <code>tests/php/css_contract.php</code>.</p>
 <p><strong>Périmètre.</strong> Interface web responsive (360 px → 1440 px), deux contextes (boutique, back-office),
-14 écrans, accessibilité <strong>WCAG 2.1 AA</strong> (ENF-08), zéro dépendance externe (polices système et glyphe euro local, SVG inline,
-aucune CDN) pour rester conforme à <code>ENF-20</code> (« aucune dépendance runtime hors PHP/MySQL/Apache »).</p>
+14 écrans, accessibilité <strong>WCAG 2.1 AA</strong> (ENF-08). Les polices système, le glyphe euro local et les SVG inline évitent toute dépendance front de code ; les visuels JPEG/PNG sont servis sur HTTPS par le CDN Cloudinary du projet afin de ne pas alourdir le dépôt. Cette diffusion d’assets ne modifie ni le runtime PHP/MySQL/Apache ni les données métier.</p>
 </blockquote>
 <hr />
 <h2 id="1-methode">1. Méthode<a class="headerlink" href="#1-methode" title="Permanent link"></a></h2>
@@ -899,9 +898,10 @@ les tokens sont prêts (<code>[data-theme="dark"]</code> documenté) si la suite
   Répartition : la pastille de catégorie fait 44 × 44 px (<code>--primaire-fond</code>, rayon <code>--r-sm</code>),
   elle passe en <code>--primaire</code> plein au survol et au focus — l'icône est <strong>décorative</strong>
   (<code>aria-hidden</code>, <code>focusable="false"</code>), le nom de la catégorie reste dans le <code>&lt;h2&gt;</code>/<code>&lt;h3&gt;</code>.
-  Aucun CDN, aucun sprite réseau : les tracés sont dans <code>app/Security/xss.php</code> (<code>icone()</code>,
-  <code>icone_categorie()</code>), donc servis par la page elle-même et compatibles avec la CSP
-  <code>img-src 'self' data:</code>. Un test vérifie qu'aucune icône ne contient d'URL (<code>css_contract.php</code>).</li>
+  Aucun CDN ni sprite réseau n’est requis pour les icônes : les tracés sont dans <code>app/Security/xss.php</code>
+  (<code>icone()</code>, <code>icone_categorie()</code>) et sont servis par la page elle-même. La CSP réserve
+  <code>https://res.cloudinary.com</code> aux seuls visuels JPEG/PNG/SVG approuvés ; un test vérifie
+  que les icônes inlinées n’introduisent aucune URL (<code>css_contract.php</code>).</li>
 <li><strong>Licence des icônes</strong> — Lucide, licence ISC :
   <code>Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).</code>
   <code>All other copyright (c) for Lucide are held by Lucide Contributors 2022.</code>

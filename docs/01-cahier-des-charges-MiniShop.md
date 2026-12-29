@@ -434,17 +434,17 @@ Résumé : l’annexe 17.3 contient `ENF-01`…`ENF-22` (18 critères principaux
 
 #### 5.1.1 Diagramme global (3 acteurs, 14 cas, généralisations, `include`/`extend`)
 
-![Diagramme de cas d'utilisation — vue globale](diagrams/cas_utilisation_global.png)
+![Diagramme de cas d'utilisation — vue globale](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479875/cas_utilisation_global.png)
 
 Lecture : le `Visiteur` ouvre le système sur la consultation, la recherche, le panier et la création de compte ; le `Client` **hérite** du `Visiteur` (généralisation `Client --|> Visiteur`) ; le back-office `Administrateur` est strictement séparé (`RB-13`, avec `SUPER --|> GESTIONNAIRE`) ; les cas `<<include>>` (authentification, panier) factorisent les prérequis communs ; `UC-09 Annuler une commande` est un `<<extend>>` de `UC-08` sous garde `[statut ≤ PAYEE]`, comme le sujet l'indique (annulation depuis l'historique).
 
 #### 5.1.2 Zoom : parcours visiteur et client
 
-![Cas d'utilisation — parcours visiteur et client](diagrams/cas_utilisation_detail.png)
+![Cas d'utilisation — parcours visiteur et client](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479873/cas_utilisation_detail.png)
 
 #### 5.1.3 Zoom : back-office et commandes
 
-![Cas d'utilisation — back-office et commandes](diagrams/cas_utilisation_commandes.png)
+![Cas d'utilisation — back-office et commandes](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479876/cas_utilisation_commandes.png)
 
 #### 5.1.4 Catalogue des 14 cas d'utilisation minimum documentés
 
@@ -524,7 +524,7 @@ La p. 3 du sujet officiel demande de choisir trois cas d’utilisation **autres 
 
 ### 5.2 Diagramme de classes
 
-![Diagramme de classes MiniShop](diagrams/diagramme_classes.png)
+![Diagramme de classes MiniShop](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479872/diagramme_classes.png)
 
 Le sujet demande d'identifier les classes, d'en définir attributs et méthodes, les associations, les cardinalités, et de **justifier** les choix. Les éléments demandés sont donc repris sous forme de tableau (le diagramme seul ne suffit pas à montrer la justification) :
 
@@ -554,39 +554,39 @@ Le CDC prévoit **4 séquences** pour les cas imposés (authentification, recher
 
 #### 5.3.1 Séquence 1 — Authentification
 
-![Séquence 1 — authentification](diagrams/seq_authentification.png)
+![Séquence 1 — authentification](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479876/seq_authentification.png)
 
 Points de conception visibles sur le diagramme : la requête d'authentification passe par `CALL sp_get_credentials(?)` (paramètre préparé, `SEC-01`) ; la **comparaison** du mot de passe reste en PHP avec `password_verify()` (seule `password_verify()` sait comparer un bcrypt en temps constant) ; la session est régénérée à chaque changement de privilège (`SEC-05`) ; l'identifiant inconnu et le mot de passe erroné produisent le **même** message (`SEC-04`).
 
 #### 5.3.2 Séquence 2 — Recherche d'un produit
 
-![Séquence 2 — recherche d'un produit](diagrams/seq_recherche_produit.png)
+![Séquence 2 — recherche d'un produit](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479880/seq_recherche_produit.png)
 
 Le tri est la seule valeur injectée dans le texte SQL : il vient d'une liste blanche de 5 valeurs, ce qui permet de le rendre lisible dans la procédure tout en gardant toutes les données utilisateur sous forme de paramètres liés (`SEC-02`).
 
 #### 5.3.3 Séquence 3 — Ajout au panier
 
-![Séquence 3 — ajout au panier](diagrams/seq_ajout_panier.png)
+![Séquence 3 — ajout au panier](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479877/seq_ajout_panier.png)
 
 Le contrôle de disponibilité est fait **avant** l'écriture en session, et le plafond du `<input max>` n'est qu'une indication : la décision finale appartient au serveur (et, pour une commande, aux triggers).
 
 #### 5.3.4 Séquence 4 — Passer une commande (procédure stockée + triggers)
 
-![Séquence 4 — passer une commande](diagrams/seq_passer_commande.png)
+![Séquence 4 — passer une commande](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479875/seq_passer_commande.png)
 
 Cette séquence est une **illustration de conception**, pas une preuve d’exécution : elle montre le flux de commande envisagé autour de `sp_create_order_from_basket`. Le chemin SQL de `CommandeRepository` appelle cette procédure dans le code ; ni l’appel PDO/MySQL réel ni le comportement transactionnel à l’exécution ne sont validés dans cette révision. Le `ROLLBACK` décrit le comportement attendu de la procédure lorsqu’elle est exécutée sur une base isolée.
 
 #### 5.3.5 Séquence 5 (bonus) — Consulter la fiche produit
 
-![Séquence 5 — fiche produit](diagrams/seq_consulter_catalogue.png)
+![Séquence 5 — fiche produit](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479878/seq_consulter_catalogue.png)
 
 #### 5.3.6 Diagramme d'activités — Passer une commande (chemins nominaux et alternatifs)
 
-![Activité — passer une commande](diagrams/activite_passer_commande.png)
+![Activité — passer une commande](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479873/activite_passer_commande.png)
 
 #### 5.3.7 Diagramme d'états — Cycle de vie d'une commande (`RB-11`)
 
-![États d'une commande](diagrams/etats_commande.png)
+![États d'une commande](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479874/etats_commande.png)
 
 La matrice des transitions de ce diagramme est **la** spécification décrite ici et dans `sp_update_order_status` / `trg_commande_transition_statut` ; `T-12` et `T-13` sont les scénarios référencés, pas la preuve d’un rejeu dans cette révision.
 
@@ -921,7 +921,7 @@ validation rend le port nul et qu'une réécriture après validation est refusé
 
 ### 9.1 Principe : 3 couches MVC, et une quatrième responsabilité assumée côté base
 
-![Architecture MVC MiniShop](diagrams/architecture_mvc.png)
+![Architecture MVC MiniShop](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479873/architecture_mvc.png)
 
 | Couche | Rôle exact | Ce qu'elle **ne fait pas** | Artefacts du dépôt |
 |---|---|---|---|
@@ -1054,7 +1054,7 @@ Cette section est la synthèse lisible du **document de conception de base de do
 
 #### 12.1.1 Diagramme
 
-![MCD MiniShop](diagrams/mcd_minishop.png)
+![MCD MiniShop](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479878/mcd_minishop.png)
 
 #### 12.1.2 Entités et rôle dans le métier
 
@@ -1091,7 +1091,7 @@ Associations métier : `PASSER` (CLIENT↔COMMANDE), `COMPORTER` (COMMANDE↔LIG
 
 ### 12.2 Modèle logique de données (MLD)
 
-![MLD MiniShop](diagrams/mld_minishop.png)
+![MLD MiniShop](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479879/mld_minishop.png)
 
 ```
 CLIENT(id_client PK, nom, prenom, email UK, mot_de_passe_hash, telephone, adresse_livraison,

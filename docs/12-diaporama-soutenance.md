@@ -3,7 +3,7 @@
 - **Mode de données :** `SqlStore` par défaut, `JsonStore` en option
 - **Jeu de démonstration Complet**
 - **Gouvernance documentaire**
-<!-- row-images: docs/img/logos/php.png docs/img/logos/database.png public/img/illustration-achat.jpg docs/img/logos/folder.png -->
+<!-- row-images: https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479797/php.png https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479796/database.png https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479733/illustration-achat.jpg https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479795/folder.png -->
 
 ---
 
@@ -12,8 +12,8 @@
 - **14 cas d'utilisation**, **3 acteurs**
 - Contraintes respectées : **PHP 8.2+ POO**, **MySQL/MariaDB via PDO**
 - Traçabilité native
-![Cas d'utilisation global](docs/diagrams/cas_utilisation_global.png)
-<!-- logos: docs/img/logos/php.png docs/img/logos/mariadb.png docs/img/logos/mysql.png -->
+![Cas d'utilisation global](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479875/cas_utilisation_global.png)
+<!-- logos: https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479797/php.png https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479796/mariadb.png https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479795/mysql.png -->
 > Objectif : une application maintenable, testable et défendable devant le jury, pas une maquette jetable.
 
 ---
@@ -24,7 +24,7 @@
 - **Back-office** · tableau de bord, gestion produits + administrative, équipe
 - **Transverse et CLI** : pages erreurs, journaux locaux, rétention RGPD et rotation des sauvegardes
 <!-- layout: grid-2x2 -->
-<!-- row-images: docs/img/logos/frontoffice.png docs/img/logos/espace_client.png docs/img/logos/backoffice.png docs/img/logos/cli_ops.png -->
+<!-- row-images: https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479794/frontoffice.png https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479795/espace_client.png https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479795/backoffice.png https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479797/cli_ops.png -->
 
 ---
 

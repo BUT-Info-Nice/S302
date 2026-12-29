@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><base href="../../">
+<html lang="fr"><head><meta charset="utf-8"><base href="../../../home/user/S302/">
 <title>Rapport SAÉ 302 — MiniShop</title><style>
 @font-face { font-family: "DejaVu Sans"; src: url("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"); }
 @font-face { font-family: "DejaVu Sans"; font-weight: 700; src: url("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"); }
@@ -1424,7 +1424,7 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 <h3 id="ref-1-4">1.4 Contraintes techniques (<code>CT-01</code> à <code>CT-12</code>), état de l’art et benchmarks comparatifs</h3>
 <p>Un jury universitaire ou d’école d’ingénieurs attend que les choix technologiques ne soient pas subis comme une simple contrainte d’énoncé, mais <strong>justifiés face à l’état de l’art</strong>. Cette section expose d’abord les contraintes du socle PHP, puis confronte PHP 8.2+ aux autres langages serveur, MySQL/MariaDB aux autres SGBD, et explicite enfin les raisons techniques et opérationnelles du recours à <strong>MariaDB</strong> en compatibilité <strong>MySQL 8.0</strong>.</p>
 <h4 id="ref-1-4-1">1.4.1 Contraintes techniques et comparatif des architectures PHP</h4>
-<p>Les douze identifiants techniques MiniShop (<code>CT-01</code> à <code>CT-12</code>) structurent la réponse au sujet. Celui-ci impose explicitement PHP/MySQL/PDO, MVC, procédures, déclencheurs, sécurité, GitLab, un document de tests, un script SQL et une soutenance (p. 5–9)<sup class="footnote-call"><a href="#note-1-2" id="appel-note-1-2">[1]</a></sup>. Les seuils de versions PHP/MySQL/MariaDB, l’absence de framework ou de CDN, le routage sous <code>public/</code> et la séparation détaillée front-office/back-office sont des arbitrages MiniShop, pas des contraintes textuellement prescrites. Les Tableaux 4 et 5 expliquent ces arbitrages.</p><aside class="footnote" id="note-1-2"><a class="footnote-back" href="#appel-note-1-2">Note 1 —</a> NGUYEN, Thanh-Phuong. <em>Sujet officiel SAÉ 302 — MiniShop : cahier des charges, spécifications du système, conception BD/SQL, application PHP/PDO et barème</em>. Nice : IUT Nice Côte d’Azur, Université Côte d’Azur, 2026, p. 1–9. Exemplaire versionné : [<code>docs/sujetSAE.pdf</code>](sujetSAE.pdf), SHA-256 <code>73fa78d71640227956d9215c947feab41b62879f47881152abb219773fa6bc2a</code>. La matrice de correspondance est <code>docs/30-matrice-tracabilite-sujet-officiel.md</code>.</aside>
+<p>Les douze identifiants techniques MiniShop (<code>CT-01</code> à <code>CT-12</code>) structurent la réponse au sujet. Celui-ci impose explicitement PHP/MySQL/PDO, MVC, procédures, déclencheurs, sécurité, GitLab, un document de tests, un script SQL et une soutenance (p. 5–9)<sup class="footnote-call"><a href="#note-1-2" id="appel-note-1-2">[1]</a></sup>. Les seuils de versions PHP/MySQL/MariaDB, l’absence de framework, le contrôle strict des assets Cloudinary, le routage sous <code>public/</code> et la séparation détaillée front-office/back-office sont des arbitrages MiniShop, pas des contraintes textuellement prescrites. Les Tableaux 4 et 5 expliquent ces arbitrages.</p><aside class="footnote" id="note-1-2"><a class="footnote-back" href="#appel-note-1-2">Note 1 —</a> NGUYEN, Thanh-Phuong. <em>Sujet officiel SAÉ 302 — MiniShop : cahier des charges, spécifications du système, conception BD/SQL, application PHP/PDO et barème</em>. Nice : IUT Nice Côte d’Azur, Université Côte d’Azur, 2026, p. 1–9. Exemplaire versionné : [<code>docs/sujetSAE.pdf</code>](sujetSAE.pdf), SHA-256 <code>73fa78d71640227956d9215c947feab41b62879f47881152abb219773fa6bc2a</code>. La matrice de correspondance est <code>docs/30-matrice-tracabilite-sujet-officiel.md</code>.</aside>
 <table>
 <thead>
 <tr>
@@ -1922,8 +1922,8 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 </tr>
 <tr>
 <td><strong>Licence et portabilité</strong></td>
-<td>Éviter les dépendances opaques et toute ressource d’exécution externe ; identifier les composants réutilisés.</td>
-<td>PHP/HTML/CSS/JS natifs, aucune dépendance CDN ; police sous SIL OFL 1.1 et icônes sous ISC documentées au § <code>4.2</code>.</td>
+<td>Éviter les dépendances opaques ; identifier les composants réutilisés et borner les origines externes.</td>
+<td>PHP/HTML/CSS/JS natifs ; police sous SIL OFL 1.1 et icônes sous ISC documentées au § <code>4.2</code> ; seules les images Cloudinary exactes sont admises par le code et la CSP.</td>
 </tr>
 </tbody>
 </table>
@@ -2127,13 +2127,13 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 </tbody>
 </table>
 <p id="table-13"><em>Tableau 13 — Couverture exhaustive des 14 cas d’utilisation minimum imposés par le sujet (complétés par le tableau de bord, la gestion d’équipe <code>SUPER</code> et les paramètres).</em></p>
-<figure id="figure-1"><img src="docs/diagrams/cas_utilisation_commandes.png" alt="Diagramme de cas d’utilisation du processus de commande">
+<figure id="figure-1"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479876/cas_utilisation_commandes.png" alt="Diagramme de cas d’utilisation du processus de commande">
 <figcaption>Diagramme de cas d’utilisation du processus de commande</figcaption></figure>
 
 <p><em>Figure 1 — Diagramme de cas d’utilisation ciblé sur le cycle de vie des commandes et les acteurs habilités.</em></p>
 <div class="page-break"></div>
 
-<figure id="figure-2"><img src="docs/diagrams/activite_passer_commande.png" alt="Diagramme d’activité du parcours de validation de commande">
+<figure id="figure-2"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479873/activite_passer_commande.png" alt="Diagramme d’activité du parcours de validation de commande">
 <figcaption>Diagramme d’activité du parcours de validation de commande</figcaption></figure>
 
 <p><em>Figure 2 — Diagramme d’activité : validation du panier, contrôle des stocks et gestion des échecs.</em></p>
@@ -2196,7 +2196,7 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 
 <h3 id="ref-2-3">2.3 Diagramme de classes et justification des choix de conception objet</h3>
 <p>Le cahier des charges (p. 4) demande de présenter les classes, attributs, méthodes, associations, cardinalités et de <strong>justifier les choix de conception</strong>.</p>
-<figure id="figure-3"><img src="docs/diagrams/diagramme_classes.png" alt="Diagramme de classes de l’application PHP MiniShop">
+<figure id="figure-3"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479872/diagramme_classes.png" alt="Diagramme de classes de l’application PHP MiniShop">
 <figcaption>Diagramme de classes de l’application PHP MiniShop</figcaption></figure>
 
 <p><em>Figure 3 — Diagramme de classes simplifié : contrôleurs, dépôts métier, sécurité et abstraction de persistance.</em></p>
@@ -2208,23 +2208,23 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 
 <h3 id="ref-2-4">2.4 Les 4 diagrammes de séquences (authentification, recherche, panier, commande)</h3>
 <p>Le cahier des charges (p. 4) exige au moins <strong>4 diagrammes de séquences</strong> intégrant procédure stockée et déclencheur lorsque pertinent :</p>
-<figure id="figure-4"><img src="docs/diagrams/seq_authentification.png" alt="Diagramme de séquence — Authentification">
+<figure id="figure-4"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479876/seq_authentification.png" alt="Diagramme de séquence — Authentification">
 <figcaption>Diagramme de séquence — Authentification</figcaption></figure>
 
 <p><em>Figure 4 — Séquence 1 (Authentification) : appel à <code>sp_get_credentials</code>, vérification bcrypt temps constant <code>password_verify()</code> en PHP et régénération d’identifiant de session <code>session_regenerate_id(true)</code>.</em></p>
 <div class="page-break"></div>
 
-<figure id="figure-5"><img src="docs/diagrams/seq_recherche_produit.png" alt="Diagramme de séquence — Rechercher un produit">
+<figure id="figure-5"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479880/seq_recherche_produit.png" alt="Diagramme de séquence — Rechercher un produit">
 <figcaption>Diagramme de séquence — Rechercher un produit</figcaption></figure>
 
 <p><em>Figure 5 — Séquence 2 (Rechercher un produit) : validation de la liste blanche de tri, appel paramétré <code>sp_search_products</code> et rendu HTML échappé par <code>e()</code>.</em></p>
-<figure id="figure-6"><img src="docs/diagrams/seq_ajout_panier.png" alt="Diagramme de séquence — Ajout au panier">
+<figure id="figure-6"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479877/seq_ajout_panier.png" alt="Diagramme de séquence — Ajout au panier">
 <figcaption>Diagramme de séquence — Ajout au panier</figcaption></figure>
 
 <p><em>Figure 6 — Séquence 3 (Ajout au panier) : vérification CSRF, contrôle serveur de visibilité (<code>RB-19</code>) et plafonnement au stock disponible (<code>RB-18</code>).</em></p>
 <div class="page-break"></div>
 
-<figure id="figure-7"><img src="docs/diagrams/seq_passer_commande.png" alt="Diagramme de séquence — Passer une commande">
+<figure id="figure-7"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479875/seq_passer_commande.png" alt="Diagramme de séquence — Passer une commande">
 <figcaption>Diagramme de séquence — Passer une commande</figcaption></figure>
 
 <p><em>Figure 7 — Séquence 4 (Passer une commande) : appel transactionnel <code>sp_create_order_from_basket</code>, verrouillage <code>SELECT ... FOR UPDATE</code>, calcul des frais de port (<code>sp_compute_shipping</code>) et exécution en cascade des triggers de snapshot (<code>trg_ligne_prix_snapshot</code>), décrémentation (<code>trg_ligne_decrement_stock</code>) et audit (<code>trg_history_statut</code>).</em></p>
@@ -2282,7 +2282,7 @@ hr { border:0; border-top:.6pt solid var(--line); margin:5mm 0; }
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
-header(&quot;Content-Security-Policy: default-src 'none'; img-src 'self' data:; font-src 'self'; &quot;
+header(&quot;Content-Security-Policy: default-src 'none'; img-src 'self' data: https://res.cloudinary.com; font-src 'self'; &quot;
      . &quot;style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; &quot;
      . &quot;base-uri 'none'; frame-ancestors 'none'&quot;);
 
@@ -2308,7 +2308,7 @@ public static function verifier(): void
 <p>La protection reste complémentaire à l’autorisation : un jeton valide ne confère aucun droit et les gardes de route ainsi que les contrôles d’appartenance restent nécessaires.</p>
 <h3 id="ref-2-6">2.6 Architecture 3 couches MVC adaptée au système</h3>
 <p>MiniShop implémente une architecture <strong>3 couches logiques MVC</strong> articulée autour d’un point d’entrée unique (<code>public/index.php</code>) et d’un routeur à liste blanche (<code>app/Router.php</code>). Aucune inclusion dynamique de fichier n’est pilotée par l’URL (immunité LFI/RFI), et chaque route déclare explicitement son contrôleur, sa méthode et sa garde (<code>public</code>, <code>client</code>, <code>admin</code> ou <code>super</code>).</p>
-<figure id="figure-8"><img src="docs/diagrams/architecture_mvc.png" alt="Architecture 3 couches MVC et double persistance de MiniShop">
+<figure id="figure-8"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479873/architecture_mvc.png" alt="Architecture 3 couches MVC et double persistance de MiniShop">
 <figcaption>Architecture 3 couches MVC et double persistance de MiniShop</figcaption></figure>
 
 <p><em>Figure 8 — Architecture 3 couches MVC : présentation (<code>public/</code>, <code>app/View/</code>), contrôle et logique métier (<code>Controller</code>, <code>Repository</code>, <code>Security</code>) et persistance duale (<code>SqlStore</code> / <code>JsonStore</code>).</em></p>
@@ -2317,7 +2317,7 @@ public static function verifier(): void
 <h2 id="ref-3">Chapitre <a href="#ref-3">3</a> — Analyse et conception de la base de données (Merise, Normalisation et SQL)</h2>
 <h3 id="ref-3-1">3.1 Modèle Conceptuel des Données (MCD) : entités, associations et cardinalités justifiées</h3>
 <p>Conformément à la partie 3.A.i du sujet (p. 6), le Modèle Conceptuel des Données modélise <strong>9 entités</strong> (<code>CLIENT</code>, <code>ADMINISTRATEUR</code>, <code>CATEGORIE</code>, <code>PRODUIT</code>, <code>COMMANDE</code>, <code>LIGNE_COMMANDE</code>, <code>ORDER_STATUS_HISTORY</code>, <code>PARAMETRE</code> et <code>STOCK_MOVEMENT_HISTORY</code>) et justifie chaque cardinalité ligne à ligne.</p>
-<figure id="figure-9"><img src="docs/diagrams/mcd_minishop.png" alt="Modèle Conceptuel des Données MiniShop à 9 entités">
+<figure id="figure-9"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479878/mcd_minishop.png" alt="Modèle Conceptuel des Données MiniShop à 9 entités">
 <figcaption>Modèle Conceptuel des Données MiniShop à 9 entités</figcaption></figure>
 
 <p><em>Figure 9 — Modèle Conceptuel des Données (MCD) complet à 9 entités.</em></p>
@@ -2369,7 +2369,7 @@ public static function verifier(): void
 - <strong>Pas de colonne <code>PRODUIT.id_commande</code> ni <code>COMMANDE.produits_csv</code> :</strong> la première empêcherait un produit d’être acheté plusieurs fois, la seconde violerait la 1FN.
 - <strong>Autonomie de <code>STOCK_MOVEMENT_HISTORY</code> :</strong> conserve par <em>snapshot</em> l’identifiant, la référence et le nom du produit sans FK bloquante, afin de préserver l’historique d’audit même si un produit non vendu est supprimé.</p>
 <h3 id="ref-3-2">3.2 Modèle Logique des Données (MLD) et vues relationnelles</h3>
-<figure id="figure-10"><img src="docs/diagrams/mld_minishop.png" alt="Modèle Logique des Données MiniShop">
+<figure id="figure-10"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479879/mld_minishop.png" alt="Modèle Logique des Données MiniShop">
 <figcaption>Modèle Logique des Données MiniShop</figcaption></figure>
 
 <p><em>Figure 10 — Modèle Logique des Données (MLD) issu de la dérivation du MCD.</em></p>
@@ -2737,7 +2737,7 @@ END;
 <li><strong>Décrément conditionnel :</strong> le déclencheur <code>AFTER INSERT</code> ne s’exécute qu’après la validation précédente. <code>GREATEST(..., 0)</code> ajoute une borne défensive ; la garantie déterminante reste le contrôle préalable associé au verrouillage transactionnel de la procédure appelante.</li>
 </ol>
 <p>Cette combinaison évite qu’une concurrence ne transforme silencieusement une rupture en stock nul et conserve la règle même si une écriture SQL contourne un contrôleur PHP.</p>
-<figure id="figure-11"><img src="docs/diagrams/etats_commande.png" alt="Automate des états et transitions d’une commande">
+<figure id="figure-11"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479874/etats_commande.png" alt="Automate des états et transitions d’une commande">
 <figcaption>Automate des états et transitions d’une commande</figcaption></figure>
 
 <p><em>Figure 11 — Automate à 6 états du cycle de vie d’une commande contrôlé par <code>trg_commande_transition_statut</code>.</em></p>
@@ -2913,7 +2913,7 @@ END;
 <tr>
 <td><strong>HTML5, CSS3 et JavaScript natif</strong></td>
 <td>Interface responsive, formulaires, amélioration progressive du panier et préférences d’affichage.</td>
-<td>Contrainte <code>CT-04</code> ; le parcours reste disponible sans JavaScript et aucune ressource CDN ne devient un point de panne.</td>
+<td>Contrainte <code>CT-04</code> ; le parcours reste disponible sans JavaScript ni CDN de script ou de police. Les seuls médias distants sont les visuels Cloudinary versionnés et bornés par allowlist.</td>
 </tr>
 <tr>
 <td><strong>PDO avec MySQL 8 / MariaDB</strong></td>
@@ -3365,8 +3365,8 @@ END;
 </tr>
 <tr>
 <td><strong>Implicite (hors schéma MVC)</strong></td>
-<td><strong>DNS</strong> (résolution d’hôte), <strong>TLS</strong> (drapeau <code>secure</code> de <code>MINISHOPSESS</code> dans <code>Auth::demarrer()</code>), <strong>NTP/UTC</strong> (<code>DbConnexion::imposerFuseauUtc()</code> + <code>Heure::maintenantUtc()</code>), extensions PHP + collation <code>utf8mb4_unicode_ci</code></td>
-<td>Souvent oubliées : une dérive <code>NTP</code> fausse les bornes <code>du</code>/<code>au</code> et la purge RGPD (<code>db_init.php --nettoyage</code>) ; un certificat TLS expiré bloque l’accès HTTPS. <strong>Atout <code>ENF-20</code> :</strong> zéro dépendance CDN externe (polices <code>minishop-euro.woff2</code> et SVG Lucide embarqués en local), réduisant d’autant le <em>blast radius</em> externe.</td>
+<td><strong>DNS</strong> (résolution d’hôte), <strong>TLS</strong> (drapeau <code>secure</code> de <code>MINISHOPSESS</code> dans <code>Auth::demarrer()</code>), <strong>NTP/UTC</strong> (<code>DbConnexion::imposerFuseauUtc()</code> + <code>Heure::maintenantUtc()</code>), extensions PHP + collation <code>utf8mb4_unicode_ci</code>, disponibilité de <code>res.cloudinary.com</code> pour les visuels</td>
+<td>Souvent oubliées : une dérive <code>NTP</code> fausse les bornes <code>du</code>/<code>au</code> et la purge RGPD (<code>db_init.php --nettoyage</code>) ; un certificat TLS expiré bloque l’accès HTTPS. Les polices et SVG Lucide restent locaux ; les seuls médias distants sont les URLs Cloudinary versionnées, figées dans une allowlist côté PHP et limitées par la CSP.</td>
 </tr>
 </tbody>
 </table>
@@ -3429,9 +3429,9 @@ END;
 </tr>
 <tr>
 <td><strong>7. Fournisseur &amp; Services implicites</strong></td>
-<td>Panne registrar <code>DNS</code>, certificat <code>TLS</code> expiré (<code>cookie secure</code>), dérive <code>NTP/UTC</code> (<code>Heure</code>), registre Docker</td>
-<td>Site injoignable, redémarrages bloqués, filtres <code>du</code>/<code>au</code> et purges RGPD faussés</td>
-<td>Multi-DNS, renouvellement TLS supervisé (<code>J-21</code>), <code>chrony</code> NTP redondé, registre miroir local, zéro CDN (<code>ENF-20</code>)</td>
+<td>Panne registrar <code>DNS</code>, certificat <code>TLS</code> expiré (<code>cookie secure</code>), dérive <code>NTP/UTC</code> (<code>Heure</code>), registre Docker, indisponibilité Cloudinary</td>
+<td>Site injoignable, redémarrages bloqués, visuels absents, filtres <code>du</code>/<code>au</code> et purges RGPD faussés</td>
+<td>Multi-DNS, renouvellement TLS supervisé (<code>J-21</code>), <code>chrony</code> NTP redondé, registre miroir local et allowlist d’URLs Cloudinary versionnées</td>
 </tr>
 <tr>
 <td><strong>8. Dépendances tierces externes</strong></td>
@@ -3485,7 +3485,7 @@ END;
    - <strong>Serveur web (V1 dev et Apache) :</strong> en développement (<code>run.sh</code>), le serveur intégré PHP (<code>php -S 127.0.0.1:8000 -t public scripts/dev-router.php</code>) sert directement les ressources statiques existantes (<code>return false</code>) et délègue le routage à <code>public/index.php</code> tout en répliquant les blocages de fichiers cachés (<code>.env</code>, <code>.sql</code>, <code>.log</code>). En hébergement cible V1 (<code>STACK.md</code>, <code>public/.htaccess</code>), <strong>Apache 2.4 (<code>80</code>/<code>443</code>) + <code>mod_rewrite</code></strong> tient ce rôle : il sert lui-même <code>public/css/</code>, <code>public/img/</code>, <code>public/fonts/minishop-euro.woff2</code>, injecte les en-têtes défensifs (<code>nosniff</code>, <code>DENY</code>, <code>Referrer-Policy</code>) et exécute l’application PHP via <code>mod_proxy_fcgi</code> (<code>PHP-FPM</code>) ou module Apache.
    - <strong><em>Reverse proxy</em> (bordure TLS, <em>LineServ</em> ou NGINX/HAProxy en V2) :</strong> placé entre Internet et les frontaux PHP-FPM/Apache, il reçoit les requêtes <strong>entrantes</strong> des navigateurs, assure la <strong>terminaison TLS</strong> (<code>443</code>), le routage par chemin (<code>/</code> → pool <code>front-web</code>, <code>/admin/*</code> → <code>admin-web</code> restreint IP/VPN), la répartition de charge (<code>§ 4.4.3</code>), la limitation de débit (<code>429</code>) et le masquage des serveurs internes.
    - <strong>Piège critique vérifié dans le code de MiniShop (<code>app/Security/Auth.php:58</code> &amp; <code>docs/14-guide-lineserv.md:119</code>) :</strong> aujourd’hui, <code>Auth::demarrer()</code> règle le drapeau <code>secure</code> du cookie <code>MINISHOPSESS</code> uniquement d’après <code>$_SERVER['HTTPS']</code>. Si un <em>reverse proxy</em> frontal (NGINX, HAProxy ou frontal <em>LineServ</em>) termine le chiffrement TLS et relaie en HTTP clair vers Apache/PHP, <code>$_SERVER['HTTPS']</code> reste vide et le cookie perd <code>Secure</code> tant que l’on n’adapte pas le proxy et Apache (<code>X-Forwarded-Proto: https</code> vérifié exclusivement depuis l’IP du proxy de confiance via <code>mod_remoteip</code>, ou variable FastCGI <code>HTTPS=on</code>).
-   - <strong><em>Forward proxy</em> (trafic sortant en V2+) :</strong> en V1 (<code>ENF-20</code>), MiniShop n’effectue <strong>aucun appel HTTP sortant</strong> à l’exécution (zéro CDN, zéro appel API externe, paiement simulé). Dès l’intégration d’un PSP (Stripe/Paybox), d’un relais SMTP ou d’API transporteurs au Palier 1–2 (<code>§ 6.1</code>), placer un <strong>forward proxy</strong> (type Squid / proxy d’egress) devant les conteneurs <code>front-web</code> et <code>cli-maintenance</code> permet de filtrer les sorties <strong>par nom de domaine autorisé</strong> (<code>api.stripe.com</code>, etc.), de journaliser les flux sortants et d’empêcher un conteneur compromis d’exfiltrer des données ou d’effectuer des appels SSRF arbitraires.</li>
+   - <strong><em>Forward proxy</em> (trafic sortant en V2+) :</strong> en V1 (<code>ENF-20</code>), le serveur MiniShop n’effectue <strong>aucun appel HTTP sortant</strong> (zéro API externe, paiement simulé). Le navigateur télécharge toutefois les visuels depuis Cloudinary, exclusivement par URLs HTTPS versionnées admises par la CSP et l’allowlist ; ce flux ne donne pas au conteneur PHP un accès d’egress. Dès l’intégration d’un PSP (Stripe/Paybox), d’un relais SMTP ou d’API transporteurs au Palier 1–2 (<code>§ 6.1</code>), placer un <strong>forward proxy</strong> (type Squid / proxy d’egress) devant les conteneurs <code>front-web</code> et <code>cli-maintenance</code> permet de filtrer les sorties <strong>par nom de domaine autorisé</strong> (<code>api.stripe.com</code>, etc.), de journaliser les flux sortants et d’empêcher un conteneur compromis d’exfiltrer des données ou d’effectuer des appels SSRF arbitraires.</li>
 </ol>
 <table>
 <thead>
@@ -4142,7 +4142,7 @@ public function cacheAside(string $cle, int $ttlBase, callable $source): mixed
 <div class="page-break"></div>
 
 <h3 id="ref-4-2">4.2 Étude complète de design, direction artistique et accessibilité (<code>docs/DA.md</code>)</h3>
-<p>Conçue avant l’écriture de <code>public/css/app.css</code> et vérifiée automatiquement par <code>tests/php/css_contract.php</code> (<code>69</code> assertions), la direction artistique (<code>docs/DA.md</code>) repose sur le positionnement <em>« La précision technique, sans la froideur »</em> et sur l’absence totale de dépendance CDN externe (<code>ENF-20</code>).</p>
+<p>Conçue avant l’écriture de <code>public/css/app.css</code> et vérifiée automatiquement par <code>tests/php/css_contract.php</code>, la direction artistique (<code>docs/DA.md</code>) repose sur le positionnement <em>« La précision technique, sans la froideur »</em>. Le code front reste sans dépendance CDN de police ou de script ; les seuls médias distants sont les visuels du projet servis en HTTPS par l’origine Cloudinary explicitement autorisée par la CSP.</p>
 <h4 id="ref-4-2-1">4.2.1 Benchmark des 5 acteurs français du e-commerce et positionnement</h4>
 <table>
 <thead>
@@ -4232,8 +4232,8 @@ public function cacheAside(string $cle, int $ttlBase, callable $source): mixed
 <p>La fiche de la police Lato et son renvoi de licence constituent la source externe de l’extrait typographique embarqué dans le projet<sup class="footnote-call"><a href="#note-10-1" id="appel-note-10-1">[10]</a></sup>.</p><aside class="footnote" id="note-10-1"><a class="footnote-back" href="#appel-note-10-1">Note 10 —</a> Google Fonts, « Lato », catalogue typographique en ligne, https://fonts.google.com/specimen/Lato, consulté le 27 décembre 2026.</aside>
 <h4 id="ref-4-2-3">4.2.3 Iconographie (<code>Lucide</code> / <code>ISC</code>), photographie à 2 niveaux, 12 composants, UTC et i18n</h4>
 <ul>
-<li><strong>Iconographie sourcée sans CDN :</strong> tracés SVG <strong>Lucide</strong> (licence <strong>ISC</strong>, <em>Cole Bemis Feather MIT 2013–2022 &amp; Lucide Contributors 2022</em>) inlinés côté serveur dans <code>app/Security/xss.php</code> (<code>icone()</code>, <code>icone_categorie()</code> : <code>laptop</code>, <code>headphones</code>, <code>shopping-bag</code>, <code>watch</code>, repli <code>tag</code>), compatibles avec <code>img-src 'self' data:</code> et vérifiés sans URL externe par <code>css_contract.php</code>.</li>
-<li><strong>Photographie à deux niveaux :</strong> une image d’ambiance <code>16/9</code> dans le hero (<code>public/img/illustration-achat.jpg</code>, <code>960×524</code>, <code>63 Ko</code>, <code>loading="eager"</code>, <code>fetchpriority="high"</code>) harmonisée avec <code>--primaire</code> et <code>--accent</code>, et <strong>12 packshots produits homogènes</strong> <code>4/3</code> (<code>public/img/produits/*.jpg</code>, <code>800×600</code>, <code>15–49 Ko</code>, <code>loading="lazy"</code>, <code>alt=""</code> car le titre de carte porte déjà le nom pour les lecteurs d’écran) répartis de façon cohérente sur les 36 articles, avec repli SVG si un visuel manque. Aucune banque d’images tierce ni droit externe.</li>
+<li><strong>Iconographie locale et CDN borné :</strong> les tracés SVG <strong>Lucide</strong> (licence <strong>ISC</strong>, <em>Cole Bemis Feather MIT 2013–2022 &amp; Lucide Contributors 2022</em>) restent inlinés côté serveur dans <code>app/Security/xss.php</code> (<code>icone()</code>, <code>icone_categorie()</code> : <code>laptop</code>, <code>headphones</code>, <code>shopping-bag</code>, <code>watch</code>, repli <code>tag</code>). La CSP autorise uniquement <code>img-src 'self' data: https://res.cloudinary.com</code> pour les médias distants du projet.</li>
+<li><strong>Photographie à deux niveaux :</strong> l’image d’ambiance <code>16/9</code> du hero et les <strong>12 packshots produits homogènes</strong> <code>4/3</code> sont servis en HTTPS par Cloudinary ; ils conservent <code>loading="eager"</code> / <code>fetchpriority="high"</code> pour le hero et <code>loading="lazy"</code>, <code>alt=""</code> pour les cartes dont le titre porte déjà le nom. Les fichiers sources restent archivables hors Git ; aucune banque d’images tierce n’est utilisée.</li>
 </ul>
 <table>
 <thead>
@@ -5024,12 +5024,12 @@ public function cacheAside(string $cle, int $ttlBase, callable $source): mixed
 </table>
 <p id="table-63"><em>Tableau 63 — Règle du moindre privilège : cloisonnement par conteneur d’exécution et isolation logique des données par profil.</em></p>
 <h4 id="ref-5-1-3">5.1.3 Bordure de cybersécurité pour la prochaine production : CDN, WAF, anti-DDoS et verrouillage d’origine</h4>
-<p>En V1 (<code>ENF-20</code>, <code>public/index.php</code>), MiniShop s’exécute sans aucune ressource externe ni service de bordure : ni CDN (police <code>minishop-euro.woff2</code> et icônes Lucide locales sous CSP <code>'self'</code>), ni pare-feu applicatif (WAF), ni protection anti-DDoS, ni <em>rate-limiting</em> sur <code>/connexion</code> ou <code>/admin/connexion</code> (<code>docs/01</code> § 8.10). Pour la prochaine mise en production exposée sur Internet, il est indispensable d’intercaler trois <strong>services de bordure</strong> devant le point d’entrée (<code>reverse proxy</code> / répartiteur L7), chacun traitant un risque distinct et aucun ne remplaçant les autres :</p>
+<p>En V1 (<code>ENF-20</code>, <code>public/index.php</code>), MiniShop ne charge aucun framework, script ou police externe : <code>minishop-euro.woff2</code> et les icônes Lucide restent locaux. Les visuels produits, le hero et le favicon constituent l’exception maîtrisée : ils sont servis par Cloudinary sur des URLs HTTPS versionnées, figées dans une allowlist PHP et autorisées par <code>img-src</code>. Il n’y a en revanche ni WAF, ni protection anti-DDoS, ni <em>rate-limiting</em> sur <code>/connexion</code> ou <code>/admin/connexion</code> (<code>docs/01</code> § 8.10). Pour une mise en production exposée sur Internet, il reste indispensable d’intercaler les trois <strong>services de bordure</strong> suivants devant le point d’entrée (<code>reverse proxy</code> / répartiteur L7), chacun traitant un risque distinct et aucun ne remplaçant les autres :</p>
 <ol>
 <li><strong>Ordre strict de traversée et règles d’intégration avec le code MiniShop (<code>Tableau 64</code>) :</strong>
    Le trafic entrant traverse impérativement les couches dans l’ordre <strong><code>Utilisateur → Anti-DDoS (L3/L4) → CDN (cache) → WAF (L7) → Point d’entrée (NGINX/HAProxy) → MiniShop</code></strong>, de sorte que chaque couche ne reçoive qu’un trafic déjà nettoyé par la précédente :
    - <strong>Couche 1 — Anti-DDoS volumétrique (L3/L4) :</strong> absorbe au niveau réseau/transport les inondations SYN/UDP et les amplifications DNS/NTP avant qu’elles ne saturent le lien du serveur. <strong>Limite critique :</strong> l’anti-DDoS réseau inclus chez les hébergeurs ne voit pas les attaques <strong>applicatives L7</strong> — des requêtes HTTPS valides en volume modéré mais coûteuses pour MariaDB (ex. rafales sur <code>GET /recherche?q=...</code>, <code>POST /connexion</code>, ou <code>POST /api/panier/ajouter</code> déclenchant des verrous InnoDB sur les <code>40</code>–<code>60</code> workers PHP). En infrastructure élastique, une attaque L7 non filtrée peut même provoquer un surcoût d’<em>autoscaling</em> sans faire tomber le site.
-   - <strong>Couche 2 — CDN (<em>Content Delivery Network</em>, même origine ou hôte dédié compatible CSP) :</strong> met en cache au plus près du visiteur les ressources statiques de <code>public/</code> (<code>/img/produits/*.jpg</code>, <code>/css/app.css</code>, <code>/css/print.css</code>, <code>/js/*.js</code>, <code>/fonts/minishop-euro.woff2</code>), allégeant l’origine tout en respectant la CSP (<code>img-src 'self'</code>, <code>font-src 'self'</code>) s’il agit en proxy sur <code>minishop.fr</code>. <strong>Règle de sûreté impérative sur le code de MiniShop :</strong> <strong>ne jamais mettre en cache au CDN les pages HTML contenant un jeton <code>_csrf</code> (<code>Csrf::champ()</code>), un cookie <code>MINISHOPSESS</code> ou des données privées</strong> (<code>/panier</code>, <code>/compte</code>, <code>/mes-commandes</code>, <code>/admin/*</code>, <code>/api/panier*</code>) — faute de quoi un visiteur recevrait le jeton CSRF ou la page d’un autre client ; seuls les statiques versionnés (et éventuellement des fiches catalogue publiques sans session ni formulaire POST) sont cachables.
+   - <strong>Couche 2 — CDN (<em>Content Delivery Network</em>, même origine ou hôte dédié compatible CSP) :</strong> Cloudinary sert déjà les images versionnées ; un CDN de bordure complémentaire peut mettre en cache <code>/css/app.css</code>, <code>/css/print.css</code>, <code>/js/*.js</code> et <code>/fonts/minishop-euro.woff2</code>, sans élargir <code>img-src</code> au-delà de <code>https://res.cloudinary.com</code>. <strong>Règle de sûreté impérative sur le code de MiniShop :</strong> <strong>ne jamais mettre en cache les pages HTML contenant un jeton <code>_csrf</code> (<code>Csrf::champ()</code>), un cookie <code>MINISHOPSESS</code> ou des données privées</strong> (<code>/panier</code>, <code>/compte</code>, <code>/mes-commandes</code>, <code>/admin/*</code>, <code>/api/panier*</code>) — faute de quoi un visiteur recevrait le jeton CSRF ou la page d’un autre client ; seuls les statiques versionnés (et éventuellement des fiches catalogue publiques sans session ni formulaire POST) sont cachables.
    - <strong>Couche 3 — WAF (<em>Web Application Firewall</em>, ex. BunkerWeb, ModSecurity OWASP CRS ou WAF managé + CrowdSec) :</strong> placé <strong>derrière le cache CDN</strong> (afin que les hits statiques du CDN ne consomment ni inspection L7 ni CPU), il inspecte le corps et les en-têtes HTTP (injections SQL, XSS, scans automatisés de <code>.env</code>, <code>.git</code>, <code>wp-login</code>, limitation de débit <code>429</code> sur <code>/connexion</code> et <code>/admin/connexion</code>). <strong>Règles d’exploitation :</strong> (i) un WAF est un <strong>filtre</strong>, jamais un substitut aux requêtes préparées <code>SqlStore</code>, à <code>e()</code>, à <code>Csrf::verifier()</code> ou aux contrôles <code>RB-18</code> ; (ii) déployer d’abord les règles OWASP en <strong>mode observation/comptage</strong> afin d’ajuster les exceptions sur les champs texte libre français (<code>/contact</code>, <code>/recherche</code>, descriptions <code>/admin/produit/*</code>) avant tout passage en blocage (<code>403</code>).</li>
 </ol>
 <table>
@@ -5051,8 +5051,8 @@ public function cacheAside(string $cle, int $ttlBase, callable $source): mixed
 <tr>
 <td><strong>2. CDN</strong> (cache en bordure)</td>
 <td>Latence géographique et pic de bande passante statique</td>
-<td>Cache <code>/img/</code>, <code>/css/</code>, <code>/js/</code>, <code>/fonts/minishop-euro.woff2</code> ; <strong>exclure</strong> toute page avec <code>_csrf</code> ou <code>MINISHOPSESS</code></td>
-<td>Attaques applicatives non cachées (transmises à l’origine) ; panne CDN = site injoignable via DNS</td>
+<td>Images versionnées déjà servies par Cloudinary ; cache complémentaire possible pour <code>/css/</code>, <code>/js/</code>, <code>/fonts/minishop-euro.woff2</code> ; <strong>exclure</strong> toute page avec <code>_csrf</code> ou <code>MINISHOPSESS</code></td>
+<td>Attaques applicatives non cachées (transmises à l’origine) ; panne Cloudinary/CDN = visuels indisponibles ou site injoignable si le DNS y pointe</td>
 </tr>
 <tr>
 <td><strong>3. WAF + CrowdSec</strong> (L7 HTTP)</td>
@@ -6074,72 +6074,72 @@ docker compose up --build
 <p>Le manuel suit l’ordre naturel d’un parcours : découvrir le catalogue, préparer le panier, créer ou ouvrir un compte, confirmer une commande simulée puis consulter son suivi. Le back-office constitue une partie distincte : seules les personnes autorisées y accèdent. Les Figures 12 à 31 sont appelées avant leur lecture et chacune est suivie d’une explication de l’action, du résultat attendu et de la précaution associée.</p>
 <h4 id="ref-7-2-1">7.2.1 Arriver sur la boutique et découvrir les catégories</h4>
 <p>La <a href="#figure-12">Figure 12</a> montre la page d’accueil, point d’entrée du visiteur. La barre supérieure donne accès au catalogue, aux catégories, au contact, aux préférences, au panier, à la connexion et à la création d’un compte. Le bloc principal propose un accès direct au catalogue ; les cartes de catégories et les nouveautés constituent deux autres chemins de découverte.</p>
-<figure id="figure-12"><img src="docs/images/manuel/accueil.png" alt="Page d’accueil MiniShop avec la navigation, les catégories et les nouveautés">
+<figure id="figure-12"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479826/accueil.png" alt="Page d’accueil MiniShop avec la navigation, les catégories et les nouveautés">
 <figcaption>Page d’accueil MiniShop avec la navigation, les catégories et les nouveautés</figcaption></figure>
 
 <p><em>Figure 12 — Page d’accueil : point de départ du visiteur, accès au catalogue et aperçu des catégories et nouveautés.</em></p>
 <p>Pour commencer, l’utilisateur sélectionne <strong>Catalogue</strong> dans la navigation ou le bouton d’accès au catalogue dans le bandeau principal. Les cartes de catégories conviennent lorsqu’un type de produit est déjà connu ; une fiche de nouveauté mène directement à son détail. Le compteur orange près du panier indique le nombre d’articles dans le panier courant. Il ne représente pas encore une commande ni un paiement.</p>
 <h4 id="ref-7-2-2">7.2.2 Rechercher, filtrer et choisir un produit</h4>
 <p>La <a href="#figure-13">Figure 13</a> illustre le catalogue après l’application d’une recherche et d’un filtre de disponibilité. Le panneau de gauche permet de saisir un terme, de limiter une catégorie, de fixer une fourchette de prix, de demander les seuls produits en stock et de modifier l’ordre de tri. Les filtres actifs apparaissent au-dessus des résultats et peuvent être retirés individuellement ou tous ensemble.</p>
-<figure id="figure-13"><img src="docs/images/manuel/catalogue-filtre.png" alt="Catalogue filtré avec recherche casque, produits en stock et tri par prix">
+<figure id="figure-13"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479825/catalogue-filtre.png" alt="Catalogue filtré avec recherche casque, produits en stock et tri par prix">
 <figcaption>Catalogue filtré avec recherche casque, produits en stock et tri par prix</figcaption></figure>
 
 <p><em>Figure 13 — Catalogue filtré : recherche textuelle, disponibilité, tri et produits correspondant aux critères.</em></p>
 <p>Pour trouver un article, il faut renseigner un ou plusieurs critères puis choisir <strong>Appliquer les filtres</strong>. Le résultat est lisible dans la liste de produits et dans les étiquettes de filtres actives. Si aucun article ne répond au besoin, l’action <strong>Tout effacer</strong> rétablit le catalogue complet. Pour poursuivre, l’utilisateur ouvre <strong>Voir la fiche</strong> de l’article souhaité ; il ne doit pas se fier à un prix mémorisé car le total est recalculé côté serveur.</p>
 <p>La <a href="#figure-14">Figure 14</a> montre la fiche d’un produit disponible. La partie droite rassemble le prix TTC, l’état du stock, le sélecteur de quantité et le bouton d’ajout. Les caractéristiques et la description sont placées sous l’image afin de vérifier l’article avant toute action sur le panier.</p>
-<figure id="figure-14"><img src="docs/images/manuel/produit.png" alt="Fiche produit avec quantité, disponibilité et bouton d’ajout au panier">
+<figure id="figure-14"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479831/produit.png" alt="Fiche produit avec quantité, disponibilité et bouton d’ajout au panier">
 <figcaption>Fiche produit avec quantité, disponibilité et bouton d’ajout au panier</figcaption></figure>
 
 <p><em>Figure 14 — Fiche produit : vérification du prix TTC, de la disponibilité et ajout d’une quantité au panier.</em></p>
 <p>L’utilisateur choisit une quantité comprise dans la limite affichée puis sélectionne <strong>Ajouter au panier</strong>. Un message de confirmation apparaît et le compteur du panier est mis à jour sans rechargement complet de la page. La quantité reste toutefois contrôlée par le serveur : si le stock change, la boutique corrige ou refuse l’ajout plutôt que d’autoriser une quantité indisponible.</p>
 <h4 id="ref-7-2-3">7.2.3 Créer un compte ou ouvrir une session client</h4>
 <p>Un compte est nécessaire pour confirmer une commande simulée et consulter son suivi. La <a href="#figure-15">Figure 15</a> présente le formulaire de création : prénom, nom, adresse e-mail, mot de passe, confirmation et acceptation des conditions sont demandés. Une adresse de démonstration doit être utilisée ; aucun mot de passe personnel ne doit être saisi dans la maquette.</p>
-<figure id="figure-15"><img src="docs/images/manuel/inscription.png" alt="Formulaire de création d’un compte client">
+<figure id="figure-15"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479825/inscription.png" alt="Formulaire de création d’un compte client">
 <figcaption>Formulaire de création d’un compte client</figcaption></figure>
 
 <p><em>Figure 15 — Création d’un compte client : coordonnées de démonstration, mot de passe, confirmation et acceptation des conditions.</em></p>
 <p>Après avoir complété les champs obligatoires, l’utilisateur coche l’acceptation des conditions puis sélectionne <strong>Créer mon compte</strong>. Les messages sous les champs signalent une adresse déjà utilisée, une confirmation différente ou un mot de passe trop court. Une inscription valide ouvre l’espace client ; elle n’engage aucune relation commerciale réelle.</p>
 <p>Pour une personne déjà enregistrée, la <a href="#figure-16">Figure 16</a> montre le formulaire de connexion. Il suffit de renseigner l’adresse associée au compte de démonstration et son mot de passe, puis d’utiliser le bouton de connexion.</p>
-<figure id="figure-16"><img src="docs/images/manuel/connexion.png" alt="Formulaire de connexion à l’espace client">
+<figure id="figure-16"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479827/connexion.png" alt="Formulaire de connexion à l’espace client">
 <figcaption>Formulaire de connexion à l’espace client</figcaption></figure>
 
 <p><em>Figure 16 — Connexion client : accès au compte, au panier conservé et à l’historique des commandes.</em></p>
 <p>Après authentification, la navigation affiche <strong>Mon compte</strong>, <strong>Mes commandes</strong> et <strong>Déconnexion</strong>. En cas d’échec, le message ne précise pas si l’adresse ou le mot de passe est en cause ; cette formulation protège les comptes contre l’énumération d’adresses. Il faut alors vérifier la saisie sans communiquer le mot de passe à une autre personne.</p>
 <h4 id="ref-7-2-4">7.2.4 Relire le panier et confirmer une commande simulée</h4>
 <p>La <a href="#figure-17">Figure 17</a> présente le panier d’un client connecté. Chaque ligne contient le produit, son prix TTC, une quantité modifiable et une action de retrait. Le panneau de synthèse sépare les marchandises, les frais de port éventuels et le total TTC avant validation.</p>
-<figure id="figure-17"><img src="docs/images/manuel/panier.png" alt="Panier rempli avec quantité modifiable, total et bouton de validation">
+<figure id="figure-17"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479828/panier.png" alt="Panier rempli avec quantité modifiable, total et bouton de validation">
 <figcaption>Panier rempli avec quantité modifiable, total et bouton de validation</figcaption></figure>
 
 <p><em>Figure 17 — Panier client : contrôle des quantités, retrait d’un article et lecture du total TTC avant validation.</em></p>
 <p>Pour modifier le panier, l’utilisateur saisit une nouvelle quantité puis choisit l’action de mise à jour de la ligne ; l’action de retrait enlève seulement l’article concerné. Après chaque modification, le serveur recalcule le prix, le stock et les frais de port. Lorsque le contenu est correct, l’utilisateur sélectionne <strong>Valider ma commande</strong>. Cette étape n’effectue pas encore de paiement.</p>
 <p>La <a href="#figure-18">Figure 18</a> décrit l’écran final de validation. Le récapitulatif rappelle les lignes, le montant et la livraison. L’adresse de livraison de démonstration est affichée dans le formulaire ; l’option de paiement est explicitement simulée.</p>
-<figure id="figure-18"><img src="docs/images/manuel/validation.png" alt="Écran de validation d’une commande simulée avec adresse et total">
+<figure id="figure-18"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479824/validation.png" alt="Écran de validation d’une commande simulée avec adresse et total">
 <figcaption>Écran de validation d’une commande simulée avec adresse et total</figcaption></figure>
 
 <p><em>Figure 18 — Validation : récapitulatif du panier, adresse de démonstration, frais de port et confirmation d’un paiement simulé.</em></p>
 <p>Avant de confirmer, il faut relire l’adresse et le total affichés. Le bouton de confirmation crée une commande dans l’environnement local et enregistre son statut ; il ne débite aucune carte et ne déclenche aucune livraison. Si une information est erronée, le lien de retour au panier permet de corriger le contenu avant la création de la commande.</p>
 <h4 id="ref-7-2-5">7.2.5 Gérer le compte et suivre les commandes</h4>
 <p>La <a href="#figure-19">Figure 19</a> présente l’espace personnel. Les coordonnées de démonstration peuvent être mises à jour dans le premier formulaire ; un second formulaire est réservé au changement de mot de passe. Les données affichées dans cette figure sont fictives et ne doivent pas être remplacées par des informations sensibles.</p>
-<figure id="figure-19"><img src="docs/images/manuel/compte.png" alt="Espace client avec coordonnées et changement de mot de passe">
+<figure id="figure-19"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479826/compte.png" alt="Espace client avec coordonnées et changement de mot de passe">
 <figcaption>Espace client avec coordonnées et changement de mot de passe</figcaption></figure>
 
 <p><em>Figure 19 — Espace client : mise à jour des coordonnées de démonstration, changement de mot de passe et accès à l’historique.</em></p>
 <p>Une modification est enregistrée avec le bouton de sauvegarde correspondant. Le mot de passe exige la valeur actuelle, une nouvelle valeur et sa confirmation ; cette séparation évite une modification involontaire du compte. Le lien <strong>Voir mes commandes</strong> conduit au suivi sans demander une seconde connexion tant que la session reste ouverte.</p>
 <p>La <a href="#figure-20">Figure 20</a> rassemble les commandes appartenant au client connecté. Chaque ligne donne le numéro, la date, le statut, le nombre d’articles et le montant TTC. Le lien de détail doit être utilisé pour comprendre une commande plutôt que d’essayer de modifier son numéro dans l’adresse du navigateur.</p>
-<figure id="figure-20"><img src="docs/images/manuel/commandes-client.png" alt="Historique des commandes du client connecté">
+<figure id="figure-20"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479829/commandes-client.png" alt="Historique des commandes du client connecté">
 <figcaption>Historique des commandes du client connecté</figcaption></figure>
 
 <p><em>Figure 20 — Historique client : numéros, dates, statuts et montants des seules commandes rattachées au compte courant.</em></p>
 <p>L’utilisateur sélectionne <strong>Détails</strong> pour ouvrir une commande. La liste ne montre que les commandes du compte connecté : une adresse modifiée manuellement ne permet pas d’accéder à la commande d’un autre client. Les statuts restent ceux de la simulation ; ils servent à expliquer le cycle de vie, pas à attester une expédition réelle.</p>
 <p>La <a href="#figure-21">Figure 21</a> montre le détail d’une commande simulée : lignes, prix figés, frais de port, montant final et historique des statuts. Lorsque le statut l’autorise, le bouton d’annulation est proposé dans la partie inférieure de l’écran.</p>
-<figure id="figure-21"><img src="docs/images/manuel/commande-client.png" alt="Détail d’une commande client et action d’annulation conditionnelle">
+<figure id="figure-21"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479833/commande-client.png" alt="Détail d’une commande client et action d’annulation conditionnelle">
 <figcaption>Détail d’une commande client et action d’annulation conditionnelle</figcaption></figure>
 
 <p><em>Figure 21 — Détail client : lecture des lignes et de l’historique, avec annulation disponible avant expédition.</em></p>
 <p>L’annulation doit être demandée seulement après lecture du statut. La boutique la refuse lorsque l’expédition est déjà engagée ; lorsqu’elle est acceptée dans la simulation, elle restaure le stock et conserve une trace d’historique. La fonction ne remplace pas le droit de rétractation ni le traitement d’un retour réel.</p>
 <h4 id="ref-7-2-6">7.2.6 Utiliser le formulaire de contact et obtenir de l’aide</h4>
 <p>Le menu <strong>Contact</strong> ouvre le formulaire illustré par la <a href="#figure-22">Figure 22</a>. Il sert à tester la validation d’un nom, d’une adresse e-mail et d’un message. La page d’aide et les informations légales, accessibles depuis le pied de page, expliquent les limites de la maquette et les opérations courantes.</p>
-<figure id="figure-22"><img src="docs/images/manuel/contact.png" alt="Formulaire de contact de démonstration MiniShop">
+<figure id="figure-22"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479831/contact.png" alt="Formulaire de contact de démonstration MiniShop">
 <figcaption>Formulaire de contact de démonstration MiniShop</figcaption></figure>
 
 <p><em>Figure 22 — Contact : saisie d’un message de démonstration et accès aux ressources d’aide et d’information.</em></p>
@@ -6148,58 +6148,58 @@ docker compose up --build
 <p>Le back-office est destiné aux administrateurs de l’installation locale. Il ne constitue pas un espace de gestion commerciale réel. Les captures qui suivent expliquent les écrans disponibles, mais les actions de création, de suppression, de stock et de statut doivent être réalisées uniquement avec des données de démonstration. Le rôle <code>SUPER</code> possède des droits supplémentaires, notamment pour l’équipe ; un utilisateur client ne peut pas s’inscrire comme administrateur.</p>
 <h4 id="ref-7-3-1">7.3.1 Se connecter à l’administration et lire le tableau de bord</h4>
 <p>La <a href="#figure-23">Figure 23</a> représente l’écran de connexion réservé au back-office. Il se distingue de la connexion client par son adresse <code>/admin/connexion</code> et par l’absence de lien de création d’un compte administrateur public.</p>
-<figure id="figure-23"><img src="docs/images/manuel/admin-connexion.png" alt="Écran de connexion du back-office">
+<figure id="figure-23"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479827/admin-connexion.png" alt="Écran de connexion du back-office">
 <figcaption>Écran de connexion du back-office</figcaption></figure>
 
 <p><em>Figure 23 — Connexion du back-office : accès réservé aux comptes administrateurs de démonstration autorisés.</em></p>
 <p>L’administrateur saisit les identifiants transmis par le responsable de l’environnement local et valide le formulaire. Un échec de connexion doit être traité comme côté client : les données sont vérifiées sans exposer les identifiants. Une fois connecté, le lien <strong>Quitter le BO</strong> permet de revenir au site public ; il ne remplace pas la déconnexion lorsque la démonstration est terminée.</p>
 <p>Après connexion, la <a href="#figure-24">Figure 24</a> présente le tableau de bord. La barre latérale regroupe les modules Produits, Catégories, Stock, Commandes, Paramètres et Équipe. La zone centrale synthétise les alertes de stock, les commandes et des indicateurs calculés sur le jeu de données local.</p>
-<figure id="figure-24"><img src="docs/images/manuel/admin-tableau-de-bord.png" alt="Tableau de bord du back-office avec alertes de stock et indicateurs">
+<figure id="figure-24"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479829/admin-tableau-de-bord.png" alt="Tableau de bord du back-office avec alertes de stock et indicateurs">
 <figcaption>Tableau de bord du back-office avec alertes de stock et indicateurs</figcaption></figure>
 
 <p><em>Figure 24 — Tableau de bord : lecture des alertes de stock, des revenus simulés et des indicateurs de commandes.</em></p>
 <p>Les cartes de chiffres servent à orienter la navigation, non à produire une comptabilité réelle. Une alerte de stock mène vers le module concerné ; la liste des commandes permet de vérifier les statuts. Avant toute action, l’administrateur choisit le module approprié plutôt que de modifier directement la base, car les formulaires appliquent les contrôles métier et l’historique.</p>
 <h4 id="ref-7-3-2">7.3.2 Gérer le catalogue et les catégories</h4>
 <p>La <a href="#figure-25">Figure 25</a> montre la liste des produits : recherche, catégorie, pagination, visibilité, prix, stock et actions de modification ou de suppression. Elle sert à localiser une référence avant toute intervention.</p>
-<figure id="figure-25"><img src="docs/images/manuel/admin-produits.png" alt="Liste des produits du back-office avec filtres et actions">
+<figure id="figure-25"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479824/admin-produits.png" alt="Liste des produits du back-office avec filtres et actions">
 <figcaption>Liste des produits du back-office avec filtres et actions</figcaption></figure>
 
 <p><em>Figure 25 — Gestion des produits : recherche, filtre de catégorie, visibilité et accès aux actions d’édition.</em></p>
 <p>Pour retrouver un produit, l’administrateur renseigne la recherche ou la catégorie puis applique le filtre. L’action <strong>Modifier</strong> ouvre le formulaire correspondant ; la suppression doit être lue attentivement, car un article présent dans l’historique ne peut pas être effacé de manière à rompre les commandes passées. La visibilité permet de retirer un produit du catalogue public tout en préservant sa référence historique.</p>
 <p>La <a href="#figure-26">Figure 26</a> présente la création d’un produit. Les informations de référence, de catégorie, de prix, de TVA et de stock y sont regroupées afin que le serveur puisse vérifier les formats et les règles avant insertion.</p>
-<figure id="figure-26"><img src="docs/images/manuel/admin-produit-nouveau.png" alt="Formulaire de création d’un produit dans le back-office">
+<figure id="figure-26"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479833/admin-produit-nouveau.png" alt="Formulaire de création d’un produit dans le back-office">
 <figcaption>Formulaire de création d’un produit dans le back-office</figcaption></figure>
 
 <p><em>Figure 26 — Nouveau produit : saisie contrôlée de la référence, de la catégorie, des prix, de la TVA et du stock.</em></p>
 <p>L’administrateur complète les champs obligatoires puis enregistre. Les prix sont recalculés et contrôlés côté serveur ; une référence ou un identifiant d’URL déjà utilisé est refusé. La création doit être réservée aux données du jeu local : un produit ajouté pour une démonstration peut modifier les captures, les tableaux de bord et les recherches qui suivent.</p>
 <p>La <a href="#figure-27">Figure 27</a> concerne les catégories. Le formulaire supérieur crée une catégorie ; le tableau inférieur autorise la modification des catégories existantes et rappelle les contraintes avant une suppression.</p>
-<figure id="figure-27"><img src="docs/images/manuel/admin-categories.png" alt="Gestion des catégories avec formulaire de création et liste modifiable">
+<figure id="figure-27"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479831/admin-categories.png" alt="Gestion des catégories avec formulaire de création et liste modifiable">
 <figcaption>Gestion des catégories avec formulaire de création et liste modifiable</figcaption></figure>
 
 <p><em>Figure 27 — Catégories : création, édition et suppression conditionnelle lorsque des produits y sont rattachés.</em></p>
 <p>Pour créer une catégorie, l’administrateur renseigne un nom et, si nécessaire, un identifiant d’URL ; laisser ce dernier vide permet sa génération. Une catégorie déjà utilisée par un produit ne doit pas être supprimée : l’application refuse l’opération afin de conserver la cohérence du catalogue. Après une modification, vérifier le résultat dans le catalogue public.</p>
 <h4 id="ref-7-3-3">7.3.3 Ajuster le stock et suivre les commandes</h4>
 <p>La <a href="#figure-28">Figure 28</a> illustre le module de stock. Chaque ligne affiche la référence, le stock courant, le seuil d’alerte, l’état et les contrôles d’ajustement. Le motif demandé accompagne l’écriture pour laisser une trace compréhensible dans l’historique.</p>
-<figure id="figure-28"><img src="docs/images/manuel/admin-stocks.png" alt="Module de gestion du stock avec seuils et contrôles d’ajustement">
+<figure id="figure-28"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479832/admin-stocks.png" alt="Module de gestion du stock avec seuils et contrôles d’ajustement">
 <figcaption>Module de gestion du stock avec seuils et contrôles d’ajustement</figcaption></figure>
 
 <p><em>Figure 28 — Stock : lecture des alertes et ajustement traçable, sans possibilité de rendre une quantité négative.</em></p>
 <p>L’administrateur choisit l’article, indique une variation autorisée et motive l’opération avant validation. Le système empêche un stock négatif et conserve la raison de l’ajustement. Ce module ne remplace pas un inventaire réel : il sert à démontrer la règle métier de cohérence et les alertes de seuil.</p>
 <p>La <a href="#figure-29">Figure 29</a> montre la liste administrative des commandes. Les filtres portent sur le statut, le client, les dates et le montant ; chaque ligne possède un lien vers le détail de la commande.</p>
-<figure id="figure-29"><img src="docs/images/manuel/admin-commandes.png" alt="Liste administrative des commandes avec filtres combinables">
+<figure id="figure-29"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479824/admin-commandes.png" alt="Liste administrative des commandes avec filtres combinables">
 <figcaption>Liste administrative des commandes avec filtres combinables</figcaption></figure>
 
 <p><em>Figure 29 — Commandes : filtres combinables, accès au détail et lecture des statuts du jeu de démonstration.</em></p>
 <p>Pour traiter une commande, l’administrateur filtre la liste puis ouvre son détail. Il applique seulement les transitions de statut proposées par l’interface et renseigne un commentaire lorsque celui-ci est demandé. Une transition interdite est refusée afin de préserver le cycle de vie et l’historique ; aucune expédition ni aucun encaissement réel ne sont déclenchés.</p>
 <h4 id="ref-7-3-4">7.3.4 Paramétrer la démonstration et gérer l’équipe</h4>
 <p>La <a href="#figure-30">Figure 30</a> présente les paramètres de la boutique. Les frais de port, le seuil de gratuité, le taux de TVA proposé et le délai de conservation sont affichés comme des données modifiables de l’environnement de démonstration.</p>
-<figure id="figure-30"><img src="docs/images/manuel/admin-parametres.png" alt="Paramètres de la boutique avec règles de port, TVA et conservation">
+<figure id="figure-30"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479830/admin-parametres.png" alt="Paramètres de la boutique avec règles de port, TVA et conservation">
 <figcaption>Paramètres de la boutique avec règles de port, TVA et conservation</figcaption></figure>
 
 <p><em>Figure 30 — Paramètres : règles numériques de démonstration appliquées aux nouveaux calculs et consignées dans l’historique.</em></p>
 <p>Une modification est enregistrée avec le bouton de sauvegarde puis s’applique aux calculs futurs selon la règle concernée. L’utilisateur doit relire l’explication placée sous le formulaire : modifier les frais de port ou le seuil de gratuité change les simulations suivantes, sans réécrire les commandes déjà créées. Les paramètres n’autorisent pas à contourner la conservation ou les obligations d’une exploitation réelle.</p>
 <p>La <a href="#figure-31">Figure 31</a> est réservée au rôle <code>SUPER</code>. Elle associe un formulaire de création d’administrateur à la liste des comptes existants et à leurs actions de blocage ou de réactivation.</p>
-<figure id="figure-31"><img src="docs/images/manuel/admin-equipe.png" alt="Gestion de l’équipe d’administration réservée au rôle SUPER">
+<figure id="figure-31"><img src="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479829/admin-equipe.png" alt="Gestion de l’équipe d’administration réservée au rôle SUPER">
 <figcaption>Gestion de l’équipe d’administration réservée au rôle SUPER</figcaption></figure>
 
 <p><em>Figure 31 — Équipe : création, rôle, blocage et réactivation des comptes administrateurs par le seul rôle <code>SUPER</code>.</em></p>

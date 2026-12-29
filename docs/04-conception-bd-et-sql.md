@@ -53,7 +53,7 @@
 
 #### 12.1.1 Diagramme
 
-![MCD MiniShop](diagrams/mcd_minishop.png)
+![MCD MiniShop](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479878/mcd_minishop.png)
 
 #### 12.1.2 Entités et rôle dans le métier
 
@@ -91,7 +91,7 @@ Associations métier : `PASSER` (CLIENT↔COMMANDE), `COMPORTER` (COMMANDE↔LIG
 
 ### A.2 Modèle logique de données (MLD)
 
-![MLD MiniShop](diagrams/mld_minishop.png)
+![MLD MiniShop](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479879/mld_minishop.png)
 
 ```
 CLIENT(id_client PK, nom, prenom, email UK, mot_de_passe_hash, telephone, adresse_livraison,

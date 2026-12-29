@@ -82,7 +82,7 @@ $lienNav = static function (string $href, string $libelle) use ($estCourant): st
     <meta name="description" content="MiniShop — catalogue en ligne de matériel informatique et d'objets connectés. Prix TTC, stock en temps réel, commande et suivi.">
     <meta name="theme-color" content="#1D4ED8">
     <title><?= e($titrePage ?? 'MiniShop') ?> — MiniShop</title>
-    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479734/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/app.css">
     <link rel="stylesheet" href="/css/print.css" media="print">
     <script src="/js/panier.js" defer></script>

@@ -13,6 +13,22 @@ import net from 'node:net';
 import { chromium } from 'playwright';
 
 const root = path.resolve(import.meta.dirname, '../..');
+const assetsCloudinaryApprouves = new Set([
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479733/illustration-achat.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479734/favicon.svg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/turbox.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/qhd27.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/k87.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/aura.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/boom.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/procast.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/sac25.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/usbc.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/power20.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/fit2.jpg',
+  'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/band.jpg',
+]);
 const php = process.env.PHP_BINARY || 'php';
 if (spawnSync(php, ['--version'], { stdio: 'ignore' }).status !== 0) {
   console.error('NON JOUÉ : PHP natif est requis.');
@@ -42,6 +58,7 @@ try {
   const port = reservateur.address().port;
   await new Promise((resolve) => reservateur.close(resolve));
   const base = `http://127.0.0.1:${port}`;
+  const demandeAutorisee = (url) => url.startsWith(base) || assetsCloudinaryApprouves.has(url);
   serveur = spawn(php, ['-d', `session.save_path=${path.join(tmp, 'sessions')}`, '-S', `127.0.0.1:${port}`, '-t', 'public', 'scripts/dev-router.php'],
     { cwd: tmp, env, stdio: ['ignore', 'ignore', 'pipe'] });
   let logs = '';
@@ -132,7 +149,7 @@ try {
     }));
     assert.ok(rapport.images.length > 0, `${nom} : aucune image rendue`);
     for (const img of rapport.images) {
-      assert.ok(img.src.startsWith('/'), `${nom} : source image non locale (${img.src})`);
+      assert.ok(assetsCloudinaryApprouves.has(img.src), `${nom} : URL d’image non approuvée (${img.src})`);
       assert.ok(Number(img.width) > 0 && Number(img.height) > 0, `${nom} : dimensions explicites manquantes (${img.src})`);
       if (img.visible) {
         assert.ok(img.complete && img.naturalWidth > 0, `${nom} : image cassée (${img.src})`);
@@ -368,8 +385,8 @@ try {
       }));
       assert.deepEqual(ecartsEn, [], `${nomEn} : libellés anglais incohérents`);
     }
-    assert.ok(demandesContexte.every((u) => u.startsWith(base)),
-      `Ressource externe sollicitée (EN) : ${demandesContexte.filter((u) => !u.startsWith(base)).join(', ')}`);
+    assert.ok(demandesContexte.every(demandeAutorisee),
+      `Ressource non approuvée sollicitée (EN) : ${demandesContexte.filter((u) => !demandeAutorisee(u)).join(', ')}`);
     await contexte.close();
 
     const admin = await browser.newContext({ viewport: { width: largeur, height: 900 }, javaScriptEnabled: false, reducedMotion: 'reduce' });
@@ -542,7 +559,7 @@ try {
     const url = new URL(personnel.url());
     assert.equal(url.searchParams.get('debut_utc'), '2026-03-28 18:15:00');
     assert.equal(url.searchParams.get('fin_utc'), '2026-03-29 18:15:00');
-    assert.ok(demandes.every((url) => url.startsWith(base)), 'ressource externe sollicitée');
+    assert.ok(demandes.every(demandeAutorisee), 'ressource non approuvée sollicitée');
     assert.ok(demandes.every((url) => !url.includes('43.7') && !url.includes('7.26')), 'coordonnées transmises');
     console.log(`✅ Préférences et filtres personnels — ${largeur}px`);
     await perso.close();

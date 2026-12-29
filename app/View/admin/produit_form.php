@@ -20,6 +20,7 @@ $visibleDefaut = (int) ($produit['visible'] ?? 1) === 1;
 if ($valeurs !== []) {
     $visibleDefaut = (int) ($valeurs['visible'] ?? 0) === 1;
 }
+$imageUrlSelectionnee = (string) ($valeurs['image_url'] ?? ($produit['image_url'] ?? ''));
 ?>
 <h1><?php if ($estCreation) { echo 'Nouveau produit'; } else { echo 'Modifier « ' . e($produit['nom'] ?? '') . ' »'; } ?></h1>
 
@@ -65,8 +66,16 @@ if ($valeurs !== []) {
         <?php endif; ?>
         <p class="champ"><label for="seuil_alerte">Seuil d'alerte *</label>
             <input type="number" id="seuil_alerte" name="seuil_alerte" min="0" required value="<?= $v('seuil_alerte', '3') ?>"></p>
-        <p class="champ"><label for="image_url">Image (URL)</label>
-            <input id="image_url" name="image_url" maxlength="255" value="<?= $v('image_url') ?>"></p>
+        <p class="champ"><label for="image_url">Visuel produit</label>
+            <select id="image_url" name="image_url">
+                <option value="">Aucun visuel</option>
+                <?php foreach (visuels_produits_cloudinary_approuves() as $urlVisuel): ?>
+                    <option value="<?= e($urlVisuel) ?>"<?php if ($imageUrlSelectionnee === $urlVisuel) { echo ' selected'; } else { echo ''; } ?>>
+                        <?= e(libelle_visuel_produit($urlVisuel)) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+            <small class="aide">Seuls les visuels Cloudinary approuvés sont proposés.</small></p>
         <p class="champ-case"><label><input type="checkbox" name="visible" value="1"
                 <?php if ($visibleDefaut) { echo 'checked'; } else { echo ''; } ?>>
             Visible au catalogue</label></p>

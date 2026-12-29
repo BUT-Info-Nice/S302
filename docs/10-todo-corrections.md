@@ -145,6 +145,8 @@ Règle retenue : **une suite de tests ne modifie pas la machine**. Un test dont 
 
 ## 6 bis. Catalogue étendu à 3 pages — demande datée du 28/10/2026 (future à la coupure, statut à confirmer)
 
+> **Mise à jour Cloudinary du 27/12/2026.** Les constats ci-dessous décrivent le jalon local de 2026 : les JPEG restent volontairement comme miroirs hors ligne pour les exports documentaires, mais l’application utilise désormais les URLs Cloudinary versionnées exactes. Les mentions « aucune requête distante » et `img-src 'self' data:` ne décrivent donc plus l’état courant de la CSP.
+
 | Point | État | Preuve |
 |---|---|---|
 | 36 produits = **3 pages de 12** (`ProduitRepository` : `par_page` 12 par défaut, borné 1..60) | [x] | `app/Model/Data/Seed.php` et `sql/01_minishop_schema.sql` portent 36 lignes d'`INSERT` ; `node scripts/wasm_run.mjs scripts/seed.php` → `produit : 36` ; E2E vérifie `page 2 / 3` |

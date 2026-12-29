@@ -247,8 +247,9 @@ $check('CSP : form-action \'self\'', str_contains($source, "form-action 'self'")
 $check('CSP : polices locales uniquement', str_contains($source, "font-src 'self'"));
 $check('CSP sans unsafe-inline', !str_contains($source, 'unsafe-inline'));
 $check('CSP sans unsafe-eval', !str_contains($source, 'unsafe-eval'));
-$check('CSP : aucune origine distante autorisée',
-    preg_match('/Content-Security-Policy:[^"]*https?:\/\//', $source) !== 1);
+$check('CSP : seule l’origine Cloudinary est autorisée pour les images',
+    str_contains($source, "img-src 'self' data: https://res.cloudinary.com")
+    && substr_count($source, 'https://') === 1);
 $check('en-têtes émis AVANT tout traitement (aucune sortie préalable)',
     strpos($source, "header('X-Content-Type-Options") < strpos($source, 'Auth::demarrer()'));
 

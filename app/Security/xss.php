@@ -131,8 +131,8 @@ function badge_stock(int $stock): string
  * Géométrie reprise du jeu **Lucide** (https://lucide.dev, licence ISC — avis
  * complet dans `docs/DA.md` §10) : tracés 24 × 24, `stroke-width` ramené à
  * 1,75 pour rester cohérent avec la finesse du reste de l'interface. Les tracés
- * sont inlinés ici plutôt que chargés : la CSP `img-src 'self' data:` reste
- * stricte et une icône ne coûte aucune requête.
+ * sont inlinés ici plutôt que chargés : la CSP autorise uniquement `'self'`,
+ * `data:` et le CDN d’images Cloudinary, tandis qu’une icône ne coûte aucune requête.
  *
  * @param string $nom clé française du tracé (voir $traces), repli `coche`
  */
@@ -187,19 +187,74 @@ function icone_categorie(string $slug, int $taille = 24): string
 }
 
 /**
- * URL d'un visuel produit, validée (jamais d'URL distante, jamais de `javascript:`).
+ * URL d'un visuel produit, validée contre une liste d'origines maîtrisées.
  *
- * Une image cassée est pire qu'une absence d'image : on ne renvoie donc une
- * URL que si elle est locale et que le fichier existe réellement. Le repli
- * (dégradé + initiale) prend le relais partout ailleurs.
+ * Les visuels déjà installés localement restent acceptés. Pour le CDN, une
+ * URL doit correspondre **à l’identique** à l’un des douze packshots
+ * téléversés (hôte, version Cloudinary et nom compris) : accepter seulement
+ * un préfixe ouvrirait l’affichage à n’importe quel asset du compte. Une
+ * origine arbitraire, `javascript:` ou une traversée de répertoire reste
+ * rejetée ; le repli (dégradé + initiale) prend alors le relais.
  */
+function visuels_produits_cloudinary_approuves(): array
+{
+    return [
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/turbox.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/qhd27.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/k87.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/aura.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/boom.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/procast.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/sac25.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/usbc.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/power20.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/fit2.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/band.jpg',
+    ];
+}
+
+/** Libellé d’administration lisible pour l’un des visuels approuvés. */
+function libelle_visuel_produit(string $url): string
+{
+    $libelles = [
+        'zen14.jpg' => 'Ordinateur portable Zen 14',
+        'turbox.jpg' => 'Station de travail Turbo X',
+        'qhd27.jpg' => 'Écran 27 pouces QHD',
+        'k87.jpg' => 'Clavier mécanique K87',
+        'aura.jpg' => 'Casque sans fil Aura',
+        'boom.jpg' => 'Enceinte portable Boom',
+        'procast.jpg' => 'Micro studio ProCast',
+        'sac25.jpg' => 'Sac à dos 25 L nomade',
+        'usbc.jpg' => 'Câble USB-C 2 m renforcé',
+        'power20.jpg' => 'Batterie externe 20 000 mAh',
+        'fit2.jpg' => 'Montre connectée Fit 2',
+        'band.jpg' => 'Bracelet connecté Band',
+    ];
+    $nom = basename((string) parse_url($url, PHP_URL_PATH));
+
+    return $libelles[$nom] ?? 'Visuel produit';
+}
+
 function image_produit(?string $url): ?string
 {
     if ($url === null) {
         return null;
     }
     $url = trim($url);
-    if ($url === '' || preg_match('#^(https?:)?//#i', $url) === 1) {
+    if ($url === '') {
+        return null;
+    }
+
+    if (str_starts_with($url, 'https://res.cloudinary.com/')) {
+        if (in_array($url, visuels_produits_cloudinary_approuves(), true)) {
+            return $url;
+        }
+
+        return null;
+    }
+
+    if (preg_match('#^(https?:)?//#i', $url) === 1) {
         return null;
     }
     // Traversée de répertoire refusée (SEC-07).

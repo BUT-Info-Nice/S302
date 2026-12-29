@@ -138,7 +138,7 @@ Un jury universitaire ou d’école d’ingénieurs attend que les choix technol
 
 #### 1.4.1 Contraintes techniques et comparatif des architectures PHP
 
-Les douze identifiants techniques MiniShop (`CT-01` à `CT-12`) structurent la réponse au sujet. Celui-ci impose explicitement PHP/MySQL/PDO, MVC, procédures, déclencheurs, sécurité, GitLab, un document de tests, un script SQL et une soutenance (p. 5–9)[^1]. Les seuils de versions PHP/MySQL/MariaDB, l’absence de framework ou de CDN, le routage sous `public/` et la séparation détaillée front-office/back-office sont des arbitrages MiniShop, pas des contraintes textuellement prescrites. Les Tableaux 4 et 5 expliquent ces arbitrages.
+Les douze identifiants techniques MiniShop (`CT-01` à `CT-12`) structurent la réponse au sujet. Celui-ci impose explicitement PHP/MySQL/PDO, MVC, procédures, déclencheurs, sécurité, GitLab, un document de tests, un script SQL et une soutenance (p. 5–9)[^1]. Les seuils de versions PHP/MySQL/MariaDB, l’absence de framework, le contrôle strict des assets Cloudinary, le routage sous `public/` et la séparation détaillée front-office/back-office sont des arbitrages MiniShop, pas des contraintes textuellement prescrites. Les Tableaux 4 et 5 expliquent ces arbitrages.
 
 | Critère d’évaluation | PHP 8.2+ natif (`declare(strict_types=1)`) — *Choix retenu* | Framework lourd (Symfony 7 / Laravel 11) | Micro-framework (Slim) |
 |---|---|---|---|
@@ -296,7 +296,7 @@ Au-delà des services à rendre, l’analyse retient des qualités de service qu
 | Ergonomie et accessibilité | Rendre les actions et leur résultat compréhensibles sur ordinateur et mobile, au clavier, avec contrastes suffisants et sans dépendre de JavaScript. | `ENF-04` à `ENF-08` ; WCAG 2.1 AA, parcours sans JS, cibles tactiles et conservation des saisies. |
 | Sécurité et confidentialité | Protéger les comptes, les sessions et les données personnelles, et limiter chaque utilisateur à ses seules ressources. | Authentification, PDO préparé, CSRF, prévention XSS/IDOR, CSP et journalisation contrôlée (§ `2.5`). |
 | Conformité juridique | Informer clairement sur les prix, conditions et données personnelles ; ne pas mettre en production les fonctions simulées. | Pages légales, politique de conservation et audit RGPD/e-commerce au § `5.2`. |
-| Licence et portabilité | Éviter les dépendances opaques et toute ressource d’exécution externe ; identifier les composants réutilisés. | PHP/HTML/CSS/JS natifs, aucune dépendance CDN ; police sous SIL OFL 1.1 et icônes sous ISC documentées au § `4.2`. |
+| Licence et portabilité | Éviter les dépendances opaques ; identifier les composants réutilisés et borner les origines externes. | PHP/HTML/CSS/JS natifs ; police sous SIL OFL 1.1 et icônes sous ISC documentées au § `4.2` ; seules les images Cloudinary exactes sont admises par le code et la CSP. |
 
 Les exigences techniques explicites du sujet — application PHP/MySQL/PDO, MVC, sécurité, procédures, déclencheurs, GitLab, tests et script SQL — sont distinguées des choix MiniShop au § `1.4` et dans `docs/30-matrice-tracabilite-sujet-officiel.md`. PHP `8.2+` sans framework, les versions de SGBD, HTML/CSS/JavaScript natifs et la séparation détaillée front-office/back-office sont des décisions de conception documentées. Les exigences fonctionnelles, non fonctionnelles et réglementaires restent ainsi reliées à des identifiants vérifiables, plutôt que présentées comme des intentions générales.
 
@@ -354,13 +354,13 @@ Conformément à la liste minimale des 14 cas d’utilisation exigés en page 3 
 
 *Tableau 13 — Couverture exhaustive des 14 cas d’utilisation minimum imposés par le sujet (complétés par le tableau de bord, la gestion d’équipe `SUPER` et les paramètres).*
 
-![Diagramme de cas d’utilisation du processus de commande](diagrams/cas_utilisation_commandes.png)
+![Diagramme de cas d’utilisation du processus de commande](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479876/cas_utilisation_commandes.png)
 
 *Figure 1 — Diagramme de cas d’utilisation ciblé sur le cycle de vie des commandes et les acteurs habilités.*
 
 ---
 
-![Diagramme d’activité du parcours de validation de commande](diagrams/activite_passer_commande.png)
+![Diagramme d’activité du parcours de validation de commande](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479873/activite_passer_commande.png)
 
 *Figure 2 — Diagramme d’activité : validation du panier, contrôle des stocks et gestion des échecs.*
 
@@ -425,7 +425,7 @@ Le cahier des charges officiel (p. 3) demande explicitement : *« Choisir 3 cas 
 
 Le cahier des charges (p. 4) demande de présenter les classes, attributs, méthodes, associations, cardinalités et de justifier les choix de conception.
 
-![Diagramme de classes de l’application PHP MiniShop](diagrams/diagramme_classes.png)
+![Diagramme de classes de l’application PHP MiniShop](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479872/diagramme_classes.png)
 
 *Figure 3 — Diagramme de classes simplifié : contrôleurs, dépôts métier, sécurité et abstraction de persistance.*
 
@@ -440,23 +440,23 @@ Justification approfondie des choix de conception orientée objet :
 
 Le cahier des charges (p. 4) exige au moins 4 diagrammes de séquences intégrant procédure stockée et déclencheur lorsque pertinent :
 
-![Diagramme de séquence — Authentification](diagrams/seq_authentification.png)
+![Diagramme de séquence — Authentification](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479876/seq_authentification.png)
 
 *Figure 4 — Séquence 1 (Authentification) : appel à `sp_get_credentials`, vérification bcrypt temps constant `password_verify()` en PHP et régénération d’identifiant de session `session_regenerate_id(true)`.*
 
 ---
 
-![Diagramme de séquence — Rechercher un produit](diagrams/seq_recherche_produit.png)
+![Diagramme de séquence — Rechercher un produit](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479880/seq_recherche_produit.png)
 
 *Figure 5 — Séquence 2 (Rechercher un produit) : validation de la liste blanche de tri, appel paramétré `sp_search_products` et rendu HTML échappé par `e()`.*
 
-![Diagramme de séquence — Ajout au panier](diagrams/seq_ajout_panier.png)
+![Diagramme de séquence — Ajout au panier](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479877/seq_ajout_panier.png)
 
 *Figure 6 — Séquence 3 (Ajout au panier) : vérification CSRF, contrôle serveur de visibilité (`RB-19`) et plafonnement au stock disponible (`RB-18`).*
 
 ---
 
-![Diagramme de séquence — Passer une commande](diagrams/seq_passer_commande.png)
+![Diagramme de séquence — Passer une commande](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479875/seq_passer_commande.png)
 
 *Figure 7 — Séquence 4 (Passer une commande) : appel transactionnel `sp_create_order_from_basket`, verrouillage `SELECT ... FOR UPDATE`, calcul des frais de port (`sp_compute_shipping`) et exécution en cascade des triggers de snapshot (`trg_ligne_prix_snapshot`), décrémentation (`trg_ligne_decrement_stock`) et audit (`trg_history_statut`).*
 
@@ -488,7 +488,7 @@ Extrait vérifié du durcissement HTTP et des jetons CSRF dans `public/index.php
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
-header("Content-Security-Policy: default-src 'none'; img-src 'self' data:; font-src 'self'; "
+header("Content-Security-Policy: default-src 'none'; img-src 'self' data: https://res.cloudinary.com; font-src 'self'; "
      . "style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; "
      . "base-uri 'none'; frame-ancestors 'none'");
 
@@ -519,7 +519,7 @@ La protection reste complémentaire à l’autorisation : un jeton valide ne con
 
 MiniShop implémente une architecture 3 couches logiques MVC articulée autour d’un point d’entrée unique (`public/index.php`) et d’un routeur à liste blanche (`app/Router.php`). Aucune inclusion dynamique de fichier n’est pilotée par l’URL (immunité LFI/RFI), et chaque route déclare explicitement son contrôleur, sa méthode et sa garde (`public`, `client`, `admin` ou `super`).
 
-![Architecture 3 couches MVC et double persistance de MiniShop](diagrams/architecture_mvc.png)
+![Architecture 3 couches MVC et double persistance de MiniShop](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479873/architecture_mvc.png)
 
 *Figure 8 — Architecture 3 couches MVC : présentation (`public/`, `app/View/`), contrôle et logique métier (`Controller`, `Repository`, `Security`) et persistance duale (`SqlStore` / `JsonStore`).*
 

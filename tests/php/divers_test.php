@@ -22,8 +22,8 @@ declare(strict_types=1);
  * qu'aucun doublon ne revienne. (2) Un message explicite remplace
  * la liste vide. (3) La fiche n'affichait AUCUNE photo (EF-VIS-04
  * la prévoit) : elle affiche désormais le visuel propre à chaque
- * produit (public/img/, un fichier distinct par produit, CSP
- * img-src 'self'). (4) Une phrase de repli remplace la section
+ * produit, depuis les URLs Cloudinary exactes validées côté serveur
+ * et autorisées explicitement par la CSP. (4) Une phrase de repli remplace la section
  * vide. (5) Le pied de page reçoit fond clair et texte presque
  * noir explicites — contraste calculé ≥ 4,5:1. (6) Titre et
  * paragraphes de Contact partagent l'alignement à gauche écrit.
@@ -212,10 +212,11 @@ $check(
 
 /* ── 3. Photos produits : un visuel distinct par produit ───────────── */
 echo "\n== 3 · Fiche produit : la photo propre au produit (EF-VIS-04) ==\n";
-$ficheHtml = rendreFiche('Réduction de bruit active.', 'img/aura.svg');
+$urlAuraCloudinary = 'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/aura.jpg';
+$ficheHtml = rendreFiche('Réduction de bruit active.', $urlAuraCloudinary);
 $check(
-    'la fiche affiche la photo du produit (img, src du produit, alt nommé)',
-    str_contains($ficheHtml, '<img class="carte-produit__image" src="/img/aura.svg"')
+    'la fiche affiche l’URL Cloudinary exacte du produit avec son alt nommé',
+    str_contains($ficheHtml, '<img class="carte-produit__image" src="' . $urlAuraCloudinary . '"')
         && str_contains($ficheHtml, 'alt="Visuel indicatif : Casque audio sans fil Aura"')
 );
 $ficheSansImage = rendreFiche('Réduction de bruit active.', null);
@@ -252,29 +253,22 @@ $check(
     count($lignes) > 0 && count($urls) === count($lignes) && count(array_unique($urls)) >= 2,
     count($urls) . ' URL, ' . count(array_unique($urls)) . ' distinctes'
 );
-$fichiersOk = true;
-$empreintes = [];
-foreach ($urls as $url) {
-    $chemin = dirname(__DIR__, 2) . '/public/' . $url;
-    if (!is_file($chemin)) {
-        $fichiersOk = false;
-    } else {
-        $empreintes[] = md5_file($chemin);
-    }
-}
+$urlsApprouvees = visuels_produits_cloudinary_approuves();
 $check(
-    'chaque image déclarée existe dans public/',
-    $fichiersOk && count($empreintes) === count($lignes)
+    'chaque image déclarée est une URL Cloudinary exacte approuvée',
+    count($urls) === count($lignes)
+        && array_diff($urls, $urlsApprouvees) === []
+        && count(array_unique($urls)) === count($urlsApprouvees)
 );
 $frontal = (string) file_get_contents(dirname(__DIR__, 2) . '/public/index.php');
 $check(
-    'la CSP autorise les images du site (img-src \'self\'), toujours rien d\'externe',
-    str_contains($frontal, "img-src 'self'") && str_contains($frontal, "default-src 'none'")
+    'la CSP autorise seulement les images locales et Cloudinary',
+    str_contains($frontal, "img-src 'self' data: https://res.cloudinary.com") && str_contains($frontal, "default-src 'none'")
 );
 
 /* ── 4. Description vide : une phrase de repli ─────────────────────── */
 echo "\n== 4 · Description absente : la section n'est plus vide ==\n";
-$ficheSansDesc = rendreFiche('', 'img/aura.svg');
+$ficheSansDesc = rendreFiche('', $urlAuraCloudinary);
 $check(
     'description vide : « Aucune description n\'est disponible pour ce produit » est affiché',
     str_contains($ficheSansDesc, "Aucune description n'est disponible pour ce produit pour le moment.")

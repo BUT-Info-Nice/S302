@@ -25,6 +25,7 @@ import re
 import sys
 import textwrap
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 try:
     from fpdf import FPDF
@@ -37,6 +38,37 @@ except ImportError:  # pragma: no cover
     raise SystemExit(2)
 
 RACINE = Path(__file__).resolve().parent.parent
+BASE_CLOUDINARY_IMAGES = "https://res.cloudinary.com/deh8oeyl0/image/upload/"
+DOSSIERS_IMAGES_CLOUDINARY = (
+    RACINE / "docs" / "diagrams",
+    RACINE / "docs" / "images" / "manuel",
+    RACINE / "docs" / "img" / "logos",
+    RACINE / "public" / "img",
+    RACINE / "public" / "img" / "produits",
+)
+
+
+def resoudre_image_locale(source: Path, chemin: str) -> Path | None:
+    """Résout une image locale, y compris le miroir local des assets Cloudinary.
+
+    Les sources Markdown utilisent les URLs Cloudinary afin que les rendus Web
+    ne dépendent plus des binaires versionnés. Lors d'une génération PDF locale,
+    la copie de travail garde un miroir hors ligne des diagrammes, captures du
+    manuel, logos et visuels produits déjà téléversés.
+    """
+    if chemin.startswith(BASE_CLOUDINARY_IMAGES):
+        nom = Path(unquote(urlparse(chemin).path)).name
+        for dossier in DOSSIERS_IMAGES_CLOUDINARY:
+            candidat = dossier / nom
+            if candidat.is_file():
+                return candidat
+        return None
+    for base in (source.parent, RACINE):
+        candidat = (base / chemin).resolve()
+        if candidat.is_file():
+            return candidat
+    return None
+
 
 MARINE = (15, 41, 74)          # #0F294A
 MARINE_DOUX = (30, 58, 95)     # #1E3A5F
@@ -1749,10 +1781,8 @@ class Redacteur:
             legende: Texte de légende affiché sous la figure.
             destination: Ancre interne atteinte depuis la table des figures.
         """
-        cible = (self.source.parent / chemin).resolve()
-        if not cible.is_file():
-            cible = (RACINE / chemin).resolve()
-        if not cible.is_file():
+        cible = resoudre_image_locale(self.source, chemin)
+        if cible is None:
             self.pdf.set_font("Doc", "I", 8.5)
             self.pdf.set_text_color(*ENCRE_DOUCE)
             self.pdf.multi_cell(0, 4.5, f"[figure absente : {chemin}]", new_x=XPos.LMARGIN, new_y=YPos.NEXT)

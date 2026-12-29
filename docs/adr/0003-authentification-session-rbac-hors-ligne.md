@@ -1,8 +1,8 @@
-# ADR-0003 : Utiliser des sessions PHP durcies, un routeur RBAC à liste blanche et zéro CDN externe
+# ADR-0003 : Sessions PHP durcies, routeur RBAC à liste blanche et images Cloudinary à allowlist
 
 ## Statut
 
-Accepted — Date: 2026-10-02 · Auteurs: Johan Polsinelli, Chahd Gouiaa · Reviewers: Équipe MiniShop
+Accepted — Date: 2026-10-02 · Amendé le 2026-12-27 pour les visuels Cloudinary · Auteurs: Johan Polsinelli, Chahd Gouiaa · Reviewers: Équipe MiniShop
 
 ## Contexte et problème
 
@@ -11,7 +11,8 @@ MiniShop expose des parcours authentifiés (espace client, back-office `GESTIONN
 ## Decision Drivers
 
 - Garantir la défense en profondeur OWASP Top 10 (CSRF, XSS, IDOR, sessions)
-- Fonctionner intégralement sans accès Internet ni CDN tiers (`ENF-20`) avec CSP stricte (`'self'`)
+- Conserver un fonctionnement hors ligne pour le code, les données et les exports documentaires ; les visuels distants doivent dégrader le rendu sans modifier les parcours métier
+- Limiter la seule origine externe de médias à des URLs Cloudinary versionnées et explicitement autorisées par la CSP
 - Conserver un déploiement simple sans serveur tiers de jetons ou d’annuaire en contexte pédagogique
 
 ## Options considérées
@@ -26,14 +27,14 @@ MiniShop expose des parcours authentifiés (espace client, back-office `GESTIONN
 **Avantages** : mise en place immédiate sans table de routage explicite.
 **Inconvénients** : risque d’exposition accidentelle de méthodes par URL et absence de garde d’accès centralisée par rôle.
 
-### Option 3 : Routeur à liste blanche + sessions PHP durcies + ressources 100 % locales
+### Option 3 : Routeur à liste blanche + sessions PHP durcies + assets de code locaux, images à allowlist
 
-**Avantages** : `app/Router.php` impose une garde explicite (`public`, `client`, `admin`, `super`), cookies `HttpOnly` / `SameSite=Lax` / `use_strict_mode=1`, régénération d’ID (`Auth::regenererId()`), CSRF par `hash_equals()` et polices/CSS/SVG servis depuis `public/`.
-**Inconvénients** : les sessions PHP locales limitent la montée en charge horizontale sans magasin partagé, et chaque nouvelle URL exige une déclaration dans `public/index.php`.
+**Avantages** : `app/Router.php` impose une garde explicite (`public`, `client`, `admin`, `super`), cookies `HttpOnly` / `SameSite=Lax` / `use_strict_mode=1`, régénération d’ID (`Auth::regenererId()`), CSRF par `hash_equals()`, polices/CSS/SVG servis depuis `public/` et uniquement douze packshots Cloudinary versionnés admis côté PHP.
+**Inconvénients** : les sessions PHP locales limitent la montée en charge horizontale sans magasin partagé ; l’affichage des visuels dépend de Cloudinary, et chaque nouvelle URL exige une déclaration dans `public/index.php`.
 
 ## Décision
 
-**Nous choisissons un routeur à liste blanche couplé aux sessions PHP durcies et à des actifs 100 % locaux**. Aucune URL non déclarée n’est exécutable, chaque POST appelle `verifierCsrf()` et aucune requête externe n’est émise par le navigateur.
+**Nous choisissons un routeur à liste blanche couplé aux sessions PHP durcies, à des actifs de code locaux et à une allowlist fermée de visuels Cloudinary.** Aucune URL non déclarée n’est exécutable, chaque POST appelle `verifierCsrf()`, et le navigateur ne peut charger à distance que les images HTTPS exactes listées par `visuels_produits_cloudinary_approuves()` et l’illustration/favicone statiques validées par les tests.
 
 ## Conséquences
 
@@ -44,7 +45,8 @@ MiniShop expose des parcours authentifiés (espace client, back-office `GESTIONN
 ### Négatives
 
 - En architecture multi-nœuds future (`docs/27`), les sessions devront migrer vers Redis avec cookie `__Host-MINISHOPSESS` et SSO OIDC.
-- Chaque nouvel actif graphique ou police doit être hébergé et maintenu dans `public/` (`minishop-euro.woff2`).
+- Une indisponibilité de Cloudinary empêche le chargement des visuels distants, sans élargir les droits applicatifs ni les sources de scripts/styles ; les miroirs locaux restent disponibles pour les exports hors réseau.
+- Chaque nouvel actif graphique distant exige une URL versionnée ajoutée à l’allowlist et aux tests ; les polices et SVG de code restent maintenus dans `public/` (`minishop-euro.woff2`).
 
 ### Neutres
 

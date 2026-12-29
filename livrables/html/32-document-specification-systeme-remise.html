@@ -625,7 +625,7 @@ footer.doc p { text-align: left; margin: 0; }
 <h3 id="14-contraintes-techniques-ct-01-a-ct-12-etat-de-lart-et-benchmarks-comparatifs">1.4 Contraintes techniques (<code>CT-01</code> à <code>CT-12</code>), état de l’art et benchmarks comparatifs<a class="headerlink" href="#14-contraintes-techniques-ct-01-a-ct-12-etat-de-lart-et-benchmarks-comparatifs" title="Permanent link"></a></h3>
 <p>Un jury universitaire ou d’école d’ingénieurs attend que les choix technologiques ne soient pas subis comme une simple contrainte d’énoncé, mais justifiés face à l’état de l’art. Cette section expose d’abord les contraintes du socle PHP, puis confronte PHP 8.2+ aux autres langages serveur, MySQL/MariaDB aux autres SGBD, et explicite enfin les raisons techniques et opérationnelles du recours à MariaDB en compatibilité MySQL 8.0.</p>
 <h4 id="141-contraintes-techniques-et-comparatif-des-architectures-php">1.4.1 Contraintes techniques et comparatif des architectures PHP<a class="headerlink" href="#141-contraintes-techniques-et-comparatif-des-architectures-php" title="Permanent link"></a></h4>
-<p>Les douze identifiants techniques MiniShop (<code>CT-01</code> à <code>CT-12</code>) structurent la réponse au sujet. Celui-ci impose explicitement PHP/MySQL/PDO, MVC, procédures, déclencheurs, sécurité, GitLab, un document de tests, un script SQL et une soutenance (p. 5–9)[^1]. Les seuils de versions PHP/MySQL/MariaDB, l’absence de framework ou de CDN, le routage sous <code>public/</code> et la séparation détaillée front-office/back-office sont des arbitrages MiniShop, pas des contraintes textuellement prescrites. Les Tableaux 4 et 5 expliquent ces arbitrages.</p>
+<p>Les douze identifiants techniques MiniShop (<code>CT-01</code> à <code>CT-12</code>) structurent la réponse au sujet. Celui-ci impose explicitement PHP/MySQL/PDO, MVC, procédures, déclencheurs, sécurité, GitLab, un document de tests, un script SQL et une soutenance (p. 5–9)[^1]. Les seuils de versions PHP/MySQL/MariaDB, l’absence de framework, le contrôle strict des assets Cloudinary, le routage sous <code>public/</code> et la séparation détaillée front-office/back-office sont des arbitrages MiniShop, pas des contraintes textuellement prescrites. Les Tableaux 4 et 5 expliquent ces arbitrages.</p>
 <table>
 <thead>
 <tr>
@@ -1120,8 +1120,8 @@ footer.doc p { text-align: left; margin: 0; }
 </tr>
 <tr>
 <td>Licence et portabilité</td>
-<td>Éviter les dépendances opaques et toute ressource d’exécution externe ; identifier les composants réutilisés.</td>
-<td>PHP/HTML/CSS/JS natifs, aucune dépendance CDN ; police sous SIL OFL 1.1 et icônes sous ISC documentées au § <code>4.2</code>.</td>
+<td>Éviter les dépendances opaques ; identifier les composants réutilisés et borner les origines externes.</td>
+<td>PHP/HTML/CSS/JS natifs ; police sous SIL OFL 1.1 et icônes sous ISC documentées au § <code>4.2</code> ; seules les images Cloudinary exactes sont admises par le code et la CSP.</td>
 </tr>
 </tbody>
 </table>
@@ -1457,7 +1457,7 @@ footer.doc p { text-align: left; margin: 0; }
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
-header(&quot;Content-Security-Policy: default-src 'none'; img-src 'self' data:; font-src 'self'; &quot;
+header(&quot;Content-Security-Policy: default-src 'none'; img-src 'self' data: https://res.cloudinary.com; font-src 'self'; &quot;
      . &quot;style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; &quot;
      . &quot;base-uri 'none'; frame-ancestors 'none'&quot;);
 

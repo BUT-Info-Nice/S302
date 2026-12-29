@@ -13,7 +13,7 @@ final class AlternativeImageTest extends TestCase
 {
     public function testImageDecorativeEtDimensions(): void
     {
-        $html = visuel_produit('img/produits/zen14.jpg', new AlternativeDecorative());
+        $html = visuel_produit('https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg', new AlternativeDecorative());
         self::assertNotNull($html);
         self::assertTrue(str_contains($html, 'alt=""'));
         self::assertTrue(str_contains($html, 'width="600" height="450"'));
@@ -22,7 +22,7 @@ final class AlternativeImageTest extends TestCase
 
     public function testImageInformativeEchappeSonTexte(): void
     {
-        $html = visuel_produit('img/produits/zen14.jpg', new AlternativeInformative('Écran "test" <script>'), 800, 600);
+        $html = visuel_produit('https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg', new AlternativeInformative('Écran "test" <script>'), 800, 600);
         self::assertNotNull($html);
         self::assertTrue(str_contains($html, 'alt="Écran &quot;test&quot; &lt;script&gt;"'));
         self::assertTrue(str_contains($html, 'width="800" height="600"'));
@@ -35,19 +35,22 @@ final class AlternativeImageTest extends TestCase
         new AlternativeInformative('   ');
     }
 
-    public function testImageAbsenteOuDistanteNeProduitPasDeBalise(): void
+    public function testImageAbsenteOuOrigineNonApprouveeNeProduitPasDeBalise(): void
     {
         $alternative = new AlternativeInformative('Un produit');
         self::assertNull(visuel_produit(null, $alternative));
         self::assertNull(visuel_produit('img/produits/inexistant.jpg', $alternative));
         self::assertNull(visuel_produit('https://exemple.fr/p.jpg', $alternative));
+        self::assertNull(visuel_produit('https://res.cloudinary.com/deh8oeyl0/image/upload/zen14.jpg', $alternative));
+        self::assertNull(visuel_produit('https://res.cloudinary.com/deh8oeyl0/image/upload/v9999999999/zen14.jpg', $alternative));
+        self::assertNull(visuel_produit('https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479733/illustration-achat.jpg', $alternative));
         self::assertNull(visuel_produit('../secret.jpg', $alternative));
     }
 
     public function testFicheProduitChoisitUneAlternativeInformative(): void
     {
         $produit = [
-            'stock' => 0, 'image_url' => 'img/produits/zen14.jpg', 'nom' => 'Écran "test" <script>',
+            'stock' => 0, 'image_url' => 'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg', 'nom' => 'Écran "test" <script>',
             'reference' => 'TEST', 'description' => 'Description', 'prix_ht' => 10, 'tva' => 20, 'prix_ttc' => 12,
         ];
         $categorie = null;
