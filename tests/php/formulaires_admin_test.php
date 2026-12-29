@@ -159,6 +159,19 @@ $check(
     preg_match('/<p class="champ"><label for="description">Description<\/label>\s*<textarea id="description"/s', $produitHtml) === 1
 );
 $check(
+    'le visuel est choisi dans la liste Cloudinary approuvée, sans URL libre',
+    str_contains($produitHtml, '<label for="image_url">Visuel produit</label>')
+        && str_contains($produitHtml, '<select id="image_url" name="image_url">')
+        && str_contains($produitHtml, 'v1798479763/aura.jpg')
+        && !str_contains($produitHtml, '<input id="image_url"')
+);
+$controleurProduit = (string) file_get_contents(dirname(__DIR__, 2) . '/app/Controller/Admin/ProduitAdminController.php');
+$check(
+    'le contrôleur refuse aussi un POST forgé hors allowlist',
+    str_contains($controleurProduit, "in_array(\$imageUrl, \\visuels_produits_cloudinary_approuves(), true)")
+        && str_contains($controleurProduit, "BusinessError('IMAGE_URL_NON_AUTORISEE')")
+);
+$check(
     'la case Visible et le bouton « Créer le produit » gardent leurs rangées propres',
     str_contains($produitHtml, '<p class="champ-case">')
         && str_contains($produitHtml, '<p class="champ-envoi"><button type="submit">Créer le produit</button></p>')

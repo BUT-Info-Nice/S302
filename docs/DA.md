@@ -5,8 +5,7 @@
 > correspond à un token ou un composant du code, et au test `tests/php/css_contract.php`.
 >
 > **Périmètre.** Interface web responsive (360 px → 1440 px), deux contextes (boutique, back-office),
-> 14 écrans, accessibilité **WCAG 2.1 AA** (ENF-08), zéro dépendance externe (polices système et glyphe euro local, SVG inline,
-> aucune CDN) pour rester conforme à `ENF-20` (« aucune dépendance runtime hors PHP/MySQL/Apache »).
+> 14 écrans, accessibilité **WCAG 2.1 AA** (ENF-08). Les polices système, le glyphe euro local et les SVG inline évitent toute dépendance front de code ; les visuels JPEG/PNG sont servis sur HTTPS par le CDN Cloudinary du projet afin de ne pas alourdir le dépôt. Cette diffusion d’assets ne modifie ni le runtime PHP/MySQL/Apache ni les données métier.
 
 ---
 
@@ -252,9 +251,10 @@ les tokens sont prêts (`[data-theme="dark"]` documenté) si la suite du projet 
   Répartition : la pastille de catégorie fait 44 × 44 px (`--primaire-fond`, rayon `--r-sm`),
   elle passe en `--primaire` plein au survol et au focus — l'icône est **décorative**
   (`aria-hidden`, `focusable="false"`), le nom de la catégorie reste dans le `<h2>`/`<h3>`.
-  Aucun CDN, aucun sprite réseau : les tracés sont dans `app/Security/xss.php` (`icone()`,
-  `icone_categorie()`), donc servis par la page elle-même et compatibles avec la CSP
-  `img-src 'self' data:`. Un test vérifie qu'aucune icône ne contient d'URL (`css_contract.php`).
+  Aucun CDN ni sprite réseau n’est requis pour les icônes : les tracés sont dans `app/Security/xss.php`
+  (`icone()`, `icone_categorie()`) et sont servis par la page elle-même. La CSP réserve
+  `https://res.cloudinary.com` aux seuls visuels JPEG/PNG/SVG approuvés ; un test vérifie
+  que les icônes inlinées n’introduisent aucune URL (`css_contract.php`).
 - **Licence des icônes** — Lucide, licence ISC :
   `Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).`
   `All other copyright (c) for Lucide are held by Lucide Contributors 2022.`

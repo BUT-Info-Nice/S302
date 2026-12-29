@@ -1,4 +1,4 @@
-# ii. MiniShop — Document d’analyse et de conception de base de données
+# 3. MiniShop — Conception de base de données et SQL dans un langage de programmation
 
 | Information | Valeur |
 |---|---|
@@ -8,25 +8,37 @@
 | Référentiel | [`sujetSAE.pdf`](sujetSAE.pdf), p. 6 à 8 |
 | Sources SQL canoniques | [`../sql/01_minishop_schema.sql`](../sql/01_minishop_schema.sql) à [`../sql/04_minishop_demo.sql`](../sql/04_minishop_demo.sql) |
 
+## Table des chapitres
+
+| Partie | Section | Contenu traité |
+|---|---|---|
+| A | Analyse de BD | Conception préalable au code et traduction SQL. |
+| A.i | Modèle conceptuel de données — MCD | Entités, associations, cardinalités et attributs justifiés. |
+| A.ii | Modèle logique de données — MLD | Relations, clés et vues relationnelles dérivées du MCD. |
+| A.iii | Normalisation | Dépendances fonctionnelles, 1FN, 2FN, 3FN, PK, FK et redondances. |
+| A.iv | Script SQL | DDL, contraintes, données de démonstration et ordre d’installation. |
+| B | Procédures stockées demandées | Au moins 5 procédures ; centralisation, sécurité, transactions, réutilisabilité et contrôle des accès. |
+| C | Triggers demandés | Au moins 5 déclencheurs ; protections du stock et historique automatique des statuts. |
+
 ## Référentiel et contrôle de couverture du barème officiel
 
 | Pénalité officielle (p. 8) | Partie reprise dans ce document | Preuve principale |
 |---|---|---|
-| Procédure stockée manquante (`−1`, maximum `−5`) | §3.5 : 18 procédures et réponse à la question pédagogique | `sql/02_minishop_procedures.sql` |
-| Déclencheur manquant (`−1`, maximum `−5`) | §3.6 : 16 déclencheurs, dont stock et historique | `sql/03_minishop_triggers.sql` |
-| Script SQL manquant (`−3`) | §3.4 : chaîne `sql/01` à `sql/04` et données de démonstration | `scripts/load_db.sh`, `sql/01_minishop_schema.sql` |
-| Entité MCD manquante (`−2`) | §3.1 : 9 entités et leur rôle | `mcd_minishop.png`, `sql/01_minishop_schema.sql` |
-| Cardinalité MCD erronée (`−1`) | §3.1 : cardinalités justifiées et traduction DDL | FKs, `RB-04` à `RB-11`, scénarios SQL |
+| Procédure stockée manquante (`−1`, maximum `−5`) | Partie B : 18 procédures et réponse à la question pédagogique | `sql/02_minishop_procedures.sql` |
+| Déclencheur manquant (`−1`, maximum `−5`) | Partie C : 16 déclencheurs, dont stock et historique | `sql/03_minishop_triggers.sql` |
+| Script SQL manquant (`−3`) | Partie A.iv : chaîne `sql/01` à `sql/04` et données de démonstration | `scripts/load_db.sh`, `sql/01_minishop_schema.sql` |
+| Entité MCD manquante (`−2`) | Partie A.i : 9 entités et leur rôle | `mcd_minishop.png`, `sql/01_minishop_schema.sql` |
+| Cardinalité MCD erronée (`−1`) | Partie A.i : cardinalités justifiées et traduction DDL | FKs, `RB-04` à `RB-11`, scénarios SQL |
 
-## 1. Analyse et conception de la base de données (Merise, normalisation et SQL)
+## A. Analyse de BD
 
-La conception ci-dessous répond aux éléments A, B et C demandés par le sujet officiel[^1].
+La conception ci-dessous répond aux parties A, B et C demandées par le sujet officiel[^1]. Le SQL décrit les structures et traitements côté MySQL/MariaDB ; le programme PHP l’appelle par PDO avec des requêtes préparées et des appels `CALL sp_*`.
 
-### 1.1 Modèle Conceptuel des Données (MCD) : entités, associations et cardinalités justifiées
+### A.i Modèle conceptuel de données — MCD
 
 Conformément à la partie 3.A.i du sujet (p. 6), le Modèle Conceptuel des Données modélise 9 entités (`CLIENT`, `ADMINISTRATEUR`, `CATEGORIE`, `PRODUIT`, `COMMANDE`, `LIGNE_COMMANDE`, `ORDER_STATUS_HISTORY`, `PARAMETRE` et `STOCK_MOVEMENT_HISTORY`) et justifie chaque cardinalité ligne à ligne.
 
-![Modèle Conceptuel des Données MiniShop à 9 entités](diagrams/mcd_minishop.png)
+![Modèle Conceptuel des Données MiniShop à 9 entités](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479878/mcd_minishop.png)
 
 *Figure 9 — Modèle Conceptuel des Données (MCD) complet à 9 entités.*
 
@@ -45,21 +57,42 @@ Refus explicites de conception à défendre devant le jury :
 - Pas de colonne `PRODUIT.id_commande` ni `COMMANDE.produits_csv` : la première empêcherait un produit d’être acheté plusieurs fois, la seconde violerait la 1FN.
 - Autonomie de `STOCK_MOVEMENT_HISTORY` : conserve par *snapshot* l’identifiant, la référence et le nom du produit sans FK bloquante, afin de préserver l’historique d’audit même si un produit non vendu est supprimé.
 
-### 1.2 Modèle Logique des Données (MLD) et vues relationnelles
+### A.ii Modèle logique de données — MLD
 
-![Modèle Logique des Données MiniShop](diagrams/mld_minishop.png)
+![Modèle Logique des Données MiniShop](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479879/mld_minishop.png)
 
 *Figure 10 — Modèle Logique des Données (MLD) issu de la dérivation du MCD.*
+
+La traduction relationnelle suivante rend explicite le passage du MCD aux tables. Les listes sont volontairement synthétiques ; les types, index, contraintes et colonnes complémentaires figurent dans `sql/01_minishop_schema.sql`.
+
+```text
+CLIENT(id_client PK, nom, prenom, email UQ, mot_de_passe_hash, adresse_livraison, ...)
+ADMINISTRATEUR(id_admin PK, nom, prenom, email UQ, mot_de_passe_hash, role, ...)
+CATEGORIE(id_categorie PK, nom UQ, slug UQ, description)
+PRODUIT(id_produit PK, reference UQ, nom, slug UQ, prix_ht, tva, prix_ttc, stock,
+         id_categorie FK → CATEGORIE.id_categorie, ...)
+COMMANDE(id_commande PK, numero UQ, id_client FK → CLIENT.id_client, statut,
+          frais_port, montant_total, adresse_livraison, ...)
+LIGNE_COMMANDE(id_ligne PK, id_commande FK → COMMANDE.id_commande,
+               id_produit FK → PRODUIT.id_produit, quantite, prix_unitaire, total_ligne)
+ORDER_STATUS_HISTORY(id PK, order_id FK → COMMANDE.id_commande, old_status,
+                     new_status, changed_at, changed_by, changed_by_role)
+PARAMETRE(cle PK, valeur, unite, commentaire, date_modification)
+STOCK_MOVEMENT_HISTORY(id_mouvement PK, id_produit, reference_produit, nom_produit,
+                       mode_mouvement, quantite, stock_avant, stock_apres, changed_at, ...)
+```
+
+*Extrait de code 1 — MLD relationnel : clés primaires, unicité métier et clés étrangères dérivées du MCD.*
 
 Trois vues SQL complètent le MLD pour factoriser les règles de lecture récurrentes sans duplication en PHP : `v_etat_stock` (classification unifiée `RUPTURE` / `TRES_BAS` / `DISPONIBLE`), `v_catalogue` (produits visibles `visible = 1` avec catégorie et stock) et `v_commandes_client` (synthèse des commandes par client).
 
 ---
 
-### 1.3 Normalisation complète : dépendances fonctionnelles, 1FN/2FN/3FN, PK/FK et redondances
+### A.iii Normalisation
 
 Le sujet officiel (p. 6, section 3.A.iii) exige explicitement de traiter cinq points précis. Ils sont démontrés rigoureusement ci-dessous.
 
-#### 1.3.1 Dépendances fonctionnelles identifiées (DF)
+#### A.iii.1 Dépendances fonctionnelles identifiées
 
 | Relation | Dépendances fonctionnelles non triviales (`X -> Y`) | Observations |
 |---|---|---|
@@ -75,7 +108,7 @@ Le sujet officiel (p. 6, section 3.A.iii) exige explicitement de traiter cinq po
 
 *Tableau 16 — Dépendances fonctionnelles identifiées sur les 9 tables.*
 
-#### 1.3.2 Vérification formelle 1FN, 2FN et 3FN
+#### A.iii.2 Vérification formelle de la 1FN, 2FN et 3FN
 
 | Table | 1FN | 2FN | 3FN | Démonstration |
 |---|---|---|---|---|
@@ -87,7 +120,7 @@ Le sujet officiel (p. 6, section 3.A.iii) exige explicitement de traiter cinq po
 
 *Tableau 17 — Démonstration de normalisation 1FN / 2FN / 3FN.*
 
-#### 1.3.3 Justification des clés primaires (PK) et clés étrangères (FK)
+#### A.iii.3 Justification des clés primaires et étrangères
 
 | Clé | Choix retenu | Justification | Anomalie évitée |
 |---|---|---|---|
@@ -100,7 +133,7 @@ Le sujet officiel (p. 6, section 3.A.iii) exige explicitement de traiter cinq po
 
 *Tableau 18 — Justification des clés primaires, uniques et étrangères.*
 
-#### 1.3.4 Redondances identifiées et contrôles de non-contradiction
+#### A.iii.4 Redondances identifiées et contrôles de non-contradiction
 
 | Donnée redondante / dérivée | Nature | Pourquoi elle est conservée | Mécanisme de non-contradiction |
 |---|---|---|---|
@@ -110,9 +143,9 @@ Le sujet officiel (p. 6, section 3.A.iii) exige explicitement de traiter cinq po
 | `COMMANDE.montant_total` | Agrégat (`SUM(total_ligne) + frais_port`) | Valeur contractuelle figée (`RB-15`) | `trg_commande_transition_statut` + `sp_confirm_order` |
 | `COMMANDE.adresse_livraison` | Copie historique (`CLIENT`) | Conserver l’adresse réelle de livraison même si le client déménage | Figée à la création de la commande |
 
-*Tableau 19 — Inventaire des redondances maîtrisées (vérifiées par les 4 requêtes de l’Annexe E).*
+*Tableau 19 — Inventaire des redondances maîtrisées (vérifiées par les requêtes de recette SQL).*
 
-### 1.4 Script SQL d’installation et jeu de données (`sql/01` à `sql/04`)
+### A.iv Script SQL : installation et données de démonstration
 
 La base est construite de manière reproductible par quatre scripts ordonnés :
 - `sql/01_minishop_schema.sql` : création de la base (`utf8mb4_unicode_ci`), des 9 tables, des index (`FULLTEXT(nom, description)`, `idx_produit_visible`, `idx_commande_client`, `idx_commande_statut`), des 3 vues, et insertion du jeu de données de référence : 4 catégories, 36 produits (dont `POWER-010`, `POWER-030`, `MONTRE-032` en rupture `stock = 0`, `MICRO-007` au seuil d’alerte et `BRAC-012` masqué `visible = 0`), 3 clients, 1 administrateur `SUPER` (mots de passe hachés par `password_hash()`) et 4 paramètres (`frais_port = 4.90`, `franchise_port = 80.00`, `tva_defaut = 20.00`, `conservation_compte = 24`).
@@ -156,11 +189,11 @@ La lecture de ce DDL met en évidence quatre décisions de conception :
 
 ---
 
-### 1.5 Procédures stockées (18 livrées) et réponse complète à la question pédagogique du sujet
+## B. Procédures stockées demandées
 
-Le sujet impose au minimum `5` procédures stockées ; 18 procédures et 1 fonction (`fn_param`) sont livrées et appelées par `app/Repository/` (répertoire complet en Annexe C).
+Le sujet impose au minimum `5` procédures stockées ; MiniShop en livre 18, ainsi qu’une fonction (`fn_param`). Elles sont définies dans `sql/02_minishop_procedures.sql` et appelées par `app/Repository/` via PDO.
 
-#### Réponse complète à la question pédagogique du sujet (p. 7)
+### B.1 Pourquoi utiliser une procédure stockée plutôt que tout réaliser directement en PHP ?
 > *« Pourquoi utiliser une procédure stockée dans ce cas plutôt que réaliser toutes les opérations directement en PHP ? »*
 
 | Aspect imposé par le sujet | Apport décisif de la procédure stockée (côté MySQL/MariaDB) | Conséquence si tout était codé uniquement en PHP |
@@ -185,9 +218,9 @@ Nuance critique d’ingénierie (frontière et coûts assumés) : les procédure
 
 *Tableau 21 — Correspondance nominative entre les exemples du sujet et les objets SQL livrés.*
 
-### 1.6 Déclencheurs (16 livrés) : couverture de « Trigger 1 — Stock » et « Trigger 2 — Historique »
+## C. Triggers demandés
 
-Le sujet impose au minimum `5` déclencheurs ; 16 triggers (Annexe C) protègent l’intégrité des données même lors d’écritures SQL directes :
+Le sujet impose au minimum `5` déclencheurs ; MiniShop en livre 16 dans `sql/03_minishop_triggers.sql`. Ils protègent l’intégrité des données même lors d’écritures SQL directes :
 - Couverture « Trigger 1 — Stock » : `trg_ligne_controle_insert` (`BEFORE INSERT`) vérifie la disponibilité et lève `STOCK_INSUFFISANT` si besoin ; `trg_ligne_decrement_stock` (`AFTER INSERT`) soustrait `quantite` du stock produit ; `trg_ligne_restore_stock` (`AFTER DELETE`) restitue le stock lors de l’annulation avant expédition ou purge de brouillon.
 - Couverture « Trigger 2 — Historique » : sur la table `order_status_history`, `trg_history_creation` enregistre la trace initiale `NULL -> BROUILLON` et `trg_history_statut` trace automatiquement tout changement de statut avec l’auteur et son rôle, conformément à l’automate de la Figure 11.
 
@@ -229,11 +262,11 @@ Les repères suivants expliquent la séquence de protection :
 
 Cette combinaison évite qu’une concurrence ne transforme silencieusement une rupture en stock nul et conserve la règle même si une écriture SQL contourne un contrôleur PHP.
 
-![Automate des états et transitions d’une commande](diagrams/etats_commande.png)
+![Automate des états et transitions d’une commande](https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479874/etats_commande.png)
 
 *Figure 11 — Automate à 6 états du cycle de vie d’une commande contrôlé par `trg_commande_transition_statut`.*
 
-## 2. Limites de portée et sources exécutables
+## Limites de portée et sources exécutables
 
 Les quatre fichiers SQL sont les sources d’exécution : ce document en explique les décisions sans en dupliquer l’intégralité. Les procédures et triggers servent la cible MySQL/MariaDB/PDO ; les noms, versions exactes et scénarios de recette sont précisés dans [`04-conception-bd-et-sql.md`](04-conception-bd-et-sql.md) et [`02-document-tests-validation.md`](02-document-tests-validation.md). Les éléments de passage à l’échelle, les services externes et les optimisations non implémentées restent hors du périmètre de cette remise.
 

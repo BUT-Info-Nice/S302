@@ -20,6 +20,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 try:
     from pptx import Presentation
@@ -38,6 +39,26 @@ FOND_ENCADRE = RGBColor(0xF1, 0xF5, 0xF9)
 FILET = RGBColor(0xCB, 0xD5, 0xE1)
 BLANC = RGBColor(0xFF, 0xFF, 0xFF)
 RACINE = Path(__file__).resolve().parent.parent
+BASE_CLOUDINARY_IMAGES = "https://res.cloudinary.com/deh8oeyl0/image/upload/"
+DOSSIERS_IMAGES_CLOUDINARY = (
+    RACINE / "docs" / "diagrams",
+    RACINE / "docs" / "images" / "manuel",
+    RACINE / "docs" / "img" / "logos",
+    RACINE / "public" / "img",
+    RACINE / "public" / "img" / "produits",
+)
+
+
+def resoudre_image_locale(chemin: str) -> Path:
+    """Résout une image locale ou le miroir des assets servis par Cloudinary."""
+    if chemin.startswith(BASE_CLOUDINARY_IMAGES):
+        nom = Path(unquote(urlparse(chemin).path)).name
+        for dossier in DOSSIERS_IMAGES_CLOUDINARY:
+            candidat = dossier / nom
+            if candidat.is_file():
+                return candidat
+        return RACINE / "images-cloudinary-absente" / nom
+    return (RACINE / chemin).resolve()
 
 
 def decouper(markdown: str) -> list[dict[str, object]]:
@@ -191,7 +212,7 @@ def _dessiner_grid_2x2(
         titre_carte, corps_carte = _separer_label(texte)
         icon_w_used = 0.0
         if idx < len(row_images):
-            cible = (RACINE / row_images[idx]).resolve()
+            cible = resoudre_image_locale(row_images[idx])
             if cible.is_file():
                 pic_tmp = slide.shapes.add_picture(str(cible), 0, 0, height=Inches(0.68))
                 w_px, h_px = int(pic_tmp.width), int(pic_tmp.height)
@@ -1327,7 +1348,7 @@ def construire(diapositives: list[dict[str, object]]) -> Presentation:
                 run.font.name = "Calibri"
 
                 if index < len(row_images):
-                    cible_row = (RACINE / row_images[index]).resolve()
+                    cible_row = resoudre_image_locale(row_images[index])
                     if cible_row.is_file():
                         h_cible = Inches(0.68 if cible_row.stem == "php" else 0.86)
                         pic_tmp = slide.shapes.add_picture(str(cible_row), 0, 0, height=h_cible)
@@ -1358,7 +1379,7 @@ def construire(diapositives: list[dict[str, object]]) -> Presentation:
                 run.font.name = "Calibri"
 
         if image:
-            cible = (RACINE / str(image)).resolve()
+            cible = resoudre_image_locale(str(image))
             if cible.is_file():
                 try:
                     top_img = Inches(2.1 if sous_titre else 1.75)

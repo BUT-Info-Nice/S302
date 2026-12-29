@@ -19,6 +19,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 try:
     from docx import Document
@@ -37,6 +38,31 @@ ENCRE = RGBColor(0x0F, 0x17, 0x2A)
 ENCRE_DOUCE = RGBColor(0x47, 0x55, 0x69)
 RACINE = Path(__file__).resolve().parent.parent
 LARGEUR_UTILE = Cm(16)
+BASE_CLOUDINARY_IMAGES = "https://res.cloudinary.com/deh8oeyl0/image/upload/"
+DOSSIERS_IMAGES_CLOUDINARY = (
+    RACINE / "docs" / "diagrams",
+    RACINE / "docs" / "images" / "manuel",
+    RACINE / "docs" / "img" / "logos",
+    RACINE / "public" / "img",
+    RACINE / "public" / "img" / "produits",
+)
+
+
+def resoudre_image_locale(source: Path, chemin: str) -> Path | None:
+    """Résout une image locale ou le miroir des assets servis par Cloudinary."""
+    if chemin.startswith(BASE_CLOUDINARY_IMAGES):
+        nom = Path(unquote(urlparse(chemin).path)).name
+        for dossier in DOSSIERS_IMAGES_CLOUDINARY:
+            candidat = dossier / nom
+            if candidat.is_file():
+                return candidat
+        return None
+    for base in (source.parent, RACINE):
+        candidat = (base / chemin).resolve()
+        if candidat.is_file():
+            return candidat
+    return None
+
 
 MOTIFS = [
     ("code", re.compile(r"`([^`]+)`")),
@@ -398,10 +424,8 @@ def ajouter_image(document: Document, source: Path, chemin: str, legende: str) -
         chemin: Chemin relatif vers l'image.
         legende: Texte de légende affiché sous la figure.
     """
-    cible = (source.parent / chemin).resolve()
-    if not cible.is_file():
-        cible = (RACINE / chemin).resolve()
-    if not cible.is_file():
+    cible = resoudre_image_locale(source, chemin)
+    if cible is None:
         document.add_paragraph(f"[figure absente : {chemin}]")
         return
     paragraphe = document.add_paragraph()

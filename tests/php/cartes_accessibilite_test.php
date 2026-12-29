@@ -18,7 +18,7 @@ $check = static function (string $label, bool $ok) use (&$tests, &$echecs): void
 };
 
 $produits = [
-    ['image_url' => 'img/produits/zen14.jpg', 'nom' => 'Bracelet test', 'slug' => 'bracelet-test', 'categorie' => 'Objets', 'reference' => 'BRAC-TEST', 'prix_ttc' => 12, 'stock' => 5, 'date_creation' => '2026-10-28 14:05:32'],
+    ['image_url' => 'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg', 'nom' => 'Bracelet test', 'slug' => 'bracelet-test', 'categorie' => 'Objets', 'reference' => 'BRAC-TEST', 'prix_ttc' => 12, 'stock' => 5, 'date_creation' => '2026-10-28 14:05:32'],
     ['nom' => 'Écran "test" <script>', 'slug' => 'ecran-test', 'categorie' => 'Informatique', 'reference' => 'ECRA-TEST', 'prix_ttc' => 99, 'stock' => 0, 'date_creation' => '2026-10-27 14:05:32'],
 ];
 $categories = [];
@@ -27,10 +27,9 @@ ob_start();
 require dirname(__DIR__, 2) . '/app/View/home/index.php';
 $accueil = (string) ob_get_clean();
 
-// TC01-10 : photographie d'accueil locale informative (alt descriptif + dimensions explicites)
-$check('accueil : photographie hero locale avec alt descriptif et dimensions explicites',
-    preg_match('/<img\b(?=[^>]*class="hero__illustration")(?=[^>]*src="\/img\/illustration-achat\.jpg")(?=[^>]*alt="([^"]{10,})")(?=[^>]*width="960")(?=[^>]*height="524")[^>]*>/s', $accueil) === 1
-    && is_file(dirname(__DIR__, 2) . '/public/img/illustration-achat.jpg'));
+// TC01-10 : photographie d'accueil Cloudinary informative (alt + dimensions explicites)
+$check('accueil : photographie hero Cloudinary exacte avec alt descriptif et dimensions explicites',
+    preg_match('#<img\b(?=[^>]*class="hero__illustration")(?=[^>]*src="https://res\.cloudinary\.com/deh8oeyl0/image/upload/v1798479733/illustration-achat\.jpg")(?=[^>]*alt="([^"]{10,})")(?=[^>]*width="960")(?=[^>]*height="524")[^>]*>#s', $accueil) === 1);
 
 $resultat = ['lignes' => $produits, 'total' => 2, 'page' => 1, 'pages' => 1];
 $criteres = ['mot_cle' => '', 'id_categorie' => null, 'prix_min' => null, 'prix_max' => null, 'en_stock' => false, 'tri' => 'nom'];
@@ -42,8 +41,14 @@ require dirname(__DIR__, 2) . '/app/View/catalogue/index.php';
 $catalogue = (string) ob_get_clean();
 
 foreach (['accueil' => $accueil, 'catalogue' => $catalogue] as $page => $html) {
-    $check($page . ' : aucune source image externe (http/https/protocol-relative)',
-        preg_match('/<img\b[^>]*\bsrc="(?:https?:)?\/\/[^"]*"/i', $html) === 0);
+    preg_match_all('/<img\b[^>]*\bsrc="([^"]+)"/i', $html, $sourcesImages);
+    $imagesCloudinaryAttendues = [
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479733/illustration-achat.jpg',
+        'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg',
+    ];
+    $imagesInattendues = array_diff($sourcesImages[1], $imagesCloudinaryAttendues);
+    $check($page . ' : les sources d’images utilisent seulement les URLs Cloudinary exactes attendues',
+        $imagesInattendues === [], implode(', ', $imagesInattendues));
     preg_match_all('/<article class="carte carte-produit">(.*?)<\\/article>/s', $html, $trouves);
     $cartes = $trouves[1];
     $check($page . ' : les deux produits sont rendus', count($cartes) === count($produits));

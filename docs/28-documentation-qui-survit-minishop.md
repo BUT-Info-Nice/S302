@@ -27,7 +27,7 @@ Une documentation absente coûte cher lors d’un incident à 2 h du matin, et u
 2. **Porte d’entrée et historique** (`README.md` et `CHANGELOG.md`) :
    - `README.md` oriente immédiatement le lecteur vers le lancement local, les tests et la carte des documents ; `CHANGELOG.md` trace les versions livrées (`[1.0.0]` et `[1.1.0]`).
 3. **Décisions d’architecture versionnées** (`docs/adr/`, format MADR) :
-   - `0000` (adopter les ADR), `0001` (double persistance `SqlStore`/`JsonStore`), `0002` (procédures stockées & déclencheurs MariaDB), `0003` (sessions strictes, RBAC et zéro dépendance CDN), `0004` (*Docs-as-Code*) et `0005` (MVC PHP 8.2+ natif sans framework lourd), accompagnés de `template.md`.
+   - `0000` (adopter les ADR), `0001` (double persistance `SqlStore`/`JsonStore`), `0002` (procédures stockées & déclencheurs MariaDB), `0003` (sessions strictes, RBAC et images Cloudinary bornées à une allowlist), `0004` (*Docs-as-Code*) et `0005` (MVC PHP 8.2+ natif sans framework lourd), accompagnés de `template.md`.
 4. **Schémas C4 et UML écrits en code** (`docs/diagrams/src/`) :
    - En complément des `14` diagrammes UML historiques, les **4 niveaux C4** en texte PlantUML (`c4_contexte.puml`, `c4_conteneurs.puml`, `c4_composants.puml` et `c4_code.puml`) modélisent exactement le code réel du dépôt (sans services fictifs), avec titre, types explicites, flèches verbales/protocoles, légende et texte alternatif (`c4_contexte.puml` reste sobre et sans détail technologique interne, destiné aussi aux lecteurs non techniques).
 5. **Documents d’exploitation** (`docs/exploitation/` & `catalog-info.yaml`) :

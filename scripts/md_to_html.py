@@ -23,6 +23,7 @@ import mimetypes
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 try:
     import markdown
@@ -31,6 +32,14 @@ except ImportError:  # pragma: no cover
     raise SystemExit(2)
 
 RACINE = Path(__file__).resolve().parent.parent
+BASE_CLOUDINARY_IMAGES = "https://res.cloudinary.com/deh8oeyl0/image/upload/"
+DOSSIERS_IMAGES_CLOUDINARY = (
+    RACINE / "docs" / "diagrams",
+    RACINE / "docs" / "images" / "manuel",
+    RACINE / "docs" / "img" / "logos",
+    RACINE / "public" / "img",
+    RACINE / "public" / "img" / "produits",
+)
 
 CSS = """
 :root {
@@ -265,6 +274,13 @@ def resoudre(source: Path, cible: str) -> Path | None:
     Returns:
         Chemin résolu si le fichier existe localement, sinon ``None``.
     """
+    if cible.startswith(BASE_CLOUDINARY_IMAGES):
+        nom = Path(unquote(urlparse(cible).path)).name
+        for dossier in DOSSIERS_IMAGES_CLOUDINARY:
+            candidat = dossier / nom
+            if candidat.is_file():
+                return candidat
+        return None
     if re.match(r"^[a-z]+://", cible) or cible.startswith("data:"):
         return None
     propre = cible.split("#", 1)[0].split(" ", 1)[0]

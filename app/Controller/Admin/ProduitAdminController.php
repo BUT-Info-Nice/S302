@@ -109,6 +109,13 @@ final class ProduitAdminController extends Controller
         }
 
         try {
+            // La liste HTML est une aide ergonomique ; le contrôle côté serveur
+            // reste indispensable contre un POST forgé ou une URL Cloudinary
+            // du bon compte mais d’un asset/version non approuvé.
+            if ($imageUrl !== null && !in_array($imageUrl, \visuels_produits_cloudinary_approuves(), true)) {
+                throw new BusinessError('IMAGE_URL_NON_AUTORISEE');
+            }
+
             (new ProduitRepository($store))->saveProduct(
                 $idProduit,
                 $reference,

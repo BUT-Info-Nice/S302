@@ -16,7 +16,7 @@
             "seuil_alerte": 3,
             "id_categorie": 1,
             "visible": true,
-            "image_url": "img/produits/zen14.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -34,7 +34,7 @@
             "seuil_alerte": 2,
             "id_categorie": 1,
             "visible": true,
-            "image_url": "img/produits/turbox.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/turbox.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -52,7 +52,7 @@
             "seuil_alerte": 5,
             "id_categorie": 1,
             "visible": true,
-            "image_url": "img/produits/qhd27.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/qhd27.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -70,7 +70,7 @@
             "seuil_alerte": 10,
             "id_categorie": 1,
             "visible": true,
-            "image_url": "img/produits/k87.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/k87.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -88,7 +88,7 @@
             "seuil_alerte": 5,
             "id_categorie": 2,
             "visible": true,
-            "image_url": "img/produits/aura.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/aura.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -106,7 +106,7 @@
             "seuil_alerte": 8,
             "id_categorie": 2,
             "visible": true,
-            "image_url": "img/produits/boom.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/boom.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -124,7 +124,7 @@
             "seuil_alerte": 1,
             "id_categorie": 2,
             "visible": true,
-            "image_url": "img/produits/procast.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/procast.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -142,7 +142,7 @@
             "seuil_alerte": 6,
             "id_categorie": 3,
             "visible": true,
-            "image_url": "img/produits/sac25.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/sac25.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -160,7 +160,7 @@
             "seuil_alerte": 30,
             "id_categorie": 3,
             "visible": true,
-            "image_url": "img/produits/usbc.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/usbc.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -178,7 +178,7 @@
             "seuil_alerte": 5,
             "id_categorie": 3,
             "visible": true,
-            "image_url": "img/produits/power20.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/power20.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -196,7 +196,7 @@
             "seuil_alerte": 3,
             "id_categorie": 4,
             "visible": true,
-            "image_url": "img/produits/fit2.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/fit2.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -214,7 +214,7 @@
             "seuil_alerte": 15,
             "id_categorie": 4,
             "visible": false,
-            "image_url": "img/produits/band.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/band.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -232,7 +232,7 @@
             "seuil_alerte": 2,
             "id_categorie": 1,
             "visible": true,
-            "image_url": "img/produits/zen14.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -250,7 +250,7 @@
             "seuil_alerte": 2,
             "id_categorie": 1,
             "visible": true,
-            "image_url": "img/produits/zen14.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -268,7 +268,7 @@
             "seuil_alerte": 2,
             "id_categorie": 1,
             "visible": true,
-            "image_url": "img/produits/turbox.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/turbox.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -286,7 +286,7 @@
             "seuil_alerte": 3,
             "id_categorie": 1,
             "visible": true,
-            "image_url": "img/produits/qhd27.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/qhd27.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -304,7 +304,7 @@
             "seuil_alerte": 8,
             "id_categorie": 1,
             "visible": true,
-            "image_url": "img/produits/k87.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/k87.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -322,7 +322,7 @@
             "seuil_alerte": 10,
             "id_categorie": 1,
             "visible": true,
-            "image_url": "img/produits/k87.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/k87.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -340,7 +340,7 @@
             "seuil_alerte": 4,
             "id_categorie": 2,
             "visible": true,
-            "image_url": "img/produits/aura.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/aura.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -358,7 +358,7 @@
             "seuil_alerte": 6,
             "id_categorie": 2,
             "visible": true,
-            "image_url": "img/produits/aura.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/aura.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -376,7 +376,7 @@
             "seuil_alerte": 10,
             "id_categorie": 2,
             "visible": true,
-            "image_url": "img/produits/boom.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/boom.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -394,7 +394,7 @@
             "seuil_alerte": 5,
             "id_categorie": 2,
             "visible": true,
-            "image_url": "img/produits/boom.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/boom.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -412,7 +412,7 @@
             "seuil_alerte": 3,
             "id_categorie": 2,
             "visible": true,
-            "image_url": "img/produits/procast.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/procast.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -430,7 +430,7 @@
             "seuil_alerte": 2,
             "id_categorie": 2,
             "visible": true,
-            "image_url": "img/produits/procast.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/procast.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -448,7 +448,7 @@
             "seuil_alerte": 8,
             "id_categorie": 3,
             "visible": true,
-            "image_url": "img/produits/sac25.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/sac25.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -466,7 +466,7 @@
             "seuil_alerte": 10,
             "id_categorie": 3,
             "visible": true,
-            "image_url": "img/produits/sac25.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/sac25.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -484,7 +484,7 @@
             "seuil_alerte": 40,
             "id_categorie": 3,
             "visible": true,
-            "image_url": "img/produits/usbc.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/usbc.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -502,7 +502,7 @@
             "seuil_alerte": 20,
             "id_categorie": 3,
             "visible": true,
-            "image_url": "img/produits/usbc.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/usbc.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -520,7 +520,7 @@
             "seuil_alerte": 15,
             "id_categorie": 3,
             "visible": true,
-            "image_url": "img/produits/power20.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/power20.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -538,7 +538,7 @@
             "seuil_alerte": 4,
             "id_categorie": 3,
             "visible": true,
-            "image_url": "img/produits/power20.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/power20.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -556,7 +556,7 @@
             "seuil_alerte": 3,
             "id_categorie": 4,
             "visible": true,
-            "image_url": "img/produits/fit2.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/fit2.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -574,7 +574,7 @@
             "seuil_alerte": 3,
             "id_categorie": 4,
             "visible": true,
-            "image_url": "img/produits/fit2.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/fit2.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -592,7 +592,7 @@
             "seuil_alerte": 2,
             "id_categorie": 4,
             "visible": true,
-            "image_url": "img/produits/fit2.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/fit2.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -610,7 +610,7 @@
             "seuil_alerte": 12,
             "id_categorie": 4,
             "visible": true,
-            "image_url": "img/produits/band.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/band.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -628,7 +628,7 @@
             "seuil_alerte": 10,
             "id_categorie": 4,
             "visible": true,
-            "image_url": "img/produits/band.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/band.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         },
@@ -646,7 +646,7 @@
             "seuil_alerte": 15,
             "id_categorie": 4,
             "visible": true,
-            "image_url": "img/produits/band.jpg",
+            "image_url": "https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/band.jpg",
             "date_creation": "2026-10-28 09:00:30",
             "date_modification": "2026-10-28 09:00:30"
         }

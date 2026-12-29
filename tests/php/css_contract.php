@@ -235,27 +235,13 @@ foreach (['logo.svg', 'logo-mark.svg', 'favicon.svg'] as $image) {
     $check('image ' . $image . ' livrée (SVG)', $ok);
 }
 
-// --- Illustration du hero : une VRAIE image, pas un dessin vectoriel --------
-$illustration = $racine . '/public/img/illustration-achat.jpg';
-$check('illustration du hero livrée (JPEG)', is_file($illustration));
-if (is_file($illustration)) {
-    $octets = (int) filesize($illustration);
-    $entete = (string) file_get_contents($illustration, false, null, 0, 3);
-    // Signature JPEG : FF D8 FF. Un fichier simplement renommé .jpg ne passe pas.
-    $check('illustration : signature JPEG réelle', bin2hex($entete) === 'ffd8ff', bin2hex($entete));
-    $dimensions = getimagesize($illustration);
-    $check('illustration : dimensions lisibles', is_array($dimensions) && $dimensions[0] > 0 && $dimensions[1] > 0);
-    if (is_array($dimensions)) {
-        $check('illustration : au moins 900 px de large', $dimensions[0] >= 900, $dimensions[0] . '×' . $dimensions[1]);
-        $check('illustration : rapport 960/524 respecté',
-            abs(($dimensions[0] / $dimensions[1]) - (960 / 524)) < 0.02,
-            (string) round($dimensions[0] / $dimensions[1], 3));
-    }
-    $check('illustration : poids ≤ 250 Ko', $octets > 5000 && $octets <= 250 * 1024, $octets . ' octets');
-}
-
+// --- Illustration du hero et visuels produits : CDN Cloudinary approuvé --
 $accueil = (string) file_get_contents($racine . '/app/View/home/index.php');
-$check('le hero utilise la vraie image', str_contains($accueil, 'src="/img/illustration-achat.jpg"'));
+$urlHeroCloudinary = 'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479733/illustration-achat.jpg';
+$check('le hero utilise l’URL Cloudinary exacte fournie',
+    str_contains($accueil, 'src="' . $urlHeroCloudinary . '"'));
+$check('le favicon utilise l’URL Cloudinary exacte fournie',
+    str_contains($layout, 'href="https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479734/favicon.svg"'));
 $check('le hero ne référence plus le dessin vectoriel', !str_contains($accueil, 'illustration-achat.svg'));
 $check('illustration : width et height déclarés (aucun décalage au chargement)',
     preg_match('/illustration-achat\.jpg[^>]*width="\d+"[^>]*height="\d+"/s', $accueil) === 1);
@@ -263,68 +249,55 @@ $check('illustration : texte alternatif descriptif',
     preg_match('/illustration-achat\.jpg[^>]*alt="[^"]{20,}"/s', $accueil) === 1);
 $check('illustration : au-dessus de la ligne de flottaison (loading="eager")',
     preg_match('/illustration-achat\.jpg[^>]*loading="eager"/s', $accueil) === 1);
-$check('illustration : servie localement, aucune requête distante',
-    preg_match('#<img[^>]*illustration-achat[^>]*src="https?://#s', $accueil) !== 1);
+$check('illustration : URL HTTPS Cloudinary, sans origine tierce',
+    str_contains($accueil, 'src="' . $urlHeroCloudinary . '"'));
 $check('illustration : feuille de style bornant l’affichage (object-fit)',
     str_contains((string) file_get_contents($racine . '/public/css/app.css'), 'object-fit: cover'));
 
-
-// --- Visuels produits : vraies photos, repli propre, aucune image cassée -----
-$dossierVisuels = $racine . '/public/img/produits';
-$check('dossier des visuels produits livré', is_dir($dossierVisuels));
-$attendus = [
-    'zen14.jpg', 'turbox.jpg', 'qhd27.jpg', 'k87.jpg', 'aura.jpg', 'boom.jpg',
-    'procast.jpg', 'sac25.jpg', 'usbc.jpg', 'power20.jpg', 'fit2.jpg', 'band.jpg',
+// Les visuels du catalogue sont servis par le CDN approuvé. Les versions font
+// partie du contrat : une URL du bon compte mais d'une autre version est refusée.
+$visuelsCloudinaryAttendus = [
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg',
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/turbox.jpg',
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/qhd27.jpg',
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/k87.jpg',
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/aura.jpg',
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/boom.jpg',
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/procast.jpg',
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/sac25.jpg',
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/usbc.jpg',
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479761/power20.jpg',
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479762/fit2.jpg',
+    'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/band.jpg',
 ];
-$manquants = [];
-$nonJpeg = [];
-$tropLourds = [];
-$mauvaisFormat = [];
-foreach ($attendus as $fichier) {
-    $chemin = $dossierVisuels . '/' . $fichier;
-    if (!is_file($chemin)) {
-        $manquants[] = $fichier;
-        continue;
-    }
-    $entete = (string) file_get_contents($chemin, false, null, 0, 3);
-    if (bin2hex($entete) !== 'ffd8ff') {
-        $nonJpeg[] = $fichier;
-    }
-    if ((int) filesize($chemin) > 120 * 1024) {
-        $tropLourds[] = $fichier;
-    }
-    $dimensions = getimagesize($chemin);
-    if (!is_array($dimensions) || $dimensions[0] < 400 || $dimensions[1] < 300) {
-        $mauvaisFormat[] = $fichier;
-    }
-}
-$check('12 visuels produits livrés', $manquants === [], implode(', ', $manquants));
-$check('visuels produits : vraies images JPEG', $nonJpeg === [], implode(', ', $nonJpeg));
-$check('visuels produits : poids ≤ 120 Ko', $tropLourds === [], implode(', ', $tropLourds));
-$check('visuels produits : au moins 400 × 300 px', $mauvaisFormat === [], implode(', ', $mauvaisFormat));
-
-// Les URL du jeu de démonstration doivent toutes pointer sur un fichier réel :
-// une référence orpheline produirait exactement l'image cassée qu'on veut éviter.
+$check('allowlist applicative : les 12 URLs Cloudinary sont exactes, sans asset supplémentaire',
+    visuels_produits_cloudinary_approuves() === $visuelsCloudinaryAttendus);
 $donnees = $racine . '/data/minishop/produit.json';
+$urlsJson = [];
 if (is_file($donnees)) {
     $contenu = json_decode((string) file_get_contents($donnees), true);
     $lignes = [];
     if (is_array($contenu) && isset($contenu['rows']) && is_array($contenu['rows'])) {
         $lignes = $contenu['rows'];
     }
-    $orphelines = [];
     foreach ($lignes as $ligne) {
-        $url = (string) ($ligne['image_url'] ?? '');
-        if ($url === '') {
-            continue;
-        }
-        if (!is_file($racine . '/public/' . $url)) {
-            $orphelines[] = $url;
-        }
+        $urlsJson[] = (string) ($ligne['image_url'] ?? '');
     }
-    $check('jeu de démonstration : chaque image_url existe vraiment',
-        $orphelines === [], implode(', ', $orphelines));
 }
+$check('jeu de démonstration : 36 image_url utilisent exactement les 12 URLs Cloudinary attendues',
+    count($urlsJson) === 36
+    && array_values(array_unique($urlsJson)) === $visuelsCloudinaryAttendus,
+    implode(', ', array_diff($urlsJson, $visuelsCloudinaryAttendus)));
+
+$extraireUrlsCloudinary = static function (string $fichier): array {
+    $trouvees = [];
+    preg_match_all('#https://res\.cloudinary\.com/deh8oeyl0/image/upload/v\d+/[A-Za-z0-9_.-]+#', (string) file_get_contents($fichier), $trouvees);
+    return $trouvees[0];
+};
+$urlsSeed = $extraireUrlsCloudinary($racine . '/app/Model/Data/Seed.php');
+$urlsSql = $extraireUrlsCloudinary($racine . '/sql/01_minishop_schema.sql');
+$check('Seed PHP et SQL : mêmes 36 références exactes que le jeu JSON',
+    $urlsSeed === $urlsJson && $urlsSql === $urlsJson);
 
 // Le repli doit exister dans le CSS et dans la vue : pas seulement la photo.
 $css = (string) file_get_contents($racine . '/public/css/app.css');
@@ -338,11 +311,14 @@ $check('vue catalogue : visuel utilisé quand il existe',
 $check('vue catalogue : repli quand il manque',
     str_contains($catalogueVue, 'initiale_produit('));
 $check('visuel : image décorative (alt vide, le nom est déjà dans le titre)',
-    str_contains($catalogueVue, 'AlternativeDecorative') && str_contains((string) visuel_produit('img/produits/zen14.jpg', new \App\View\Image\AlternativeDecorative()), 'alt=""'));
-$check('helpers : une URL distante est refusée',
+    str_contains($catalogueVue, 'AlternativeDecorative') && str_contains((string) visuel_produit('https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg', new \App\View\Image\AlternativeDecorative()), 'alt=""'));
+$check('helpers : seules les URLs Cloudinary exactes de packshots sont acceptées',
     (static function () use ($racine): bool {
         require_once $racine . '/app/Security/xss.php';
-        return image_produit('https://exemple.fr/p.jpg') === null
+        return image_produit('https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg') !== null
+            && image_produit('https://res.cloudinary.com/deh8oeyl0/image/upload/v9999999999/zen14.jpg') === null
+            && image_produit('https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479733/illustration-achat.jpg') === null
+            && image_produit('https://exemple.fr/p.jpg') === null
             && image_produit('//exemple.fr/p.jpg') === null
             && image_produit('../secret.jpg') === null
             && image_produit('') === null;
@@ -353,10 +329,10 @@ $check('helpers : un fichier absent ne produit pas de balise cassée',
         return image_produit('img/produits/inexistant.jpg') === null
             && visuel_produit('img/produits/inexistant.jpg', new \App\View\Image\AlternativeDecorative()) === null;
     })());
-$check('helpers : un visuel existant produit une balise dimensionnée',
+$check('helpers : un visuel Cloudinary approuvé produit une balise dimensionnée',
     (static function () use ($racine): bool {
         require_once $racine . '/app/Security/xss.php';
-        $balise = visuel_produit('img/produits/zen14.jpg', new \App\View\Image\AlternativeDecorative());
+        $balise = visuel_produit('https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg', new \App\View\Image\AlternativeDecorative());
         return is_string($balise) && str_contains($balise, 'width="600"')
             && str_contains($balise, 'height="450"') && str_contains($balise, 'loading="lazy"');
     })());

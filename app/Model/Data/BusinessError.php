@@ -72,6 +72,7 @@ final class BusinessError extends \RuntimeException
         'MODE_STOCK_INVALIDE'                          => 'Le mode d’ajustement du stock est invalide.',
         'REFERENCE_DEJA_UTILISEE'                      => 'Cette référence produit existe déjà.',
         'SLUG_DEJA_UTILISE'                            => 'Ce slug produit existe déjà.',
+        'IMAGE_URL_NON_AUTORISEE'                      => 'Choisissez un visuel approuvé dans la liste proposée.',
         'NOM_DEJA_UTILISE'                             => 'Ce nom de catégorie existe déjà.',
         'SLUG_CATEGORIE_DEJA_UTILISE'                  => 'Ce slug de catégorie existe déjà.',
         'AUCUNE_MODIFICATION'                          => 'Aucune modification à appliquer.',

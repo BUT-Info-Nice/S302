@@ -149,7 +149,7 @@ $vuesClient = [
     'fiche produit' => ['catalogue/produit', [
         'produit' => ['id_produit' => 5, 'nom' => 'Casque audio sans fil Aura', 'reference' => 'CASQ-005',
             'prix_ht' => 129.00, 'tva' => 20.00, 'prix_ttc' => 154.80, 'stock' => 16,
-            'description' => 'Réduction de bruit active.', 'image_url' => 'img/aura.svg'],
+            'description' => 'Réduction de bruit active.', 'image_url' => 'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479763/aura.jpg'],
         'categorie' => ['id_categorie' => 2, 'nom' => 'Audio'], 'etat_stock' => 'DISPONIBLE',
     ]],
     'mon compte' => ['compte/index', ['client' => $client, 'erreurs' => []]],

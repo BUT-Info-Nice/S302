@@ -128,7 +128,7 @@ $categories = [
   ['id_categorie' => 3, 'nom' => 'Accessoires', 'slug' => 'accessoires', 'description' => 'Sacs, câbles, supports et batteries', 'nb_produits' => 3],
   ['id_categorie' => 4, 'nom' => 'Objets connectés', 'slug' => 'objets-connectes', 'description' => 'Montres et bracelets connectés', 'nb_produits' => 2],
 ];
-$produitStock = ['id_produit' => 1, 'reference' => 'REF-001', 'nom' => 'Clavier Test', 'slug' => 'clavier-test', 'categorie' => 'Informatique', 'id_categorie' => 1, 'prix_ht' => 50.0, 'tva' => 20.0, 'prix_ttc' => 60.0, 'stock' => 12, 'seuil_alerte' => 3, 'etat_stock' => 'DISPONIBLE', 'visible' => 1, 'image_url' => 'img/produits/zen14.jpg', 'description' => '', 'date_creation' => '2026-01-15 18:15:00'];
+$produitStock = ['id_produit' => 1, 'reference' => 'REF-001', 'nom' => 'Clavier Test', 'slug' => 'clavier-test', 'categorie' => 'Informatique', 'id_categorie' => 1, 'prix_ht' => 50.0, 'tva' => 20.0, 'prix_ttc' => 60.0, 'stock' => 12, 'seuil_alerte' => 3, 'etat_stock' => 'DISPONIBLE', 'visible' => 1, 'image_url' => 'https://res.cloudinary.com/deh8oeyl0/image/upload/v1798479760/zen14.jpg', 'description' => '', 'date_creation' => '2026-01-15 18:15:00'];
 $produitBas = array_merge($produitStock, ['id_produit' => 2, 'stock' => 2, 'etat_stock' => 'TRES_BAS', 'visible' => 0, 'image_url' => '', 'date_creation' => '']);
 $produitRupture = array_merge($produitStock, ['id_produit' => 3, 'stock' => 0, 'etat_stock' => 'RUPTURE']);
 $parametres = [
